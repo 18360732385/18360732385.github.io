@@ -1,14 +1,14 @@
-<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Redis持久化 | 明菜の笔记</title><meta name="author" content="zj"><meta name="copyright" content="zj"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="Redis持久化分为RDB持久化和AOF持久化：前者将当前数据快照保存到硬盘，后者则是将每次执行的写命令保存到硬盘（类似于MySQL的binlog）。">
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Redis持久化 | 明菜の笔记</title><meta name="author" content="是明菜啊"><meta name="copyright" content="是明菜啊"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="RDB 存快照、AOF 存写命令，两者的触发、fork 阻塞点与重写流程，以及 4.0 混合持久化为什么能加快重启。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Redis持久化">
 <meta property="og:url" content="https://www.zj183.top/2019/06/06/Redis%E6%8C%81%E4%B9%85%E5%8C%96/index.html">
 <meta property="og:site_name" content="明菜の笔记">
-<meta property="og:description" content="Redis持久化分为RDB持久化和AOF持久化：前者将当前数据快照保存到硬盘，后者则是将每次执行的写命令保存到硬盘（类似于MySQL的binlog）。">
+<meta property="og:description" content="RDB 存快照、AOF 存写命令，两者的触发、fork 阻塞点与重写流程，以及 4.0 混合持久化为什么能加快重启。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://www.zj183.top/images/covers/cover-082-redis.jpg">
 <meta property="article:published_time" content="2019-06-05T16:00:00.000Z">
 <meta property="article:modified_time" content="2019-06-05T16:00:00.000Z">
-<meta property="article:author" content="zj">
+<meta property="article:author" content="是明菜啊">
 <meta property="article:tag" content="Redis">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://www.zj183.top/images/covers/cover-082-redis.jpg"><script type="application/ld+json">{
@@ -22,7 +22,7 @@
   "author": [
     {
       "@type": "Person",
-      "name": "zj",
+      "name": "是明菜啊",
       "url": "https://www.zj183.top"
     }
   ]
@@ -229,98 +229,197 @@
   isHighlightShrink: false,
   isToc: true,
   pageType: 'post'
-}</script><link rel="stylesheet" href="/css/design-system.css?v=2"><link rel="stylesheet" href="/css/mobile-fix.css?v=2"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">86</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">41</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">9</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/mylist/"><i class="fa-fw fas fa-feather"></i><span> 诗集</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(/images/covers/cover-082-redis.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><img class="site-icon" src="/img/avatar.jpg" alt="Logo"><span class="site-name">明菜の笔记</span></a><a class="nav-page-title" href="/"><span class="site-name">Redis持久化</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/mylist/"><i class="fa-fw fas fa-feather"></i><span> 诗集</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">Redis持久化</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="fa-fw post-meta-icon far fa-calendar-alt"></i><span class="post-meta-label">发表于</span><time datetime="2019-06-05T16:00:00.000Z" title="发表于 2019-06-06 00:00:00">2019-06-06</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Redis/">Redis</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">1663</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>7 分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><blockquote>
-<p>​	Redis持久化分为RDB持久化和AOF持久化：<strong>前者将当前数据快照保存到硬盘，后者则是将每次执行的写命令保存到硬盘（类似于MySQL的binlog）。</strong></p>
+}</script><link rel="preload" href="/fonts/mingshan-brush.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/design-system.css?v=8"><link rel="stylesheet" href="/css/article-structure.css?v=4"><link rel="stylesheet" href="/css/mobile-fix.css?v=3"><link rel="stylesheet" href="/css/brush-title.css?v=1"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">87</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">45</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">10</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/mylist/"><i class="fa-fw fas fa-feather"></i><span> 诗集</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(/images/covers/cover-082-redis.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><img class="site-icon" src="/img/avatar.jpg" alt="Logo"><span class="site-name">明菜の笔记</span></a><a class="nav-page-title" href="/"><span class="site-name">Redis持久化</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/mylist/"><i class="fa-fw fas fa-feather"></i><span> 诗集</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">Redis持久化</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="fa-fw post-meta-icon far fa-calendar-alt"></i><span class="post-meta-label">发表于</span><time datetime="2019-06-05T16:00:00.000Z" title="发表于 2019-06-06 00:00:00">2019-06-06</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Redis/">Redis</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">2570</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>10 分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><figure class="post-cover">
+  <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/images/covers/cover-082-redis.jpg" alt="《Redis持久化》封面" loading="lazy">
+</figure>
+
+<p>Redis 的数据全在内存里，进程一挂，内存就没了。持久化要解决的就是「怎么把内存里的状态落到硬盘，重启后还能回来」。一句话结论：RDB 存的是某一刻的全量快照，AOF 存的是每一条写命令（类似 MySQL 的 binlog）；AOF 丢数据更少，RDB 恢复更快，4.0 之后的混合持久化把两者拼在一起。</p>
 <span id="more"></span>
 
-<p>​	由于AOF持久化的实时性更好，即当进程意外退出时丢失的数据更少，因此AOF是目前主流的持久化方式，不过RDB持久化仍然有其用武之地。</p>
-</blockquote>
-<h3 id="RDB快照"><a href="#RDB快照" class="headerlink" title="RDB快照"></a>RDB快照</h3><!-- diagram:auto -->
-
-<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/images/posts/Redis%E6%8C%81%E4%B9%85%E5%8C%96/premium-01-Redis%E6%8C%81%E4%B9%85%E5%8C%96.png" alt="RDB 快照"></p>
-<h4 id="1-触发命令"><a href="#1-触发命令" class="headerlink" title="1.触发命令"></a>1.触发命令</h4><!-- diagram:auto -->
-
-<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/images/posts/Redis%E6%8C%81%E4%B9%85%E5%8C%96/premium-02-Redis%E6%8C%81%E4%B9%85%E5%8C%96.png" alt="AOF 追加日志"></p>
-<blockquote>
-<p>​	当Redis重新启动时，可以读取快照文件恢复数据。RDB持久化可以分为手动触发和自动触发两种。</p>
-<p>​	save命令和bgsave命令都可以生成RDB文件：</p>
+<h2 id="两种持久化在解决什么"><a href="#两种持久化在解决什么" class="headerlink" title="两种持久化在解决什么"></a>两种持久化在解决什么</h2><p>先看清分工，后面的细节才不会乱：</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>RDB</th>
+<th>AOF</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>存什么</td>
+<td>某一时刻的全量数据快照</td>
+<td>每条写命令的追加日志</td>
+</tr>
+<tr>
+<td>文件</td>
+<td>二进制，紧凑</td>
+<td>文本协议，可读</td>
+</tr>
+<tr>
+<td>恢复速度</td>
+<td>快，直接加载</td>
+<td>慢，要逐条重放</td>
+</tr>
+<tr>
+<td>数据丢失</td>
+<td>两次快照之间的写入会丢</td>
+<td>取决于刷盘策略，最多丢约 1 秒</td>
+</tr>
+<tr>
+<td>文件体积</td>
+<td>小</td>
+<td>大，需要重写压缩</td>
+</tr>
+<tr>
+<td>对性能的影响</td>
+<td>fork 与写盘时抖动</td>
+<td>持续写盘，<code>always</code> 策略影响最大</td>
+</tr>
+</tbody></table>
+<p>原文的取舍说得很直接：考虑性能用 RDB，考虑不丢数据用 AOF。实际生产里两者通常同时开着，RDB 用来做备份和从节点全量同步，AOF 用来兜住最近的写入。</p>
+<h2 id="RDB-快照"><a href="#RDB-快照" class="headerlink" title="RDB 快照"></a>RDB 快照</h2><p>RDB 把当前内存里的键值对序列化成一个二进制文件，重启时直接读回来。文件名由 <code>dbfilename</code> 决定，目录由 <code>dir</code> 决定。</p>
+<h3 id="什么时候触发"><a href="#什么时候触发" class="headerlink" title="什么时候触发"></a>什么时候触发</h3><p>分手动和自动两类。</p>
+<p>手动触发有两个命令：</p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>行为</th>
+<th>阻塞情况</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>SAVE</code></td>
+<td>主进程直接生成 RDB</td>
+<td>全程阻塞，期间不处理任何请求</td>
+</tr>
+<tr>
+<td><code>BGSAVE</code></td>
+<td>fork 子进程生成 RDB</td>
+<td>只在 fork 期间阻塞</td>
+</tr>
+</tbody></table>
+<p><code>SAVE</code> 在数据量大时会卡住整个实例，线上基本不用，只在关机维护、确认没有流量时执行。日常用 <code>BGSAVE</code>。</p>
+<p>自动触发来自配置里的 <code>save m n</code>：m 秒内至少有 n 个 key 发生变化就触发一次 <code>BGSAVE</code>。除此之外还有几个隐式触发点：</p>
 <ul>
-<li><p>save命令会阻塞Redis服务器进程，直到RDB文件创建完毕。这段期间，服务器不能处理任何命令请求。</p>
-</li>
-<li><p><strong>bgsave命令</strong>会创建一个子进程，由子进程来负责创建RDB文件，父进程(即Redis主进程)则继续处理请求。<strong>bgsave命令执行过程中，只有fork子进程时会阻塞服务器。</strong></p>
-<p>​</p>
-<p>除了配置自动触发save m n 命令以外，还有一些其他情况会触发bgsave：</p>
-</li>
-<li><p>在主从复制场景下，如果从节点执行全量复制操作，则主节点会执行bgsave命令，并将rdb文件发送给从节点</p>
-</li>
-<li><p>执行shutdown命令时，自动执行rdb持久化</p>
-</li>
+<li>主从复制时，从节点做全量同步，主节点会执行 <code>BGSAVE</code> 并把生成的 RDB 发给从节点</li>
+<li>执行 <code>SHUTDOWN</code> 时，如果没有开 AOF，会自动做一次 RDB 持久化</li>
+<li>执行 <code>DEBUG RELOAD</code> 之类的调试命令时也会落盘</li>
 </ul>
-</blockquote>
-<h4 id="2-执行流程"><a href="#2-执行流程" class="headerlink" title="2.执行流程"></a>2.执行流程</h4><!-- diagram:auto -->
-
-<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/images/posts/Redis%E6%8C%81%E4%B9%85%E5%8C%96/premium-03-Redis%E6%8C%81%E4%B9%85%E5%8C%96.png" alt="RDB 与 AOF 对比"></p>
-<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/images/posts/Redis%E6%8C%81%E4%B9%85%E5%8C%96/6695c29404.png"></p>
-<blockquote>
-<p>​	图片中的5个步骤所进行的操作如下：</p>
+<h3 id="执行流程"><a href="#执行流程" class="headerlink" title="执行流程"></a>执行流程</h3><p><code>BGSAVE</code> 的完整流程，原文按五个步骤记的：</p>
+<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/images/posts/Redis%E6%8C%81%E4%B9%85%E5%8C%96/6695c29404.png" alt="BGSAVE 执行流程：父进程 fork 出子进程，子进程写临时文件后原子替换"></p>
 <ol>
-<li>Redis父进程首先判断：当前是否在执行save，或bgsave&#x2F;bgrewriteaof（AOF重写）的子进程，如果在执行则bgsave命令直接返回。bgsave&#x2F;bgrewriteaof 的子进程不能同时执行，主要是基于性能方面的考虑：两个并发的子进程同时执行大量的磁盘写操作，可能引起严重的性能问题。</li>
-<li><strong>父进程执行fork操作创建子进程，这个过程中父进程是阻塞的，Redis不能执行来自客户端的任何命令</strong></li>
-<li>父进程fork后，bgsave命令返回”Background saving started”信息并不再阻塞父进程，并可以响应其他命令</li>
-<li>子进程创建RDB文件，根据父进程内存快照生成临时快照文件，完成后对原有文件进行原子替换</li>
-<li>子进程发送信号给父进程表示完成，父进程更新统计信息</li>
+<li>父进程先判断当前有没有正在执行的 <code>SAVE</code>，或者正在跑的 <code>BGSAVE</code>&#x2F;<code>BGREWRITEAOF</code> 子进程。有就直接返回，不重复启动。这两个后台子进程不能并行，原因是它们都在大量写磁盘，同时跑会把 IO 打满。</li>
+<li>父进程执行 <code>fork</code> 创建子进程。<strong>这一步父进程是阻塞的</strong>，阻塞时长与内存页表大小相关，实例越大越明显。</li>
+<li><code>fork</code> 完成后，<code>BGSAVE</code> 立刻返回 <code>Background saving started</code>，父进程恢复处理客户端命令。</li>
+<li>子进程基于 fork 那一刻的内存视图，把数据写进一个临时文件，写完后再原子替换掉旧的 RDB 文件。所以任何时刻磁盘上的 RDB 都是完整的，不会出现「写了一半」的半成品。</li>
+<li>子进程给父进程发信号，父进程更新统计信息，可以在 <code>INFO persistence</code> 里看到 <code>rdb_last_bgsave_status</code> 之类的字段。</li>
 </ol>
-</blockquote>
-<h3 id="AOF（Append-Only-File）"><a href="#AOF（Append-Only-File）" class="headerlink" title="AOF（Append Only File）"></a>AOF（Append Only File）</h3><!-- diagram:auto -->
-
-<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/images/posts/Redis%E6%8C%81%E4%B9%85%E5%8C%96/premium-04-Redis%E6%8C%81%E4%B9%85%E5%8C%96.png" alt="恢复优先级"></p>
-<h4 id="1-执行流程"><a href="#1-执行流程" class="headerlink" title="1.执行流程"></a>1.执行流程</h4><blockquote>
-<p>​	由于需要记录Redis的每条写命令，因此AOF不需要触发。AOF的执行流程包括：</p>
-<ul>
-<li>命令追加(append)：将Redis的写命令追加到缓冲区aof_buf；</li>
-<li>文件写入(write)和文件同步(sync)：根据不同的同步策略将aof_buf中的内容同步到硬盘；</li>
-<li>文件重写(rewrite)：定期重写AOF文件，达到压缩的目的。</li>
+<h3 id="为什么-fork-不会把内存翻倍"><a href="#为什么-fork-不会把内存翻倍" class="headerlink" title="为什么 fork 不会把内存翻倍"></a>为什么 fork 不会把内存翻倍</h3><p><code>fork</code> 用的是写时复制（Copy-On-Write，COW）：父子进程共享同一批物理页，只有某一方要修改某个页时，内核才复制一份出来。</p>
+<p>所以 <code>BGSAVE</code> 期间的额外内存开销，取决于这段时间里被改写的页有多少，而不是整个数据集。写入越频繁，复制出来的页越多，内存涨幅越大。这也是「高峰期别手动 <code>BGSAVE</code>」的原因。</p>
+<h2 id="AOF（Append-Only-File）"><a href="#AOF（Append-Only-File）" class="headerlink" title="AOF（Append Only File）"></a>AOF（Append Only File）</h2><p>AOF 记录的是写命令本身。启动时把文件里的命令按顺序重放一遍，数据就回来了。它不需要「触发」，只要开着就一直在记。</p>
+<h3 id="三步流程"><a href="#三步流程" class="headerlink" title="三步流程"></a>三步流程</h3><ul>
+<li><strong>命令追加（append）</strong>：写命令执行完后，按协议格式追加到 <code>aof_buf</code> 缓冲区</li>
+<li><strong>文件写入（write）</strong>：把 <code>aof_buf</code> 的内容写进 AOF 文件</li>
+<li><strong>文件同步（sync）</strong>：调用 <code>fsync</code> 真正落盘</li>
 </ul>
-</blockquote>
-<h4 id="2-文件重写"><a href="#2-文件重写" class="headerlink" title="2.文件重写"></a>2.文件重写</h4><blockquote>
-<p>​	<strong>AOF重写是把Redis进程内的数据转化为写命令，同步到新的AOF文件。不会对旧AOF文件进行任何读取、写入操作!</strong></p>
-<p>​	文件重写的触发，分为手动触发和自动触发：</p>
-<p>​	手动触发时，直接调用<strong>bgrewriteaof</strong>命令，该命令的执行与bgsave有些类似：都是fork子进程进行具体的工作，且都只有在fork时阻塞。</p>
-</blockquote>
-<h4 id="3-文件重写流程"><a href="#3-文件重写流程" class="headerlink" title="3.文件重写流程"></a>3.文件重写流程</h4><p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/images/posts/Redis%E6%8C%81%E4%B9%85%E5%8C%96/8cc489c137.png"></p>
-<blockquote>
-<p>​	文件重写的流程如下：</p>
+<p>前两步几乎不耗时，真正决定「丢多少数据」的是第三步的时机，由 <code>appendfsync</code> 控制：</p>
+<table>
+<thead>
+<tr>
+<th>取值</th>
+<th>行为</th>
+<th>丢数据窗口</th>
+<th>性能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>always</code></td>
+<td>每条命令都 <code>fsync</code></td>
+<td>基本不丢</td>
+<td>最差，磁盘 IO 成为瓶颈</td>
+</tr>
+<tr>
+<td><code>everysec</code></td>
+<td>每秒 <code>fsync</code> 一次（默认）</td>
+<td>最多约 1 秒</td>
+<td>折中，多数场景的选择</td>
+</tr>
+<tr>
+<td><code>no</code></td>
+<td>交给操作系统决定何时刷盘</td>
+<td>不可控，可能几十秒</td>
+<td>最好，但不敢用于核心数据</td>
+</tr>
+</tbody></table>
+<h3 id="文件重写"><a href="#文件重写" class="headerlink" title="文件重写"></a>文件重写</h3><p>AOF 是追加写，同一个 key 被改一百次就有一百条命令，文件会持续膨胀。重写就是「用当前数据反推出一份最精简的命令集」。</p>
+<p><strong>关键点：重写不读旧 AOF 文件，而是把进程内的数据重新翻译成写命令。</strong> 旧文件在重写期间完全不动，新文件写好后整体替换。</p>
+<p>手动触发用 <code>BGREWRITEAOF</code>，它的执行方式和 <code>BGSAVE</code> 类似：fork 子进程干活，只有 fork 时阻塞。自动触发由两个参数控制：文件比上次重写后增长了 <code>auto-aof-rewrite-percentage</code>，且体积超过 <code>auto-aof-rewrite-min-size</code>，就会自动重写。</p>
+<h3 id="重写流程"><a href="#重写流程" class="headerlink" title="重写流程"></a>重写流程</h3><p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/images/posts/Redis%E6%8C%81%E4%B9%85%E5%8C%96/8cc489c137.png" alt="AOF 重写流程：父进程 fork 子进程写新文件，同时把新写入攒进重写缓冲区"></p>
+<p>流程比 <code>BGSAVE</code> 多一个缓冲区，步骤也更多：</p>
 <ol>
-<li><p>Redis父进程首先判断当前是否存在正在执行 bgsave&#x2F;bgrewriteaof的子进程，如果存在则bgrewriteaof命令直接返回，如果存在bgsave命令则等bgsave执行完成后再执行。前面曾介绍过，这个主要是基于性能方面的考虑。</p>
+<li>父进程判断有没有正在执行的 <code>BGSAVE</code>&#x2F;<code>BGREWRITEAOF</code>。有 <code>BGREWRITEAOF</code> 在跑就直接返回；有 <code>BGSAVE</code> 在跑则等它结束后再执行。</li>
+<li>父进程执行 <code>fork</code> 创建子进程，<strong>这一步阻塞</strong>。</li>
+<li>fork 完成后，命令返回 <code>Background append only file rewrite started</code>，父进程继续处理请求。此时有两件事同时在发生：<ul>
+<li>所有写命令照旧写入 <code>aof_buf</code>，并按 <code>appendfsync</code> 策略落盘，保证原有 AOF 机制不受影响</li>
+<li>由于子进程只能看到 fork 那一刻的内存，父进程这期间的新写入会被额外记进 <code>aof_rewrite_buf</code>（AOF 重写缓冲区），防止新文件漏数据</li>
+</ul>
 </li>
-<li><p><strong>父进程执行fork操作创建子进程，这个过程中父进程是阻塞的。</strong></p>
-</li>
-<li><p>3.1) 父进程fork后，bgrewriteaof命令返回”Background append only file rewrite started”信息并不再阻塞父进程，并可以响应其他命令。<strong>Redis的所有写命令依然写入AOF缓冲区，并根据appendfsync策略同步到硬盘，保证原有AOF机制的正确。</strong></p>
-<p>3.2) 由于fork操作使用写时复制技术，子进程只能共享fork操作时的内存数据。<strong>由于父进程依然在响应命令，因此Redis使用AOF重写缓冲区(图中的aof_rewrite_buf)保存这部分数据，防止新AOF文件生成期间丢失这部分数据。也就是说，bgrewriteaof执行期间，Redis的写命令同时追加到aof_buf和aof_rewirte_buf两个缓冲区。</strong></p>
-</li>
-<li><p>子进程根据内存快照，按照命令合并规则写入到新的AOF文件。</p>
-</li>
-<li><p>5.1) 子进程写完新的AOF文件后，向父进程发信号，父进程更新统计信息，具体可以通过info persistence查看。</p>
-<p>5.2) <strong>父进程把AOF重写缓冲区的数据写入到新的AOF文件，这样就保证了新AOF文件所保存的数据库状态和服务器当前状态一致。</strong></p>
-<p>5.3) 使用新的AOF文件替换老文件，完成AOF重写。</p>
-<p>​</p>
+<li>子进程按内存快照生成新的 AOF 文件，命令合并规则会把多次修改压成一条最终状态。</li>
+<li>子进程写完发信号给父进程：<ul>
+<li>父进程更新统计信息，<code>INFO persistence</code> 里能看到重写相关字段</li>
+<li>父进程把 <code>aof_rewrite_buf</code> 里的增量写进新文件，保证新文件与当前状态一致</li>
+<li>用新文件替换旧文件，重写结束</li>
+</ul>
 </li>
 </ol>
-</blockquote>
-<blockquote>
-<p>​	关于文件重写的流程，有两点需要特别注意：</p>
-<ul>
-<li>重写由父进程fork子进程进行；</li>
-<li>重写期间Redis执行的写命令，需要追加到新的AOF文件中，为此Redis引入了aof_rewrite_buf缓存。</li>
+<p>要记住的只有两点：重写由父进程 fork 子进程完成；重写期间的写命令要额外进 <code>aof_rewrite_buf</code>，否则新文件会丢掉这段时间的写入。</p>
+<h2 id="混合持久化"><a href="#混合持久化" class="headerlink" title="混合持久化"></a>混合持久化</h2><p>只用 RDB 恢复，会丢掉最后一次快照之后的所有写入；只用 AOF 恢复，命令要一条条重放，实例大了启动要好几分钟。</p>
+<p><strong>Redis 4.0</strong> 引入混合持久化来解决这个矛盾：AOF 文件的前半段直接放一份 RDB 格式的全量数据，后半段放重写开始到结束这段时间的增量命令。</p>
+<p>重启时先加载前半段的 RDB（快），再重放后半段很短的增量 AOF（少），启动时间大幅缩短。开启方式是把 <code>aof-use-rdb-preamble</code> 设为 <code>yes</code>，此时 AOF 文件不再是纯文本，直接拿文本编辑器打开会看到二进制乱码，属于正常现象。</p>
+<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/images/posts/Redis%E6%8C%81%E4%B9%85%E5%8C%96/7ebbe840f1.webp" alt="混合持久化文件结构：RDB 全量在前，增量 AOF 在后"></p>
+<h2 id="怎么选"><a href="#怎么选" class="headerlink" title="怎么选"></a>怎么选</h2><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>建议</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>纯缓存，数据可从数据库重建</td>
+<td>只开 RDB，甚至可以不持久化</td>
+</tr>
+<tr>
+<td>有不能丢的写入</td>
+<td>AOF <code>everysec</code> + RDB 定期备份</td>
+</tr>
+<tr>
+<td>实例很大、重启时间敏感</td>
+<td>混合持久化</td>
+</tr>
+<tr>
+<td>从节点做全量同步</td>
+<td>依赖 RDB，别关</td>
+</tr>
+</tbody></table>
+<p>配置上三者不冲突，可以同时存在。真正的取舍在于「能接受丢多少数据」和「能接受多长的启动时间」。</p>
+<h2 id="常见坑"><a href="#常见坑" class="headerlink" title="常见坑"></a>常见坑</h2><ol>
+<li><strong><code>SAVE</code> 阻塞全实例</strong>。数据量大时一次 <code>SAVE</code> 可能卡住几秒，线上用 <code>BGSAVE</code>，且避开业务高峰。</li>
+<li><strong>fork 的阻塞时间被低估</strong>。实例几十 GB 时，fork 复制页表本身就耗时，表现为周期性的一次毛刺。控制单实例内存规模比调参更有效。</li>
+<li><strong><code>appendfsync always</code> 把 QPS 打下来</strong>。每条命令一次 <code>fsync</code>，磁盘扛不住时会拖慢整个实例，除非业务明确要求零丢失。</li>
+<li><strong>AOF 文件不重写会无限膨胀</strong>。检查 <code>auto-aof-rewrite-percentage</code> 和 <code>auto-aof-rewrite-min-size</code> 是否被改过，<code>INFO persistence</code> 里的 <code>aof_current_size</code> 可以看当前体积。</li>
+<li><strong>重写期间的写放大</strong>。<code>aof_rewrite_buf</code> 会占用额外内存，写入量大时内存曲线会明显抬高。</li>
+<li><strong>磁盘满导致持久化失败</strong>。<code>BGSAVE</code> 失败后 <code>rdb_last_bgsave_status</code> 会变成 <code>err</code>，但服务仍在跑，容易被忽略；监控要盯这个字段。</li>
+<li><strong>AOF 文件被截断</strong>。异常断电可能留下不完整的最后一条命令，可以用 <code>redis-check-aof --fix</code> 修复后再启动。</li>
+</ol>
+<h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><ul>
+<li>RDB 存全量快照，恢复快、文件小，但会丢两次快照之间的写入；AOF 存写命令，丢得少，但恢复慢、文件大。</li>
+<li><code>BGSAVE</code> 只在 fork 时阻塞，子进程写临时文件后原子替换，磁盘上不会出现半个 RDB。</li>
+<li>AOF 的可靠性由 <code>appendfsync</code> 决定：<code>always</code> 最稳最慢，<code>everysec</code> 最多丢约 1 秒，<code>no</code> 交给操作系统。</li>
+<li>AOF 重写不读旧文件，而是把内存数据重新翻译成命令；重写期间的写入进 <code>aof_rewrite_buf</code>，保证不丢。</li>
+<li>Redis 4.0 的混合持久化把 RDB 全量放在 AOF 前半段、增量放后半段，兼顾恢复速度与数据完整性。</li>
 </ul>
-</blockquote>
-<h3 id="混合持久化"><a href="#混合持久化" class="headerlink" title="混合持久化"></a>混合持久化</h3><blockquote>
-<p>​	重启 Redis 时，我们很少使用 RDB来恢复内存状态，因为会丢失大量数据。我们通常使用 AOF 日志重放，但是重放 AOF 日志性能相对 RDB来说要慢很多，这样在 Redis 实例很大的情况下，启动需要花费很长的时间。</p>
-<p>​	<strong>Redis 4.0</strong> 为了解决这个问题，带来了一个新的持久化选项——<strong>混合持久化</strong>。将 RDB文件的内容和增量的 AOF 日志文件存在一起。这里的 AOF 日志不再是全量的日志，而是 <strong>自持久化开始到持久化结束</strong> 的这段时间发生的增量 AOF 日志，通常这部分 AOF 日志很小。</p>
-<p>​	于是在 Redis 重启的时候，可以先加载 <code>rdb</code> 的内容，然后再重放增量 AOF 日志就可以完全替代之前的 AOF 全量文件重放，重启效率因此大幅得到提升。</p>
-</blockquote>
-<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/images/posts/Redis%E6%8C%81%E4%B9%85%E5%8C%96/7ebbe840f1.webp"></p>
-</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://www.zj183.top">zj</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://www.zj183.top/2019/06/06/Redis%E6%8C%81%E4%B9%85%E5%8C%96/">https://www.zj183.top/2019/06/06/Redis%E6%8C%81%E4%B9%85%E5%8C%96/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://www.zj183.top" target="_blank">明菜の笔记</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Redis/">Redis</a></div><div class="post-share"><div class="social-share" data-image="/images/covers/cover-082-redis.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2019/06/06/Redis%E7%BC%93%E5%AD%98%E8%AE%BE%E8%AE%A1%E9%97%AE%E9%A2%98/" title="Redis缓存设计问题"><img class="cover" src="/images/covers/cover-084-redis.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">Redis缓存设计问题</div></div><div class="info-2"><div class="info-item-1"> ​	Redis是单线程（伪，IO多路复用），线程安全。 ​	设计一个缓存系统，不得不要考虑的问题就是：缓存穿透、缓存击穿与失效时的雪崩效应。  缓存穿透   ​    	缓存穿透是指查询一个一定不存在的数据，由于缓存是不命中时被动写的，并且出于容错考虑，如果从存储层查不到数据则不写入缓存，这将导致这个不存在的数据每次请求都要到存储层去查询，失去了缓存的意义。 ​	在流量大时，可能DB就挂掉了，要是有人利用不存在的key频繁攻击我们的应用，这就是漏洞。  ####1.布隆过滤器 ​	有很多种方法可以有效地解决缓存穿透问题，最常见的则是采用布隆过滤器，将所有可能存在的数据哈希到一个足够大的...</div></div></div></a><a class="pagination-related" href="/2019/06/06/Redis%E5%88%86%E6%AE%B5%E9%94%81%E4%BC%98%E5%8C%96/" title="Redis分段锁优化"><img class="cover" src="/images/covers/cover-083-redis.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">Redis分段锁优化</div></div><div class="info-2"><div class="info-item-1">​	作为分布式锁，多应用在多服务器针对某一公共资源的竞争问题上，例如电商业务中的库存超卖、秒杀场景中。  ​	库存超卖问题是有很多种技术解决方案的，比如悲观锁，分布式锁，乐观锁，队列串行化，Redis原子操作等等。   ​	高并发场景下，针对分布式锁的优化，可以考虑分段锁机制 ，类似的如java1.7中的ConcurrentHashMap 和 java8中的LongAdder类 。  优化    ​	下面是针对库存超卖高并发场景下的分布式锁优化： ​	这里插一句，针对秒杀超卖场景，这种分布式锁逻辑其实是有点复杂的。可以使用悲观锁，分布式锁，乐观锁，队列串行化，异步队列分散，Redis原子...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2019/06/07/Redis%E9%9B%86%E7%BE%A4%E6%A8%A1%E5%BC%8F/" title="Redis集群模式"><img class="cover" src="/images/covers/cover-085-redis.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2019-06-07</div><div class="info-item-2">Redis集群模式</div></div><div class="info-2"><div class="info-item-1">主从复制    ​	主从复制有两种情况，完全由从节点发起slaveof命令开始：  全量复制：用于初次复制或其他无法进行部分复制的情况，将主节点中的所有数据都发送给从节点，是一个非常重型的操作。   部分复制：用于网络中断等情况后的复制，只将中断期间主节点执行的写命令发送给从节点，与全量复制相比更加高效。需要注意的是，如果网络中断时间过长，导致主节点没有能够完整地保存中断期间执行的写命令，则无法进行部分复制，仍使用全量复制。     1.全量复制    ​	Redis通过psync命令进行全量复制的过程如下：  从节点判断无法进行部分复制，向主节点发送全量复制的请求；或从节点发送部分复制...</div></div></div></a><a class="pagination-related" href="/2019/06/06/Redis%E7%BC%93%E5%AD%98%E8%AE%BE%E8%AE%A1%E9%97%AE%E9%A2%98/" title="Redis缓存设计问题"><img class="cover" src="/images/covers/cover-084-redis.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2019-06-06</div><div class="info-item-2">Redis缓存设计问题</div></div><div class="info-2"><div class="info-item-1"> ​	Redis是单线程（伪，IO多路复用），线程安全。 ​	设计一个缓存系统，不得不要考虑的问题就是：缓存穿透、缓存击穿与失效时的雪崩效应。  缓存穿透   ​    	缓存穿透是指查询一个一定不存在的数据，由于缓存是不命中时被动写的，并且出于容错考虑，如果从存储层查不到数据则不写入缓存，这将导致这个不存在的数据每次请求都要到存储层去查询，失去了缓存的意义。 ​	在流量大时，可能DB就挂掉了，要是有人利用不存在的key频繁攻击我们的应用，这就是漏洞。  ####1.布隆过滤器 ​	有很多种方法可以有效地解决缓存穿透问题，最常见的则是采用布隆过滤器，将所有可能存在的数据哈希到一个足够大的...</div></div></div></a><a class="pagination-related" href="/2020/05/05/Redission%E5%88%86%E5%B8%83%E5%BC%8F%E9%94%81/" title="Redission分布式锁"><img class="cover" src="/images/covers/cover-086-redis.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2020-05-05</div><div class="info-item-2">Redission分布式锁</div></div><div class="info-2"><div class="info-item-1">使用及原理     1234//看门狗（锁）RLock lock = redisson.getLock(&quot;myLock&quot;);lock.lock();lock.unlock();   加锁机制（源码Lua脚本分析1）    ​	某个客户端要加锁，如果他面对的是一个redis cluster集群，他首先会根据hash节点选择一台机器。这里注意，仅仅只是选择一台机器！这点很关键！ ​	紧接着，就会发送一段lua脚本到该redis机器上。为什么要使用lua脚本？因为一大坨复杂的业务逻辑，可以通过封装在lua脚本中发送给redis，保证这段复杂业务逻辑执行的原子性。    ​	...</div></div></div></a><a class="pagination-related" href="/2019/06/06/Redis%E5%88%86%E6%AE%B5%E9%94%81%E4%BC%98%E5%8C%96/" title="Redis分段锁优化"><img class="cover" src="/images/covers/cover-083-redis.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2019-06-06</div><div class="info-item-2">Redis分段锁优化</div></div><div class="info-2"><div class="info-item-1">​	作为分布式锁，多应用在多服务器针对某一公共资源的竞争问题上，例如电商业务中的库存超卖、秒杀场景中。  ​	库存超卖问题是有很多种技术解决方案的，比如悲观锁，分布式锁，乐观锁，队列串行化，Redis原子操作等等。   ​	高并发场景下，针对分布式锁的优化，可以考虑分段锁机制 ，类似的如java1.7中的ConcurrentHashMap 和 java8中的LongAdder类 。  优化    ​	下面是针对库存超卖高并发场景下的分布式锁优化： ​	这里插一句，针对秒杀超卖场景，这种分布式锁逻辑其实是有点复杂的。可以使用悲观锁，分布式锁，乐观锁，队列串行化，异步队列分散，Redis原子...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">zj</div><div class="author-info-description">一只鱼被闷死在自己的梦里</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">86</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">41</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">9</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/18360732385"><i class="fab fa-github"></i><span>Github</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/18360732385" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:18360732385@163.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">明菜の笔记 —— Java、分布式、数据库与微服务技术笔记</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#RDB%E5%BF%AB%E7%85%A7"><span class="toc-number">1.</span> <span class="toc-text">RDB快照</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#1-%E8%A7%A6%E5%8F%91%E5%91%BD%E4%BB%A4"><span class="toc-number">1.1.</span> <span class="toc-text">1.触发命令</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-%E6%89%A7%E8%A1%8C%E6%B5%81%E7%A8%8B"><span class="toc-number">1.2.</span> <span class="toc-text">2.执行流程</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#AOF%EF%BC%88Append-Only-File%EF%BC%89"><span class="toc-number">2.</span> <span class="toc-text">AOF（Append Only File）</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#1-%E6%89%A7%E8%A1%8C%E6%B5%81%E7%A8%8B"><span class="toc-number">2.1.</span> <span class="toc-text">1.执行流程</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-%E6%96%87%E4%BB%B6%E9%87%8D%E5%86%99"><span class="toc-number">2.2.</span> <span class="toc-text">2.文件重写</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-%E6%96%87%E4%BB%B6%E9%87%8D%E5%86%99%E6%B5%81%E7%A8%8B"><span class="toc-number">2.3.</span> <span class="toc-text">3.文件重写流程</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%B7%B7%E5%90%88%E6%8C%81%E4%B9%85%E5%8C%96"><span class="toc-number">3.</span> <span class="toc-text">混合持久化</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2020/10/08/ThreadLocal/" title="ThreadLocal"><img src="/images/covers/cover-006-concurrency.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="ThreadLocal"/></a><div class="content"><a class="title" href="/2020/10/08/ThreadLocal/" title="ThreadLocal">ThreadLocal</a><time datetime="2020-10-07T16:00:00.000Z" title="发表于 2020-10-08 00:00:00">2020-10-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2020/06/10/%E5%8F%AF%E9%9D%A0%E6%B6%88%E6%81%AF%E6%9C%80%E7%BB%88%E4%B8%80%E8%87%B4%E6%80%A7%E6%96%B9%E6%A1%88/" title="可靠消息最终一致性方案"><img src="/images/covers/cover-030-distributed.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="可靠消息最终一致性方案"/></a><div class="content"><a class="title" href="/2020/06/10/%E5%8F%AF%E9%9D%A0%E6%B6%88%E6%81%AF%E6%9C%80%E7%BB%88%E4%B8%80%E8%87%B4%E6%80%A7%E6%96%B9%E6%A1%88/" title="可靠消息最终一致性方案">可靠消息最终一致性方案</a><time datetime="2020-06-09T16:00:00.000Z" title="发表于 2020-06-10 00:00:00">2020-06-10</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2020/06/01/GC%E8%B0%83%E4%BC%98/" title="GC调优"><img src="/images/covers/cover-020-jvm.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="GC调优"/></a><div class="content"><a class="title" href="/2020/06/01/GC%E8%B0%83%E4%BC%98/" title="GC调优">GC调优</a><time datetime="2020-05-31T16:00:00.000Z" title="发表于 2020-06-01 00:00:00">2020-06-01</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2020/05/18/%E6%89%8B%E5%86%99%E5%8F%8C%E5%90%91%E9%93%BE%E8%A1%A8/" title="手写双向链表"><img src="/images/covers/cover-044-algorithm.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="手写双向链表"/></a><div class="content"><a class="title" href="/2020/05/18/%E6%89%8B%E5%86%99%E5%8F%8C%E5%90%91%E9%93%BE%E8%A1%A8/" title="手写双向链表">手写双向链表</a><time datetime="2020-05-17T16:00:00.000Z" title="发表于 2020-05-18 00:00:00">2020-05-18</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2020/05/15/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F%E6%89%8B%E5%86%8C7.%E7%AD%96%E7%95%A5%E6%A8%A1%E5%BC%8F/" title="设计模式手册7.策略模式"><img src="/images/covers/cover-043-algorithm.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="设计模式手册7.策略模式"/></a><div class="content"><a class="title" href="/2020/05/15/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F%E6%89%8B%E5%86%8C7.%E7%AD%96%E7%95%A5%E6%A8%A1%E5%BC%8F/" title="设计模式手册7.策略模式">设计模式手册7.策略模式</a><time datetime="2020-05-14T16:00:00.000Z" title="发表于 2020-05-15 00:00:00">2020-05-15</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2019 - 2026 By zj</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload@19.1.3/dist/lazyload.iife.min.js"></script><div class="js-pjax"></div><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://www.zj183.top">是明菜啊</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://www.zj183.top/2019/06/06/Redis%E6%8C%81%E4%B9%85%E5%8C%96/">https://www.zj183.top/2019/06/06/Redis持久化/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://www.zj183.top" target="_blank">明菜の笔记</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Redis/">Redis</a></div><div class="post-share"><div class="social-share" data-image="/images/covers/cover-082-redis.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2019/06/06/Redis%E7%BC%93%E5%AD%98%E8%AE%BE%E8%AE%A1%E9%97%AE%E9%A2%98/" title="Redis缓存设计问题"><img class="cover" src="/images/covers/cover-084-redis.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">Redis缓存设计问题</div></div><div class="info-2"><div class="info-item-1">      缓存系统不是「加一个 Redis」就结束了。流量打过来时，真正决定数据库会不会被打挂的，是缓存没命中之后的那几步。一句话结论：穿透是查了不存在的数据，击穿是一个热点 key 刚好失效，雪崩是一批 key 同时失效或缓存层整体不可用，三者要对症下药。 本文先把三种失效分开，再给每种的最小实现和适用边界；Redis 本身的故障切换不在这里展开，放到 Redis集群模式 里讲。   三种失效先分清三个词经常被混着说，但触发条件不同，药也不同。先把边界划清，后面才不会拿布隆过滤器去治雪崩。    现象 触发条件 影响范围 主要对策    缓存穿透 查询的 key 在缓存和数据库里都不...</div></div></div></a><a class="pagination-related" href="/2019/06/06/Redis%E5%88%86%E6%AE%B5%E9%94%81%E4%BC%98%E5%8C%96/" title="Redis分段锁优化"><img class="cover" src="/images/covers/cover-083-redis.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">Redis分段锁优化</div></div><div class="info-2"><div class="info-item-1">      秒杀或库存扣减场景里，如果所有请求都抢同一把分布式锁，锁本身就会变成瓶颈：临界区再短，也只能一个一个进。一句话结论：分段锁把一份库存拆成多段、每段一把锁，用并行度换吞吐，但会引入碎片、汇总和回补问题，只在热点明确、库存量足够大时值得。 本文讲分段锁的拆分方式、扣减链路和边界；锁的基本语义和 Redisson 的实现看 Redission分布式锁，缓存失效导致的击穿看《Redis缓存设计问题》。   单 key 锁为什么扛不住库存超卖有很多种解法，不一定都上分布式锁：    方案 思路 优点 代价 适用    悲观锁 select ... for update 锁行 简单、强一...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2019/06/06/Redis%E7%BC%93%E5%AD%98%E8%AE%BE%E8%AE%A1%E9%97%AE%E9%A2%98/" title="Redis缓存设计问题"><img class="cover" src="/images/covers/cover-084-redis.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2019-06-06</div><div class="info-item-2">Redis缓存设计问题</div></div><div class="info-2"><div class="info-item-1">      缓存系统不是「加一个 Redis」就结束了。流量打过来时，真正决定数据库会不会被打挂的，是缓存没命中之后的那几步。一句话结论：穿透是查了不存在的数据，击穿是一个热点 key 刚好失效，雪崩是一批 key 同时失效或缓存层整体不可用，三者要对症下药。 本文先把三种失效分开，再给每种的最小实现和适用边界；Redis 本身的故障切换不在这里展开，放到 Redis集群模式 里讲。   三种失效先分清三个词经常被混着说，但触发条件不同，药也不同。先把边界划清，后面才不会拿布隆过滤器去治雪崩。    现象 触发条件 影响范围 主要对策    缓存穿透 查询的 key 在缓存和数据库里都不...</div></div></div></a><a class="pagination-related" href="/2020/05/05/Redission%E5%88%86%E5%B8%83%E5%BC%8F%E9%94%81/" title="Redission分布式锁"><img class="cover" src="/images/covers/cover-086-redis.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2020-05-05</div><div class="info-item-2">Redission分布式锁</div></div><div class="info-2"><div class="info-item-1">      Redisson 的 RLock 用起来只有 lock() 和 unlock() 两行，真正难的是背后那套约定：锁在 Redis 里怎么表示、过期了谁来续、主从切换时会不会两个人同时拿到锁。一句话结论：它用 hash 结构加 Lua 脚本保证互斥和可重入，看门狗负责续期，但主从异步复制下仍可能出现双持有，RedLock 也未被证明绝对安全。 本文只讲「一个客户端怎么加锁、怎么释放、哪里会失效」；分布式锁和本地锁、事务的区别，放到《分布式锁和分布式事务概念》里讲。   锁在 Redis 里长什么样Redisson 的锁不是简单的 SET key value，而是一个 hash：...</div></div></div></a><a class="pagination-related" href="/2019/06/07/Redis%E9%9B%86%E7%BE%A4%E6%A8%A1%E5%BC%8F/" title="Redis集群模式"><img class="cover" src="/images/covers/cover-085-redis.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2019-06-07</div><div class="info-item-2">Redis集群模式</div></div><div class="info-2"><div class="info-item-1">      单机 Redis 受限于内存和一台机器的可用性，规模上来之后一定要面对「数据怎么备份、故障怎么切、容量怎么扩」这三个问题。一句话结论：主从复制解决备份和读扩展，哨兵解决自动故障转移，Cluster 解决分片，三者是叠加关系，不是三选一。 本文按「复制 → 哨兵 → 分片」的顺序讲判断路径和关键机制，RDB&#x2F;AOF 的内部细节不重复，放到 Redis持久化 里讲。   三种模式的分工先把三种模式放在一张表里，后面看任何架构图都不会乱。    模式 解决的问题 数据分布 故障转移 客户端怎么连    主从复制 数据备份、读扩展 每个节点都有全量数据 手动 直连主节点写、...</div></div></div></a><a class="pagination-related" href="/2019/06/06/Redis%E5%88%86%E6%AE%B5%E9%94%81%E4%BC%98%E5%8C%96/" title="Redis分段锁优化"><img class="cover" src="/images/covers/cover-083-redis.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2019-06-06</div><div class="info-item-2">Redis分段锁优化</div></div><div class="info-2"><div class="info-item-1">      秒杀或库存扣减场景里，如果所有请求都抢同一把分布式锁，锁本身就会变成瓶颈：临界区再短，也只能一个一个进。一句话结论：分段锁把一份库存拆成多段、每段一把锁，用并行度换吞吐，但会引入碎片、汇总和回补问题，只在热点明确、库存量足够大时值得。 本文讲分段锁的拆分方式、扣减链路和边界；锁的基本语义和 Redisson 的实现看 Redission分布式锁，缓存失效导致的击穿看《Redis缓存设计问题》。   单 key 锁为什么扛不住库存超卖有很多种解法，不一定都上分布式锁：    方案 思路 优点 代价 适用    悲观锁 select ... for update 锁行 简单、强一...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">是明菜啊</div><div class="author-info-description">一只鱼被闷死在自己的梦里</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">87</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">45</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">10</div></a></div><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/18360732385" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:18360732385@163.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="https://music.163.com/#/user/home?id=54320974" target="_blank" title="网易云音乐"><i class="fas fa-headphones-alt" style="color: #C20C0C;"></i></a><a class="social-icon" href="https://x.com/zhangjian183" target="_blank" title="X"><i class="fab fa-x-twitter" style="color: #000000;"></i></a><a class="social-icon" href="/friends/" target="_blank" title="友链"><i class="fas fa-link" style="color: #1BA5B5;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">明菜の笔记 —— Java、分布式、数据库与微服务技术笔记</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%A4%E7%A7%8D%E6%8C%81%E4%B9%85%E5%8C%96%E5%9C%A8%E8%A7%A3%E5%86%B3%E4%BB%80%E4%B9%88"><span class="toc-number">1.</span> <span class="toc-text">两种持久化在解决什么</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#RDB-%E5%BF%AB%E7%85%A7"><span class="toc-number">2.</span> <span class="toc-text">RDB 快照</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E8%A7%A6%E5%8F%91"><span class="toc-number">2.1.</span> <span class="toc-text">什么时候触发</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%89%A7%E8%A1%8C%E6%B5%81%E7%A8%8B"><span class="toc-number">2.2.</span> <span class="toc-text">执行流程</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88-fork-%E4%B8%8D%E4%BC%9A%E6%8A%8A%E5%86%85%E5%AD%98%E7%BF%BB%E5%80%8D"><span class="toc-number">2.3.</span> <span class="toc-text">为什么 fork 不会把内存翻倍</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#AOF%EF%BC%88Append-Only-File%EF%BC%89"><span class="toc-number">3.</span> <span class="toc-text">AOF（Append Only File）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%89%E6%AD%A5%E6%B5%81%E7%A8%8B"><span class="toc-number">3.1.</span> <span class="toc-text">三步流程</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%96%87%E4%BB%B6%E9%87%8D%E5%86%99"><span class="toc-number">3.2.</span> <span class="toc-text">文件重写</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%87%8D%E5%86%99%E6%B5%81%E7%A8%8B"><span class="toc-number">3.3.</span> <span class="toc-text">重写流程</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%B7%B7%E5%90%88%E6%8C%81%E4%B9%85%E5%8C%96"><span class="toc-number">4.</span> <span class="toc-text">混合持久化</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%80%8E%E4%B9%88%E9%80%89"><span class="toc-number">5.</span> <span class="toc-text">怎么选</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B8%B8%E8%A7%81%E5%9D%91"><span class="toc-number">6.</span> <span class="toc-text">常见坑</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B0%8F%E7%BB%93"><span class="toc-number">7.</span> <span class="toc-text">小结</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/02/Spec%20Coding%20%E6%8A%80%E6%9C%AF%E6%80%BB%E7%BB%93/" title="Spec Coding 技术总结：规格驱动的 AI 编码全流程"><img src="/images/covers/cover-087-spec-coding.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Spec Coding 技术总结：规格驱动的 AI 编码全流程"/></a><div class="content"><a class="title" href="/2026/12/02/Spec%20Coding%20%E6%8A%80%E6%9C%AF%E6%80%BB%E7%BB%93/" title="Spec Coding 技术总结：规格驱动的 AI 编码全流程">Spec Coding 技术总结：规格驱动的 AI 编码全流程</a><time datetime="2026-12-02T08:00:00.000Z" title="发表于 2026-12-02 16:00:00">2026-12-02</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2020/10/08/ThreadLocal/" title="ThreadLocal"><img src="/images/covers/cover-006-concurrency.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="ThreadLocal"/></a><div class="content"><a class="title" href="/2020/10/08/ThreadLocal/" title="ThreadLocal">ThreadLocal</a><time datetime="2020-10-07T16:00:00.000Z" title="发表于 2020-10-08 00:00:00">2020-10-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2020/06/10/%E5%8F%AF%E9%9D%A0%E6%B6%88%E6%81%AF%E6%9C%80%E7%BB%88%E4%B8%80%E8%87%B4%E6%80%A7%E6%96%B9%E6%A1%88/" title="可靠消息最终一致性方案"><img src="/images/covers/cover-030-distributed.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="可靠消息最终一致性方案"/></a><div class="content"><a class="title" href="/2020/06/10/%E5%8F%AF%E9%9D%A0%E6%B6%88%E6%81%AF%E6%9C%80%E7%BB%88%E4%B8%80%E8%87%B4%E6%80%A7%E6%96%B9%E6%A1%88/" title="可靠消息最终一致性方案">可靠消息最终一致性方案</a><time datetime="2020-06-09T16:00:00.000Z" title="发表于 2020-06-10 00:00:00">2020-06-10</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2020/06/01/GC%E8%B0%83%E4%BC%98/" title="GC调优"><img src="/images/covers/cover-020-jvm.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="GC调优"/></a><div class="content"><a class="title" href="/2020/06/01/GC%E8%B0%83%E4%BC%98/" title="GC调优">GC调优</a><time datetime="2020-05-31T16:00:00.000Z" title="发表于 2020-06-01 00:00:00">2020-06-01</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2020/05/18/%E6%89%8B%E5%86%99%E5%8F%8C%E5%90%91%E9%93%BE%E8%A1%A8/" title="手写双向链表"><img src="/images/covers/cover-044-algorithm.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="手写双向链表"/></a><div class="content"><a class="title" href="/2020/05/18/%E6%89%8B%E5%86%99%E5%8F%8C%E5%90%91%E9%93%BE%E8%A1%A8/" title="手写双向链表">手写双向链表</a><time datetime="2020-05-17T16:00:00.000Z" title="发表于 2020-05-18 00:00:00">2020-05-18</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2019 - 2026 By 是明菜啊</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload@19.1.3/dist/lazyload.iife.min.js"></script><div class="js-pjax"></div><script src="/js/site.js?v=5" defer></script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
   const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
 
   window.pjax = new Pjax({

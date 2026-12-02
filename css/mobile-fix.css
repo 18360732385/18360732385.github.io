@@ -44,8 +44,10 @@
     top: 46%;
   }
 
-  #page-header #site-title {
-    font-size: 1.65em;
+  /* Home hero wordmark is an image (design-system.css); only inner pages
+     use a text title here. */
+  #page-site-info #site-title {
+    font-size: 1.7em;
     text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.45);
   }
 

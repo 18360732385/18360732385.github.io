@@ -1,14 +1,14 @@
-<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>JVM内存区 | 明菜の笔记</title><meta name="author" content="zj"><meta name="copyright" content="zj"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="内存模型在java1.6和1.8时有一些区别">
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>JVM内存区 | 明菜の笔记</title><meta name="author" content="是明菜啊"><meta name="copyright" content="是明菜啊"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="JVM 运行时数据区的划分、线程归属，以及 1.7 到 1.8 方法区从永久代到元空间的变化">
 <meta property="og:type" content="article">
 <meta property="og:title" content="JVM内存区">
 <meta property="og:url" content="https://www.zj183.top/2019/06/02/JVM%E5%86%85%E5%AD%98%E5%8C%BA/index.html">
 <meta property="og:site_name" content="明菜の笔记">
-<meta property="og:description" content="内存模型在java1.6和1.8时有一些区别">
+<meta property="og:description" content="JVM 运行时数据区的划分、线程归属，以及 1.7 到 1.8 方法区从永久代到元空间的变化">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://www.zj183.top/images/covers/cover-017-jvm.jpg">
 <meta property="article:published_time" content="2019-06-01T16:00:00.000Z">
 <meta property="article:modified_time" content="2019-06-01T16:00:00.000Z">
-<meta property="article:author" content="zj">
+<meta property="article:author" content="是明菜啊">
 <meta property="article:tag" content="JVM">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://www.zj183.top/images/covers/cover-017-jvm.jpg"><script type="application/ld+json">{
@@ -22,7 +22,7 @@
   "author": [
     {
       "@type": "Person",
-      "name": "zj",
+      "name": "是明菜啊",
       "url": "https://www.zj183.top"
     }
   ]
@@ -229,48 +229,189 @@
   isHighlightShrink: false,
   isToc: true,
   pageType: 'post'
-}</script><link rel="stylesheet" href="/css/design-system.css?v=2"><link rel="stylesheet" href="/css/mobile-fix.css?v=2"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">86</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">41</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">9</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/mylist/"><i class="fa-fw fas fa-feather"></i><span> 诗集</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(/images/covers/cover-017-jvm.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><img class="site-icon" src="/img/avatar.jpg" alt="Logo"><span class="site-name">明菜の笔记</span></a><a class="nav-page-title" href="/"><span class="site-name">JVM内存区</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/mylist/"><i class="fa-fw fas fa-feather"></i><span> 诗集</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">JVM内存区</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="fa-fw post-meta-icon far fa-calendar-alt"></i><span class="post-meta-label">发表于</span><time datetime="2019-06-01T16:00:00.000Z" title="发表于 2019-06-02 00:00:00">2019-06-02</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/GC%E8%B0%83%E4%BC%98/">GC调优</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">1349</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>5 分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h3 id="运行时内存模型"><a href="#运行时内存模型" class="headerlink" title="运行时内存模型"></a>运行时内存模型</h3><!-- diagram:auto -->
+}</script><link rel="preload" href="/fonts/mingshan-brush.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/design-system.css?v=8"><link rel="stylesheet" href="/css/article-structure.css?v=4"><link rel="stylesheet" href="/css/mobile-fix.css?v=3"><link rel="stylesheet" href="/css/brush-title.css?v=1"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">87</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">45</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">10</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/mylist/"><i class="fa-fw fas fa-feather"></i><span> 诗集</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(/images/covers/cover-017-jvm.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><img class="site-icon" src="/img/avatar.jpg" alt="Logo"><span class="site-name">明菜の笔记</span></a><a class="nav-page-title" href="/"><span class="site-name">JVM内存区</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/mylist/"><i class="fa-fw fas fa-feather"></i><span> 诗集</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">JVM内存区</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="fa-fw post-meta-icon far fa-calendar-alt"></i><span class="post-meta-label">发表于</span><time datetime="2019-06-01T16:00:00.000Z" title="发表于 2019-06-02 00:00:00">2019-06-02</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/GC%E8%B0%83%E4%BC%98/">GC调优</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">2026</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>8 分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><figure class="post-cover">
+  <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/images/covers/cover-017-jvm.jpg" alt="《JVM内存区》封面" loading="lazy">
+</figure>
 
-<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/images/posts/JVM%E5%86%85%E5%AD%98%E5%8C%BA/diagram-01-JVM%E5%86%85%E5%AD%98%E5%8C%BA.png" alt="图：运行时内存模型、堆Heap、方法区 的层次。"></p>
-<p>​	内存模型在java1.6和1.8时有一些区别</p>
+<p>排查 OOM 时第一件事是问「哪个区满了」。堆、方法区、栈、直接内存的溢出表现完全不同，对应的参数和修法也不一样。</p>
+<p>结论先行：JVM 规范把运行时数据区分为五块，线程私有的三块（程序计数器、虚拟机栈、本地方法栈）随线程生灭，共享的两块（堆、方法区）才是 GC 的主战场；JDK 8 把方法区的实现从永久代换成了元空间。本文按区域逐个说明存什么、会怎么溢出，再串一遍对象的创建与访问。</p>
 <span id="more"></span>
 
-<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/images/posts/JVM%E5%86%85%E5%AD%98%E5%8C%BA/d6ad665e9b.png"></p>
-<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/images/posts/JVM%E5%86%85%E5%AD%98%E5%8C%BA/624db173f4.png"></p>
-<h3 id="堆Heap"><a href="#堆Heap" class="headerlink" title="堆Heap"></a>堆Heap</h3><!-- diagram:auto -->
-
-<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/images/posts/JVM%E5%86%85%E5%AD%98%E5%8C%BA/diagram-02-JVM%E5%86%85%E5%AD%98%E5%8C%BA.png" alt="图：方法区、对象的创建和使用、运行时内存模型 的层次。"></p>
-<blockquote>
-<p>​	堆是内存区最大的一块区域，唯一目的就是存放对象实例，<strong>几乎所有的对象实例以及数组都在这里分配内存</strong>。jdk1.7以前堆内存被分为：新生代、老生代、永生代。jdk1.8将永生代移除，转换成元空间，直接使用直接内存。</p>
-<p>​	大部分情况，对象都会首先在 Eden 区域分配，在一次新生代垃圾回收后，如果对象还存活，则会进入 s0 或者 s1，并且对象的年龄还会加 1(Eden 区-&gt;Survivor 区后对象的初始年龄变为 1)，当它的年龄增加到一定程度（默认为 15 岁），就会被晋升到老年代中。对象晋升到老年代的年龄阈值，可以通过参数 <code>-XX:MaxTenuringThreshold</code> 来设置。</p>
-<p>​	<strong>现在的虚拟机采用动态计算年龄阈值。</strong></p>
-</blockquote>
-<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/images/posts/JVM%E5%86%85%E5%AD%98%E5%8C%BA/0f5c8ca2e3.png"></p>
-<h3 id="方法区"><a href="#方法区" class="headerlink" title="方法区"></a>方法区</h3><!-- diagram:auto -->
-
-<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/images/posts/JVM%E5%86%85%E5%AD%98%E5%8C%BA/diagram-03-JVM%E5%86%85%E5%AD%98%E5%8C%BA.png" alt="图：对象的创建和使用、方法区、堆Heap 的层次。"></p>
-<blockquote>
-<p>​	用于存储已被虚拟机加载的<strong>类信息、常量、静态变量</strong>、即时编译器编译后的代码等数据。</p>
-<p>​	运行时常量池是方法区的一部分。Class 文件中除了有类的版本、字段、方法、接口等描述信息外，还有常量池信息（用于存放编译期生成的各种字面量和符号引用）</p>
-</blockquote>
-<h3 id="对象的创建和使用"><a href="#对象的创建和使用" class="headerlink" title="对象的创建和使用"></a>对象的创建和使用</h3><!-- diagram:auto -->
-
-<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/images/posts/JVM%E5%86%85%E5%AD%98%E5%8C%BA/diagram-04-JVM%E5%86%85%E5%AD%98%E5%8C%BA.png" alt="图：方法区、对象的创建和使用、运行时内存模型 的层次。"></p>
-<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/images/posts/JVM%E5%86%85%E5%AD%98%E5%8C%BA/c744f2457d.svg"></p>
-<blockquote>
-<h4 id="Step1-类加载检查"><a href="#Step1-类加载检查" class="headerlink" title="Step1:类加载检查"></a>Step1:类加载检查</h4><p>​	虚拟机遇到一条 new 指令时，首先将去检查这个指令的参数是否能在常量池中定位到这个类的符号引用，并且检查这个符号引用代表的类是否已被加载过、解析和初始化过。如果没有，那必须先执行相应的类加载过程。</p>
-<h4 id="Step2-分配内存"><a href="#Step2-分配内存" class="headerlink" title="Step2:分配内存"></a>Step2:分配内存</h4><p>​	在<strong>类加载检查</strong>通过后，接下来虚拟机将为新生对象<strong>分配内存</strong>。对象所需的内存大小在类加载完成后便可确定，为对象分配空间的任务等同于把一块确定大小的内存从 Java 堆中划分出来。<strong>分配方式</strong>有 <strong>“指针碰撞”</strong> 和 <strong>“空闲列表”</strong> 两种，<strong>选择那种分配方式由 Java 堆是否规整决定，而 Java 堆是否规整又由所采用的垃圾收集器是否带有压缩整理功能决定</strong>。</p>
-<h4 id="Step3-初始化零值"><a href="#Step3-初始化零值" class="headerlink" title="Step3:初始化零值"></a>Step3:初始化零值</h4><p>​	内存分配完成后，虚拟机需要将分配到的内存空间都初始化为零值（不包括对象头），这一步操作保证了对象的实例字段在 Java 代码中可以不赋初始值就直接使用，程序能访问到这些字段的数据类型所对应的零值。</p>
-<h4 id="Step4-设置对象头"><a href="#Step4-设置对象头" class="headerlink" title="Step4:设置对象头"></a>Step4:设置对象头</h4><p>​	初始化零值完成之后，<strong>虚拟机要对对象进行必要的设置</strong>，例如这个对象是那个类的实例、如何才能找到类的元数据信息、<strong>对象的哈希码、GC 分代年龄、锁状态标志</strong>等信息。 <strong>这些信息存放在对象头中。</strong> 另外，根据虚拟机当前运行状态的不同，如是否启用偏向锁等，对象头会有不同的设置方式。</p>
-<h4 id="Step5-执行-init-方法"><a href="#Step5-执行-init-方法" class="headerlink" title="Step5:执行 init 方法"></a>Step5:执行 init 方法</h4><p>​	在上面工作都完成之后，从虚拟机的视角来看，一个新的对象已经产生了，但从 Java 程序的视角来看，对象创建才刚开始，<code>&lt;init&gt;</code> 方法还没有执行，所有的字段都还为零。所以一般来说，执行 new 指令之后会接着执行 <code>&lt;init&gt;</code> 方法，把对象按照程序员的意愿进行初始化，这样一个真正可用的对象才算完全产生出来。</p>
-</blockquote>
-<blockquote>
-<h4 id="对象的访问："><a href="#对象的访问：" class="headerlink" title="对象的访问："></a>对象的访问：</h4><p>​	建立对象就是为了使用对象，我们的 Java 程序通过栈上的 reference 数据来操作堆上的具体对象。对象的访问方式由虚拟机实现而定，目前主流的访问方式有 <strong>①使用句柄</strong> 和 <strong>②直接指针</strong> 两种：</p>
-<p>​	<strong>句柄：</strong> 如果使用句柄的话，那么 Java 堆中将会划分出一块内存来作为句柄池，reference 中存储的就是对象的句柄地址，而句柄中包含了对象实例数据与类型数据各自的具体地址信息；</p>
-<p>​	<strong>直接指针：</strong> 如果使用直接指针访问，那么 Java 堆对象的布局中就必须考虑如何放置访问类型数据的相关信息，而 reference 中存储的直接就是对象的地址。</p>
-<p>​	这两种对象访问方式各有优势。使用句柄来访问的最大好处是 reference 中存储的是稳定的句柄地址，在对象被移动时只会改变句柄中的实例数据指针，而 reference 本身不需要修改。使用直接指针访问方式最大的好处就是速度快，它节省了一次指针定位的时间开销。</p>
-</blockquote>
-</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://www.zj183.top">zj</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://www.zj183.top/2019/06/02/JVM%E5%86%85%E5%AD%98%E5%8C%BA/">https://www.zj183.top/2019/06/02/JVM%E5%86%85%E5%AD%98%E5%8C%BA/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://www.zj183.top" target="_blank">明菜の笔记</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/JVM/">JVM</a></div><div class="post-share"><div class="social-share" data-image="/images/covers/cover-017-jvm.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2019/06/04/Mybatis%E5%AE%9E%E6%88%98%E7%AC%94%E8%AE%B01.SqlMapConfig.xml%E6%96%87%E4%BB%B6%E9%85%8D%E7%BD%AE/" title="Mybatis实战笔记1.SqlMapConfig.xml文件配置"><img class="cover" src="/images/covers/cover-057-mybatis.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">Mybatis实战笔记1.SqlMapConfig.xml文件配置</div></div><div class="info-2"><div class="info-item-1">代码演示        12345&lt;!-- 直接使用包中的对象名直接作为别名 不区分首字母大小写 --&gt;	&lt;typeAliases&gt;						&lt;package name=&quot;com.igeek.mybatis.pojo&quot;/&gt; 	&lt;/typeAliases&gt;  123456789101112&lt;!--扫描mapper包--&gt;&lt;mappers&gt;		&lt;!-- resource 使用相对于类路径的资源 		&lt;mapper resource=&quot;com/igeek/mybatis/mapp...</div></div></div></a><a class="pagination-related" href="/2019/05/13/volatile/" title="volatile"><img class="cover" src="/images/covers/cover-004-concurrency.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">volatile</div></div><div class="info-2"><div class="info-item-1">可见性    ​	可见性，是指线程之间的可见性，一个线程修改的状态对另一个线程是可见的。比如：用volatile修饰的变量，就会具有可见性。volatile修饰的变量不允许线程内部缓存和重排序，即直接修改内存。所以对其他线程是可见的。   ​	但是这里需要注意一个问题，volatile只能让被他修饰内容具有可见性，但不能保证它具有原子性。比如 volatile int a &#x3D; 0；之后有一个操作 a++；这个变量a具有可见性，但是a++ 依然是一个非原子操作，也就是这个操作同样存在线程安全问题。 ​	在 Java 中 volatile、synchronized 和 final ...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2020/04/27/JVM%E5%9E%83%E5%9C%BE%E5%9B%9E%E6%94%B6/" title="JVM垃圾回收"><img class="cover" src="/images/covers/cover-019-jvm.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2020-04-27</div><div class="info-item-2">JVM垃圾回收</div></div><div class="info-2"><div class="info-item-1">堆的基本结构    ​	堆分为新生代和老年代，新生代有eden、s0和s1区域，老年代有tentired区域。官方新生代比例内部比例8:1:1，新生代与老年代比例推荐3:5。   ​	大部分情况，对象都会首先在 Eden 区域分配，当 eden 区没有足够空间进行分配时，虚拟机将发起一次 Minor GC。	 ​	在一次新生代垃圾回收后，如果对象还存活，则会进入 s1(“To”)，并且对象的年龄还会加 1(Eden 区-&gt;Survivor 区后对象的初始年龄变为 1)，当它的年龄增加到一定程度（默认为 15 岁），就会被晋升到老年代中。 ​	对象晋升到老年代的年龄阈值，可以通过参数...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">zj</div><div class="author-info-description">一只鱼被闷死在自己的梦里</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">86</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">41</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">9</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/18360732385"><i class="fab fa-github"></i><span>Github</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/18360732385" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:18360732385@163.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">明菜の笔记 —— Java、分布式、数据库与微服务技术笔记</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%BF%90%E8%A1%8C%E6%97%B6%E5%86%85%E5%AD%98%E6%A8%A1%E5%9E%8B"><span class="toc-number">1.</span> <span class="toc-text">运行时内存模型</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%A0%86Heap"><span class="toc-number">2.</span> <span class="toc-text">堆Heap</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%96%B9%E6%B3%95%E5%8C%BA"><span class="toc-number">3.</span> <span class="toc-text">方法区</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AF%B9%E8%B1%A1%E7%9A%84%E5%88%9B%E5%BB%BA%E5%92%8C%E4%BD%BF%E7%94%A8"><span class="toc-number">4.</span> <span class="toc-text">对象的创建和使用</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#Step1-%E7%B1%BB%E5%8A%A0%E8%BD%BD%E6%A3%80%E6%9F%A5"><span class="toc-number">4.1.</span> <span class="toc-text">Step1:类加载检查</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#Step2-%E5%88%86%E9%85%8D%E5%86%85%E5%AD%98"><span class="toc-number">4.2.</span> <span class="toc-text">Step2:分配内存</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#Step3-%E5%88%9D%E5%A7%8B%E5%8C%96%E9%9B%B6%E5%80%BC"><span class="toc-number">4.3.</span> <span class="toc-text">Step3:初始化零值</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#Step4-%E8%AE%BE%E7%BD%AE%E5%AF%B9%E8%B1%A1%E5%A4%B4"><span class="toc-number">4.4.</span> <span class="toc-text">Step4:设置对象头</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#Step5-%E6%89%A7%E8%A1%8C-init-%E6%96%B9%E6%B3%95"><span class="toc-number">4.5.</span> <span class="toc-text">Step5:执行 init 方法</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%AF%B9%E8%B1%A1%E7%9A%84%E8%AE%BF%E9%97%AE%EF%BC%9A"><span class="toc-number">4.6.</span> <span class="toc-text">对象的访问：</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2020/10/08/ThreadLocal/" title="ThreadLocal"><img src="/images/covers/cover-006-concurrency.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="ThreadLocal"/></a><div class="content"><a class="title" href="/2020/10/08/ThreadLocal/" title="ThreadLocal">ThreadLocal</a><time datetime="2020-10-07T16:00:00.000Z" title="发表于 2020-10-08 00:00:00">2020-10-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2020/06/10/%E5%8F%AF%E9%9D%A0%E6%B6%88%E6%81%AF%E6%9C%80%E7%BB%88%E4%B8%80%E8%87%B4%E6%80%A7%E6%96%B9%E6%A1%88/" title="可靠消息最终一致性方案"><img src="/images/covers/cover-030-distributed.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="可靠消息最终一致性方案"/></a><div class="content"><a class="title" href="/2020/06/10/%E5%8F%AF%E9%9D%A0%E6%B6%88%E6%81%AF%E6%9C%80%E7%BB%88%E4%B8%80%E8%87%B4%E6%80%A7%E6%96%B9%E6%A1%88/" title="可靠消息最终一致性方案">可靠消息最终一致性方案</a><time datetime="2020-06-09T16:00:00.000Z" title="发表于 2020-06-10 00:00:00">2020-06-10</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2020/06/01/GC%E8%B0%83%E4%BC%98/" title="GC调优"><img src="/images/covers/cover-020-jvm.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="GC调优"/></a><div class="content"><a class="title" href="/2020/06/01/GC%E8%B0%83%E4%BC%98/" title="GC调优">GC调优</a><time datetime="2020-05-31T16:00:00.000Z" title="发表于 2020-06-01 00:00:00">2020-06-01</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2020/05/18/%E6%89%8B%E5%86%99%E5%8F%8C%E5%90%91%E9%93%BE%E8%A1%A8/" title="手写双向链表"><img src="/images/covers/cover-044-algorithm.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="手写双向链表"/></a><div class="content"><a class="title" href="/2020/05/18/%E6%89%8B%E5%86%99%E5%8F%8C%E5%90%91%E9%93%BE%E8%A1%A8/" title="手写双向链表">手写双向链表</a><time datetime="2020-05-17T16:00:00.000Z" title="发表于 2020-05-18 00:00:00">2020-05-18</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2020/05/15/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F%E6%89%8B%E5%86%8C7.%E7%AD%96%E7%95%A5%E6%A8%A1%E5%BC%8F/" title="设计模式手册7.策略模式"><img src="/images/covers/cover-043-algorithm.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="设计模式手册7.策略模式"/></a><div class="content"><a class="title" href="/2020/05/15/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F%E6%89%8B%E5%86%8C7.%E7%AD%96%E7%95%A5%E6%A8%A1%E5%BC%8F/" title="设计模式手册7.策略模式">设计模式手册7.策略模式</a><time datetime="2020-05-14T16:00:00.000Z" title="发表于 2020-05-15 00:00:00">2020-05-15</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2019 - 2026 By zj</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload@19.1.3/dist/lazyload.iife.min.js"></script><div class="js-pjax"></div><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+<h2 id="先建立整体地图"><a href="#先建立整体地图" class="headerlink" title="先建立整体地图"></a>先建立整体地图</h2><p>五个区域的归属和职责，一张表就够：</p>
+<table>
+<thead>
+<tr>
+<th>区域</th>
+<th>线程归属</th>
+<th>存什么</th>
+<th>溢出表现</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>程序计数器（PC Register）</td>
+<td>私有</td>
+<td>当前线程执行的字节码行号</td>
+<td>规范未定义 OOM</td>
+</tr>
+<tr>
+<td>虚拟机栈（VM Stack）</td>
+<td>私有</td>
+<td>栈帧：局部变量表、操作数栈、动态链接、返回地址</td>
+<td><code>StackOverflowError</code> &#x2F; OOM</td>
+</tr>
+<tr>
+<td>本地方法栈（Native Method Stack）</td>
+<td>私有</td>
+<td>native 方法的栈帧</td>
+<td>同虚拟机栈</td>
+</tr>
+<tr>
+<td>堆（Heap）</td>
+<td>共享</td>
+<td>对象实例、数组</td>
+<td><code>OutOfMemoryError: Java heap space</code></td>
+</tr>
+<tr>
+<td>方法区（Method Area）</td>
+<td>共享</td>
+<td>类元信息、运行时常量池、静态变量、JIT 代码</td>
+<td><code>PermGen space</code> &#x2F; <code>Metaspace</code></td>
+</tr>
+<tr>
+<td>直接内存（Direct Memory）</td>
+<td>共享（堆外）</td>
+<td>NIO 的 <code>DirectByteBuffer</code></td>
+<td><code>Direct buffer memory</code></td>
+</tr>
+</tbody></table>
+<p>程序计数器是唯一不会 OOM 的区域，因为它只存一个行号。虚拟机栈和本地方法栈在 HotSpot 里合二为一，栈深度超限抛 <code>StackOverflowError</code>，栈无法申请到内存抛 OOM。</p>
+<h2 id="1-7-与-1-8-的差别"><a href="#1-7-与-1-8-的差别" class="headerlink" title="1.7 与 1.8 的差别"></a>1.7 与 1.8 的差别</h2><p>规范只定义了「方法区」这个概念，具体怎么实现由虚拟机决定，这也是版本差异的来源。</p>
+<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/images/posts/JVM%E5%86%85%E5%AD%98%E5%8C%BA/d6ad665e9b.png" alt="JDK 1.7 运行时数据区：方法区与堆并列，字符串常量池已在堆中"></p>
+<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/images/posts/JVM%E5%86%85%E5%AD%98%E5%8C%BA/624db173f4.png" alt="JDK 1.8 运行时数据区：方法区由元空间实现，位于本地内存"></p>
+<p>变化集中在三处：</p>
+<ol>
+<li><strong>JDK 7</strong>：永久代还在，但字符串常量池已经移到堆里。</li>
+<li><strong>JDK 8</strong>：彻底移除永久代，方法区由元空间（Metaspace）实现，使用本地内存而不是堆内存。</li>
+<li><strong>参数</strong>：<code>-XX:PermSize</code> &#x2F; <code>-XX:MaxPermSize</code> 失效，换成 <code>-XX:MetaspaceSize</code> &#x2F; <code>-XX:MaxMetaspaceSize</code>。</li>
+</ol>
+<p>为什么要改？永久代大小不好估，调小了容易 <code>PermGen space</code>，调大了挤占堆；而且永久代的回收会连带触发 Full GC。换成元空间后，类的元数据放到本地内存，默认不设上限（受物理内存约束），<code>OutOfMemoryError: Metaspace</code> 才出现。</p>
+<h2 id="堆：对象的主要战场"><a href="#堆：对象的主要战场" class="headerlink" title="堆：对象的主要战场"></a>堆：对象的主要战场</h2><p>堆是最大的一块，几乎所有对象实例和数组都在这里分配。</p>
+<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/images/posts/JVM%E5%86%85%E5%AD%98%E5%8C%BA/0f5c8ca2e3.png" alt="HotSpot 堆结构：新生代 Eden + S0 + S1，老年代 Tenured，1.8 用 Metaspace 替代 PermGen"></p>
+<ul>
+<li>新生代内部默认 Eden : S0 : S1 &#x3D; 8 : 1 : 1（<code>-XX:SurvivorRatio=8</code>）。</li>
+<li>对象优先在 Eden 分配。Eden 满触发 Minor GC，存活对象复制到 Survivor，年龄加一。</li>
+<li>年龄到阈值（默认 15，<code>-XX:MaxTenuringThreshold</code>）晋升老年代。</li>
+<li>大对象（如长数组）直接进老年代，阈值由 <code>-XX:PretenureSizeThreshold</code> 控制，注意该参数对 Parallel Scavenge 无效。</li>
+</ul>
+<p>HotSpot 实际用的是<strong>动态年龄判定</strong>：Survivor 中某年龄及以下的对象总和超过 Survivor 的一半，该年龄以上的对象就直接晋升，不必等到 15 岁。具体阈值视收集器和版本而定。</p>
+<p>另外，为避免多线程分配时的指针竞争，每个线程会先分到一块 TLAB（Thread Local Allocation Buffer），在 TLAB 内分配不需要同步。</p>
+<h2 id="方法区里有什么"><a href="#方法区里有什么" class="headerlink" title="方法区里有什么"></a>方法区里有什么</h2><p>方法区存的是「类的元数据」：类结构、字段与方法描述、字节码、运行时常量池、静态变量、JIT 编译后的代码。</p>
+<p>一个常见误解是「静态变量在方法区」。JDK 7 之后，静态变量随 <code>Class</code> 对象一起移到了堆里，字符串常量池也在堆里；方法区（元空间）主要剩类元信息。面试里说「静态变量在方法区」，严格讲只对 1.7 以前成立。</p>
+<h2 id="对象的一生"><a href="#对象的一生" class="headerlink" title="对象的一生"></a>对象的一生</h2><p>从 <code>new</code> 到可用，虚拟机和 Java 代码各干一半活。</p>
+<h3 id="Step-1：类加载检查"><a href="#Step-1：类加载检查" class="headerlink" title="Step 1：类加载检查"></a>Step 1：类加载检查</h3><p>遇到 <code>new</code> 指令，先检查常量池里能否定位到类的符号引用，以及这个类是否已加载、解析、初始化。没有就先走类加载流程。</p>
+<h3 id="Step-2：分配内存"><a href="#Step-2：分配内存" class="headerlink" title="Step 2：分配内存"></a>Step 2：分配内存</h3><p>类加载完成后对象大小就确定了，接下来从堆里划一块。两种方式：</p>
+<table>
+<thead>
+<tr>
+<th>方式</th>
+<th>适用条件</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>指针碰撞</td>
+<td>堆内存规整</td>
+<td>用过的在一边、空闲的在另一边，移动指针即可</td>
+</tr>
+<tr>
+<td>空闲列表</td>
+<td>堆内存不规整</td>
+<td>需要维护可用块列表，找一块够大的</td>
+</tr>
+</tbody></table>
+<p>选哪种取决于堆是否规整，而堆是否规整又取决于收集器有没有压缩整理能力（如 Serial、ParNew 有，CMS 默认没有）。</p>
+<h3 id="Step-3：初始化零值"><a href="#Step-3：初始化零值" class="headerlink" title="Step 3：初始化零值"></a>Step 3：初始化零值</h3><p>把分配到的内存（不含对象头）全部置零，保证实例字段不赋值也能直接用，读到的是类型默认值。</p>
+<h3 id="Step-4：设置对象头"><a href="#Step-4：设置对象头" class="headerlink" title="Step 4：设置对象头"></a>Step 4：设置对象头</h3><p>填入 Mark Word（哈希码、GC 分代年龄、锁状态标志）和类型指针（指向 Klass，用于找到元数据）。是否启用偏向锁会影响 Mark Word 的具体内容。</p>
+<h3 id="Step-5：执行"><a href="#Step-5：执行" class="headerlink" title="Step 5：执行 &lt;init&gt;"></a>Step 5：执行 <code>&lt;init&gt;</code></h3><p>从虚拟机视角对象已经创建完成，从 Java 视角还没初始化。执行构造器，按程序员意图赋值，对象才真正可用。</p>
+<h3 id="对象怎么被访问"><a href="#对象怎么被访问" class="headerlink" title="对象怎么被访问"></a>对象怎么被访问</h3><p>栈上的 reference 如何找到堆里的对象，主流有两种：</p>
+<table>
+<thead>
+<tr>
+<th>方式</th>
+<th>做法</th>
+<th>优点</th>
+<th>缺点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>句柄</td>
+<td>reference 存句柄地址，句柄里存实例数据指针和类型指针</td>
+<td>对象移动时只改句柄，reference 稳定</td>
+<td>多一次间接寻址</td>
+</tr>
+<tr>
+<td>直接指针</td>
+<td>reference 直接存对象地址，类型指针放在对象头里</td>
+<td>快，少一次定位</td>
+<td>对象移动要改 reference</td>
+</tr>
+</tbody></table>
+<p>HotSpot 用的是直接指针。GC 会移动对象，但因为所有引用都会被跟踪修正，代价可控。</p>
+<h2 id="各区域的溢出与排查"><a href="#各区域的溢出与排查" class="headerlink" title="各区域的溢出与排查"></a>各区域的溢出与排查</h2><table>
+<thead>
+<tr>
+<th>报错</th>
+<th>区域</th>
+<th>常见原因</th>
+<th>手段</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>StackOverflowError</code></td>
+<td>虚拟机栈</td>
+<td>递归太深、栈帧过大</td>
+<td>调 <code>-Xss</code>，改递归为迭代</td>
+</tr>
+<tr>
+<td><code>Java heap space</code></td>
+<td>堆</td>
+<td>对象太多或泄漏</td>
+<td><code>-Xmx</code>，<code>-XX:+HeapDumpOnOutOfMemoryError</code> 抓快照</td>
+</tr>
+<tr>
+<td><code>GC overhead limit exceeded</code></td>
+<td>堆</td>
+<td>回收很久却收不回空间</td>
+<td>同上，先查泄漏</td>
+</tr>
+<tr>
+<td><code>Metaspace</code></td>
+<td>元空间</td>
+<td>动态生成类过多（CGLIB、反射代理）</td>
+<td><code>-XX:MaxMetaspaceSize</code>，检查类加载器泄漏</td>
+</tr>
+<tr>
+<td><code>Direct buffer memory</code></td>
+<td>直接内存</td>
+<td>NIO 缓冲区未释放</td>
+<td><code>-XX:MaxDirectMemorySize</code></td>
+</tr>
+</tbody></table>
+<p>排查顺序建议：先看报错类型定位区域，再看 GC 日志确认是否频繁 Full GC，最后用堆快照找占用最大的类。具体方法见 <a href="/2020/06/01/GC%E8%B0%83%E4%BC%98/" title="GC调优">GC 调优</a> 和 <a href="/2020/04/27/JVM%E5%9E%83%E5%9C%BE%E5%9B%9E%E6%94%B6/" title="JVM垃圾回收">JVM 垃圾回收</a>。</p>
+<h2 id="常见坑与排查"><a href="#常见坑与排查" class="headerlink" title="常见坑与排查"></a>常见坑与排查</h2><ul>
+<li><strong>把元空间当堆调</strong>：<code>-Xmx</code> 管不到 Metaspace，类加载泄漏要靠 <code>-XX:MaxMetaspaceSize</code> 兜底。</li>
+<li><strong>以为栈溢出就是内存不够</strong>：多数是递归没有终止条件，先看栈顶重复的帧。</li>
+<li><strong>堆外内存不看 GC 日志</strong>：<code>DirectByteBuffer</code> 的泄漏在 GC 日志里几乎看不出来，要用 NMT 或堆外监控。</li>
+<li><strong><code>-Xmn</code> 与 <code>-Xmx</code> 冲突</strong>：新生代设太大，老年代被挤小，反而更容易 Full GC。</li>
+</ul>
+<h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><ul>
+<li>运行时数据区分五块：PC、虚拟机栈、本地方法栈私有，堆和方法区共享，另有堆外直接内存。</li>
+<li>JDK 8 移除永久代，方法区由元空间实现，跑在本地内存，相关参数换成 MetaspaceSize 系列。</li>
+<li>堆按 Eden : S0 : S1 &#x3D; 8 : 1 : 1 划分，对象优先 Eden 分配，按年龄或动态判定晋升。</li>
+<li>对象创建五步：类加载检查 → 分配内存 → 零值初始化 → 设置对象头 → 执行 <code>&lt;init&gt;</code>。</li>
+<li>不同区域溢出表现不同，先看报错再决定调哪个参数，别一上来就加 <code>-Xmx</code>。</li>
+</ul>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://www.zj183.top">是明菜啊</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://www.zj183.top/2019/06/02/JVM%E5%86%85%E5%AD%98%E5%8C%BA/">https://www.zj183.top/2019/06/02/JVM内存区/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://www.zj183.top" target="_blank">明菜の笔记</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/JVM/">JVM</a></div><div class="post-share"><div class="social-share" data-image="/images/covers/cover-017-jvm.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2019/06/04/Mybatis%E5%AE%9E%E6%88%98%E7%AC%94%E8%AE%B01.SqlMapConfig.xml%E6%96%87%E4%BB%B6%E9%85%8D%E7%BD%AE/" title="Mybatis实战笔记1.SqlMapConfig.xml文件配置"><img class="cover" src="/images/covers/cover-057-mybatis.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">Mybatis实战笔记1.SqlMapConfig.xml文件配置</div></div><div class="info-2"><div class="info-item-1">      SqlMapConfig.xml 是 MyBatis 的全局配置文件，很多「映射文件明明写对了却不生效」的问题，根子都在这份文件里。结论先给：日常只需要动四块——别名、mappers 注册、settings 全局开关、plugins 拦截器，其余节点保持默认即可。 这篇按这四块分别说明写法和原因，最后给一份能直接抄的骨架。   这个文件解决什么问题映射文件（XxxMapper.xml）只描述单条 SQL，而「有哪些映射文件」「类名能不能简写」「查询结果要不要自动转驼峰」「分页插件装不装」这些全局问题，都得由全局配置文件回答。 它由 MyBatis 启动时解析一次，生成唯一的 ...</div></div></div></a><a class="pagination-related" href="/2019/05/13/volatile/" title="volatile"><img class="cover" src="/images/covers/cover-004-concurrency.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">volatile</div></div><div class="info-2"><div class="info-item-1">      很多人把 volatile 当成「轻量级 synchronized」，这是所有误用的源头。它只做两件事：让写立刻对别的线程可见，禁止指令重排。它不保证原子性，volatile int a; a++ 照样会丢更新。 本文把可见性、有序性、原子性三个词拆开，说明 volatile 到底改了什么，再用双重检查锁和 NoVisibility 两个例子说明什么时候必须加、什么时候加了也没用。   先把三个词对齐并发里的三个性质常被混着说，其实各管一段：    性质 含义 volatile synchronized final    原子性 一组操作不可被打断 否 是 否   可见性 一...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2020/04/27/JVM%E5%9E%83%E5%9C%BE%E5%9B%9E%E6%94%B6/" title="JVM垃圾回收"><img class="cover" src="/images/covers/cover-019-jvm.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2020-04-27</div><div class="info-item-2">JVM垃圾回收</div></div><div class="info-2"><div class="info-item-1">      GC 要回答三个问题：内存怎么划分、哪些对象还活着、用什么办法收回。这三个问题对应分代模型、可达性分析和三种回收算法，串起来就是一次 Minor GC 的完整过程。 结论先行：新生代用复制算法，因为绝大多数对象朝生夕死；老年代用标记-清除或标记-整理，因为存活率高、没有额外空间做担保。本文按这个逻辑展开，最后给出收集器对照和常见误判。   分代模型从哪来分代不是拍脑袋，而是基于两条经验假设：  弱分代假说：绝大多数对象朝生夕死。 强分代假说：熬过越多次 GC 的对象，越难死。  既然两批对象的存活率差异巨大，就用不同算法分别处理：新生代每次只留下少量存活对象，复制成本低；老年...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">是明菜啊</div><div class="author-info-description">一只鱼被闷死在自己的梦里</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">87</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">45</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">10</div></a></div><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/18360732385" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:18360732385@163.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="https://music.163.com/#/user/home?id=54320974" target="_blank" title="网易云音乐"><i class="fas fa-headphones-alt" style="color: #C20C0C;"></i></a><a class="social-icon" href="https://x.com/zhangjian183" target="_blank" title="X"><i class="fab fa-x-twitter" style="color: #000000;"></i></a><a class="social-icon" href="/friends/" target="_blank" title="友链"><i class="fas fa-link" style="color: #1BA5B5;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">明菜の笔记 —— Java、分布式、数据库与微服务技术笔记</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%88%E5%BB%BA%E7%AB%8B%E6%95%B4%E4%BD%93%E5%9C%B0%E5%9B%BE"><span class="toc-number">1.</span> <span class="toc-text">先建立整体地图</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#1-7-%E4%B8%8E-1-8-%E7%9A%84%E5%B7%AE%E5%88%AB"><span class="toc-number">2.</span> <span class="toc-text">1.7 与 1.8 的差别</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A0%86%EF%BC%9A%E5%AF%B9%E8%B1%A1%E7%9A%84%E4%B8%BB%E8%A6%81%E6%88%98%E5%9C%BA"><span class="toc-number">3.</span> <span class="toc-text">堆：对象的主要战场</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%96%B9%E6%B3%95%E5%8C%BA%E9%87%8C%E6%9C%89%E4%BB%80%E4%B9%88"><span class="toc-number">4.</span> <span class="toc-text">方法区里有什么</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AF%B9%E8%B1%A1%E7%9A%84%E4%B8%80%E7%94%9F"><span class="toc-number">5.</span> <span class="toc-text">对象的一生</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Step-1%EF%BC%9A%E7%B1%BB%E5%8A%A0%E8%BD%BD%E6%A3%80%E6%9F%A5"><span class="toc-number">5.1.</span> <span class="toc-text">Step 1：类加载检查</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Step-2%EF%BC%9A%E5%88%86%E9%85%8D%E5%86%85%E5%AD%98"><span class="toc-number">5.2.</span> <span class="toc-text">Step 2：分配内存</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Step-3%EF%BC%9A%E5%88%9D%E5%A7%8B%E5%8C%96%E9%9B%B6%E5%80%BC"><span class="toc-number">5.3.</span> <span class="toc-text">Step 3：初始化零值</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Step-4%EF%BC%9A%E8%AE%BE%E7%BD%AE%E5%AF%B9%E8%B1%A1%E5%A4%B4"><span class="toc-number">5.4.</span> <span class="toc-text">Step 4：设置对象头</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Step-5%EF%BC%9A%E6%89%A7%E8%A1%8C"><span class="toc-number">5.5.</span> <span class="toc-text">Step 5：执行 &lt;init&gt;</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AF%B9%E8%B1%A1%E6%80%8E%E4%B9%88%E8%A2%AB%E8%AE%BF%E9%97%AE"><span class="toc-number">5.6.</span> <span class="toc-text">对象怎么被访问</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%90%84%E5%8C%BA%E5%9F%9F%E7%9A%84%E6%BA%A2%E5%87%BA%E4%B8%8E%E6%8E%92%E6%9F%A5"><span class="toc-number">6.</span> <span class="toc-text">各区域的溢出与排查</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B8%B8%E8%A7%81%E5%9D%91%E4%B8%8E%E6%8E%92%E6%9F%A5"><span class="toc-number">7.</span> <span class="toc-text">常见坑与排查</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B0%8F%E7%BB%93"><span class="toc-number">8.</span> <span class="toc-text">小结</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/02/Spec%20Coding%20%E6%8A%80%E6%9C%AF%E6%80%BB%E7%BB%93/" title="Spec Coding 技术总结：规格驱动的 AI 编码全流程"><img src="/images/covers/cover-087-spec-coding.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Spec Coding 技术总结：规格驱动的 AI 编码全流程"/></a><div class="content"><a class="title" href="/2026/12/02/Spec%20Coding%20%E6%8A%80%E6%9C%AF%E6%80%BB%E7%BB%93/" title="Spec Coding 技术总结：规格驱动的 AI 编码全流程">Spec Coding 技术总结：规格驱动的 AI 编码全流程</a><time datetime="2026-12-02T08:00:00.000Z" title="发表于 2026-12-02 16:00:00">2026-12-02</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2020/10/08/ThreadLocal/" title="ThreadLocal"><img src="/images/covers/cover-006-concurrency.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="ThreadLocal"/></a><div class="content"><a class="title" href="/2020/10/08/ThreadLocal/" title="ThreadLocal">ThreadLocal</a><time datetime="2020-10-07T16:00:00.000Z" title="发表于 2020-10-08 00:00:00">2020-10-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2020/06/10/%E5%8F%AF%E9%9D%A0%E6%B6%88%E6%81%AF%E6%9C%80%E7%BB%88%E4%B8%80%E8%87%B4%E6%80%A7%E6%96%B9%E6%A1%88/" title="可靠消息最终一致性方案"><img src="/images/covers/cover-030-distributed.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="可靠消息最终一致性方案"/></a><div class="content"><a class="title" href="/2020/06/10/%E5%8F%AF%E9%9D%A0%E6%B6%88%E6%81%AF%E6%9C%80%E7%BB%88%E4%B8%80%E8%87%B4%E6%80%A7%E6%96%B9%E6%A1%88/" title="可靠消息最终一致性方案">可靠消息最终一致性方案</a><time datetime="2020-06-09T16:00:00.000Z" title="发表于 2020-06-10 00:00:00">2020-06-10</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2020/06/01/GC%E8%B0%83%E4%BC%98/" title="GC调优"><img src="/images/covers/cover-020-jvm.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="GC调优"/></a><div class="content"><a class="title" href="/2020/06/01/GC%E8%B0%83%E4%BC%98/" title="GC调优">GC调优</a><time datetime="2020-05-31T16:00:00.000Z" title="发表于 2020-06-01 00:00:00">2020-06-01</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2020/05/18/%E6%89%8B%E5%86%99%E5%8F%8C%E5%90%91%E9%93%BE%E8%A1%A8/" title="手写双向链表"><img src="/images/covers/cover-044-algorithm.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="手写双向链表"/></a><div class="content"><a class="title" href="/2020/05/18/%E6%89%8B%E5%86%99%E5%8F%8C%E5%90%91%E9%93%BE%E8%A1%A8/" title="手写双向链表">手写双向链表</a><time datetime="2020-05-17T16:00:00.000Z" title="发表于 2020-05-18 00:00:00">2020-05-18</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2019 - 2026 By 是明菜啊</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload@19.1.3/dist/lazyload.iife.min.js"></script><div class="js-pjax"></div><script src="/js/site.js?v=5" defer></script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
   const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
 
   window.pjax = new Pjax({

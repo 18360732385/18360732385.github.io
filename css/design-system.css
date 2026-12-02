@@ -39,6 +39,8 @@
   --card-meta: var(--mist);
   --card-box-shadow: 0 1px 2px rgba(17, 27, 51, 0.04), 0 6px 20px rgba(17, 27, 51, 0.04);
   --card-hover-box-shadow: 0 2px 6px rgba(17, 27, 51, 0.06), 0 14px 36px rgba(17, 27, 51, 0.09);
+  --btn-bg: var(--signal);
+  --btn-color: #fff;
   --hr-border: rgba(27, 165, 181, 0.28);
   --hr-before-color: var(--signal);
   --blockquote-bg: var(--signal-soft);
@@ -63,6 +65,8 @@
   --card-meta: var(--mist);
   --card-box-shadow: 0 2px 14px rgba(0, 0, 0, 0.22);
   --card-hover-box-shadow: 0 6px 28px rgba(0, 0, 0, 0.34);
+  --btn-bg: var(--signal);
+  --btn-color: #fff;
   --hr-border: rgba(53, 187, 200, 0.3);
   --hr-before-color: var(--signal);
   --blockquote-bg: var(--signal-soft);
@@ -187,8 +191,25 @@ a {
     repeating-linear-gradient(90deg, transparent 0 39px, rgba(255, 255, 255, 0.035) 39px 40px);
 }
 
-#page-header #site-title {
-  font-size: 2.6em;
+/* Home hero wordmark: the original brush logotype, recoloured to read on the
+   dark hero. The text stays in the DOM (SEO / screen readers); the visible
+   mark is the image, so no webfont is needed. */
+#page-header.full_page #site-title {
+  width: min(420px, 76vw);
+  aspect-ratio: 664 / 138;
+  margin: 0 auto 12px;
+  font-size: 0;
+  line-height: 0;
+  color: transparent;
+  letter-spacing: 0;
+  text-shadow: none;
+  background: url('/img/site-title.png') center / contain no-repeat;
+  filter: drop-shadow(0 4px 20px rgba(0, 0, 0, 0.5));
+}
+
+/* Inner pages (archive / category / tag) keep a text hero title. */
+#page-site-info #site-title {
+  font-size: 2.4em;
   font-weight: 600;
   letter-spacing: 0.03em;
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
@@ -274,6 +295,87 @@ a {
 .recent-post-info .article-meta-wrap .article-category,
 #article-container .post-tags {
   color: var(--signal);
+}
+
+/* ---------- 4.5 Cover frames: 16:9, filled edge to edge ----------
+   Covers are 1200×675 posters whose type runs to ~2.3% of the right edge,
+   and the theme squeezed them into a 42%-wide, full-height frame (1.45:1) —
+   so `cover` sliced the words in half. The card is now shorter and the frame
+   is cut to the poster's own 16:9, so the art fills it exactly: no letterbox,
+   no matte, no cropped type. Hover zooms 4% (2% per side), still inside the
+   artwork's 2.3% safe margin. */
+
+#recent-posts .recent-post-item {
+  height: 11.75em;                                /* 176px, was 16.8em */
+}
+
+#recent-posts .recent-post-item .post_cover {
+  flex: none;
+  width: auto;
+  height: 100%;
+  aspect-ratio: 16 / 9;                  /* 313×176 with the card's height */
+}
+
+#recent-posts .recent-post-item .post_cover > a {
+  display: block;
+  height: 100%;
+}
+
+/* Let the text column take the rest of the card instead of a fixed 58%. */
+#recent-posts .recent-post-item > .recent-post-info {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+}
+
+#recent-posts .recent-post-item .post_cover .post-bg {
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1);
+  transform-origin: center;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+/* Beats the theme's two `.post-bg` hover rules (scale 1.1). */
+#recent-posts .recent-post-item .post_cover .post-bg:hover,
+#recent-posts .recent-post-item:hover .post_cover .post-bg {
+  transform: scale(1.04);
+}
+
+/* Sidebar "最新文章": same 16:9 frame, art fills it. `img:first-child`
+   outranks the theme's `.thumbnail :first-child` rule. */
+#aside-content .aside-list > .aside-list-item .thumbnail {
+  width: 5em;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+#aside-content .aside-list > .aside-list-item .thumbnail > img:first-child {
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1);
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+#aside-content .aside-list > .aside-list-item .thumbnail > img:first-child:hover,
+#aside-content .aside-list > .aside-list-item:hover .thumbnail > img:first-child {
+  transform: scale(1.05);
+}
+
+/* Phones: the card stacks, so the cover becomes a full-width 16:9 banner. */
+@media screen and (max-width: 768px) {
+  #recent-posts .recent-post-item {
+    height: auto;
+  }
+
+  #recent-posts .recent-post-item .post_cover {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
 }
 
 /* Aside headlines get a short cyan tick. */
@@ -370,6 +472,70 @@ a {
   color: var(--signal);
 }
 
+/* ---------- 6.5 Post copyright ---------- */
+/* The permalink is long and percent-encoded; show a short readable pill that
+   copies the full URL on click. */
+.post-copyright {
+  border-color: var(--signal-line) !important;
+  background: rgba(27, 165, 181, 0.04);
+}
+
+[data-theme='dark'] .post-copyright {
+  background: rgba(53, 187, 200, 0.06);
+}
+
+.post-copyright__type .post-copyright-info {
+  display: inline-flex;
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+.copyright-url {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: min(40ch, 100%);
+  padding: 1px 8px;
+  border: 1px solid var(--signal-line);
+  border-radius: 3px;
+  background: var(--signal-soft);
+  color: var(--signal);
+  font-size: 0.92em;
+  line-height: 1.75;
+  text-decoration: none !important;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.copyright-url:hover,
+.copyright-url:focus-visible {
+  border-color: var(--signal);
+  background: rgba(27, 165, 181, 0.16);
+  outline: none;
+}
+
+.copyright-url__text {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-family: 'JetBrains Mono', Consolas, Menlo, monospace;
+  font-size: 0.95em;
+}
+
+.copyright-url__icon {
+  flex: none;
+  font-size: 0.9em;
+  opacity: 0.7;
+}
+
+.copyright-url.is-copied {
+  border-color: var(--signal);
+  background: rgba(27, 165, 181, 0.2);
+  color: var(--signal);
+}
+
 /* ---------- 7. Motion: one orchestrated moment only ---------- */
 /* The hero settles in once on load; no scattered per-card reveals. */
 @media (prefers-reduced-motion: no-preference) {
@@ -401,7 +567,11 @@ a {
 
 /* ---------- 8. Small screens ---------- */
 @media screen and (max-width: 768px) {
-  #page-header #site-title {
+  #page-header.full_page #site-title {
+    width: min(320px, 78vw);
+  }
+
+  #page-site-info #site-title {
     font-size: 1.7em;
   }
 
@@ -425,3 +595,14 @@ a {
       repeating-linear-gradient(90deg, transparent 0 27px, rgba(255, 255, 255, 0.028) 27px 28px);
   }
 }
+
+/* ---------- 8. Author-card social icons ---------- */
+/* Butterfly renders the brand colour as an inline style. Brand-dark marks
+   (GitHub #24292e, X #000000) then sink into the dark card (#192542), so lift
+   exactly those two in dark mode. Colours that already read well — the
+   NetEase red, the email blue — are left alone. */
+[data-theme='dark'] .card-info-social-icons .social-icon i[style*='#24292e'],
+[data-theme='dark'] .card-info-social-icons .social-icon i[style*='#000000'] {
+  color: #e9f0fc !important;
+}
+
