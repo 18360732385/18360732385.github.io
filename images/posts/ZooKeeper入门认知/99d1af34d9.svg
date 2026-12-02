@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420">
+  <rect width="720" height="420" fill="#f7fafc"/>
+  <text x="360" y="36" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="20" fill="#1a202c">ZooKeeper 数据模型（ZNode 树）</text>
+  <rect x="300" y="60" width="120" height="44" rx="8" fill="#2b6cb0"/>
+  <text x="360" y="88" text-anchor="middle" fill="#fff" font-size="16" font-family="Segoe UI, Microsoft YaHei, sans-serif">/</text>
+  <line x1="360" y1="104" x2="180" y2="150" stroke="#4a5568" stroke-width="2"/>
+  <line x1="360" y1="104" x2="360" y2="150" stroke="#4a5568" stroke-width="2"/>
+  <line x1="360" y1="104" x2="540" y2="150" stroke="#4a5568" stroke-width="2"/>
+  <rect x="110" y="150" width="140" height="44" rx="8" fill="#3182ce"/>
+  <text x="180" y="178" text-anchor="middle" fill="#fff" font-size="14" font-family="Segoe UI, Microsoft YaHei, sans-serif">/NameService</text>
+  <rect x="290" y="150" width="140" height="44" rx="8" fill="#3182ce"/>
+  <text x="360" y="178" text-anchor="middle" fill="#fff" font-size="14" font-family="Segoe UI, Microsoft YaHei, sans-serif">/config</text>
+  <rect x="470" y="150" width="140" height="44" rx="8" fill="#3182ce"/>
+  <text x="540" y="178" text-anchor="middle" fill="#fff" font-size="14" font-family="Segoe UI, Microsoft YaHei, sans-serif">/locks</text>
+  <line x1="180" y1="194" x2="120" y2="240" stroke="#4a5568" stroke-width="2"/>
+  <line x1="180" y1="194" x2="240" y2="240" stroke="#4a5568" stroke-width="2"/>
+  <rect x="50" y="240" width="140" height="44" rx="8" fill="#63b3ed"/>
+  <text x="120" y="268" text-anchor="middle" fill="#1a202c" font-size="13" font-family="Segoe UI, Microsoft YaHei, sans-serif">Server1</text>
+  <rect x="210" y="240" width="140" height="44" rx="8" fill="#63b3ed"/>
+  <text x="280" y="268" text-anchor="middle" fill="#1a202c" font-size="13" font-family="Segoe UI, Microsoft YaHei, sans-serif">Server2</text>
+  <text x="360" y="330" text-anchor="middle" font-size="14" fill="#2d3748" font-family="Segoe UI, Microsoft YaHei, sans-serif">持久节点 / 临时节点；路径唯一标识；可监听数据与子节点变化</text>
+  <text x="360" y="360" text-anchor="middle" font-size="13" fill="#718096" font-family="Segoe UI, Microsoft YaHei, sans-serif">替代已失效的 IBM developerWorks 配图</text>
+</svg>

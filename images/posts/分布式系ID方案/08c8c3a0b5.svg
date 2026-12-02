@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="300" viewBox="0 0 860 300">
+  <rect width="860" height="300" fill="#f7fafc"/>
+  <text x="430" y="36" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="20" fill="#1a202c">Snowflake 64-bit ID 结构</text>
+  <rect x="40" y="80" width="40" height="70" fill="#e53e3e"/>
+  <rect x="80" y="80" width="360" height="70" fill="#3182ce"/>
+  <rect x="440" y="80" width="180" height="70" fill="#38a169"/>
+  <rect x="620" y="80" width="200" height="70" fill="#d69e2e"/>
+  <text x="60" y="122" text-anchor="middle" fill="#fff" font-size="12" font-family="Segoe UI, sans-serif">1</text>
+  <text x="260" y="122" text-anchor="middle" fill="#fff" font-size="14" font-family="Segoe UI, Microsoft YaHei, sans-serif">41 bit 时间戳</text>
+  <text x="530" y="122" text-anchor="middle" fill="#fff" font-size="13" font-family="Segoe UI, Microsoft YaHei, sans-serif">10 bit 机器</text>
+  <text x="720" y="122" text-anchor="middle" fill="#fff" font-size="13" font-family="Segoe UI, Microsoft YaHei, sans-serif">12 bit 序列</text>
+  <text x="60" y="180" text-anchor="middle" font-size="12" fill="#718096" font-family="Segoe UI, Microsoft YaHei, sans-serif">符号位</text>
+  <text x="260" y="180" text-anchor="middle" font-size="12" fill="#718096" font-family="Segoe UI, Microsoft YaHei, sans-serif">毫秒差</text>
+  <text x="530" y="180" text-anchor="middle" font-size="12" fill="#718096" font-family="Segoe UI, Microsoft YaHei, sans-serif">机房+机器</text>
+  <text x="720" y="180" text-anchor="middle" font-size="12" fill="#718096" font-family="Segoe UI, Microsoft YaHei, sans-serif">同毫秒内序号</text>
+  <text x="430" y="230" text-anchor="middle" font-size="14" fill="#2d3748" font-family="Segoe UI, Microsoft YaHei, sans-serif">趋势递增 · 单机约 4096 ID/ms · 不依赖中心 DB</text>
+</svg>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="360" viewBox="0 0 780 360">
+  <rect width="780" height="360" fill="#f7fafc"/>
+  <text x="390" y="36" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="20" fill="#1a202c">Java 集合框架概览</text>
+  <rect x="300" y="60" width="180" height="48" rx="8" fill="#2d3748"/>
+  <text x="390" y="90" text-anchor="middle" fill="#fff" font-size="16" font-family="Segoe UI, sans-serif">Iterable</text>
+  <line x1="390" y1="108" x2="390" y2="140" stroke="#4a5568" stroke-width="2"/>
+  <rect x="300" y="140" width="180" height="48" rx="8" fill="#2b6cb0"/>
+  <text x="390" y="170" text-anchor="middle" fill="#fff" font-size="16" font-family="Segoe UI, sans-serif">Collection</text>
+  <line x1="390" y1="188" x2="160" y2="230" stroke="#4a5568" stroke-width="2"/>
+  <line x1="390" y1="188" x2="390" y2="230" stroke="#4a5568" stroke-width="2"/>
+  <line x1="390" y1="188" x2="620" y2="230" stroke="#4a5568" stroke-width="2"/>
+  <rect x="70" y="230" width="180" height="48" rx="8" fill="#3182ce"/>
+  <text x="160" y="260" text-anchor="middle" fill="#fff" font-size="15" font-family="Segoe UI, sans-serif">List</text>
+  <rect x="300" y="230" width="180" height="48" rx="8" fill="#3182ce"/>
+  <text x="390" y="260" text-anchor="middle" fill="#fff" font-size="15" font-family="Segoe UI, sans-serif">Set</text>
+  <rect x="530" y="230" width="180" height="48" rx="8" fill="#3182ce"/>
+  <text x="620" y="260" text-anchor="middle" fill="#fff" font-size="15" font-family="Segoe UI, sans-serif">Queue</text>
+  <rect x="300" y="300" width="180" height="40" rx="8" fill="#805ad5"/>
+  <text x="390" y="326" text-anchor="middle" fill="#fff" font-size="14" font-family="Segoe UI, sans-serif">Map（独立体系）</text>
+</svg>

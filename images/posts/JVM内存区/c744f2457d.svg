@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="220" viewBox="0 0 820 220">
+  <rect width="820" height="220" fill="#f7fafc"/>
+  <text x="410" y="36" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" fill="#1a202c">Java 对象创建过程</text>
+  <rect x="20" y="70" width="140" height="70" rx="8" fill="#2b6cb0"/><text x="90" y="100" text-anchor="middle" fill="#fff" font-size="13" font-family="Segoe UI, Microsoft YaHei, sans-serif">1.类加载检查</text><text x="90" y="122" text-anchor="middle" fill="#bee3f8" font-size="11" font-family="Segoe UI, Microsoft YaHei, sans-serif">符号引用定位</text>
+  <polygon points="170,105 190,95 190,115" fill="#718096"/>
+  <rect x="200" y="70" width="140" height="70" rx="8" fill="#3182ce"/><text x="270" y="100" text-anchor="middle" fill="#fff" font-size="13" font-family="Segoe UI, Microsoft YaHei, sans-serif">2.分配内存</text><text x="270" y="122" text-anchor="middle" fill="#bee3f8" font-size="11" font-family="Segoe UI, Microsoft YaHei, sans-serif">指针碰撞/空闲列表</text>
+  <polygon points="350,105 370,95 370,115" fill="#718096"/>
+  <rect x="380" y="70" width="140" height="70" rx="8" fill="#38a169"/><text x="450" y="100" text-anchor="middle" fill="#fff" font-size="13" font-family="Segoe UI, Microsoft YaHei, sans-serif">3.初始化零值</text><text x="450" y="122" text-anchor="middle" fill="#c6f6d5" font-size="11" font-family="Segoe UI, Microsoft YaHei, sans-serif">实例字段默认值</text>
+  <polygon points="530,105 550,95 550,115" fill="#718096"/>
+  <rect x="560" y="70" width="110" height="70" rx="8" fill="#d69e2e"/><text x="615" y="100" text-anchor="middle" fill="#fff" font-size="13" font-family="Segoe UI, Microsoft YaHei, sans-serif">4.对象头</text><text x="615" y="122" text-anchor="middle" fill="#fefcbf" font-size="11" font-family="Segoe UI, Microsoft YaHei, sans-serif">Mark/Klass</text>
+  <polygon points="680,105 700,95 700,115" fill="#718096"/>
+  <rect x="710" y="70" width="90" height="70" rx="8" fill="#805ad5"/><text x="755" y="112" text-anchor="middle" fill="#fff" font-size="13" font-family="Segoe UI, Microsoft YaHei, sans-serif">5.&lt;init&gt;</text>
+  <text x="410" y="185" text-anchor="middle" font-size="13" fill="#718096" font-family="Segoe UI, Microsoft YaHei, sans-serif">原图床失效后按文章步骤重绘</text>
+</svg>

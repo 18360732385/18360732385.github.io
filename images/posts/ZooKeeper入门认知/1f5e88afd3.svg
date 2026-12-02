@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360">
+  <rect width="760" height="360" fill="#f7fafc"/>
+  <text x="380" y="36" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="20" fill="#1a202c">统一配置管理（发布/订阅）</text>
+  <rect x="300" y="70" width="160" height="70" rx="10" fill="#2b6cb0"/>
+  <text x="380" y="100" text-anchor="middle" fill="#fff" font-size="15" font-family="Segoe UI, Microsoft YaHei, sans-serif">ZooKeeper</text>
+  <text x="380" y="122" text-anchor="middle" fill="#bee3f8" font-size="12" font-family="Segoe UI, Microsoft YaHei, sans-serif">/config/app</text>
+  <line x1="380" y1="140" x2="140" y2="210" stroke="#4a5568" stroke-width="2"/>
+  <line x1="380" y1="140" x2="380" y2="210" stroke="#4a5568" stroke-width="2"/>
+  <line x1="380" y1="140" x2="620" y2="210" stroke="#4a5568" stroke-width="2"/>
+  <rect x="60" y="210" width="160" height="60" rx="8" fill="#38a169"/>
+  <text x="140" y="245" text-anchor="middle" fill="#fff" font-size="14" font-family="Segoe UI, Microsoft YaHei, sans-serif">App Server A</text>
+  <rect x="300" y="210" width="160" height="60" rx="8" fill="#38a169"/>
+  <text x="380" y="245" text-anchor="middle" fill="#fff" font-size="14" font-family="Segoe UI, Microsoft YaHei, sans-serif">App Server B</text>
+  <rect x="540" y="210" width="160" height="60" rx="8" fill="#38a169"/>
+  <text x="620" y="245" text-anchor="middle" fill="#fff" font-size="14" font-family="Segoe UI, Microsoft YaHei, sans-serif">App Server C</text>
+  <text x="380" y="310" text-anchor="middle" font-size="14" fill="#2d3748" font-family="Segoe UI, Microsoft YaHei, sans-serif">配置变更 → Watch 通知 → 各节点拉取新配置</text>
+</svg>

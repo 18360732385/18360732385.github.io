@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="340" viewBox="0 0 780 340">
+  <rect width="780" height="340" fill="#f7fafc"/>
+  <text x="390" y="36" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="20" fill="#1a202c">号段模式：一次从 DB 取一段 ID</text>
+  <rect x="40" y="80" width="200" height="80" rx="10" fill="#2b6cb0"/>
+  <text x="140" y="115" text-anchor="middle" fill="#fff" font-size="15" font-family="Segoe UI, Microsoft YaHei, sans-serif">ID 服务</text>
+  <text x="140" y="138" text-anchor="middle" fill="#bee3f8" font-size="12" font-family="Segoe UI, Microsoft YaHei, sans-serif">内存缓存号段</text>
+  <polygon points="250,120 290,120 290,110 330,140 290,170 290,160 250,160" fill="#718096"/>
+  <rect x="340" y="80" width="200" height="80" rx="10" fill="#805ad5"/>
+  <text x="440" y="115" text-anchor="middle" fill="#fff" font-size="15" font-family="Segoe UI, Microsoft YaHei, sans-serif">Database</text>
+  <text x="440" y="138" text-anchor="middle" fill="#e9d8fd" font-size="12" font-family="Segoe UI, Microsoft YaHei, sans-serif">max_id / step</text>
+  <rect x="40" y="200" width="700" height="70" rx="10" fill="#edf2f7" stroke="#cbd5e0"/>
+  <text x="390" y="230" text-anchor="middle" font-size="14" fill="#2d3748" font-family="Segoe UI, Microsoft YaHei, sans-serif">例：step=1000 → 取到 [1001, 2000]，本地递增发放，用完再取下一段</text>
+  <text x="390" y="258" text-anchor="middle" font-size="13" fill="#718096" font-family="Segoe UI, Microsoft YaHei, sans-serif">降低每次生成 ID 都打库的压力</text>
+</svg>
