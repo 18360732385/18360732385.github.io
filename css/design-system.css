@@ -190,13 +190,184 @@ a {
 }
 
 /* ---------- 3. Hero ---------- */
-/* Indigo wash + a faint 40px grid, borrowed from the cover artwork. */
+/* Home hero shows the cover photo bare — no wash, no grid. Butterfly's global
+   header mask (--mark-bg) is zeroed for the home hero. Module pages keep their
+   own scrim until .hero-live lands, then join the same bare treatment. Post
+   headers keep their article-cover wash. Legibility comes from the wordmark
+   drop-shadow and the subtitle's text-shadow instead of a full-screen overlay. */
+#page-header.full_page:not(.not-top-img) {
+  --mark-bg: transparent;
+}
+
 #page-header.full_page:not(.not-top-img)::before {
-  background-color: rgba(17, 27, 51, 0.58);
-  background-image:
-    linear-gradient(155deg, rgba(17, 27, 51, 0.82) 0%, rgba(17, 27, 51, 0.42) 58%, rgba(27, 165, 181, 0.18) 100%),
-    repeating-linear-gradient(0deg, transparent 0 39px, rgba(255, 255, 255, 0.035) 39px 40px),
-    repeating-linear-gradient(90deg, transparent 0 39px, rgba(255, 255, 255, 0.035) 39px 40px);
+  background: transparent;
+}
+
+/* ---------- 3b. Hero backdrop ---------- */
+/* The slideshow is not a header background any more: it is the page's bottom
+   layer, fixed to the viewport so the photograph stays full-bleed while the
+   content scrolls over it. z-index: -1 parks it under every real element yet
+   above body's own fill. Progressive: JS only adds .hero-live after the first
+   frame decodes, so Butterfly's own cover still owns the hero until then.
+   Same treatment on home and every menu module (not-home-page). */
+.hero-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: #0a0f1c;
+}
+
+body.hero-live .hero-backdrop {
+  display: block;
+}
+
+/* Hand the hero over to the backdrop: the header keeps its box and its type,
+   but stops painting a cover of its own. Modules keep Butterfly's short
+   banner height so content is reachable at once; only the home splash is
+   full-viewport. */
+body.hero-live #page-header.full_page:not(.not-top-img),
+body.hero-live #page-header.not-home-page:not(.not-top-img) {
+  background-color: transparent !important;
+  background-image: none !important;
+  --mark-bg: transparent;
+}
+
+body.hero-live #page-header.not-home-page:not(.not-top-img)::before {
+  background: transparent;
+}
+
+/* The veil. It lives inside the backdrop, so it dulls the photograph and
+   never the page: cards, nav and footer sit above it no matter how dark it
+   gets. Home toggles it on scroll; modules lock it on from the start. */
+.hero-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: rgba(8, 13, 26, 0);
+  transition: background-color 0.55s ease;
+}
+
+body.hero-dim .hero-backdrop::after {
+  background-color: rgba(8, 13, 26, 0.82);
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+  will-change: opacity;
+}
+
+.hero-slide.is-active {
+  opacity: 1;
+}
+
+/* Phones: the backdrop is already fixed, so no background-attachment games
+   (iOS repaints those on every scroll). Dedicated -m frames are portrait or
+   a tight crop; --hero-pos-m is only a fallback when a slide has no -m file. */
+@media screen and (max-width: 768px) {
+  .hero-slide {
+    background-position: var(--hero-pos-m, center center);
+  }
+}
+
+/* ---------- 3c. Hero side controls ---------- */
+/* Sit above page content but under Butterfly's sticky nav / rightside dock.
+   The wrapper ignores pointer events so the middle of the screen stays free;
+   only the two buttons capture clicks. */
+.hero-nav {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+}
+
+body.hero-live .hero-nav {
+  display: block;
+}
+
+.hero-nav__btn {
+  pointer-events: auto;
+  position: absolute;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 48px;
+  margin-top: -24px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: rgba(246, 248, 252, 0.78);
+  cursor: pointer;
+  filter: drop-shadow(0 1px 6px rgba(8, 13, 26, 0.55));
+  transition:
+    color 0.22s ease,
+    opacity 0.22s ease,
+    transform 0.22s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.hero-nav__btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+.hero-nav__btn:hover {
+  color: #fff;
+  transform: scale(1.08);
+}
+
+.hero-nav__btn:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 4px;
+}
+
+.hero-nav__btn--prev {
+  left: 22px;
+}
+
+.hero-nav__btn--next {
+  right: 22px;
+}
+
+@media screen and (max-width: 768px) {
+  .hero-nav__btn {
+    width: 36px;
+    height: 44px;
+    margin-top: -22px;
+  }
+
+  .hero-nav__btn svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .hero-nav__btn--prev {
+    left: 12px;
+  }
+
+  .hero-nav__btn--next {
+    right: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-nav__btn {
+    transition: none;
+  }
+
+  .hero-nav__btn:hover {
+    transform: none;
+  }
 }
 
 /* Home hero wordmark: the original brush logotype, recoloured to read on the
@@ -242,9 +413,84 @@ a {
   color: #fff !important;
 }
 
+/* Nav masthead: Butterfly pairs the avatar and the wordmark with
+   `vertical-align: middle` on an inline line box, which lands a pixel or two
+   off — the brush face sits low in its em box, so `middle` (which keys off the
+   baseline and x-height) centres the wrong thing. Flex centring aligns the two
+   boxes instead of their baselines, and holds up if the logo is ever swapped
+   for a different aspect ratio. */
+#nav .nav-site-title {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+/* Both halves of the bar have to sit on the same optical line. Butterfly lets
+   #nav centre its flex items, but #blog-info is a plain block holding an
+   inline-flex link, so the link gets parked at the top of its line box instead
+   of the middle; #menus drifts the other way because .site-page carries a
+   6px bottom padding (reserved for the hover underline) that inflates the line
+   box under the glyphs. Making both containers flex boxes puts the glyphs —
+   not the line boxes — on the midline. */
+#nav #blog-info {
+  display: flex;
+  align-items: center;
+}
+
+#nav #menus {
+  display: flex;
+  align-items: center;
+}
+
+/* The 6px bottom padding on .site-page exists only to park the hover
+   underline below the glyphs. It also inflates each menu item's box, which
+   lifts the text about 3px above the bar's midline. Drop the padding and move
+   the underline out of the padding box instead, so the line box carries the
+   glyphs and nothing else. */
+#nav .site-page {
+  padding-bottom: 0;
+}
+
+#nav .site-page:not(.child):after {
+  bottom: -6px;
+}
+
+/* Sticky nav. On home + custom pages (壁纸 / 分类 / 归档 …) `.nav-site-title`
+   is the ONLY child of #blog-info, so Butterfly's
+   `> a:first-child { display: none }` and `> a:last-child { display: inline }`
+   both match it — the later rule wins and drops the masthead to `inline`.
+   The avatar is display: block, so inside an inline box it claims a whole
+   line and shoves the wordmark below it. Match `:last-child` so we restore
+   the row on those pages, while post pages (where `.nav-page-title` is the
+   last child and `.nav-site-title` stays `display: none`) keep their title
+   swap. */
+#page-header.nav-fixed #nav #blog-info > a.nav-site-title:last-child {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+/* Sticky nav: the bar turns near-white (rgba(255,255,255,.7)), so the masthead
+   must flip to the dark type colour. Butterfly's own switch targets `a` on
+   #blog-info, but the wordmark span keeps the #eee it inherited from the
+   static-nav rule, which leaves white brush strokes on a white bar. Restate
+   the colour on the span itself. */
+#page-header.nav-fixed #nav #blog-info,
+#page-header.nav-fixed #nav .nav-site-title,
+#page-header.nav-fixed #nav .nav-site-title .site-name {
+  color: var(--font-color);
+}
+
+/* The explicit span colour above also outranks Butterfly's `.nav-fixed #nav a:hover`,
+   so restate the hover on the span or the masthead stops responding. */
+#page-header.nav-fixed #nav .nav-site-title:hover .site-name {
+  color: var(--signal);
+}
+
 /* Nav avatar: Butterfly only sets the logo's height, so a square source
    stays square. Force a circular crop so it reads as an avatar, not a tile. */
 #nav #blog-info .site-icon {
+  display: block;
   width: 36px;
   height: 36px;
   border-radius: 50%;
@@ -484,6 +730,15 @@ a {
   background: var(--ink);
 }
 
+/* Wherever the backdrop is live the footer joins it instead of painting its
+   own slab, so the photograph runs all the way to the bottom edge. The veil
+   is already at full strength down there, which keeps the light footer type
+   legible; the cyan rule above it still marks the seam. Article pages keep
+   the solid indigo — they have no backdrop behind them. */
+body.hero-live #footer {
+  background: transparent;
+}
+
 #footer::before {
   content: '';
   display: block;
@@ -494,6 +749,7 @@ a {
 #footer-wrap {
   color: rgba(255, 255, 255, 0.72);
   opacity: 1;
+  text-shadow: 0 1px 10px rgba(8, 13, 26, 0.7);
 }
 
 #footer-wrap a {
@@ -638,14 +894,6 @@ a {
 
   #post-info .post-title {
     font-size: 1.5em;
-  }
-
-  /* Keep the grid subtle on phones (denser pixels). */
-  #page-header.full_page:not(.not-top-img)::before {
-    background-image:
-      linear-gradient(155deg, rgba(17, 27, 51, 0.8) 0%, rgba(17, 27, 51, 0.45) 60%, rgba(27, 165, 181, 0.16) 100%),
-      repeating-linear-gradient(0deg, transparent 0 27px, rgba(255, 255, 255, 0.028) 27px 28px),
-      repeating-linear-gradient(90deg, transparent 0 27px, rgba(255, 255, 255, 0.028) 27px 28px);
   }
 }
 

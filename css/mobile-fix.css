@@ -31,20 +31,23 @@
   min-height: 44px;
 }
 
-/* ---- Home hero: shorter on small screens ---- */
+/* ---- Home hero: full-screen cover on small screens too ---- */
 @media screen and (max-width: 768px) {
   #page-header.full_page {
-    height: 52vh !important;
-    min-height: 280px;
-    max-height: 420px;
+    height: 100vh !important;
+    /* svh = viewport minus the browser chrome, so the cover still fills the
+       screen without the address bar pushing the fold down */
+    height: 100svh !important;
+    min-height: 0;
+    max-height: none;
     background-attachment: scroll;
   }
 
   #page-header.full_page #site-info {
-    top: 46%;
+    top: 43%;
   }
 
-  /* Home hero wordmark is an image (design-system.css); only inner pages
+  /* Home hero wordmark is an image (design-system.css); module pages
      use a text title here. */
   #page-site-info #site-title {
     font-size: 1.7em;
@@ -55,9 +58,9 @@
     text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
   }
 
-  #page-header.full_page:not(.not-top-img)::before {
-    background-color: rgba(17, 27, 51, 0.42);
-  }
+  /* Hero mask: none on the home splash — design-system.css zeroes Butterfly's
+     --mark-bg once .hero-live lands. Modules keep a short banner and land on
+     content; their veil is locked on in JS. */
 
   /* Social icons on hero: keep visible over dark photo */
   #site_social_icons .social-icon {

@@ -1,10 +1,11 @@
 /* ============================================================
    Brush display face — 明菜の笔记
    ------------------------------------------------------------
-   One self-hosted woff2 (57 KB) built from:
+   One self-hosted woff2 (~58 KB) built from:
      · Ma Shan Zheng   (OFL) — simplified-Chinese brush strokes
      · Yuji Syuku      (OFL) — only 「の」 and 「・」, which Ma Shan
-                              Zheng does not draw
+                              Zheng does not draw; 「の」 is scaled to
+                              the Han optical box on graft
    Both are 1000 upem TrueType outlines, merged into a single
    subset so the browser never has to fall through per-glyph.
 
@@ -22,8 +23,8 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('/fonts/mingshan-brush.woff2') format('woff2'),
-       url('/fonts/mingshan-brush.woff') format('woff');
+  src: url('/fonts/mingshan-brush.woff2?v=3') format('woff2'),
+       url('/fonts/mingshan-brush.woff?v=3') format('woff');
 }
 
 /* ---- Shared treatment -------------------------------------- */

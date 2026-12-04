@@ -4532,12 +4532,12 @@ figure.highlight pre .javascript .function {
   content: '';
 }
 #page-header.full_page {
-  height: 70vh;
+  height: 100vh;
   background-attachment: fixed;
 }
 #page-header.full_page #site-info {
   position: absolute;
-  top: 45%;
+  top: 43%;
   padding: 0 10px;
   width: 100%;
 }
