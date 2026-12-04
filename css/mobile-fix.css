@@ -184,3 +184,25 @@
 }
 
 /* Footer tone is owned by design-system.css (midnight indigo). */
+
+/* ---- Width containment (phones only) ----
+   Butterfly's .layout uses width:100% with horizontal padding but no
+   border-box, which makes every page ~30px wider than the viewport on
+   phones. Contain the shell and the article column there — but NEVER on
+   desktop, where the theme's max-width:1200px is what gives the page its
+   side gutters. Leaving this global flattened the layout edge to edge. */
+@media screen and (max-width: 768px) {
+  .layout,
+  .layout > div:first-child,
+  #content-inner,
+  #article-container,
+  .post-content {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  #article-container table {
+    max-width: 100%;
+  }
+}

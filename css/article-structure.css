@@ -1,5 +1,5 @@
 /* ============================================================
-   Article structure — TOC card + heading scale
+   Article structure — cover, heading scale, reading rhythm
    Complements design-system.css (loaded before this file).
    Palette: ink #111B33 / paper #F6F8FC / signal #1BA5B5
    ============================================================ */
@@ -33,97 +33,37 @@
   bottom: -0.18em;
 }
 
-/* ---------- In-article TOC card ----------
-   Native <details> so it works without JS and stays accessible. */
-.post-toc {
-  background: var(--card-bg);
-  border: 1px solid var(--signal-line);
-  border-left: 3px solid var(--signal);
-  border-radius: 4px;
-  margin: 1.5em 0 2em;
-  padding: 0.85em 1.1em;
-  font-size: 0.95em;
-  line-height: 1.7;
-}
-
-.post-toc > summary {
-  cursor: pointer;
-  list-style: none;
-  color: var(--ink);
-  font-size: 1.05em;
-  letter-spacing: 0.02em;
-}
-
-.post-toc > summary::-webkit-details-marker {
-  display: none;
-}
-
-.post-toc > summary::before {
-  content: '▸';
-  display: inline-block;
-  color: var(--signal);
-  margin-right: 0.5em;
-  transition: transform 0.2s ease;
-}
-
-.post-toc[open] > summary::before {
-  transform: rotate(90deg);
-}
-
-.post-toc .toc-hint {
-  color: var(--mist);
-  font-size: 0.85em;
-  font-weight: 400;
-  margin-left: 0.6em;
-}
-
-.post-toc .toc-list {
-  list-style: none;
-  margin: 0.7em 0 0;
+/* ---------- Post cover ----------
+   The cover is the first block of every post: a 16:9 plate that
+   echoes the indigo artwork and keeps the title area calm. */
+.post-cover {
+  margin: 0 0 1.8em;
   padding: 0;
-  counter-reset: none;
+  border: 1px solid var(--signal-line);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--ink);
 }
 
-.post-toc .toc-list li {
-  margin: 0.15em 0;
-}
-
-.post-toc .toc-list a {
-  color: var(--graphite);
-  border-bottom: 1px dashed var(--signal-line);
-  text-decoration: none;
-  transition: color 0.2s ease, border-color 0.2s ease;
-}
-
-.post-toc .toc-list a:hover {
-  color: var(--signal);
-  border-bottom-color: var(--signal);
-}
-
-.post-toc .toc-l2 > a {
-  font-weight: 600;
-}
-
-.post-toc .toc-l3 {
-  padding-left: 1.6em;
-}
-
-.post-toc .toc-l3 > a {
-  color: var(--mist);
-  font-size: 0.95em;
-}
-
-[data-theme='dark'] .post-toc {
-  background: var(--card-bg);
-  border-color: var(--signal-line);
-}
-
-/* ---------- Figure captions ----------
-   Image alt text rendered as a quiet caption line where the theme
-   exposes it; harmless where it does not. */
-#article-container img {
-  max-width: 100%;
+.post-cover img {
+  display: block;
+  width: 100%;
   height: auto;
+  margin: 0;
+  border-radius: 0;
+}
+
+[data-theme='dark'] .post-cover {
+  border-color: rgba(53, 187, 200, 0.22);
+}
+
+/* ---------- Tables ----------
+   Wide tables scroll on narrow screens instead of breaking the column. */
+#article-container table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 /* ---------- Mobile ---------- */
@@ -136,8 +76,4 @@
     font-size: 1.18em;
   }
 
-  .post-toc {
-    padding: 0.7em 0.9em;
-    font-size: 0.92em;
-  }
 }

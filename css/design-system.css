@@ -98,10 +98,18 @@ body {
   letter-spacing: 0.01em;
 }
 
-/* Give Chinese body text a touch more breathing room than the default 2.0 */
+/* Give Chinese body text a touch more breathing room than the default 2.0.
+   The A+/A- dock buttons in site.js drive --reader-font-scale; every heading
+   inside uses em, so the whole article scales together. Scoped to #post so
+   custom pages (friends, poetry) keep their own fixed size — the font
+   controls are not rendered there. */
 #article-container {
-  line-height: 1.9;
-  font-size: 1em;
+  line-height: 1.85;
+  font-size: 16px;
+}
+
+#post #article-container {
+  font-size: calc(16px * var(--reader-font-scale, 1));
 }
 
 #article-container p {
@@ -222,8 +230,25 @@ a {
   text-shadow: 0 1px 10px rgba(0, 0, 0, 0.5);
 }
 
-#site_social_icons .social-icon {
+/* Hero social icons sit directly beneath the typed subtitle. Give them real
+   breathing room, and normalise brand-coloured inline icons (GitHub #24292e,
+   X #000000) so they stay legible on any hero photo — not just in dark mode. */
+#page-header #site_social_icons {
+  margin-top: 20px !important;
+}
+
+#site_social_icons .social-icon i[style*='#24292e'],
+#site_social_icons .social-icon i[style*='#000000'] {
   color: #fff !important;
+}
+
+/* Nav avatar: Butterfly only sets the logo's height, so a square source
+   stays square. Force a circular crop so it reads as an avatar, not a tile. */
+#nav #blog-info .site-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 /* Nav wordmark in serif to match the hero. */
@@ -394,8 +419,11 @@ a {
   background-image: linear-gradient(160deg, rgba(17, 27, 51, 0.86) 0%, rgba(17, 27, 51, 0.5) 100%);
 }
 
+/* Desktop article H1: clearly larger than the 23.25px list-card title so
+   entering an article reads as a step up in hierarchy (~1.55x). Mobile stays
+   at 1.55em via mobile-fix.css. */
 #post-info .post-title {
-  font-size: 2em;
+  font-size: 2.4em;
   font-weight: 600;
   letter-spacing: 0.02em;
   text-shadow: 0 2px 14px rgba(0, 0, 0, 0.4);
@@ -473,8 +501,8 @@ a {
 }
 
 /* ---------- 6.5 Post copyright ---------- */
-/* The permalink is long and percent-encoded; show a short readable pill that
-   copies the full URL on click. */
+/* The link row mirrors the author row: plain underlined article title.
+   site.js keeps the click-to-copy behaviour on that link. */
 .post-copyright {
   border-color: var(--signal-line) !important;
   background: rgba(27, 165, 181, 0.04);
@@ -484,56 +512,81 @@ a {
   background: rgba(53, 187, 200, 0.06);
 }
 
-.post-copyright__type .post-copyright-info {
-  display: inline-flex;
-  max-width: 100%;
-  vertical-align: middle;
+.post-copyright__type .post-copyright-info a {
+  cursor: pointer;
 }
 
-.copyright-url {
+/* Tiny toast for the copyright link's copy action. */
+.copy-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 32px;
+  z-index: 9999;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  max-width: min(40ch, 100%);
-  padding: 1px 8px;
+  padding: 8px 16px;
   border: 1px solid var(--signal-line);
-  border-radius: 3px;
-  background: var(--signal-soft);
+  border-radius: 4px;
+  background: var(--card-bg);
+  box-shadow: var(--card-box-shadow);
+  color: var(--font-color);
+  font-size: 13px;
+  line-height: 1.4;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 8px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.copy-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.copy-toast__icon {
   color: var(--signal);
-  font-size: 0.92em;
-  line-height: 1.75;
-  text-decoration: none !important;
-  cursor: pointer;
-  user-select: none;
-  transition: border-color 0.2s ease, background 0.2s ease;
 }
 
-.copyright-url:hover,
-.copyright-url:focus-visible {
-  border-color: var(--signal);
-  background: rgba(27, 165, 181, 0.16);
-  outline: none;
+/* ---------- 6.6 Reader tools in the right-side dock ----------
+   Buttons are injected by site.js (the theme's pug template is not
+   patched, so a theme update cannot drop them). Geometry, colour and
+   hover all come from #rightside > div > button; only the A+/A- glyph
+   and the disabled state need their own rules. */
+#rightside #font-plus,
+#rightside #font-minus {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
 }
 
-.copyright-url__text {
-  min-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  font-family: 'JetBrains Mono', Consolas, Menlo, monospace;
-  font-size: 0.95em;
+#rightside .reader-fs {
+  font-family: Georgia, 'Songti SC', 'STSong', 'SimSun', serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
-.copyright-url__icon {
-  flex: none;
-  font-size: 0.9em;
-  opacity: 0.7;
+#rightside .reader-fs sup {
+  position: relative;
+  top: -0.5em;
+  margin-left: 0.5px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0;
 }
 
-.copyright-url.is-copied {
-  border-color: var(--signal);
-  background: rgba(27, 165, 181, 0.2);
-  color: var(--signal);
+/* Reached the top/bottom of the size range: keep the button in place,
+   just mute it instead of letting it disappear. */
+#rightside > div > button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+#rightside > div > button:disabled:hover {
+  background-color: var(--btn-bg);
 }
 
 /* ---------- 7. Motion: one orchestrated moment only ---------- */

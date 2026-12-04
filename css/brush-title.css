@@ -87,6 +87,10 @@
   font-size: 1.05em;
   letter-spacing: 0.02em;
   line-height: 1.65;
+  /* Butterfly pulls this line up by -0.42em, which makes the brush name and
+     the description nearly touch. A small positive gap keeps the two lines
+     distinct without loosening the author card. */
+  margin-top: 0.2em;
 }
 
 /* ---- Small screens ----------------------------------------- */
