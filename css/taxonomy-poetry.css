@@ -1,0 +1,1263 @@
+/* ============================================================
+   Taxonomy & poetry pages — 编目室
+   ------------------------------------------------------------
+   The approved prototype A, brought into the Butterfly layout.
+   Tokens stay on the site's Midnight Instrument palette; only
+   local hairline/ink aliases are added so dark mode follows the
+   theme. Everything is scoped to .taxo-shell / #page.taxo-page,
+   so posts, archives and other pages are untouched.
+   ============================================================ */
+
+/* ---------- 1. Page surface ---------- */
+/* These two pages are full-bleed: the theme's card, its padding
+   and the 1000px hide-aside cap are all dropped here. */
+#content-inner.layout:has(.taxo-shell),
+#content-inner.taxo-layout-on {
+  max-width: none;
+  width: 100%;
+  padding: 0;
+}
+
+#content-inner.layout:has(.taxo-shell) > #page,
+#content-inner.taxo-layout-on > #page {
+  width: 100% !important;
+}
+
+#page:has(.taxo-shell),
+#page.taxo-page {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  align-self: stretch;
+}
+
+#page:has(.taxo-shell):hover,
+#page.taxo-page:hover {
+  box-shadow: none;
+}
+
+#page:has(.taxo-shell) .page-title,
+#page.taxo-page .page-title {
+  display: none;
+}
+
+/* ---------- 2. Shell tokens ---------- */
+.taxo-shell {
+  --taxo-ink: var(--ink);
+  --taxo-text: var(--font-color);
+  --taxo-mist: var(--mist);
+  --taxo-signal: var(--signal);
+  --taxo-coral: var(--coral);
+  --taxo-line: rgba(17, 27, 51, 0.12);
+  --taxo-line-soft: rgba(17, 27, 51, 0.07);
+  --taxo-signal-soft: rgba(27, 165, 181, 0.08);
+  --taxo-card: var(--card-bg);
+  --taxo-shadow: 0 1px 2px rgba(17, 27, 51, 0.05), 0 18px 50px rgba(17, 27, 51, 0.10);
+  --taxo-serif: Georgia, 'Songti SC', 'STSong', 'SimSun', serif;
+  --taxo-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --taxo-mono: 'JetBrains Mono', Consolas, Menlo, monospace;
+
+  font-family: var(--taxo-sans);
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--taxo-text);
+}
+
+[data-theme='dark'] .taxo-shell {
+  --taxo-ink: #e9f0fb;
+  --taxo-line: rgba(233, 240, 252, 0.14);
+  --taxo-line-soft: rgba(233, 240, 252, 0.08);
+  --taxo-signal-soft: rgba(53, 187, 200, 0.12);
+  --taxo-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+}
+
+.taxo-shell *,
+.taxo-shell *::before,
+.taxo-shell *::after {
+  box-sizing: border-box;
+}
+
+.taxo-shell button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.taxo-shell button:focus-visible,
+.taxo-shell a:focus-visible,
+.taxo-shell input:focus-visible {
+  outline: 2px solid var(--taxo-signal);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+
+#article-container .taxo-shell a {
+  text-decoration: none;
+  border-bottom: 0;
+}
+
+#article-container .taxo-shell h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: inherit;
+  font-weight: 600;
+}
+
+#article-container .taxo-shell h2::after {
+  display: none;
+}
+
+.taxo-shell ::selection {
+  background: rgba(27, 165, 181, 0.22);
+}
+
+.taxo-wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 56px);
+}
+
+body.taxo-locked {
+  overflow: hidden;
+}
+
+/* ---------- 3. Hero ---------- */
+.taxo-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  padding: clamp(40px, 7vh, 82px) 0 clamp(26px, 4vh, 44px);
+  overflow: hidden;
+}
+
+.taxo-hero-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.taxo-title {
+  position: relative;
+  margin: 0 0 18px;
+  padding-left: 24px;
+  font-family: var(--taxo-serif);
+  font-size: clamp(46px, 6.2vw, 74px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: 0.04em;
+  color: var(--taxo-ink);
+}
+
+/* The cyan vertical rule from the article covers. */
+.taxo-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.18em;
+  bottom: 0.16em;
+  width: 3px;
+  background: var(--taxo-signal);
+}
+
+.taxo-hero-copy p {
+  margin: 0;
+  max-width: 34em;
+  color: var(--taxo-mist);
+  font-size: 14.5px;
+  line-height: 1.9;
+}
+
+.taxo-stats {
+  display: flex;
+  gap: clamp(28px, 4vw, 56px);
+  margin: 0;
+  position: relative;
+  z-index: 1;
+  flex: none;
+}
+
+.taxo-stats div {
+  text-align: right;
+}
+
+.taxo-stats dt {
+  font-size: 12px;
+  color: var(--taxo-mist);
+  letter-spacing: 0.06em;
+}
+
+.taxo-stats dd {
+  margin: 2px 0 0;
+  font-family: var(--taxo-serif);
+  font-size: 32px;
+  line-height: 1.2;
+  color: var(--taxo-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.taxo-hero-mark {
+  position: absolute;
+  right: clamp(-8px, 1vw, 18px);
+  top: 4px;
+  writing-mode: vertical-rl;
+  font-family: var(--taxo-serif);
+  font-size: clamp(110px, 15vw, 190px);
+  line-height: 1;
+  letter-spacing: 0.12em;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--taxo-line);
+  user-select: none;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.taxo-hero-rule {
+  border: 0;
+  border-top: 1px solid var(--taxo-line);
+  margin: 0;
+}
+
+/* ---------- 4. Shared pane heading ---------- */
+.taxo-pane-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--taxo-line);
+  margin-bottom: 18px;
+}
+
+#article-container .taxo-shell .taxo-pane-head h2 {
+  margin: 0;
+  font-family: var(--taxo-sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--taxo-mist);
+}
+
+.taxo-head-count {
+  font-family: var(--taxo-mono);
+  font-size: 11px;
+  color: var(--taxo-mist);
+  font-variant-numeric: tabular-nums;
+}
+
+.taxo-head-tools {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* ---------- 5. Catalog layout ---------- */
+.taxo-catalog {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr) 358px;
+  gap: clamp(28px, 3.4vw, 52px);
+  padding: 40px 0 96px;
+  align-items: start;
+}
+
+/* --- 5a. Category rail --- */
+.taxo-rail {
+  position: sticky;
+  top: 88px;
+}
+
+.taxo-rail-all,
+.taxo-rail-cat,
+.taxo-rail-child {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 7px 0 7px 14px;
+  position: relative;
+  text-align: left;
+  transition: color 0.16s ease;
+}
+
+.taxo-rail-all,
+.taxo-rail-cat {
+  font-family: var(--taxo-serif);
+  font-size: 19px;
+  color: var(--taxo-text);
+}
+
+.taxo-rail-child {
+  font-family: var(--taxo-sans);
+  font-size: 13.5px;
+  color: var(--taxo-mist);
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+.taxo-rail-all span,
+.taxo-rail-cat .taxo-rail-count,
+.taxo-rail-child span {
+  font-family: var(--taxo-mono);
+  font-size: 11px;
+  color: var(--taxo-mist);
+  font-variant-numeric: tabular-nums;
+  transition: color 0.16s ease;
+}
+
+.taxo-rail-all::before,
+.taxo-rail-cat::before,
+.taxo-rail-child::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 0;
+  width: 2px;
+  background: var(--taxo-signal);
+  transform: translateY(-50%);
+  transition: height 0.2s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.taxo-rail-all:hover,
+.taxo-rail-cat:hover,
+.taxo-rail-child:hover {
+  color: var(--taxo-signal);
+}
+
+.taxo-rail-all.is-active,
+.taxo-rail-cat.is-active,
+.taxo-rail-child.is-active {
+  color: var(--taxo-signal);
+}
+
+.taxo-rail-all.is-active::before,
+.taxo-rail-cat.is-active::before,
+.taxo-rail-child.is-active::before {
+  height: 1.05em;
+}
+
+.taxo-rail-all.is-active span,
+.taxo-rail-cat.is-active .taxo-rail-count,
+.taxo-rail-child.is-active span {
+  color: var(--taxo-signal);
+}
+
+.taxo-rail-groups {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.taxo-rail-groups > li {
+  margin: 0 0 6px;
+}
+
+.taxo-rail-children {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0 0 0 14px;
+  border-left: 1px solid var(--taxo-line-soft);
+}
+
+.taxo-rail-children .taxo-rail-child {
+  padding-left: 10px;
+}
+
+.taxo-rail-note {
+  margin: 26px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--taxo-line-soft);
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--taxo-mist);
+}
+
+/* --- 5b. Search + tag index --- */
+.taxo-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--taxo-line);
+  border-radius: 3px;
+  background: var(--taxo-card);
+  padding: 0 14px;
+  height: 44px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.taxo-search:focus-within {
+  border-color: var(--taxo-signal);
+  box-shadow: 0 0 0 3px var(--taxo-signal-soft);
+}
+
+.taxo-search svg {
+  width: 15px;
+  height: 15px;
+  color: var(--taxo-mist);
+  flex: none;
+}
+
+.taxo-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--taxo-ink);
+  font-family: var(--taxo-sans);
+  font-size: 14px;
+  padding: 0;
+}
+
+.taxo-search input::placeholder {
+  color: var(--taxo-mist);
+}
+
+.taxo-search kbd {
+  font-family: var(--taxo-mono);
+  font-size: 10px;
+  color: var(--taxo-mist);
+  border: 1px solid var(--taxo-line);
+  border-radius: 2px;
+  padding: 1px 5px;
+  background: transparent;
+  box-shadow: none;
+}
+
+.taxo-scope {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  margin: 16px 0 6px;
+  font-size: 12.5px;
+  color: var(--taxo-mist);
+}
+
+.taxo-scope-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid rgba(27, 165, 181, 0.32);
+  border-radius: 2px;
+  color: var(--taxo-signal);
+  padding: 2px 8px;
+  font-size: 12px;
+  line-height: 1.6;
+  background: var(--taxo-signal-soft);
+}
+
+.taxo-scope-chip button {
+  color: inherit;
+  font-size: 13px;
+  line-height: 1;
+  opacity: 0.7;
+}
+
+.taxo-scope-chip button:hover {
+  opacity: 1;
+}
+
+.taxo-pane-head--tags {
+  margin-top: 22px;
+}
+
+.taxo-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px clamp(18px, 2.2vw, 30px);
+  padding: 14px 0 20px;
+}
+
+.taxo-tag {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  color: var(--taxo-text);
+  line-height: 1.5;
+  font-size: var(--tag-size, 15px);
+  font-weight: var(--tag-weight, 400);
+  transition: color 0.16s ease;
+}
+
+.taxo-tag sup {
+  font-family: var(--taxo-mono);
+  font-size: 10px;
+  color: var(--taxo-mist);
+  font-weight: 400;
+  transform: translateY(-0.3em);
+  font-variant-numeric: tabular-nums;
+}
+
+.taxo-tag:hover {
+  color: var(--taxo-signal);
+}
+
+.taxo-tag.is-active {
+  color: var(--taxo-signal);
+}
+
+.taxo-tag.is-active::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--taxo-coral);
+  display: inline-block;
+  margin-right: 4px;
+  transform: translateY(-2px);
+}
+
+.taxo-tag.is-active sup {
+  color: var(--taxo-signal);
+}
+
+.taxo-tags-note {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--taxo-mist);
+}
+
+.taxo-clear {
+  color: var(--taxo-mist);
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--taxo-line);
+}
+
+.taxo-clear:hover {
+  color: var(--taxo-coral);
+}
+
+/* --- 5c. Article index --- */
+.taxo-article-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.taxo-article-row {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+  padding: 13px 0 14px;
+  border-bottom: 1px solid var(--taxo-line-soft);
+  transition: border-color 0.18s ease;
+}
+
+.taxo-article-row:hover {
+  border-bottom-color: var(--taxo-signal);
+}
+
+.taxo-article-row .taxo-a-date {
+  font-family: var(--taxo-mono);
+  font-size: 10.5px;
+  color: var(--taxo-mist);
+  letter-spacing: 0.02em;
+  padding-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.taxo-article-row .taxo-a-title {
+  display: block;
+  font-family: var(--taxo-serif);
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--taxo-text);
+  transition: color 0.16s ease, transform 0.2s ease;
+}
+
+.taxo-article-row:hover .taxo-a-title {
+  color: var(--taxo-signal);
+  transform: translateX(3px);
+}
+
+.taxo-article-row .taxo-a-meta {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--taxo-mist);
+}
+
+.taxo-article-row .taxo-a-meta em {
+  font-style: normal;
+  color: var(--taxo-signal);
+}
+
+.taxo-empty {
+  padding: 30px 0;
+  color: var(--taxo-mist);
+  font-size: 13.5px;
+  line-height: 1.9;
+}
+
+/* ---------- 6. Article drawer ---------- */
+.taxo-drawer-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(10, 16, 32, 0.38);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+}
+
+.taxo-drawer-veil.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.taxo-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1201;
+  width: min(430px, 92vw);
+  background: var(--taxo-card);
+  border-left: 1px solid var(--taxo-line);
+  box-shadow: var(--taxo-shadow);
+  transform: translateX(102%);
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.taxo-drawer.open {
+  transform: none;
+}
+
+.taxo-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 26px;
+  border-bottom: 1px solid var(--taxo-line-soft);
+}
+
+.taxo-drawer-head span {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--taxo-mist);
+}
+
+.taxo-drawer-close {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--taxo-line);
+  border-radius: 50%;
+  color: var(--taxo-mist);
+  font-size: 17px;
+  line-height: 1;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.taxo-drawer-close:hover {
+  color: var(--taxo-coral);
+  border-color: var(--taxo-coral);
+}
+
+.taxo-drawer-body {
+  padding: 30px 26px 40px;
+  overflow-y: auto;
+}
+
+#article-container .taxo-shell .taxo-drawer-body h3 {
+  margin: 0 0 16px;
+  font-family: var(--taxo-serif);
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--taxo-ink);
+}
+
+.taxo-drawer-date {
+  font-family: var(--taxo-mono);
+  font-size: 11.5px;
+  color: var(--taxo-mist);
+  margin-bottom: 18px;
+}
+
+.taxo-drawer-body p {
+  margin: 0 0 22px;
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--taxo-text);
+}
+
+.taxo-drawer-terms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 16px 0;
+  border-top: 1px solid var(--taxo-line-soft);
+  font-size: 12.5px;
+  color: var(--taxo-mist);
+}
+
+.taxo-drawer-terms b {
+  display: block;
+  width: 100%;
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--taxo-mist);
+}
+
+.taxo-drawer-terms em {
+  font-style: normal;
+  color: var(--taxo-signal);
+}
+
+.taxo-drawer-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  border: 1px solid var(--taxo-line);
+  border-radius: 2px;
+  padding: 9px 18px;
+  font-size: 13px;
+  color: var(--taxo-text);
+  transition: color 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.taxo-drawer-open:hover {
+  color: var(--taxo-signal);
+  border-color: var(--taxo-signal);
+  background: var(--taxo-signal-soft);
+}
+
+/* ---------- 7. Poetry index ---------- */
+.taxo-poetry {
+  padding: 36px 0 110px;
+}
+
+.taxo-poetry-tools {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.taxo-poem-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border-bottom: 1px solid var(--taxo-line);
+  padding: 3px 2px;
+  min-width: 220px;
+}
+
+.taxo-poem-search:focus-within {
+  border-bottom-color: var(--taxo-signal);
+}
+
+.taxo-poem-search svg {
+  width: 14px;
+  height: 14px;
+  color: var(--taxo-mist);
+  flex: none;
+}
+
+.taxo-poem-search input {
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--taxo-ink);
+  font-size: 13.5px;
+  width: 100%;
+  padding: 0;
+}
+
+.taxo-poem-search input::placeholder {
+  color: var(--taxo-mist);
+}
+
+.taxo-random {
+  font-size: 13px;
+  color: var(--taxo-signal);
+  border-bottom: 1px solid rgba(27, 165, 181, 0.35);
+  padding-bottom: 2px;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.taxo-random:hover {
+  color: var(--taxo-coral);
+  border-color: var(--taxo-coral);
+}
+
+.taxo-poem-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(32px, 5vw, 72px);
+  margin-top: 8px;
+}
+
+.taxo-poem-entry {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 17px 0 18px;
+  border-bottom: 1px solid var(--taxo-line-soft);
+  transition: border-color 0.18s ease;
+}
+
+.taxo-poem-entry:hover {
+  border-bottom-color: var(--taxo-signal);
+}
+
+.taxo-poem-entry .taxo-p-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: var(--taxo-serif);
+  font-size: 18.5px;
+  font-weight: 600;
+  color: var(--taxo-text);
+  transition: color 0.16s ease;
+}
+
+.taxo-poem-entry:hover .taxo-p-title {
+  color: var(--taxo-signal);
+}
+
+.taxo-poem-entry .taxo-p-title small {
+  font-family: var(--taxo-mono);
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--taxo-mist);
+}
+
+.taxo-poem-entry .taxo-p-line {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  color: var(--taxo-mist);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.taxo-poem-empty {
+  grid-column: 1 / -1;
+  padding: 40px 0;
+  color: var(--taxo-mist);
+  font-size: 13.5px;
+}
+
+/* ---------- 8. Poem reader ---------- */
+.taxo-reader {
+  position: fixed;
+  inset: 0;
+  z-index: 1210;
+  display: flex;
+  flex-direction: column;
+  background: var(--global-bg);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.26s ease;
+}
+
+.taxo-reader.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.taxo-reader-bar {
+  flex: none;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 clamp(20px, 4vw, 56px);
+  border-bottom: 1px solid var(--taxo-line-soft);
+}
+
+.taxo-reader-back,
+.taxo-reader-close {
+  color: var(--taxo-mist);
+  font-size: 13px;
+  transition: color 0.16s ease;
+}
+
+.taxo-reader-back:hover,
+.taxo-reader-close:hover {
+  color: var(--taxo-signal);
+}
+
+.taxo-reader-close {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--taxo-line);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  line-height: 1;
+}
+
+.taxo-reader-pos {
+  font-family: var(--taxo-mono);
+  font-size: 11px;
+  color: var(--taxo-mist);
+  letter-spacing: 0.04em;
+}
+
+.taxo-reader-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: clamp(48px, 9vh, 96px) 24px clamp(56px, 9vh, 80px);
+}
+
+.taxo-poem-sheet {
+  max-width: 640px;
+  margin: 0 auto;
+  animation: taxo-sheet-in 0.4s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+@keyframes taxo-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+#article-container .taxo-shell .taxo-poem-sheet h2 {
+  margin: 0;
+  font-family: var(--taxo-serif);
+  font-size: clamp(30px, 4vw, 40px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--taxo-ink);
+  text-align: center;
+}
+
+.taxo-poem-rule {
+  width: 2.4em;
+  height: 2px;
+  background: var(--taxo-signal);
+  margin: 22px auto 44px;
+}
+
+.taxo-poem-lines {
+  font-family: var(--taxo-serif);
+  font-size: clamp(17px, 1.7vw, 19.5px);
+  line-height: 2.15;
+  letter-spacing: 0.02em;
+  color: var(--taxo-text);
+  text-align: center;
+}
+
+.taxo-poem-lines p {
+  margin: 0 0 0.15em;
+}
+
+.taxo-poem-lines p.blank {
+  height: 1.2em;
+  margin: 0;
+}
+
+.taxo-reader-nav {
+  flex: none;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  border-top: 1px solid var(--taxo-line-soft);
+}
+
+.taxo-reader-nav button {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 16px clamp(20px, 4vw, 56px);
+  color: var(--taxo-text);
+  font-size: 14px;
+  text-align: left;
+  transition: color 0.16s ease, background 0.16s ease;
+}
+
+.taxo-reader-nav button:last-child {
+  text-align: right;
+}
+
+.taxo-reader-nav button:hover:not(:disabled) {
+  color: var(--taxo-signal);
+  background: var(--taxo-signal-soft);
+}
+
+.taxo-reader-nav button:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+
+.taxo-reader-nav small {
+  font-size: 10.5px;
+  color: var(--taxo-mist);
+  letter-spacing: 0.1em;
+}
+
+.taxo-reader-nav .taxo-nav-title {
+  font-family: var(--taxo-serif);
+  font-size: 14.5px;
+}
+
+/* ---------- 8b. Paragraph rhythm ---------- */
+/* design-system.css targets article paragraphs with an ID selector,
+   which outranks the class rules above. Re-state the few paragraphs
+   that need their own rhythm with matching specificity. */
+#article-container .taxo-shell p {
+  margin: 0;
+}
+
+#article-container .taxo-shell .taxo-rail-note {
+  margin: 26px 0 0;
+}
+
+#article-container .taxo-shell .taxo-tags-note {
+  margin: 8px 0 0;
+}
+
+#article-container .taxo-shell .taxo-drawer-body p {
+  margin: 0 0 22px;
+}
+
+#article-container .taxo-shell .taxo-poem-lines p {
+  margin: 0 0 0.15em;
+}
+
+#article-container .taxo-shell .taxo-poem-lines p.blank {
+  margin: 0;
+  height: 1.2em;
+}
+
+#article-container .taxo-shell .taxo-empty {
+  padding: 30px 0;
+}
+
+#article-container .taxo-shell .taxo-poem-empty {
+  padding: 40px 0;
+}
+
+/* ---------- 9. Responsive ---------- */
+@media screen and (max-width: 1180px) {
+  .taxo-catalog {
+    grid-template-columns: 212px minmax(0, 1fr);
+  }
+
+  .taxo-articles-pane {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--taxo-line);
+    padding-top: 12px;
+  }
+
+  .taxo-article-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(28px, 4vw, 52px);
+  }
+
+  .taxo-rail {
+    top: 84px;
+  }
+}
+
+@media screen and (max-width: 860px) {
+  .taxo-pane-head {
+    flex-wrap: wrap;
+  }
+
+  #article-container .taxo-shell .taxo-pane-head h2,
+  .taxo-head-count {
+    flex: none;
+  }
+
+  .taxo-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 26px;
+  }
+
+  .taxo-stats {
+    gap: 36px;
+  }
+
+  .taxo-stats div {
+    text-align: left;
+  }
+
+  .taxo-hero-mark {
+    display: none;
+  }
+
+  .taxo-catalog {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    padding-top: 26px;
+  }
+
+  .taxo-rail {
+    position: static;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .taxo-rail .taxo-pane-head,
+  .taxo-rail-note {
+    display: none;
+  }
+
+  .taxo-rail-groups {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .taxo-rail-groups > li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+  }
+
+  .taxo-rail-all,
+  .taxo-rail-cat,
+  .taxo-rail-child {
+    display: inline-flex;
+    width: auto;
+    padding: 5px 12px 5px 13px;
+    font-size: 13.5px;
+    border: 1px solid var(--taxo-line);
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .taxo-rail-children {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+
+  .taxo-rail-children li {
+    display: flex;
+    margin: 0;
+  }
+
+  .taxo-rail-child {
+    font-size: 12.5px;
+  }
+
+  .taxo-rail-child::before,
+  .taxo-rail-cat::before,
+  .taxo-rail-all::before {
+    display: none;
+  }
+
+  .taxo-rail-all.is-active,
+  .taxo-rail-cat.is-active,
+  .taxo-rail-child.is-active {
+    color: var(--paper);
+    background: var(--signal);
+    border-color: var(--signal);
+  }
+
+  .taxo-rail-all.is-active span,
+  .taxo-rail-cat.is-active .taxo-rail-count,
+  .taxo-rail-child.is-active span {
+    color: var(--paper);
+    opacity: 0.75;
+  }
+
+  .taxo-article-list {
+    grid-template-columns: 1fr;
+  }
+
+  .taxo-poem-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .taxo-poetry-tools {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .taxo-poem-search {
+    flex: 1;
+  }
+}
+
+@media screen and (max-width: 620px) {
+  .taxo-hero {
+    padding-top: 34px;
+  }
+
+  .taxo-stats dd {
+    font-size: 26px;
+  }
+
+  .taxo-reader-bar {
+    padding: 0 18px;
+    height: 58px;
+  }
+
+  .taxo-reader-back {
+    font-size: 12px;
+  }
+
+  .taxo-reader-nav button {
+    padding: 14px 18px;
+  }
+
+  .taxo-reader-nav .taxo-nav-title {
+    font-size: 13px;
+  }
+
+  .taxo-drawer-head {
+    padding: 16px 20px;
+  }
+
+  .taxo-drawer-body {
+    padding: 24px 20px 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .taxo-shell *,
+  .taxo-shell *::before,
+  .taxo-shell *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

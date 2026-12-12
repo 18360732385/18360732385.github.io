@@ -1,0 +1,1054 @@
+/* ============================================================
+   Midnight Instrument — design system for 明菜の笔记
+   ------------------------------------------------------------
+   Visual anchor: the article covers are an indigo field with
+   cyan signal nodes, hairline grids and a cyan vertical rule.
+   This sheet carries that language into the whole site.
+
+   Palette
+     ink       #111B33   midnight indigo (dark surfaces)
+     paper     #F6F8FC   cool paper white (light background)
+     signal    #1BA5B5   cyan (links, accents, the vertical rule)
+     coral     #E8735A   the one warm accent (hover, code fg)
+     graphite  #2B3551   body text, blue-black not pure black
+     mist      #7C8AA5   meta text, blue-grey not pure grey
+
+   Type: two clearly distinct families.
+     UI / body  -> system sans (screen reading, Chinese crisp)
+     Display    -> serif (Georgia + Songti), a nod to the poetry
+                   section and the "明菜" literary persona.
+
+   Loaded before mobile-fix.css so the mobile touch fixes win.
+   ============================================================ */
+
+/* ---------- 1. Theme variables ---------- */
+:root {
+  --ink: #111B33;
+  --paper: #F6F8FC;
+  --signal: #1BA5B5;
+  --signal-soft: rgba(27, 165, 181, 0.1);
+  --signal-line: rgba(27, 165, 181, 0.16);
+  --coral: #E8735A;
+  --graphite: #2B3551;
+  --mist: #7C8AA5;
+
+  --global-bg: var(--paper);
+  --font-color: var(--graphite);
+  --card-bg: #FFFFFF;
+  --sidebar-bg: #F0F4FA;
+  --card-meta: var(--mist);
+  --card-box-shadow: 0 1px 2px rgba(17, 27, 51, 0.04), 0 6px 20px rgba(17, 27, 51, 0.04);
+  --card-hover-box-shadow: 0 2px 6px rgba(17, 27, 51, 0.06), 0 14px 36px rgba(17, 27, 51, 0.09);
+  --btn-bg: var(--signal);
+  --btn-color: #fff;
+  --hr-border: rgba(27, 165, 181, 0.28);
+  --hr-before-color: var(--signal);
+  --blockquote-bg: var(--signal-soft);
+  --blockquote-color: var(--graphite);
+  --default-bg-color: var(--signal);
+  --scrollbar-color: var(--signal);
+  --headline-presudo: var(--signal);
+}
+
+[data-theme='dark'] {
+  --paper: #111B33;
+  --graphite: rgba(233, 240, 252, 0.82);
+  --mist: #8B9AB8;
+  --signal: #35BBC8;
+  --signal-soft: rgba(53, 187, 200, 0.12);
+  --signal-line: rgba(53, 187, 200, 0.2);
+
+  --global-bg: var(--ink);
+  --font-color: var(--graphite);
+  --card-bg: #192542;
+  --sidebar-bg: #152039;
+  --card-meta: var(--mist);
+  --card-box-shadow: 0 2px 14px rgba(0, 0, 0, 0.22);
+  --card-hover-box-shadow: 0 6px 28px rgba(0, 0, 0, 0.34);
+  --btn-bg: var(--signal);
+  --btn-color: #fff;
+  --hr-border: rgba(53, 187, 200, 0.3);
+  --hr-before-color: var(--signal);
+  --blockquote-bg: var(--signal-soft);
+  --blockquote-color: var(--graphite);
+  --search-bg: #152039;
+  --tab-button-bg: #192542;
+  --tab-button-hover-bg: #22304f;
+  --tab-button-active-bg: #111B33;
+  --reward-pop: #192542;
+}
+
+/* ---------- 2. Typography ---------- */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Display family — serif, used only for headings. */
+#site-title,
+.post-title,
+#article-container h1,
+#article-container h2,
+#article-container h3,
+#article-container h4,
+.item-headline > span:first-child {
+  font-family: Georgia, 'Songti SC', 'STSong', 'SimSun', serif;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* Give Chinese body text a touch more breathing room than the default 2.0.
+   The A+/A- dock buttons in site.js drive --reader-font-scale; every heading
+   inside uses em, so the whole article scales together. Scoped to #post so
+   custom pages (friends, poetry) keep their own fixed size — the font
+   controls are not rendered there. */
+#article-container {
+  line-height: 1.85;
+  font-size: 16px;
+}
+
+#post #article-container {
+  font-size: calc(16px * var(--reader-font-scale, 1));
+}
+
+#article-container p {
+  margin: 0 0 1.15em;
+}
+
+/* Reasonable measure: ~40 Chinese characters per line in the article column. */
+#article-container > p,
+#article-container > ul,
+#article-container > ol {
+  max-width: 44em;
+}
+
+/* Headings: structure, not decoration. Thin cyan rule under h2. */
+#article-container h2 {
+  position: relative;
+  padding-bottom: 0.35em;
+  margin-top: 1.8em;
+}
+
+#article-container h2::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 2.2em;
+  height: 2px;
+  background: var(--signal);
+}
+
+#article-container h3 {
+  margin-top: 1.5em;
+}
+
+/* Links: cyan, underline only on hover. */
+a {
+  color: var(--signal);
+}
+
+#article-container a {
+  text-decoration: none;
+  border-bottom: 1px solid var(--signal-line);
+  transition: border-color 0.2s ease;
+}
+
+#article-container a:hover {
+  border-bottom-color: var(--signal);
+}
+
+/* Inline code — coral, quiet background, no harsh border. */
+#article-container code {
+  color: var(--coral);
+  background: rgba(232, 115, 90, 0.08);
+  border-radius: 3px;
+  padding: 0.1em 0.35em;
+}
+
+/* Blockquote — cyan spine, echoing the cover's vertical rule. */
+#article-container blockquote {
+  border-left: 3px solid var(--signal);
+  border-radius: 0 4px 4px 0;
+  color: var(--mist);
+  font-style: normal;
+}
+
+/* Tables — hairline rows, cyan header spine. */
+#article-container table {
+  border-collapse: collapse;
+}
+
+#article-container thead th {
+  border-bottom: 2px solid var(--signal);
+  font-weight: 600;
+}
+
+#article-container tbody tr:nth-child(even) {
+  background: var(--signal-soft);
+}
+
+/* ---------- 3. Hero ---------- */
+/* Home / post heroes show the cover photo bare — no wash, no grid. Butterfly's
+   global header mask (--mark-bg) is zeroed for the full-viewport splash.
+   Module pages keep their own scrim until .hero-live lands, then join the
+   same bare treatment. Legibility comes from title drop-shadow / text-shadow
+   and the scroll-driven .hero-dim veil instead of a painted overlay. */
+#page-header.full_page:not(.not-top-img) {
+  --mark-bg: transparent;
+}
+
+#page-header.full_page:not(.not-top-img)::before {
+  background: transparent;
+}
+
+/* Article header matches the home splash: one full viewport before content. */
+#page-header.post-bg {
+  height: 100vh;
+  height: 100svh;
+}
+
+/* ---------- 3b. Hero backdrop ---------- */
+/* The slideshow is not a header background any more: it is the page's bottom
+   layer, fixed to the viewport so the photograph stays full-bleed while the
+   content scrolls over it. z-index: -1 parks it under every real element yet
+   above body's own fill. Progressive: JS only adds .hero-live after the first
+   frame decodes, so Butterfly's own cover still owns the hero until then.
+   Same treatment on home and every menu module (not-home-page). */
+.hero-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: #0a0f1c;
+}
+
+body.hero-live .hero-backdrop {
+  display: block;
+}
+
+/* Hand the hero over to the backdrop: the header keeps its box and its type,
+   but stops painting a cover of its own. Modules keep Butterfly's short
+   banner height so content is reachable at once; home and posts are
+   full-viewport. */
+body.hero-live #page-header.full_page:not(.not-top-img),
+body.hero-live #page-header.not-home-page:not(.not-top-img),
+body.hero-live #page-header.post-bg:not(.not-top-img) {
+  background-color: transparent !important;
+  background-image: none !important;
+  --mark-bg: transparent;
+}
+
+body.hero-live #page-header.not-home-page:not(.not-top-img)::before,
+body.hero-live #page-header.post-bg:not(.not-top-img)::before {
+  background: transparent;
+}
+
+/* The veil. It lives inside the backdrop, so it dulls the photograph and
+   never the page: cards, nav and footer sit above it no matter how dark it
+   gets. Home toggles it on scroll; modules lock it on from the start. */
+.hero-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: rgba(8, 13, 26, 0);
+  transition: background-color 0.55s ease;
+}
+
+body.hero-dim .hero-backdrop::after {
+  background-color: rgba(8, 13, 26, 0.82);
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+  will-change: opacity;
+}
+
+.hero-slide.is-active {
+  opacity: 1;
+}
+
+/* Phones: the backdrop is already fixed, so no background-attachment games
+   (iOS repaints those on every scroll). Dedicated -m frames are portrait or
+   a tight crop; --hero-pos-m is only a fallback when a slide has no -m file. */
+@media screen and (max-width: 768px) {
+  .hero-slide {
+    background-position: var(--hero-pos-m, center center);
+  }
+}
+
+/* ---------- 3c. Hero side controls ---------- */
+/* Sit above page content but under Butterfly's sticky nav / rightside dock.
+   The wrapper ignores pointer events so the middle of the screen stays free;
+   only the two buttons capture clicks. */
+.hero-nav {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+}
+
+body.hero-live .hero-nav {
+  display: block;
+}
+
+.hero-nav__btn {
+  pointer-events: auto;
+  position: absolute;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 48px;
+  margin-top: -24px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: rgba(246, 248, 252, 0.78);
+  cursor: pointer;
+  filter: drop-shadow(0 1px 6px rgba(8, 13, 26, 0.55));
+  transition:
+    color 0.22s ease,
+    opacity 0.22s ease,
+    transform 0.22s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.hero-nav__btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+.hero-nav__btn:hover {
+  color: #fff;
+  transform: scale(1.08);
+}
+
+.hero-nav__btn:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 4px;
+}
+
+.hero-nav__btn--prev {
+  left: 22px;
+}
+
+.hero-nav__btn--next {
+  right: 22px;
+}
+
+@media screen and (max-width: 768px) {
+  .hero-nav__btn {
+    width: 36px;
+    height: 44px;
+    margin-top: -22px;
+  }
+
+  .hero-nav__btn svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .hero-nav__btn--prev {
+    left: 12px;
+  }
+
+  .hero-nav__btn--next {
+    right: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-nav__btn {
+    transition: none;
+  }
+
+  .hero-nav__btn:hover {
+    transform: none;
+  }
+}
+
+/* Home hero wordmark: the original brush logotype, recoloured to read on the
+   dark hero. The text stays in the DOM (SEO / screen readers); the visible
+   mark is the image, so no webfont is needed. */
+#page-header.full_page #site-title {
+  width: min(420px, 76vw);
+  aspect-ratio: 664 / 138;
+  margin: 0 auto 12px;
+  font-size: 0;
+  line-height: 0;
+  color: transparent;
+  letter-spacing: 0;
+  text-shadow: none;
+  background: url('/img/site-title.png') center / contain no-repeat;
+  filter: drop-shadow(0 4px 20px rgba(0, 0, 0, 0.5));
+}
+
+/* Scroll dock: the centre mark flies into the nav wordmark (hero-dock.js).
+   Keep the nav name in layout (measurable) but invisible at the top of the
+   page; mid-flight opacity is set inline so it can crossfade onto the mark. */
+#page-header.full_page #site-title.hero-dock-mark {
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+body.hero-dock-ready:not(.hero-docking):not(.hero-docked) #nav .nav-site-title .site-name {
+  opacity: 0;
+}
+
+body.hero-dock-ready #nav .nav-site-title .site-name {
+  transition: none;
+}
+
+body.hero-docking #page-header.full_page #site-subtitle,
+body.hero-docking #page-header.full_page #site_social_icons {
+  will-change: opacity;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #page-header.full_page #site-title.hero-dock-mark {
+    will-change: auto;
+  }
+
+  body.hero-dock-ready:not(.hero-docking):not(.hero-docked) #nav .nav-site-title .site-name {
+    opacity: 1;
+  }
+}
+
+
+/* Inner pages (archive / category / tag) keep a text hero title. */
+#page-site-info #site-title {
+  font-size: 2.4em;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+}
+
+#page-header #site-subtitle {
+  color: var(--signal);
+  letter-spacing: 0.12em;
+  font-size: 1.05em;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Hero social icons sit directly beneath the typed subtitle. Give them real
+   breathing room, and normalise brand-coloured inline icons (GitHub #24292e,
+   X #000000) so they stay legible on any hero photo — not just in dark mode. */
+#page-header #site_social_icons {
+  margin-top: 20px !important;
+}
+
+#site_social_icons .social-icon i[style*='#24292e'],
+#site_social_icons .social-icon i[style*='#000000'] {
+  color: #fff !important;
+}
+
+/* Nav masthead: Butterfly pairs the avatar and the wordmark with
+   `vertical-align: middle` on an inline line box, which lands a pixel or two
+   off — the brush face sits low in its em box, so `middle` (which keys off the
+   baseline and x-height) centres the wrong thing. Flex centring aligns the two
+   boxes instead of their baselines, and holds up if the logo is ever swapped
+   for a different aspect ratio. */
+#nav .nav-site-title {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+/* Both halves of the bar have to sit on the same optical line. Butterfly lets
+   #nav centre its flex items, but #blog-info is a plain block holding an
+   inline-flex link, so the link gets parked at the top of its line box instead
+   of the middle; #menus drifts the other way because .site-page carries a
+   6px bottom padding (reserved for the hover underline) that inflates the line
+   box under the glyphs. Making both containers flex boxes puts the glyphs —
+   not the line boxes — on the midline. */
+#nav #blog-info {
+  display: flex;
+  align-items: center;
+}
+
+#nav #menus {
+  display: flex;
+  align-items: center;
+}
+
+/* The 6px bottom padding on .site-page exists only to park the hover
+   underline below the glyphs. It also inflates each menu item's box, which
+   lifts the text about 3px above the bar's midline. Drop the padding and move
+   the underline out of the padding box instead, so the line box carries the
+   glyphs and nothing else. */
+#nav .site-page {
+  padding-bottom: 0;
+}
+
+#nav .site-page:not(.child):after {
+  bottom: -6px;
+}
+
+/* Sticky nav. On home + custom pages (壁纸 / 分类 / 归档 …) `.nav-site-title`
+   is the ONLY child of #blog-info, so Butterfly's
+   `> a:first-child { display: none }` and `> a:last-child { display: inline }`
+   both match it — the later rule wins and drops the masthead to `inline`.
+   The avatar is display: block, so inside an inline box it claims a whole
+   line and shoves the wordmark below it. Match `:last-child` so we restore
+   the row on those pages, while post pages (where `.nav-page-title` is the
+   last child and `.nav-site-title` stays `display: none`) keep their title
+   swap. */
+#page-header.nav-fixed #nav #blog-info > a.nav-site-title:last-child {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+/* Sticky nav: the bar turns near-white (rgba(255,255,255,.7)), so the masthead
+   must flip to the dark type colour. Butterfly's own switch targets `a` on
+   #blog-info, but the wordmark span keeps the #eee it inherited from the
+   static-nav rule, which leaves white brush strokes on a white bar. Restate
+   the colour on the span itself. */
+#page-header.nav-fixed #nav #blog-info,
+#page-header.nav-fixed #nav .nav-site-title,
+#page-header.nav-fixed #nav .nav-site-title .site-name {
+  color: var(--font-color);
+}
+
+/* The explicit span colour above also outranks Butterfly's `.nav-fixed #nav a:hover`,
+   so restate the hover on the span or the masthead stops responding. */
+#page-header.nav-fixed #nav .nav-site-title:hover .site-name {
+  color: var(--signal);
+}
+
+/* Nav avatar: Butterfly only sets the logo's height, so a square source
+   stays square. Force a circular crop so it reads as an avatar, not a tile. */
+#nav #blog-info .site-icon {
+  display: block;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Nav wordmark in serif to match the hero. */
+#nav .site-name {
+  font-family: Georgia, 'Songti SC', 'STSong', 'SimSun', serif;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- 4. Article list cards ---------- */
+/* Small radius + hairline border instead of Butterfly's rounded grey-shadow kit. */
+.recent-post-item,
+#aside-content .card-widget {
+  border: 1px solid var(--signal-line);
+  border-radius: 4px;
+  box-shadow: var(--card-box-shadow);
+  transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.recent-post-item:hover,
+#aside-content .card-widget:hover {
+  border-color: var(--signal);
+  box-shadow: var(--card-hover-box-shadow);
+}
+
+/* The cyan vertical rule — the single memorable gesture, from the covers. */
+.recent-post-item {
+  position: relative;
+  overflow: hidden;
+}
+
+.recent-post-item::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--signal);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.recent-post-item:hover::before {
+  transform: scaleY(1);
+}
+
+.recent-post-info .article-title {
+  font-family: Georgia, 'Songti SC', 'STSong', 'SimSun', serif;
+  font-weight: 600;
+  font-size: 1.35em;
+  line-height: 1.45;
+  color: var(--graphite);
+}
+
+.recent-post-info .article-title:hover {
+  color: var(--signal);
+}
+
+.recent-post-info .article-meta-wrap,
+.recent-post-info .article-meta {
+  color: var(--mist);
+  font-size: 0.85em;
+}
+
+/* Category pill: outlined cyan, matching the cover's "框架与工具" tag. */
+.recent-post-info .article-meta-wrap .article-category,
+#article-container .post-tags {
+  color: var(--signal);
+}
+
+/* ---------- 4.5 Cover frames: 16:9, filled edge to edge ----------
+   Covers are 1200×675 posters whose type runs to ~2.3% of the right edge,
+   and the theme squeezed them into a 42%-wide, full-height frame (1.45:1) —
+   so `cover` sliced the words in half. The card is now shorter and the frame
+   is cut to the poster's own 16:9, so the art fills it exactly: no letterbox,
+   no matte, no cropped type. Hover zooms 4% (2% per side), still inside the
+   artwork's 2.3% safe margin. */
+
+#recent-posts .recent-post-item {
+  height: 11.75em;                                /* 176px, was 16.8em */
+}
+
+#recent-posts .recent-post-item .post_cover {
+  flex: none;
+  width: auto;
+  height: 100%;
+  aspect-ratio: 16 / 9;                  /* 313×176 with the card's height */
+}
+
+#recent-posts .recent-post-item .post_cover > a {
+  display: block;
+  height: 100%;
+}
+
+/* Let the text column take the rest of the card instead of a fixed 58%. */
+#recent-posts .recent-post-item > .recent-post-info {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+}
+
+#recent-posts .recent-post-item .post_cover .post-bg {
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1);
+  transform-origin: center;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+/* Beats the theme's two `.post-bg` hover rules (scale 1.1). */
+#recent-posts .recent-post-item .post_cover .post-bg:hover,
+#recent-posts .recent-post-item:hover .post_cover .post-bg {
+  transform: scale(1.04);
+}
+
+/* Sidebar "最新文章": same 16:9 frame, art fills it. `img:first-child`
+   outranks the theme's `.thumbnail :first-child` rule. */
+#aside-content .aside-list > .aside-list-item .thumbnail {
+  width: 5em;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+#aside-content .aside-list > .aside-list-item .thumbnail > img:first-child {
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1);
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+#aside-content .aside-list > .aside-list-item .thumbnail > img:first-child:hover,
+#aside-content .aside-list > .aside-list-item:hover .thumbnail > img:first-child {
+  transform: scale(1.05);
+}
+
+/* Phones: the card stacks, so the cover becomes a full-width 16:9 banner. */
+@media screen and (max-width: 768px) {
+  #recent-posts .recent-post-item {
+    height: auto;
+  }
+
+  #recent-posts .recent-post-item .post_cover {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* Aside headlines get a short cyan tick. */
+#aside-content .card-widget .item-headline::before {
+  content: '';
+  display: inline-block;
+  width: 3px;
+  height: 1em;
+  background: var(--signal);
+  margin-right: 8px;
+  vertical-align: -0.12em;
+}
+
+/* ---------- 5. Post header ---------- */
+/* Fallback wash while the carousel's first frame loads; cleared once
+   body.hero-live hands the header to .hero-backdrop (see §3b). */
+#page-header.post-bg::before {
+  background-image: linear-gradient(160deg, rgba(17, 27, 51, 0.86) 0%, rgba(17, 27, 51, 0.5) 100%);
+}
+
+/* Desktop article H1: clearly larger than the 23.25px list-card title so
+   entering an article reads as a step up in hierarchy (~1.55x). Mobile stays
+   at 1.55em via mobile-fix.css. */
+#post-info .post-title {
+  font-size: 2.4em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.4);
+}
+
+#post-info #post-meta {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* ---------- 6. Pagination & footer ---------- */
+.pagination .page-number,
+.pagination .extend,
+.pagination .prev,
+.pagination .next {
+  border-radius: 3px;
+  border: 1px solid var(--signal-line);
+  background: var(--card-bg);
+  color: var(--graphite);
+}
+
+.pagination .page-number:hover,
+.pagination .prev:hover,
+.pagination .next:hover {
+  border-color: var(--signal);
+  color: var(--signal);
+}
+
+.pagination .current {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: #fff;
+}
+
+/* Theme hardcodes the comment switch blue; override for consistency. */
+#post-comment .comment-head .comment-switch .first-comment {
+  color: var(--signal);
+}
+
+#post-comment .comment-head .comment-switch .comment-switch-round {
+  background-color: var(--signal);
+}
+
+/* Buttons use --btn-bg from the compiled theme CSS; pin them to the
+   design-system signal colour so a stale index.css can't drift them. */
+#aside-content .card-info #card-info-btn,
+#rightside > div > button,
+#rightside > div > a {
+  background-color: var(--signal);
+  color: #fff;
+}
+
+#aside-content .card-info #card-info-btn:hover {
+  background-color: var(--coral);
+}
+
+/* Footer: midnight indigo with a restrained cyan top rule. */
+#footer {
+  background: var(--ink);
+}
+
+/* Wherever the backdrop is live the footer joins it instead of painting its
+   own slab, so the photograph runs all the way to the bottom edge. The veil
+   is already at full strength down there, which keeps the light footer type
+   legible; the cyan rule above it still marks the seam. Article pages keep
+   the solid indigo — they have no backdrop behind them. */
+body.hero-live #footer {
+  background: transparent;
+}
+
+#footer::before {
+  content: '';
+  display: block;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, var(--signal) 18%, var(--signal) 82%, transparent 100%);
+}
+
+#footer-wrap {
+  color: rgba(255, 255, 255, 0.72);
+  opacity: 1;
+  text-shadow: 0 1px 10px rgba(8, 13, 26, 0.7);
+}
+
+#footer-wrap a {
+  color: var(--signal);
+}
+
+/* ---------- 6.5 Post copyright ---------- */
+/* The link row mirrors the author row: plain underlined article title.
+   site.js keeps the click-to-copy behaviour on that link. */
+.post-copyright {
+  border-color: var(--signal-line) !important;
+  background: rgba(27, 165, 181, 0.04);
+}
+
+[data-theme='dark'] .post-copyright {
+  background: rgba(53, 187, 200, 0.06);
+}
+
+.post-copyright__type .post-copyright-info a {
+  cursor: pointer;
+}
+
+/* Tiny toast for the copyright link's copy action. */
+.copy-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 32px;
+  z-index: 9999;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: 1px solid var(--signal-line);
+  border-radius: 4px;
+  background: var(--card-bg);
+  box-shadow: var(--card-box-shadow);
+  color: var(--font-color);
+  font-size: 13px;
+  line-height: 1.4;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 8px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.copy-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.copy-toast__icon {
+  color: var(--signal);
+}
+
+/* ---------- 6.6 Reader tools in the right-side dock ----------
+   Buttons are injected by site.js (the theme's pug template is not
+   patched, so a theme update cannot drop them). Geometry, colour and
+   hover all come from #rightside > div > button; only the A+/A- glyph
+   and the disabled state need their own rules. */
+#rightside #font-plus,
+#rightside #font-minus {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+#rightside .reader-fs {
+  font-family: Georgia, 'Songti SC', 'STSong', 'SimSun', serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+#rightside .reader-fs sup {
+  position: relative;
+  top: -0.5em;
+  margin-left: 0.5px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+/* Reached the top/bottom of the size range: keep the button in place,
+   just mute it instead of letting it disappear. */
+#rightside > div > button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+#rightside > div > button:disabled:hover {
+  background-color: var(--btn-bg);
+}
+
+/* ---------- 6.7 Clear screen ----------
+   site.js' 清屏 entry turns the home page into the wallpaper alone: every
+   layer above the fixed backdrop disappears in the same frame. Two hover
+   layers are exempted and muted instead, then come back on demand —
+     · left/right edge  → both hero switches
+     · bottom-right     → the clear toggle (click again to restore)
+   The dock only reveals after .clear-armed, which site.js adds once the
+   pointer has left the corner, so the clicked button cannot pop back under
+   the cursor. The custom cursor stays: effects.css turns the native one
+   off, so hiding it too would make the pointer disappear. */
+html.screen-clear,
+body.screen-clear {
+  overflow: hidden;
+}
+
+body.screen-clear > :not(.hero-backdrop):not(.cursor-fx):not(.hero-nav):not(#rightside) {
+  visibility: hidden !important;
+}
+
+/* The scroll veil belongs to reading the list; alone, the photo is shown
+   at full strength. */
+body.screen-clear .hero-backdrop::after {
+  background-color: transparent !important;
+}
+
+/* -- Side switches: invisible edge targets reveal both arrows at once. -- */
+body.screen-clear .hero-nav::before,
+body.screen-clear .hero-nav::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: clamp(96px, 12vw, 180px);
+  height: min(52vh, 420px);
+  transform: translateY(-50%);
+  pointer-events: auto;
+}
+
+body.screen-clear .hero-nav::before {
+  left: 0;
+}
+
+body.screen-clear .hero-nav::after {
+  right: 0;
+}
+
+body.screen-clear .hero-nav__btn {
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  transition: none;
+}
+
+body.screen-clear .hero-nav:hover .hero-nav__btn {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* -- Bottom-right dock: only the clear toggle survives while cleared. -- */
+body.screen-clear #rightside {
+  right: 10px;
+  bottom: 24px;
+  opacity: 0;
+  visibility: visible;
+  transform: none;
+  transition: none;
+}
+
+/* Invisible target over the viewport's bottom-right corner. Kept to 42vh
+   so it cannot climb into the vertically centred arrow on short screens. */
+body.screen-clear #rightside::before {
+  content: '';
+  position: absolute;
+  right: -10px;
+  bottom: -24px;
+  width: 200px;
+  height: min(300px, 42vh);
+  pointer-events: auto;
+}
+
+body.screen-clear.clear-armed #rightside:hover {
+  opacity: 0.8;
+}
+
+body.screen-clear #rightside > div > button {
+  pointer-events: none;
+}
+
+body.screen-clear.clear-armed #rightside:hover > div > button {
+  pointer-events: auto;
+}
+
+body.screen-clear #rightside-config-hide {
+  height: auto;
+  opacity: 1;
+  transform: none;
+}
+
+body.screen-clear #rightside-config-hide > button:not(#clear-screen),
+body.screen-clear #rightside-config-show {
+  display: none !important;
+}
+
+/* ---------- 7. Motion: one orchestrated moment only ---------- */
+/* The hero settles in once on load; no scattered per-card reveals. */
+@media (prefers-reduced-motion: no-preference) {
+  #page-header.full_page #site-info {
+    animation: hero-settle 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  }
+}
+
+@keyframes hero-settle {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- 8. Small screens ---------- */
+@media screen and (max-width: 768px) {
+  #page-header.full_page #site-title {
+    width: min(320px, 78vw);
+  }
+
+  #page-site-info #site-title {
+    font-size: 1.7em;
+  }
+
+  #page-header #site-subtitle {
+    font-size: 0.95em;
+  }
+
+  .recent-post-info .article-title {
+    font-size: 1.2em;
+  }
+
+  #post-info .post-title {
+    font-size: 1.5em;
+  }
+}
+
+/* ---------- 8. Author-card social icons ---------- */
+/* Butterfly renders the brand colour as an inline style. Brand-dark marks
+   (GitHub #24292e, X #000000) then sink into the dark card (#192542), so lift
+   exactly those two in dark mode. Colours that already read well — the
+   NetEase red, the email blue — are left alone. */
+[data-theme='dark'] .card-info-social-icons .social-icon i[style*='#24292e'],
+[data-theme='dark'] .card-info-social-icons .social-icon i[style*='#000000'] {
+  color: #e9f0fc !important;
+}
+

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 大事件日报 · 2026-12-11</title>
+<meta name="description" content="蓝色起源完成超100亿美元融资，英伟达与OpenAI参投">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI 大事件日报 · 2026-12-11">
+<meta property="og:description" content="蓝色起源完成超100亿美元融资，英伟达与OpenAI参投">
+<meta property="og:image" content="https://www.zj183.top/ai-daily/assets/2026-12-11/share.jpg">
+<style>
+  :root{
+    --paper:#FAF9F5; --page:#EBE8E0; --ink:#1C2530; --muted:#626A73;
+    --rule:#D9D5CA; --red:#B23A2B; --blue:#2B4B63;
+    --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+    --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--page);color:var(--ink);font-family:var(--sans);line-height:1.7;padding:28px 16px 64px}
+  .sheet{max-width:1240px;margin:0 auto;background:var(--paper);border:1px solid #D4D0C4;box-shadow:9px 9px 0 #DFDBD0;padding:40px 52px 44px}
+  .topbar{max-width:1240px;margin:0 auto 12px;display:flex;justify-content:space-between;font-size:12px;color:#8C8578}
+  .topbar a{color:inherit;text-decoration:none;border-bottom:1px solid #CFC9BC}
+  a{color:var(--red);text-decoration:none;border-bottom:1px solid #D6A69E}
+  a:hover{border-bottom-color:var(--red)}
+  a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+  header{border-bottom:3px double var(--ink);padding-bottom:18px;margin-bottom:8px}
+  .mast-top{display:flex;justify-content:space-between;gap:16px;font-size:12px;color:var(--muted);letter-spacing:.08em;border-bottom:1px solid var(--ink);padding-bottom:9px}
+  .mast-title{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:18px 0 12px}
+  .mast-title h1{font-family:var(--serif);font-size:clamp(34px,5vw,60px);font-weight:700;letter-spacing:.06em;line-height:1.1;margin:0}
+  .mast-title h1::before{content:"";display:inline-block;width:11px;height:11px;background:var(--red);margin-right:14px;vertical-align:.22em}
+  .mast-stamp{font-family:var(--serif);font-size:13px;color:var(--blue);border:1px solid var(--blue);padding:5px 10px;white-space:nowrap;transform:rotate(-2deg)}
+  .mast-sub{font-size:13px;color:var(--muted)}
+
+  .digest{display:flex;align-items:baseline;gap:18px;padding:16px 0;border-bottom:1px solid var(--rule)}
+  .digest-label{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--blue);white-space:nowrap}
+  .digest p{margin:0;font-size:14px;color:#3B444E}
+  .digest-meta{font-size:12px;color:var(--muted);white-space:nowrap;margin-left:auto}
+
+  .feed{padding:0 32px}
+  .story{
+    display:grid; grid-template-columns:minmax(0,2.2fr) minmax(0,3fr);
+    gap:38px; align-items:center;
+    padding:20px 0; border-bottom:1px solid var(--rule);
+    color:inherit; text-decoration:none; border-bottom-width:1px;
+    transition:background .2s ease;
+  }
+  .story:hover{background:#F4F2EB}
+  .story:hover h3{color:var(--red)}
+  .story:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+  .story--flip{grid-template-columns:minmax(0,3fr) minmax(0,2.2fr)}
+  .story--flip .story-cover{order:2}
+  .story--flip .story-copy{order:1}
+
+  .story-cover{margin:0;min-width:0}
+  .story-cover img{
+    width:100%; height:auto; display:block;
+    aspect-ratio:16/9; object-fit:cover;
+    border:1px solid var(--rule);
+    transition:transform .35s ease, box-shadow .35s ease;
+  }
+  .story-cover img:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(28,37,48,.14)}
+
+  .story-copy{min-width:0}
+  .cat{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:12px;color:var(--blue);font-weight:700;letter-spacing:.03em;margin-bottom:12px}
+  .folio{font-family:var(--serif);font-size:24px;color:#B9B2A4;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;margin-right:2px}
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.03em;padding:1px 8px;border:1px solid transparent;line-height:1.7}
+  .story h3{font-family:var(--serif);font-size:clamp(21px,2.1vw,27px);line-height:1.4;margin:0 0 12px;font-weight:700;letter-spacing:.01em;color:var(--ink);transition:color .2s ease}
+  .story p{margin:0 0 16px;font-size:14px;color:var(--muted);max-width:46ch}
+  .byline{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;font-size:13px}
+  .byline a{font-size:13px}
+  .published{font-size:11.5px;color:#8A8F96;letter-spacing:.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px;padding-top:14px;border-top:3px double var(--ink);font-size:12px;color:var(--muted)}
+  @media (max-width:860px){
+    body{padding:18px 10px 40px}
+    .sheet{padding:24px 20px 30px;box-shadow:5px 5px 0 #DFDBD0}
+    .mast-title{align-items:flex-start;flex-direction:column;gap:10px}
+    .digest{flex-wrap:wrap;gap:4px 14px}
+    .digest-meta{margin-left:0}
+    .feed{padding:0}
+    .story,.story--flip{grid-template-columns:1fr;gap:14px;padding:18px 0}
+    .story--flip .story-cover,.story--flip .story-copy{order:initial}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  .tag-模型{background:#DBE6E3;color:#135B61;border-color:#ABC7C6}
+  .tag-应用{background:#DFE8E0;color:#2A6D53;border-color:#B4CEC0}
+  .tag-硬件{background:#EDE6D9;color:#835D21;border-color:#D9C8AB}
+  .tag-资本{background:#DFE4E8;color:#295283;border-color:#B3C3D4}
+  .tag-政策{background:#EFE0DB;color:#8E3B31;border-color:#DEBAB2}
+  .tag-安全{background:#E7E2E9;color:#5B4386;border-color:#C9BDD6}
+  .tag-开源{background:#DCE8E5;color:#176A71;border-color:#ACCDCD}
+  .tag-机器人{background:#ECE6D8;color:#7A5B1A;border-color:#D5C7A9}
+  .tag-自动驾驶{background:#E3E6E5;color:#415B71;border-color:#BEC7CD}
+  .tag-算力{background:#F0E3DB;color:#98492F;border-color:#E2C0B1}
+  .tag-研究{background:#E7E9DC;color:#5C6E38;border-color:#C9CFB5}
+  .tag-伦理{background:#EFE2E3;color:#8E4662;border-color:#DEBEC7}
+  .tag-产品{background:#E9E4E4;color:#6B506B;border-color:#CFC2CA}
+  .tag-能源{background:#E5E8D9;color:#526824;border-color:#C4CCAD}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="/">明菜の笔记</a><a href="/ai-daily/">往期日报</a></div>
+<div class="sheet">
+  <header>
+    <div class="mast-top"><span>人工智能 · 每日要闻</span><span>2026 年 12 月 11 日 · 星期五</span></div>
+    <div class="mast-title"><h1>AI 大事件日报</h1><div class="mast-stamp">昨日发生 · 今晨读懂</div></div>
+    <div class="mast-sub">全球人工智能每日要闻 · 编辑精选</div>
+  </header>
+
+  <section class="digest">
+    <div class="digest-label">今日脉络</div>
+    <p>英伟达改只租不卖收紧算力，OpenAI与Anthropic升级模型与智能体，开源工具密集落地，版权治理再生波澜。</p>
+    <div class="digest-meta">12 条 · 12 个领域</div>
+  </section>
+
+  <section class="feed">
+    <a class="story" href="2026-12-11-01.html">
+      <figure class="story-cover"><img src="assets/2026-12-11/cover-01.jpg" alt="蓝色起源完成超100亿美元融资，英伟达与OpenAI参投" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">01</span><span class="tag tag-资本">资本</span><span class="tag tag-能源">能源</span></div><h3>蓝色起源完成超100亿美元融资，英伟达与OpenAI参投</h3><p>蓝色起源完成首轮外部融资，募资超100亿美元，投后估值超1400亿美元，由Coatue与贝索斯领投，英伟达、OpenAI等参投，资金投向重型火箭与太空数据中心计划。</p><div class="byline"><span class="src">AI创投观察</span><time class="published" datetime="2026-12-11T12:00:00-08:00">西雅图 · 12月11日 12:00（UTC−8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-11-02.html">
+      <figure class="story-cover"><img src="assets/2026-12-11/cover-02.jpg" alt="OpenAI发布GPT-6.3 Astra：原生视听输入，付费额度提升3倍" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">02</span><span class="tag tag-模型">模型</span><span class="tag tag-产品">产品</span></div><h3>OpenAI发布GPT-6.3 Astra：原生视听输入，付费额度提升3倍</h3><p>OpenAI于12月11日发布旗舰模型GPT-6.3 Astra，首次原生理解音视频，新增可连续工作超一天的持久模式。API价格不变，付费用户额度提升至3倍，意在重夺企业市场。</p><div class="byline"><span class="src">OpenAI 官方发布说明</span><time class="published" datetime="2026-12-11T10:00:00-08:00">旧金山 · 12月11日 10:00（UTC−8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-11-03.html">
+      <figure class="story-cover"><img src="assets/2026-12-11/cover-03.jpg" alt="Cloudflare开源Rust推理引擎Infire，预填充提速44%" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">03</span><span class="tag tag-开源">开源</span><span class="tag tag-算力">算力</span></div><h3>Cloudflare开源Rust推理引擎Infire，预填充提速44%</h3><p>Cloudflare于12月11日以Apache协议开源Rust推理引擎Infire，拆分预填充与解码，在8张H200上比SGLang预填充快约44%、解码快约14%，供研究参考。</p><div class="byline"><span class="src">Cloudflare 官方博客</span><time class="published" datetime="2026-12-11T10:00:00-08:00">旧金山 · 12月11日 10:00（UTC−8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-11-04.html">
+      <figure class="story-cover"><img src="assets/2026-12-11/cover-04.jpg" alt="Anthropic向150余国开放Claude Duet，取消等待名单" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">04</span><span class="tag tag-应用">应用</span><span class="tag tag-产品">产品</span></div><h3>Anthropic向150余国开放Claude Duet，取消等待名单</h3><p>Anthropic于12月11日让Claude Duet结束预览、取消等待名单，在150多国开放。它基于Opus 5.5，接入超1.5万个连接器，可全天候处理邮件与日程。</p><div class="byline"><span class="src">The Decoder</span><time class="published" datetime="2026-12-11T09:00:00-08:00">旧金山 · 12月11日 09:00（UTC−8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-11-05.html">
+      <figure class="story-cover"><img src="assets/2026-12-11/cover-05.jpg" alt="谷歌Gemini智能眼镜美韩开售，支持70余种语言实时翻译" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">05</span><span class="tag tag-硬件">硬件</span><span class="tag tag-产品">产品</span></div><h3>谷歌Gemini智能眼镜美韩开售，支持70余种语言实时翻译</h3><p>谷歌与三星等合作的Gemini智能眼镜12月11日在美国和韩国开售，搭载骁龙AR1芯片与1200万像素摄像头，支持70余种语言翻译，起售价395美元，续航最长9小时。</p><div class="byline"><span class="src">腾讯新闻</span><time class="published" datetime="2026-12-11T08:00:00-08:00">山景城 · 12月11日 08:00（UTC−8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-11-06.html">
+      <figure class="story-cover"><img src="assets/2026-12-11/cover-06.jpg" alt="宇树开源机器人技能库RobotSkills，接入Agent免训练" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">06</span><span class="tag tag-机器人">机器人</span><span class="tag tag-开源">开源</span></div><h3>宇树开源机器人技能库RobotSkills，接入Agent免训练</h3><p>宇树科技12月11日开源Unitree RobotSkills，接入Codex、Claude Code等智能体让机器人绘画、下棋、叠衣，无需采集数据或训练模型，首批含10项技能。</p><div class="byline"><span class="src">腾讯新闻</span><time class="published" datetime="2026-12-11T20:30:00+08:00">杭州 · 12月11日 20:30（UTC+8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-11-07.html">
+      <figure class="story-cover"><img src="assets/2026-12-11/cover-07.jpg" alt="DeepMind发布AlphaFold Kinome，公开1.5亿条激酶预测" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">07</span><span class="tag tag-研究">研究</span><span class="tag tag-模型">模型</span></div><h3>DeepMind发布AlphaFold Kinome，公开1.5亿条激酶预测</h3><p>谷歌DeepMind发布AlphaFold Kinome，预测激酶如何调控细胞信号。372种人类激酶测试中把正确激酶排进前12，并公开六个物种逾1.5亿条预测，助力癌症机制研究。</p><div class="byline"><span class="src">Google DeepMind 官方博客</span><time class="published" datetime="2026-12-11T12:00:00+00:00">伦敦 · 12月11日 12:00（UTC+0）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-11-08.html">
+      <figure class="story-cover"><img src="assets/2026-12-11/cover-08.jpg" alt="Mistral发布物理模型Crashtral，秒级预测整车碰撞变形" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">08</span><span class="tag tag-模型">模型</span><span class="tag tag-研究">研究</span></div><h3>Mistral发布物理模型Crashtral，秒级预测整车碰撞变形</h3><p>法国Mistral发布物理基础模型Crashtral，用4万次整车碰撞仿真训练，15亿参数版本可秒级预测正面碰撞变形，精度达毫米级，权重计划2027年1月开源，面向汽车工程研发。</p><div class="byline"><span class="src">Mistral AI 官方发布说明</span><time class="published" datetime="2026-12-11T09:00:00+01:00">巴黎 · 12月11日 09:00（UTC+1）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-11-09.html">
+      <figure class="story-cover"><img src="assets/2026-12-11/cover-09.jpg" alt="20个AI智能体49小时写出GPU引擎，性能超OpenMM四倍" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">09</span><span class="tag tag-研究">研究</span><span class="tag tag-开源">开源</span></div><h3>20个AI智能体49小时写出GPU引擎，性能超OpenMM四倍</h3><p>12月11日，20个并行AI编码智能体以2009年ACEMD源码为起点，用约49小时写出GPU分子动力学引擎，性能比OpenMM快3.8至4.4倍，并由独立验证器把关物理规律。</p><div class="byline"><span class="src">AI热报</span><time class="published" datetime="2026-12-11T13:03:00+08:00">北京 · 12月11日 13:03（UTC+8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-11-10.html">
+      <figure class="story-cover"><img src="assets/2026-12-11/cover-10.jpg" alt="英伟达对海外云商改只租不卖，全生命周期保留AI芯片所有权" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">10</span><span class="tag tag-政策">政策</span><span class="tag tag-算力">算力</span></div><h3>英伟达对海外云商改只租不卖，全生命周期保留AI芯片所有权</h3><p>英伟达CEO黄仁勋12月10日宣布，针对海外云商启用新合规模式：芯片全生命周期所有权归英伟达，云商仅获使用权并须披露最终用户，自Vera Rubin平台起实施。</p><div class="byline"><span class="src">赛迪网</span><time class="published" datetime="2026-12-11T11:46:00+08:00">北京 · 12月11日 11:46（UTC+8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-11-11.html">
+      <figure class="story-cover"><img src="assets/2026-12-11/cover-11.jpg" alt="DeepSeek被曝冲刺科创板IPO，目标估值约2500亿美元" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">11</span><span class="tag tag-资本">资本</span></div><h3>DeepSeek被曝冲刺科创板IPO，目标估值约2500亿美元</h3><p>路透社援引知情人士称，DeepSeek正筹备科创板上市，计划2027年2月前递表，目标估值约2500亿美元。其10月融资后估值超6000亿元，若成行将刷新中国AI公司IPO纪录。</p><div class="byline"><span class="src">电子工程专辑</span><time class="published" datetime="2026-12-11T09:00:00+08:00">北京 · 12月11日 09:00（UTC+8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-11-12.html">
+      <figure class="story-cover"><img src="assets/2026-12-11/cover-12.jpg" alt="英国上诉法院驳回Getty诉讼，认定模型权重非侵权复制品" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">12</span><span class="tag tag-政策">政策</span><span class="tag tag-伦理">伦理</span></div><h3>英国上诉法院驳回Getty诉讼，认定模型权重非侵权复制品</h3><p>英国上诉法院12月10日驳回Getty对Stability AI的版权上诉，裁定模型权重不构成侵权复制品，英国版权法相关条款只适用于有形物品，Getty美国诉讼继续。</p><div class="byline"><span class="src">AI Affairs</span><time class="published" datetime="2026-12-10T11:56:00+00:00">伦敦 · 12月10日 11:56（UTC+0）</time></div></div>
+    </a>
+  </section>
+
+  <footer><span>AI 大事件日报 · 2026-12-11</span><span>12 条 · 12 个领域</span></footer>
+</div>
+</body>
+</html>

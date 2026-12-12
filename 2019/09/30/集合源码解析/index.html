@@ -1,0 +1,438 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>集合源码解析 | 明菜の笔记</title><meta name="author" content="是明菜啊"><meta name="copyright" content="是明菜啊"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="JDK 8 HashMap 的数组加链表红黑树、put 流程、8&#x2F;64&#x2F;0.75 三个阈值，以及 1.7 头插与 1.8 尾插的差别">
+<meta property="og:type" content="article">
+<meta property="og:title" content="集合源码解析">
+<meta property="og:url" content="https://www.zj183.top/2019/09/30/%E9%9B%86%E5%90%88%E6%BA%90%E7%A0%81%E8%A7%A3%E6%9E%90/index.html">
+<meta property="og:site_name" content="明菜の笔记">
+<meta property="og:description" content="JDK 8 HashMap 的数组加链表红黑树、put 流程、8&#x2F;64&#x2F;0.75 三个阈值，以及 1.7 头插与 1.8 尾插的差别">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://cdn.zj183.top/images/covers/v2/cover-034-algorithm.jpg">
+<meta property="article:published_time" content="2019-09-30T16:00:00.000Z">
+<meta property="article:modified_time" content="2019-09-30T16:00:00.000Z">
+<meta property="article:author" content="是明菜啊">
+<meta property="article:tag" content="源码">
+<meta property="article:tag" content="集合">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://cdn.zj183.top/images/covers/v2/cover-034-algorithm.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "集合源码解析",
+  "url": "https://www.zj183.top/2019/09/30/%E9%9B%86%E5%90%88%E6%BA%90%E7%A0%81%E8%A7%A3%E6%9E%90/",
+  "image": "https://cdn.zj183.top/images/covers/v2/cover-034-algorithm.jpg",
+  "datePublished": "2019-09-30T16:00:00.000Z",
+  "dateModified": "2019-09-30T16:00:00.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "是明菜啊",
+      "url": "https://www.zj183.top"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.ico?v=2"><link rel="canonical" href="https://www.zj183.top/2019/09/30/%E9%9B%86%E5%90%88%E6%BA%90%E7%A0%81%E8%A7%A3%E6%9E%90/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="/lib/fontawesome/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          const mediaQueryDark = window.matchMedia('(prefers-color-scheme: dark)')
+          const mediaQueryLight = window.matchMedia('(prefers-color-scheme: light)')
+
+          if (theme === undefined) {
+            if (mediaQueryLight.matches) activateLightMode()
+            else if (mediaQueryDark.matches) activateDarkMode()
+            else {
+              const hour = new Date().getHours()
+              const start = 6
+              const end = 18
+              const isNight =
+                start < end
+                    ? hour < start || hour >= end
+                    : hour >= start || hour < end
+              isNight ? activateDarkMode() : activateLightMode()
+            }
+            mediaQueryDark.addEventListener('change', e => {
+              if (saveToLocal.get('theme') === undefined) {
+                e.matches ? activateDarkMode() : activateLightMode()
+              }
+            })
+          } else {
+            theme === 'light' ? activateLightMode() : activateDarkMode()
+          }
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":300,"highlightFullpage":false,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: true
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '集合源码解析',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="preload" href="/fonts/mingshan-brush.woff2?v=4" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/design-system.css?v=35"><link rel="stylesheet" href="/css/article-structure.css?v=5"><link rel="stylesheet" href="/css/mobile-fix.css?v=10"><link rel="stylesheet" href="/css/brush-title.css?v=4"><link rel="stylesheet" href="/css/wallpapers.css?v=3"><link rel="stylesheet" href="/css/effects.css?v=4"><link rel="stylesheet" href="/css/taxonomy-poetry.css?v=1"><link rel="stylesheet" href="/css/blog-archive.css?v=2"><link rel="stylesheet" href="/css/home-taxonomy-cloud.css?v=6"><link rel="stylesheet" href="/css/ai-daily-pages.css?v=1"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.jpg?v=2" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">89</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">29</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">14</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-blog"></i><span> 博客</span></a></div><div class="menus_item"><a class="site-page" href="/mylist/"><i class="fa-fw fas fa-feather"></i><span> 诗集</span></a></div><div class="menus_item"><a class="site-page" href="/wallpapers/"><i class="fa-fw fas fa-image"></i><span> 壁纸</span></a></div><div class="menus_item"><a class="site-page" href="/ai-daily/"><i class="fa-fw fas fa-newspaper"></i><span> 日报</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(https://cdn.zj183.top/images/covers/v2/cover-034-algorithm.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><img class="site-icon" src="/img/avatar.jpg?v=2" alt="Logo" loading='lazy'><span class="site-name">明菜の笔记</span></a><a class="nav-page-title" href="/"><span class="site-name">集合源码解析</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-blog"></i><span> 博客</span></a></div><div class="menus_item"><a class="site-page" href="/mylist/"><i class="fa-fw fas fa-feather"></i><span> 诗集</span></a></div><div class="menus_item"><a class="site-page" href="/wallpapers/"><i class="fa-fw fas fa-image"></i><span> 壁纸</span></a></div><div class="menus_item"><a class="site-page" href="/ai-daily/"><i class="fa-fw fas fa-newspaper"></i><span> 日报</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">集合源码解析</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="fa-fw post-meta-icon far fa-calendar-alt"></i><span class="post-meta-label">发表于</span><time datetime="2019-09-30T16:00:00.000Z" title="发表于 2019-10-01 00:00:00">2019-10-01</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Java%E5%9F%BA%E7%A1%80/">Java基础</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">1809</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>8 分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><figure class="post-cover">
+  <img src="https://cdn.zj183.top/images/covers/v2/cover-034-algorithm.jpg" alt="《集合源码解析》封面" loading="eager">
+</figure>
+
+<p>HashMap 的追问几乎都落在同几行源码上：<code>(n - 1) &amp; hash</code> 怎么定位、链表什么时候变红黑树、扩容为什么正好是 2 倍。把这几个点串起来，JDK 7 和 JDK 8 的差别也就自然清楚了。</p>
+<p>一句话结论：JDK 8 的 HashMap 是「数组 + 链表 + 红黑树」，用 8、64、0.75 三个数字控制树化与扩容；1.7 到 1.8 最实质的改动是头插改尾插、扩容不再重新 hash。</p>
+<p>下面按结构、put、扩容、踩坑的顺序讲，源码只留关键几行。</p>
+<span id="more"></span>
+
+<h2 id="整体结构：一个数组加两种挂载"><a href="#整体结构：一个数组加两种挂载" class="headerlink" title="整体结构：一个数组加两种挂载"></a>整体结构：一个数组加两种挂载</h2><p>HashMap 的主体就是 <code>Node&lt;K, V&gt;[] table</code>，每个桶要么空、要么挂一条链表、要么挂一棵红黑树。</p>
+<table>
+<thead>
+<tr>
+<th>组成部分</th>
+<th>实际类型</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>数组 table</td>
+<td><code>Node&lt;K,V&gt;[]</code>，长度恒为 2 的幂</td>
+<td>用位运算替代取模，快速定位桶</td>
+</tr>
+<tr>
+<td>链表</td>
+<td><code>Node</code>，带 <code>next</code> 指针</td>
+<td>解决 hash 冲突，查找 O(n)</td>
+</tr>
+<tr>
+<td>红黑树</td>
+<td><code>TreeNode</code>，继承自 <code>Node</code></td>
+<td>链表过长时把查找降到 O(log n)</td>
+</tr>
+<tr>
+<td>负载因子</td>
+<td><code>loadFactor</code>，默认 0.75</td>
+<td>阈值 &#x3D; 容量 × 负载因子</td>
+</tr>
+</tbody></table>
+<p>数组长度必须是 2 的幂，这是后面所有位运算的前提。<code>new HashMap&lt;&gt;(1000)</code> 不会得到 1000 个桶，而是经 <code>tableSizeFor</code> 向上取到 1024。</p>
+<h3 id="hash-到下标：为什么要扰动"><a href="#hash-到下标：为什么要扰动" class="headerlink" title="hash 到下标：为什么要扰动"></a>hash 到下标：为什么要扰动</h3><p><code>hashCode()</code> 的低位分布通常比高位好，而取下标只用到低位。JDK 8 的做法是把高 16 位异或进低 16 位，让高位也参与定位。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">static</span> <span class="keyword">final</span> <span class="type">int</span> <span class="title function_">hash</span><span class="params">(Object key)</span> &#123;</span><br><span class="line">    <span class="type">int</span> h;</span><br><span class="line">    <span class="keyword">return</span> (key == <span class="literal">null</span>) ? <span class="number">0</span> : (h = key.hashCode()) ^ (h &gt;&gt;&gt; <span class="number">16</span>);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>定位就一句：<code>index = (n - 1) &amp; hash</code>。因为 <code>n</code> 是 2 的幂，<code>n - 1</code> 的低位全是 1，与运算等价于对 <code>n</code> 取模，但快得多。这也解释了为什么容量必须是 2 的幂——否则掩码里会出现 0，部分下标永远取不到。</p>
+<h3 id="8-64-6-0-75-各自管什么"><a href="#8-64-6-0-75-各自管什么" class="headerlink" title="8 &#x2F; 64 &#x2F; 6 &#x2F; 0.75 各自管什么"></a>8 &#x2F; 64 &#x2F; 6 &#x2F; 0.75 各自管什么</h3><table>
+<thead>
+<tr>
+<th>常量</th>
+<th>值</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>TREEIFY_THRESHOLD</code></td>
+<td>8</td>
+<td>链表长度达到 8 时尝试树化</td>
+</tr>
+<tr>
+<td><code>MIN_TREEIFY_CAPACITY</code></td>
+<td>64</td>
+<td>树化前要求数组长度 ≥ 64，不够就先扩容</td>
+</tr>
+<tr>
+<td><code>UNTREEIFY_THRESHOLD</code></td>
+<td>6</td>
+<td>扩容拆分后树节点 ≤ 6 退回链表</td>
+</tr>
+<tr>
+<td><code>DEFAULT_LOAD_FACTOR</code></td>
+<td>0.75</td>
+<td>空间与冲突概率的折中</td>
+</tr>
+<tr>
+<td><code>DEFAULT_INITIAL_CAPACITY</code></td>
+<td>16</td>
+<td>默认容量，第一次 put 时才真正分配</td>
+</tr>
+</tbody></table>
+<p>树化阈值 8 和退化阈值 6 之间留了缓冲，避免节点数在 7、8 之间来回抖动时反复转换结构。至于 64 这条：数组还很小时，冲突的根因是桶太少而不是链表太长，扩容比树化更划算。</p>
+<h2 id="put-做了什么"><a href="#put-做了什么" class="headerlink" title="put 做了什么"></a>put 做了什么</h2><p><code>put</code> 本身只是包了一层 <code>putVal(hash(key), key, value, false, true)</code>，真正的流程在 <code>putVal</code> 里。</p>
+<ol>
+<li>数组为空或长度为 0，先 <code>resize()</code> 初始化，默认 16。</li>
+<li>计算下标 <code>(n - 1) &amp; hash</code>，桶为空就直接放一个 <code>Node</code>。</li>
+<li>桶不为空，先比 <code>hash</code> 再比 <code>==</code> 或 <code>equals</code>，相等就覆盖 value。</li>
+<li>是树节点，走红黑树插入。</li>
+<li>不是树节点，遍历链表，尾插到末尾。</li>
+<li>插入后链表长度达到 8，进入 <code>treeifyBin</code>；但数组长度 &lt; 64 时只扩容，不树化。</li>
+<li>最后 <code>++size &gt; threshold</code> 时扩容到原来的 2 倍。</li>
+</ol>
+<p>骨架大致是这样：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">final</span> <span class="type">V</span> <span class="title function_">putVal</span><span class="params">(<span class="type">int</span> hash, K key, V value, <span class="type">boolean</span> onlyIfAbsent, <span class="type">boolean</span> evict)</span> &#123;</span><br><span class="line">    Node&lt;K,V&gt;[] tab; Node&lt;K,V&gt; p; <span class="type">int</span> n, i;</span><br><span class="line">    <span class="keyword">if</span> ((tab = table) == <span class="literal">null</span> || (n = tab.length) == <span class="number">0</span>)</span><br><span class="line">        n = (tab = resize()).length;                  <span class="comment">// 1. 懒初始化</span></span><br><span class="line">    <span class="keyword">if</span> ((p = tab[i = (n - <span class="number">1</span>) &amp; hash]) == <span class="literal">null</span>)</span><br><span class="line">        tab[i] = newNode(hash, key, value, <span class="literal">null</span>);     <span class="comment">// 2. 空桶直接放</span></span><br><span class="line">    <span class="comment">// 3~6. 覆盖 / 树插入 / 尾插链表，再判断是否 treeifyBin</span></span><br><span class="line">    <span class="keyword">if</span> (++size &gt; threshold)                           <span class="comment">// 7. 先插入后扩容</span></span><br><span class="line">        resize();</span><br><span class="line">    <span class="keyword">return</span> <span class="literal">null</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>注意第 7 步的顺序：JDK 8 是「先插入，再判断扩容」，JDK 7 是「先判断扩容，再插入」。这一处顺序变化，是为了避免一次无效扩容——元素还没放进去就扩容，等于白扩一次。</p>
+<h2 id="扩容：1-7-与-1-8-差在哪"><a href="#扩容：1-7-与-1-8-差在哪" class="headerlink" title="扩容：1.7 与 1.8 差在哪"></a>扩容：1.7 与 1.8 差在哪</h2><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>JDK 7</th>
+<th>JDK 8</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>链表插入</td>
+<td>头插，新节点放桶首</td>
+<td>尾插，追加到链尾</td>
+</tr>
+<tr>
+<td>扩容时机</td>
+<td>插入前判断，可能先扩容</td>
+<td>插入后判断 size &gt; threshold</td>
+</tr>
+<tr>
+<td>下标重算</td>
+<td>每个节点重新 <code>hash</code> 定位</td>
+<td>用 <code>e.hash &amp; oldCap</code> 判断高低位</td>
+</tr>
+<tr>
+<td>并发后果</td>
+<td>链表反转成环，CPU 打满</td>
+<td>主要是数据覆盖</td>
+</tr>
+<tr>
+<td>结构</td>
+<td>数组 + 链表</td>
+<td>数组 + 链表 + 红黑树</td>
+</tr>
+</tbody></table>
+<h3 id="为什么-1-8-不用重新-hash"><a href="#为什么-1-8-不用重新-hash" class="headerlink" title="为什么 1.8 不用重新 hash"></a>为什么 1.8 不用重新 hash</h3><p>扩容后容量翻倍，元素要么留在原下标，要么平移到「原下标 + 旧容量」，只取决于 hash 在旧容量那一位上是 0 还是 1。所以只需一次与运算，把一条链拆成 lo、hi 两条，不用逐节点重算。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span> ((e.hash &amp; oldCap) == <span class="number">0</span>) &#123;      <span class="comment">// 该位为 0，留在原索引</span></span><br><span class="line">    <span class="keyword">if</span> (loTail == <span class="literal">null</span>) loHead = e; <span class="keyword">else</span> loTail.next = e;</span><br><span class="line">    loTail = e;</span><br><span class="line">&#125; <span class="keyword">else</span> &#123;                           <span class="comment">// 该位为 1，索引 = 原索引 + oldCap</span></span><br><span class="line">    <span class="keyword">if</span> (hiTail == <span class="literal">null</span>) hiHead = e; <span class="keyword">else</span> hiTail.next = e;</span><br><span class="line">    hiTail = e;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>拆完之后两条链各自保持相对顺序，这也是尾插带来的额外好处：1.7 用头插，扩容时链表会整体反转，多线程下两个线程同时 transfer 就可能把 <code>next</code> 指回自己，形成环形链表，之后 <code>get</code> 一个不存在的 key 会死循环。</p>
+<h2 id="常见坑与排查"><a href="#常见坑与排查" class="headerlink" title="常见坑与排查"></a>常见坑与排查</h2><ul>
+<li><strong>用可变对象做 key。</strong> 参与 <code>hashCode</code> 的字段被修改后，hash 变了，桶的位置没变，这个 key 就再也取不出来。</li>
+<li><strong>重写 <code>equals</code> 不重写 <code>hashCode</code>。</strong> 两个「相等」的对象落到不同桶，去重和查找全部失效。</li>
+<li><strong>并发写。</strong> HashMap 不是线程安全的，1.7 会死循环加丢数据，1.8 换成数据覆盖，同样会丢。多线程场景直接用 <code>ConcurrentHashMap</code>。</li>
+<li><strong>扩容成本被低估。</strong> 已知数据量时用 <code>new HashMap&lt;&gt;(expectedSize / 0.75f + 1)</code> 预设容量，能省掉多次 rehash。</li>
+<li><strong>遍历时删除。</strong> 用 <code>map.remove</code> 会抛 <code>ConcurrentModificationException</code>，要走 <code>Iterator.remove</code>。</li>
+</ul>
+<h2 id="顺带说-ArrayList"><a href="#顺带说-ArrayList" class="headerlink" title="顺带说 ArrayList"></a>顺带说 ArrayList</h2><p><code>ArrayList</code> 底层是一个 <code>Object[]</code>，可以理解为会自动扩容的动态数组。不指定容量时，<code>add</code> 第一个元素才初始化成默认容量 10；之后每次不够用调用 <code>grow()</code>，新容量是旧容量的 1.5 倍。</p>
+<p>和 HashMap 一样，批量添加前如果能预估规模，先 <code>ensureCapacity</code> 一次，就能避免多次数组复制。至于元素去重，可以看 <a href="/2019/08/17/List%E5%8E%BB%E9%87%8D%E7%9A%84%E5%87%A0%E7%A7%8D%E6%96%B9%E6%B3%95/" title="List去重的几种方法">List 去重的几种方法</a>。</p>
+<h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><ul>
+<li>JDK 8 的 HashMap 是数组 + 链表 + 红黑树，容量恒为 2 的幂，<code>index = (n - 1) &amp; hash</code>。</li>
+<li>树化要同时满足链表长度到 8 和数组长度 ≥ 64；节点数降到 6 才退回链表。</li>
+<li>put 的顺序是「定位 → 覆盖或插入 → 判断 size 是否超过阈值 → 扩容」，扩容为 2 倍。</li>
+<li>1.7 头插、扩容重算 hash、先扩容后插入，并发下会成环；1.8 改尾插加高低位拆分，问题从死循环变成数据覆盖。</li>
+<li>无论哪个版本，HashMap 都不是线程安全的，并发场景用 <code>ConcurrentHashMap</code>。</li>
+</ul>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://www.zj183.top">是明菜啊</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://www.zj183.top/2019/09/30/%E9%9B%86%E5%90%88%E6%BA%90%E7%A0%81%E8%A7%A3%E6%9E%90/">https://www.zj183.top/2019/09/30/集合源码解析/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://www.zj183.top" target="_blank">明菜の笔记</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E6%BA%90%E7%A0%81/">源码</a><a class="post-meta__tags" href="/tags/%E9%9B%86%E5%90%88/">集合</a></div><div class="post-share"><div class="social-share" data-image="https://cdn.zj183.top/images/covers/v2/cover-034-algorithm.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2019/11/06/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F%E6%89%8B%E5%86%8C1.%E9%80%82%E9%85%8D%E5%99%A8%E6%A8%A1%E5%BC%8F/" title="设计模式手册1.适配器模式"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-035-algorithm.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post" loading='lazy'><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">设计模式手册1.适配器模式</div></div><div class="info-2"><div class="info-item-1">      手上有个能用的老类，但它的方法签名和系统要求的新接口对不上；直接改老类会波及别的调用方，在每个业务点手写转换又到处都是重复代码。适配器的做法是在中间加一层薄包装，把调用翻译过去，两端都不动。下面按类适配器、对象适配器、接口适配器三种写法展开，最后说清它和装饰者、代理的边界。   为什么需要它接口不匹配是集成时的常态：老系统的 Source 只有一个 method1()，新代码却依赖 Targetable 的 method1() 和 method2()。 不用适配器只有两条路。一是改 Source，让它实现 Targetable——但 Source 可能来自第三方 jar，或者...</div></div></div></a><a class="pagination-related" href="/2019/09/23/MySQL%E4%B9%90%E8%A7%82%E9%94%81MVCC%E6%9C%BA%E5%88%B6/" title="MySQL乐观锁MVCC机制"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-056-mysql.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post" loading='lazy'><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">MySQL乐观锁MVCC机制</div></div><div class="info-2"><div class="info-item-1">      MVCC（Multi-Version Concurrency Control，多版本并发控制）是 InnoDB 在可重复读隔离级别下做到「读写不互相阻塞」的关键。它让读操作不用加锁就能看到一致的快照，写操作也不必等待读事务结束。这篇讲清三件事：版本信息存在哪、可见性怎么判断、以及为什么长事务会拖垮它。   为什么需要它如果只用锁来实现隔离，读要加共享锁、写要加排他锁，读写之间就会互相等待。并发一高，锁冲突直接把吞吐压下去。 MVCC 换了个思路：写操作不覆盖旧数据，而是生成一个新版本，旧版本留在 undo log 里；读操作按自己的快照选择一个版本读。这样读不加锁、写不阻塞读...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2019/06/21/Java8%E6%96%B0%E7%89%B9%E6%80%A7/" title="Java8新特性"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-018-jvm.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2019-06-22</div><div class="info-item-2">Java8新特性</div></div><div class="info-2"><div class="info-item-1">      Java 8 带来的一堆特性里，日常写得最多的是 Lambda、Stream、Optional 和新的日期 API。其中 Stream 最容易上手，也最容易写出一堆看不见性能问题的代码。 本文用一组学生数据，把 filter、map、distinct、sorted、limit、skip、reduce、匹配、收集这些常用算子过一遍，每段都说明它到底做了什么，最后列出四个高频坑。   Java 8 到底改了什么   特性 一句话 常见用途    Lambda 与函数式接口 把行为当参数传 替代匿名内部类   Stream API 声明式处理集合 过滤、转换、聚合   接口 def...</div></div></div></a><a class="pagination-related" href="/2020/04/09/Bean%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F/" title="Bean生命周期"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-016-toolchain.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2020-04-10</div><div class="info-item-2">Bean生命周期</div></div><div class="info-2"><div class="info-item-1">      「Spring Bean 的生命周期」常被背成八个字：实例化、属性赋值、初始化、销毁。但面试和排错真正问的是：每个阶段能插入什么扩展点，这些扩展点的先后顺序是什么。 一句话结论：把四个阶段和每阶段的回调顺序记住，@PostConstruct、afterPropertiesSet、init-method 的先后就不用死记。 本文给出阶段总表和完整回调顺序，再用代码说明三种自定义初始化方式，最后列出几个最常见的误区。   四个阶段与扩展点总览先看全局。Bean 从创建到销毁经过四个阶段，每个阶段都有对应的容器扩展点：    阶段 容器做什么 可介入的扩展点    实例化 反射调用...</div></div></div></a><a class="pagination-related" href="/2019/08/17/List%E5%8E%BB%E9%87%8D%E7%9A%84%E5%87%A0%E7%A7%8D%E6%96%B9%E6%B3%95/" title="List去重的几种方法"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-031-algorithm.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2019-08-18</div><div class="info-item-2">List去重的几种方法</div></div><div class="info-2"><div class="info-item-1">      List 去重本身不难，难在选错方法：有的会打乱顺序，有的会悄悄改掉调用方传进来的集合，还有的在数据量大时退化成 O(n²)。这篇把五种常见写法放在一起，按「是否保序、是否修改原集合、复杂度」三个维度对比，最后给一张选型表。   为什么需要它List 允许重复，Set 不允许，所以最直接的去重思路就是「过一遍 Set」。但 Set 的实现不同，行为差别很大：HashSet 不保证顺序，TreeSet 会排序，LinkedHashSet 按插入顺序。 另一个容易被忽略的点是副作用。下面几个方法里有三个会 clear() 再 addAll()，改的是调用方传进来的那个 List ...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.jpg?v=2" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="author-info-name">是明菜啊</div><div class="author-info-description">一只鱼被闷死在自己的梦里</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">89</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">29</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">14</div></a></div><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/18360732385" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:18360732385@163.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="https://music.163.com/#/user/home?id=54320974" target="_blank" title="网易云音乐"><i class="fas fa-headphones-alt" style="color: #C20C0C;"></i></a><a class="social-icon" href="https://x.com/zhangjian183" target="_blank" title="X"><i class="fab fa-x-twitter" style="color: #000000;"></i></a><a class="social-icon" href="/friends/" target="_blank" title="友链"><i class="fas fa-link" style="color: #1BA5B5;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">明菜の笔记 —— Java、分布式、数据库与微服务技术笔记</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%95%B4%E4%BD%93%E7%BB%93%E6%9E%84%EF%BC%9A%E4%B8%80%E4%B8%AA%E6%95%B0%E7%BB%84%E5%8A%A0%E4%B8%A4%E7%A7%8D%E6%8C%82%E8%BD%BD"><span class="toc-number">1.</span> <span class="toc-text">整体结构：一个数组加两种挂载</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#hash-%E5%88%B0%E4%B8%8B%E6%A0%87%EF%BC%9A%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E6%89%B0%E5%8A%A8"><span class="toc-number">1.1.</span> <span class="toc-text">hash 到下标：为什么要扰动</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-64-6-0-75-%E5%90%84%E8%87%AA%E7%AE%A1%E4%BB%80%E4%B9%88"><span class="toc-number">1.2.</span> <span class="toc-text">8 &#x2F; 64 &#x2F; 6 &#x2F; 0.75 各自管什么</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#put-%E5%81%9A%E4%BA%86%E4%BB%80%E4%B9%88"><span class="toc-number">2.</span> <span class="toc-text">put 做了什么</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%89%A9%E5%AE%B9%EF%BC%9A1-7-%E4%B8%8E-1-8-%E5%B7%AE%E5%9C%A8%E5%93%AA"><span class="toc-number">3.</span> <span class="toc-text">扩容：1.7 与 1.8 差在哪</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88-1-8-%E4%B8%8D%E7%94%A8%E9%87%8D%E6%96%B0-hash"><span class="toc-number">3.1.</span> <span class="toc-text">为什么 1.8 不用重新 hash</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B8%B8%E8%A7%81%E5%9D%91%E4%B8%8E%E6%8E%92%E6%9F%A5"><span class="toc-number">4.</span> <span class="toc-text">常见坑与排查</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%A1%BA%E5%B8%A6%E8%AF%B4-ArrayList"><span class="toc-number">5.</span> <span class="toc-text">顺带说 ArrayList</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B0%8F%E7%BB%93"><span class="toc-number">6.</span> <span class="toc-text">小结</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/12/Agent%20Skills%EF%BC%9Adescription%20%E5%86%B3%E5%AE%9A%E6%AD%A3%E6%96%87%E4%BC%9A%E4%B8%8D%E4%BC%9A%E8%A2%AB%E8%AF%BB%E5%88%B0/" title="Agent Skills：description 决定正文会不会被读到"><img src="https://cdn.zj183.top/images/covers/v2/cover-090-skills.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Agent Skills：description 决定正文会不会被读到" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/12/Agent%20Skills%EF%BC%9Adescription%20%E5%86%B3%E5%AE%9A%E6%AD%A3%E6%96%87%E4%BC%9A%E4%B8%8D%E4%BC%9A%E8%A2%AB%E8%AF%BB%E5%88%B0/" title="Agent Skills：description 决定正文会不会被读到">Agent Skills：description 决定正文会不会被读到</a><time datetime="2026-12-12T14:25:27.000Z" title="发表于 2026-12-12 22:25:27">2026-12-12</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/12/MCP%E5%85%A5%E9%97%A8%EF%BC%9A%E6%8A%8A%E5%B7%B2%E6%9C%89%E6%9C%8D%E5%8A%A1%E6%8E%A5%E5%88%B0AI%E5%8A%A9%E6%89%8B/" title="MCP入门：把已有服务接到AI助手"><img src="https://cdn.zj183.top/images/covers/v2/cover-088-toolchain-yh.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="MCP入门：把已有服务接到AI助手" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/12/MCP%E5%85%A5%E9%97%A8%EF%BC%9A%E6%8A%8A%E5%B7%B2%E6%9C%89%E6%9C%8D%E5%8A%A1%E6%8E%A5%E5%88%B0AI%E5%8A%A9%E6%89%8B/" title="MCP入门：把已有服务接到AI助手">MCP入门：把已有服务接到AI助手</a><time datetime="2026-12-12T09:30:00.000Z" title="发表于 2026-12-12 17:30:00">2026-12-12</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/02/Spec%20Coding%20%E6%8A%80%E6%9C%AF%E6%80%BB%E7%BB%93/" title="Spec Coding 技术总结：规格驱动的 AI 编码全流程"><img src="https://cdn.zj183.top/images/covers/v2/cover-087-spec-coding.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Spec Coding 技术总结：规格驱动的 AI 编码全流程" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/02/Spec%20Coding%20%E6%8A%80%E6%9C%AF%E6%80%BB%E7%BB%93/" title="Spec Coding 技术总结：规格驱动的 AI 编码全流程">Spec Coding 技术总结：规格驱动的 AI 编码全流程</a><time datetime="2026-12-02T08:00:00.000Z" title="发表于 2026-12-02 16:00:00">2026-12-02</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2020/10/07/ThreadLocal/" title="ThreadLocal"><img src="https://cdn.zj183.top/images/covers/v2/cover-006-concurrency.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="ThreadLocal" loading='lazy'/></a><div class="content"><a class="title" href="/2020/10/07/ThreadLocal/" title="ThreadLocal">ThreadLocal</a><time datetime="2020-10-07T16:00:00.000Z" title="发表于 2020-10-08 00:00:00">2020-10-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2020/06/09/%E5%8F%AF%E9%9D%A0%E6%B6%88%E6%81%AF%E6%9C%80%E7%BB%88%E4%B8%80%E8%87%B4%E6%80%A7%E6%96%B9%E6%A1%88/" title="可靠消息最终一致性方案"><img src="https://cdn.zj183.top/images/covers/v2/cover-030-distributed.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="可靠消息最终一致性方案" loading='lazy'/></a><div class="content"><a class="title" href="/2020/06/09/%E5%8F%AF%E9%9D%A0%E6%B6%88%E6%81%AF%E6%9C%80%E7%BB%88%E4%B8%80%E8%87%B4%E6%80%A7%E6%96%B9%E6%A1%88/" title="可靠消息最终一致性方案">可靠消息最终一致性方案</a><time datetime="2020-06-09T16:00:00.000Z" title="发表于 2020-06-10 00:00:00">2020-06-10</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2019 - 2026 By 是明菜啊</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"></div><script src="/js/site.js?v=11" defer></script><script src="/js/wallpapers.js?v=1" defer></script><script src="/js/hero-slides.js?v=10" defer></script><script src="/js/hero-dock.js?v=2" defer></script><script src="/js/effects.js?v=3" defer></script><script src="/js/taxonomy-poetry.js?v=1" defer></script><script src="/js/blog-archive.js?v=1" defer></script><script src="/js/home-taxonomy-cloud.js?v=9" defer></script><script src="/js/ai-daily-pages.js?v=1" defer></script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      true
+        ? pjax.loadUrl('/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>

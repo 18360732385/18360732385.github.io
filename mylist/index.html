@@ -1,0 +1,328 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>诗集 | 明菜の笔记</title><meta name="author" content="是明菜啊"><meta name="copyright" content="是明菜啊"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="诗  诗集 一些安静的文字。点开任意一首，读完之后再回来。   首数– 行数–       目录       随手翻一首    没有找到这句诗。换个词试试。      ← 返回目录  ×          上一首 下一首    {&quot;scope&quot;:&quot;poetry&quot;,&quot;stats&quot;:{&quot;poems&quot;:29},&quot;poems&quot;:[{&quot;t&quot;:&quot;八月的第一天&quot;,&quot;u&quot;:&quot;&#x2F;mylist&#x2F;%E5%85%A">
+<meta property="og:type" content="website">
+<meta property="og:title" content="诗集">
+<meta property="og:url" content="https://www.zj183.top/mylist/index.html">
+<meta property="og:site_name" content="明菜の笔记">
+<meta property="og:description" content="诗  诗集 一些安静的文字。点开任意一首，读完之后再回来。   首数– 行数–       目录       随手翻一首    没有找到这句诗。换个词试试。      ← 返回目录  ×          上一首 下一首    {&quot;scope&quot;:&quot;poetry&quot;,&quot;stats&quot;:{&quot;poems&quot;:29},&quot;poems&quot;:[{&quot;t&quot;:&quot;八月的第一天&quot;,&quot;u&quot;:&quot;&#x2F;mylist&#x2F;%E5%85%A">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.zj183.top/img/avatar.jpg?v=2">
+<meta property="article:published_time" content="2019-05-31T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-12T14:27:36.158Z">
+<meta property="article:author" content="是明菜啊">
+<meta property="article:tag" content="明菜の笔记, 是明菜啊, Java, 分布式, 数据库, 微服务">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://www.zj183.top/img/avatar.jpg?v=2"><script type="application/ld+json"></script><link rel="shortcut icon" href="/img/favicon.ico?v=2"><link rel="canonical" href="https://www.zj183.top/mylist/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="/lib/fontawesome/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          const mediaQueryDark = window.matchMedia('(prefers-color-scheme: dark)')
+          const mediaQueryLight = window.matchMedia('(prefers-color-scheme: light)')
+
+          if (theme === undefined) {
+            if (mediaQueryLight.matches) activateLightMode()
+            else if (mediaQueryDark.matches) activateDarkMode()
+            else {
+              const hour = new Date().getHours()
+              const start = 6
+              const end = 18
+              const isNight =
+                start < end
+                    ? hour < start || hour >= end
+                    : hour >= start || hour < end
+              isNight ? activateDarkMode() : activateLightMode()
+            }
+            mediaQueryDark.addEventListener('change', e => {
+              if (saveToLocal.get('theme') === undefined) {
+                e.matches ? activateDarkMode() : activateLightMode()
+              }
+            })
+          } else {
+            theme === 'light' ? activateLightMode() : activateDarkMode()
+          }
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":300,"highlightFullpage":false,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: true
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '诗集',
+  isHighlightShrink: false,
+  isToc: false,
+  pageType: 'page'
+}</script><link rel="preload" href="/fonts/mingshan-brush.woff2?v=4" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/design-system.css?v=35"><link rel="stylesheet" href="/css/article-structure.css?v=5"><link rel="stylesheet" href="/css/mobile-fix.css?v=10"><link rel="stylesheet" href="/css/brush-title.css?v=4"><link rel="stylesheet" href="/css/wallpapers.css?v=3"><link rel="stylesheet" href="/css/effects.css?v=4"><link rel="stylesheet" href="/css/taxonomy-poetry.css?v=1"><link rel="stylesheet" href="/css/blog-archive.css?v=2"><link rel="stylesheet" href="/css/home-taxonomy-cloud.css?v=6"><link rel="stylesheet" href="/css/ai-daily-pages.css?v=1"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.jpg?v=2" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">89</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">29</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">14</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-blog"></i><span> 博客</span></a></div><div class="menus_item"><a class="site-page" href="/mylist/"><i class="fa-fw fas fa-feather"></i><span> 诗集</span></a></div><div class="menus_item"><a class="site-page" href="/wallpapers/"><i class="fa-fw fas fa-image"></i><span> 壁纸</span></a></div><div class="menus_item"><a class="site-page" href="/ai-daily/"><i class="fa-fw fas fa-newspaper"></i><span> 日报</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div></div></div></div><div class="page type-poetry" id="body-wrap"><header class="not-top-img fixed" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><img class="site-icon" src="/img/avatar.jpg?v=2" alt="Logo" loading='lazy'><span class="site-name">明菜の笔记</span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-blog"></i><span> 博客</span></a></div><div class="menus_item"><a class="site-page" href="/mylist/"><i class="fa-fw fas fa-feather"></i><span> 诗集</span></a></div><div class="menus_item"><a class="site-page" href="/wallpapers/"><i class="fa-fw fas fa-image"></i><span> 壁纸</span></a></div><div class="menus_item"><a class="site-page" href="/ai-daily/"><i class="fa-fw fas fa-newspaper"></i><span> 日报</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><h1 class="title-seo">诗集</h1></header><main class="layout hide-aside" id="content-inner"><div id="page"><div class="page-title">诗集</div><div class="container" id="article-container"><div class="taxo-shell" data-page="poetry">
+<div class="taxo-wrap">
+<section class="taxo-hero">
+<span class="taxo-hero-mark" aria-hidden="true">诗</span>
+<div class="taxo-hero-copy">
+<h1 class="taxo-title">诗集</h1>
+<p>一些安静的文字。点开任意一首，读完之后再回来。</p>
+</div>
+<dl class="taxo-stats">
+<div><dt>首数</dt><dd id="pm-stat-count">–</dd></div>
+<div><dt>行数</dt><dd id="pm-stat-lines">–</dd></div>
+</dl>
+</section>
+<hr class="taxo-hero-rule">
+
+<section class="taxo-poetry">
+<div class="taxo-pane-head">
+<h2>目录</h2>
+<span class="taxo-head-count" id="pm-count"></span>
+<div class="taxo-poetry-tools">
+<label class="taxo-poem-search">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+<input type="search" id="pm-q" placeholder="在诗里找一句话" autocomplete="off">
+</label>
+<button class="taxo-random" id="pm-random">随手翻一首</button>
+</div>
+</div>
+<div class="taxo-poem-grid" id="pm-list"></div>
+<p class="taxo-poem-empty" id="pm-empty" hidden>没有找到这句诗。换个词试试。</p>
+</section>
+</div>
+
+<div class="taxo-reader" id="pm-reader" role="dialog" aria-modal="true" aria-labelledby="pm-reader-title" aria-hidden="true">
+<header class="taxo-reader-bar">
+<button class="taxo-reader-back" id="pm-reader-back">← 返回目录</button>
+<span class="taxo-reader-pos" id="pm-reader-pos"></span>
+<button class="taxo-reader-close" id="pm-reader-close" aria-label="关闭">×</button>
+</header>
+<div class="taxo-reader-scroll" id="pm-reader-scroll">
+<article class="taxo-poem-sheet">
+<h2 id="pm-reader-title"></h2>
+<div class="taxo-poem-rule"></div>
+<div class="taxo-poem-lines" id="pm-reader-lines"></div>
+</article>
+</div>
+<footer class="taxo-reader-nav">
+<button id="pm-reader-prev"><small>上一首</small><span class="taxo-nav-title"></span></button>
+<button id="pm-reader-next"><small>下一首</small><span class="taxo-nav-title"></span></button>
+</footer>
+</div>
+
+<script type="application/json" class="taxonomy-data">{"scope":"poetry","stats":{"poems":29},"poems":[{"t":"八月的第一天","u":"/mylist/%E5%85%AB%E6%9C%88%E7%9A%84%E7%AC%AC%E4%B8%80%E5%A4%A9.html","d":"2019-05-31","n":11,"lines":["八月的第一天，叶子开始落","一条河流开始慌张","张开双臂，将自己拦在外面","有关于幸福的秘密，也开始变暗","变得稀薄","","这大概是，离我","最近的一片叶子了","一瓣弧形的光被夹在书里","喊不出来声来","雨在靠近你的时候","一个新的夏天也正在靠近"]},{"t":"把月光占为己有","u":"/mylist/%E6%8A%8A%E6%9C%88%E5%85%89%E5%8D%A0%E4%B8%BA%E5%B7%B1%E6%9C%89.html","d":"2019-05-31","n":13,"lines":["我不说话，是因为在想一个人","说话的时候也是","趁蝴蝶发呆的时候","我想把梦戳破","把井里的月光占为己有","把冗长的句子剖开，正面撒盐","背面就着夜色,沉在水里","","你笑起来，是一朵好看的花","不笑的时候也是","路上的人和动物，都在说秋天已经来了","你对此忧心忡忡，眼看着","站在鱼肚白上的猫","垫着脚把月亮挂在左边"]},{"t":"不会爱上一个梦","u":"/mylist/%E4%B8%8D%E4%BC%9A%E7%88%B1%E4%B8%8A%E4%B8%80%E4%B8%AA%E6%A2%A6.html","d":"2019-05-31","n":16,"lines":["或是一个无月的夜","你看你的月亮","我做我的梦","在一张床上做两种不同的爱","我们是彼此看不见的人","荒芜只是开始，假装说着情话？","还为时过早","","没有鱼的骨头","没有天空的鸟","无中生有的一阵风","无处安置的一截雨","一句一句的诗被写出来","被纸扎破，被雨淋湿","我们在这个过程里傻笑","将这来之不易的时光","生生笑断"]},{"t":"故事里的男人","u":"/mylist/%E6%95%85%E4%BA%8B%E9%87%8C%E7%9A%84%E7%94%B7%E4%BA%BA.html","d":"2019-05-31","n":13,"lines":["坐在石头的九月上","开始流眼泪","路边有两朵花并成一粒种子","与太阳擦肩而过，坠向了成熟","对照着一束光","男人抬头看见了远处","一个双目失明的女人","将一片海倒扣在瓶子","将瓶子扔进另一片海","周而复始","","男人看着女人","直到眼泪汇进海","把整片海都烧掉"]},{"t":"今夜","u":"/mylist/%E4%BB%8A%E5%A4%9C.html","d":"2019-05-31","n":14,"lines":["今夜，在一朵谢了一半的梅花前","有人纵火，将夏天烧开","萤火虫发了疯","随手撕开一个夏天","失神双眸里的夜色","是这样不值一提","作为见证者，你身处其中","却活成了别人","","这是七月里的最后一天","所有的欢愉都下落不明","你唱一首歌，硬生生把自己","唱成了哑巴","如同一朵花冷冷地笑","把自己笑开"]},{"t":"今夜你要去哪里","u":"/mylist/%E4%BB%8A%E5%A4%9C%E4%BD%A0%E8%A6%81%E5%8E%BB%E5%93%AA%E9%87%8C.html","d":"2019-05-31","n":16,"lines":["为了做满一个小时的自己","一段被突兀的时光","蒙住眼睛，在身体里流窜","一口枯的井，要折叠几次","才会失去耐心，安静成不说话的叶","而我无心在意，一条鱼的去留","","月光从云里逃下，接着落叶归根","这样一棵无根的树木","光明正大地在夜的缝隙间行走","越来越薄，直至被世人淡忘","阳光炙热，余下的日子依次被打开","上游的水被风吹的很高","那些陆陆续续犯下的错误","凉了一个等待者的心","而我心疼的是","犯罪的人早有预谋"]},{"t":"没有比这更悲伤的了","u":"/mylist/%E6%B2%A1%E6%9C%89%E6%AF%94%E8%BF%99%E6%9B%B4%E6%82%B2%E4%BC%A4%E7%9A%84%E4%BA%86.html","d":"2019-05-31","n":13,"lines":["一座城甘愿赴死","你蜷缩在被割开的云里","将刀子插进自己的梦","于是某个五月","夜风在你脸上轻轻拂过","开出一朵花","","槐花开了","在我望你的时候","外面失去了颜色","如同黑夜失去眼睛","在纸上活了半辈子的人","捧着一场雨，从一条河的肋骨里","撞进你的梦"]},{"t":"你端坐屋子的一头","u":"/mylist/%E4%BD%A0%E7%AB%AF%E5%9D%90%E5%B1%8B%E5%AD%90%E7%9A%84%E4%B8%80%E5%A4%B4.html","d":"2019-05-31","n":14,"lines":["短头发下是一张好看的脸","茶几上有朵云，满屋子都是蝴蝶","空气里冒泡的鱼，摆了摆尾巴","整个晚上都因此变得动人","在这样的沉默里，你低头不说话","地上的月光也被消磨掉耐心","打了一个粉色的喷嚏","","夜越来越深","你抬头看了看墙上的钟","时光也乐意在此被虚度","你皱眉，眼角藏着些许犹豫","好像在决定离开","听说梅园的花都开了","想来也艳不过你此刻柔软的眼神"]},{"t":"你身处在这个初夏","u":"/mylist/%E4%BD%A0%E8%BA%AB%E5%A4%84%E5%9C%A8%E8%BF%99%E4%B8%AA%E5%88%9D%E5%A4%8F.html","d":"2019-05-31","n":14,"lines":["在一座小城里撒谎","时间缄默着，无动于衷","野马奔向远方，摇摇晃晃","对草原上的风，毫无怀疑","而那些突然长出翅膀的小草","未曾睁开眼来","","于这个夏天，你只是一株野草","割不尽，烧不完","烂在这泥土下，不肯醒来","于我，你是手指里的声音","是横穿在肋骨下的言语","隔着一层风，一层雨","一层漂荡在上游的火焰","摇一摇尾巴，便能使我屈服"]},{"t":"你是温柔的女人","u":"/mylist/%E4%BD%A0%E6%98%AF%E6%B8%A9%E6%9F%94%E7%9A%84%E5%A5%B3%E4%BA%BA.html","d":"2019-05-31","n":13,"lines":["温柔像刀","从今夜的目光里割出一轮月","为了即将到来的三月里","我们能够在同一场雨里跳舞","我将这夜色绕在指间","一截一截地剥给你看","","你看啊","被雕琢成一粒粒尘土的","岁月，蹉跎不及你眉目的一半","你低着头，不说话","即使就这样沉默了，浪费了","一个有月亮的晚上","我也觉得欢喜"]},{"t":"你用手触碰一颗易碎的心","u":"/mylist/%E4%BD%A0%E7%94%A8%E6%89%8B%E8%A7%A6%E7%A2%B0%E4%B8%80%E9%A2%97%E6%98%93%E7%A2%8E%E7%9A%84%E5%BF%83.html","d":"2019-05-31","n":10,"lines":["使这个长夜更长","后半夜的星星比先前要矮些","矮到，撞散了腐朽的叶子","飘落下的时光如水","你生长在水里，卷起一场","关于十月的臆想","我给自己起名字，将所有的运气","用来赶路","天色刚好，好到只有你能看见","那些向下弯曲，摇摇欲坠的时光"]},{"t":"起初","u":"/mylist/%E8%B5%B7%E5%88%9D.html","d":"2019-05-31","n":12,"lines":["起初，你把杯口朝外","眼神朝下，不敢看我","晚风吹开你脸上的心思","树下的黄昏是练习了多久","和你酡红的腮，一样好看","","没有比这更好看的灵魂了","一朵云在发呆","一只猫在苦笑","然后是一万个你，落在月光里","汇成了一杯微涩的酒","","为这一杯酒","我不知喝醉了多少年"]},{"t":"情人","u":"/mylist/%E6%83%85%E4%BA%BA.html","d":"2019-05-31","n":18,"lines":["明明春天就要来了","该开的花还是没有开","聊起情人这个词","你将一片云写在我手上","眼泪碎成了一条河","阳光拍打在岸上，透过多余的叶子","黄昏在一杯酒里发了霉","时钟锈迹斑斑，我们在黄昏里惆怅","谈到房子、爱情和工作","都默不作声，好像这样可以","让这座城市，瞧得起你我","","春天已经来了，我们却在发霉","情人节的夜里，河水静谧","情人们把一个地方唱出来","又偷偷把另一个地方拆掉","你的痛苦有了雏形","而我呢","连一条河都假装看不见我"]},{"t":"去年的这个时候","u":"/mylist/%E5%8E%BB%E5%B9%B4%E7%9A%84%E8%BF%99%E4%B8%AA%E6%97%B6%E5%80%99.html","d":"2019-05-31","n":11,"lines":["去年的这个时候，你说过一些话","我记着，又忘了","天上飘着火","不会做梦的狮子","一碰就燃烧起来","","被一轮月咬过的地方","开始隐隐发痒","我以夜色为伍，用经卷","赊来一个短暂的夏天","算算剩下的时间","刚好够下一场雨的"]},{"t":"如果这是春天","u":"/mylist/%E5%A6%82%E6%9E%9C%E8%BF%99%E6%98%AF%E6%98%A5%E5%A4%A9.html","d":"2019-05-31","n":11,"lines":["木兰花要开了，风也会跟着来","如果这是春天，如果我喜欢你","你会喜欢我吗","一场雨路过，在行人的闲聊里","交出了自己","如果你不说话","我会拥一片饱满的云，轻轻","撞进你怀里","","一万个如果，不如一个开始","如果这是春天，愿你我","听见花默默，听见心欢喜"]},{"t":"三月会有最后一天吗","u":"/mylist/%E4%B8%89%E6%9C%88%E4%BC%9A%E6%9C%89%E6%9C%80%E5%90%8E%E4%B8%80%E5%A4%A9%E5%90%97.html","d":"2019-05-31","n":10,"lines":["戈壁滩上有蘑菇吗","鱼缸大了，还会是鱼缸吗","你坐在树上，这样问","问得树下人心惶惶","","一个不愿说出名字的人","在此之前路过你","路过一场皑皑的冬天","年轻的白色嘲笑春天来的太迟","晨露躲在草里，身后是蠢蠢欲动的","一场重逢"]},{"t":"十六楼的阳台","u":"/mylist/%E5%8D%81%E5%85%AD%E6%A5%BC%E7%9A%84%E9%98%B3%E5%8F%B0.html","d":"2019-05-31","n":13,"lines":["做了一半的梦","被卷进风里","鞋子被放正","思想越来越靠近边缘","少年在夜色里赤着脚","将空的皮囊丢掉","","在十六楼的阳台上","火车踉跄地走过","一条河流在此刻","被温柔相待","然后，月色会敲响你的门","将尘土和一些风","递进你的梦里"]},{"t":"桃花开了","u":"/mylist/%E6%A1%83%E8%8A%B1%E5%BC%80%E4%BA%86.html","d":"2019-05-31","n":12,"lines":["桃花开了，开得磕磕碰碰","一场雨水下在身体里","下在渐渐升起的一盏灯上","诗落下来，被你含在嘴里","被缝在云里的文字，又苦又重","忽然想这样抱抱你","在你挣开前","把雨水里开出的花","都(揉)放进你眼里","","在今夜的第一个八点一刻","花都开好了","可你人在哪里"]},{"t":"天会下雨","u":"/mylist/%E5%A4%A9%E4%BC%9A%E4%B8%8B%E9%9B%A8.html","d":"2019-05-31","n":9,"lines":["天会下雨，当然也会笑","一尾鱼，沿着河流的主方向出走","一棵树，依偎在一棵树的怀里做梦","一个心生悲哀的人，把自己举高","浮在云朵上","真是可笑啊","明明路过了千山万水","能给你的，却只有","这一场迟迟不肯落下的雨水"]},{"t":"天凉了","u":"/mylist/%E5%A4%A9%E5%87%89%E4%BA%86.html","d":"2019-05-31","n":10,"lines":["天凉了，十月燃烧殆尽","黄昏露出水面，被塞进格子衫的纽扣里","一棵树怀揣理想，努力向上","长到十六楼的阳台","长进阳台上,打盹的猫的梦里","","这是一个软绵绵的梦","你从猫的眼睛里出现","把自己喂进一首诗","时间如半截缀着星火的烟","迟迟不肯熄灭"]},{"t":"夏日走后","u":"/mylist/%E5%A4%8F%E6%97%A5%E8%B5%B0%E5%90%8E.html","d":"2019-05-31","n":14,"lines":["夏日走后，心慌了一下","梧桐的叶子落在天上","影子落在影子上","水落在风里，又在尘埃里下沉","弯曲的梦境里","每一条鱼的名字我都记得","向上游的同时，身体再一次被打开","","来不及了，冬天近在眼前","新鞋子还在做，光脚的人已经离开","种子在睡醒时发芽","雨滴在高兴时落下","有些假象，在河流倒退时怒号","一种言语里透露出的两种悲哀","使生命的某一点，得以弯曲"]},{"t":"写诗是一个人的事","u":"/mylist/%E5%86%99%E8%AF%97%E6%98%AF%E4%B8%80%E4%B8%AA%E4%BA%BA%E7%9A%84%E4%BA%8B.html","d":"2019-05-31","n":11,"lines":["写诗是一个人的事情","五月一首诗，六月一首雨","然后是七月","是一个夏天的两句情话","一处故事里被埋下许久的年华","你身处其中，睁不开眼","","写诗从来不是一个人的事情","我有月光，也不止于月光","生活不易，恐难活成自己","好在故事很长","下一个轮到我沉默"]},{"t":"夜色之中","u":"/mylist/%E5%A4%9C%E8%89%B2%E4%B9%8B%E4%B8%AD.html","d":"2019-05-31","n":11,"lines":["夜色之中，你摊开双手","手指尖上的夏天，异常活跃","一天就这么过下来，时间很轻易地被折叠","被划开一道大口子","一阵风在里面吹来吹去，表现出一种","出人意料的脆弱","","有风自天上来，吹进蝶梦之中","吹偏了一列火车的行程","面对一块石头的质疑","你劝我忍受，为这白露上的早晨","再不辜负美梦与时光"]},{"t":"一滴雨落下","u":"/mylist/%E4%B8%80%E6%BB%B4%E9%9B%A8%E8%90%BD%E4%B8%8B.html","d":"2019-05-31","n":16,"lines":["云开始长出尾巴，被风推开","保存在这个季节里的远方","也被推开","你的月光落在我脸上","是形容不出的醉人","深色眸子与今晚的夜色相配","像是这整个夏天","都蜷缩在你眼里","","所有半路离开的时间","都是殊途同归","所有关于夏天的想法","都在雨水里化开","我们分坐在薄薄影子的两端","一不小心，喝醉了这个夜晚","","这个夏天啊，","比想象中的还要热"]},{"t":"一个下雨的清晨","u":"/mylist/%E4%B8%80%E4%B8%AA%E4%B8%8B%E9%9B%A8%E7%9A%84%E6%B8%85%E6%99%A8.html","d":"2019-05-31","n":14,"lines":["我把脚步放慢，抬头的时候","看见了彩虹","你背着一把吉他，脚步轻快","带着雨水，像是背负着","一个从春天到夏天的过程","从我身边路过","","你轻轻跳过一个水坑","转身的样子像只蝴蝶","伞下的你在笑","将雨笑弯了一点点","混着早就准备好的阳光","落在伞面上","此刻我无比确信","人生啊，是一个美丽到不像样的梦"]},{"t":"一句话也不说","u":"/mylist/%E4%B8%80%E5%8F%A5%E8%AF%9D%E4%B9%9F%E4%B8%8D%E8%AF%B4.html","d":"2019-05-31","n":11,"lines":["最后一天，灯火搁在你手上","夜色也搁在另一只手上","你唇的阴影落在屋子里","荒唐了半本书的扉页","面对这样的一个三月","你不作声，显得有些拘束","","同样是沉默，我却有些羞愧","一条没有名字的河流，经过你我","把月光高高抛起，又落下","在这个过程里，你低着头","倔强地一句话也不肯说"]},{"t":"一片云把一屋子的梦扯开","u":"/mylist/%E4%B8%80%E7%89%87%E4%BA%91%E6%8A%8A%E4%B8%80%E5%B1%8B%E5%AD%90%E7%9A%84%E6%A2%A6%E6%89%AF%E5%BC%80.html","d":"2019-05-31","n":8,"lines":["一座城锁在你的眼里","一场雪被晒干，被夹在诗集册里","在册子的背面","你和一场雨被写在纸上","恰逢有风吹过","淋湿的时间也变得安静","一只叫小八的猫伸出爪子","偷偷将雨水打翻"]},{"t":"一只猫老了","u":"/mylist/%E4%B8%80%E5%8F%AA%E7%8C%AB%E8%80%81%E4%BA%86.html","d":"2019-05-31","n":12,"lines":["一只猫老了，会变成什么","一片叶要落下，怎么才能阻止","起风时，蝴蝶在飞","一滴雨水停驻在你眼里,将远方拉近","你闭上眼：明天我去找你","","别来，来不及了","我这里的月亮已经升起","六月也被慢慢打开","我把前半生和以后的光亮","都聚集在了这一天","这细小的部分，被蝴蝶记起","又被蝴蝶忘记"]},{"t":"月光是新的","u":"/mylist/%E6%9C%88%E5%85%89%E6%98%AF%E6%96%B0%E7%9A%84.html","d":"2019-05-31","n":11,"lines":["你躺在这样的夜色里，看书","一片叶子靠近你，月光被吹起","风打着旋，高过了你的发梢","如同一只鸟，高过了天空","你闭上眼，将远方搁在一旁","从饱满的身体里掏出","一腔崭新的诗意","","在这样的夜色里","月光是新的","我偷偷看你，眼里溢出的欢喜","也是新的"]}]}</script>
+</div>
+</div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2019 - 2026 By 是明菜啊</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"></div><script src="/js/site.js?v=11" defer></script><script src="/js/wallpapers.js?v=1" defer></script><script src="/js/hero-slides.js?v=10" defer></script><script src="/js/hero-dock.js?v=2" defer></script><script src="/js/effects.js?v=3" defer></script><script src="/js/taxonomy-poetry.js?v=1" defer></script><script src="/js/blog-archive.js?v=1" defer></script><script src="/js/home-taxonomy-cloud.js?v=9" defer></script><script src="/js/ai-daily-pages.js?v=1" defer></script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      true
+        ? pjax.loadUrl('/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>

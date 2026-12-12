@@ -1,0 +1,477 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Java8新特性 | 明菜の笔记</title><meta name="author" content="是明菜啊"><meta name="copyright" content="是明菜啊"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="用一组学生数据把 Stream 的 filter、map、sorted、reduce 等常用算子串起来讲">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Java8新特性">
+<meta property="og:url" content="https://www.zj183.top/2019/06/21/Java8%E6%96%B0%E7%89%B9%E6%80%A7/index.html">
+<meta property="og:site_name" content="明菜の笔记">
+<meta property="og:description" content="用一组学生数据把 Stream 的 filter、map、sorted、reduce 等常用算子串起来讲">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://cdn.zj183.top/images/covers/v2/cover-018-jvm.jpg">
+<meta property="article:published_time" content="2019-06-21T16:00:00.000Z">
+<meta property="article:modified_time" content="2019-06-21T16:00:00.000Z">
+<meta property="article:author" content="是明菜啊">
+<meta property="article:tag" content="源码">
+<meta property="article:tag" content="集合">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://cdn.zj183.top/images/covers/v2/cover-018-jvm.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Java8新特性",
+  "url": "https://www.zj183.top/2019/06/21/Java8%E6%96%B0%E7%89%B9%E6%80%A7/",
+  "image": "https://cdn.zj183.top/images/covers/v2/cover-018-jvm.jpg",
+  "datePublished": "2019-06-21T16:00:00.000Z",
+  "dateModified": "2019-06-21T16:00:00.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "是明菜啊",
+      "url": "https://www.zj183.top"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.ico?v=2"><link rel="canonical" href="https://www.zj183.top/2019/06/21/Java8%E6%96%B0%E7%89%B9%E6%80%A7/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="/lib/fontawesome/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          const mediaQueryDark = window.matchMedia('(prefers-color-scheme: dark)')
+          const mediaQueryLight = window.matchMedia('(prefers-color-scheme: light)')
+
+          if (theme === undefined) {
+            if (mediaQueryLight.matches) activateLightMode()
+            else if (mediaQueryDark.matches) activateDarkMode()
+            else {
+              const hour = new Date().getHours()
+              const start = 6
+              const end = 18
+              const isNight =
+                start < end
+                    ? hour < start || hour >= end
+                    : hour >= start || hour < end
+              isNight ? activateDarkMode() : activateLightMode()
+            }
+            mediaQueryDark.addEventListener('change', e => {
+              if (saveToLocal.get('theme') === undefined) {
+                e.matches ? activateDarkMode() : activateLightMode()
+              }
+            })
+          } else {
+            theme === 'light' ? activateLightMode() : activateDarkMode()
+          }
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":300,"highlightFullpage":false,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: true
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Java8新特性',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="preload" href="/fonts/mingshan-brush.woff2?v=4" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/design-system.css?v=35"><link rel="stylesheet" href="/css/article-structure.css?v=5"><link rel="stylesheet" href="/css/mobile-fix.css?v=10"><link rel="stylesheet" href="/css/brush-title.css?v=4"><link rel="stylesheet" href="/css/wallpapers.css?v=3"><link rel="stylesheet" href="/css/effects.css?v=4"><link rel="stylesheet" href="/css/taxonomy-poetry.css?v=1"><link rel="stylesheet" href="/css/blog-archive.css?v=2"><link rel="stylesheet" href="/css/home-taxonomy-cloud.css?v=6"><link rel="stylesheet" href="/css/ai-daily-pages.css?v=1"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.jpg?v=2" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">89</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">29</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">14</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-blog"></i><span> 博客</span></a></div><div class="menus_item"><a class="site-page" href="/mylist/"><i class="fa-fw fas fa-feather"></i><span> 诗集</span></a></div><div class="menus_item"><a class="site-page" href="/wallpapers/"><i class="fa-fw fas fa-image"></i><span> 壁纸</span></a></div><div class="menus_item"><a class="site-page" href="/ai-daily/"><i class="fa-fw fas fa-newspaper"></i><span> 日报</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(https://cdn.zj183.top/images/covers/v2/cover-018-jvm.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><img class="site-icon" src="/img/avatar.jpg?v=2" alt="Logo" loading='lazy'><span class="site-name">明菜の笔记</span></a><a class="nav-page-title" href="/"><span class="site-name">Java8新特性</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-blog"></i><span> 博客</span></a></div><div class="menus_item"><a class="site-page" href="/mylist/"><i class="fa-fw fas fa-feather"></i><span> 诗集</span></a></div><div class="menus_item"><a class="site-page" href="/wallpapers/"><i class="fa-fw fas fa-image"></i><span> 壁纸</span></a></div><div class="menus_item"><a class="site-page" href="/ai-daily/"><i class="fa-fw fas fa-newspaper"></i><span> 日报</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">Java8新特性</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="fa-fw post-meta-icon far fa-calendar-alt"></i><span class="post-meta-label">发表于</span><time datetime="2019-06-21T16:00:00.000Z" title="发表于 2019-06-22 00:00:00">2019-06-22</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Java%E5%9F%BA%E7%A1%80/">Java基础</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">1962</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>9 分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><figure class="post-cover">
+  <img src="https://cdn.zj183.top/images/covers/v2/cover-018-jvm.jpg" alt="《Java8新特性》封面" loading="eager">
+</figure>
+
+<p>Java 8 带来的一堆特性里，日常写得最多的是 Lambda、Stream、Optional 和新的日期 API。其中 Stream 最容易上手，也最容易写出一堆看不见性能问题的代码。</p>
+<p>本文用一组学生数据，把 filter、map、distinct、sorted、limit、skip、reduce、匹配、收集这些常用算子过一遍，每段都说明它到底做了什么，最后列出四个高频坑。</p>
+<span id="more"></span>
+
+<h2 id="Java-8-到底改了什么"><a href="#Java-8-到底改了什么" class="headerlink" title="Java 8 到底改了什么"></a>Java 8 到底改了什么</h2><table>
+<thead>
+<tr>
+<th>特性</th>
+<th>一句话</th>
+<th>常见用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Lambda 与函数式接口</td>
+<td>把行为当参数传</td>
+<td>替代匿名内部类</td>
+</tr>
+<tr>
+<td>Stream API</td>
+<td>声明式处理集合</td>
+<td>过滤、转换、聚合</td>
+</tr>
+<tr>
+<td>接口 default &#x2F; static 方法</td>
+<td>接口可以有实现</td>
+<td>兼容旧实现类地扩展接口</td>
+</tr>
+<tr>
+<td>Optional</td>
+<td>显式表达「可能为空」</td>
+<td>替代返回 null</td>
+</tr>
+<tr>
+<td>新日期时间 API</td>
+<td><code>java.time</code> 不可变且线程安全</td>
+<td>替代 <code>Date</code> &#x2F; <code>SimpleDateFormat</code></td>
+</tr>
+<tr>
+<td>Metaspace</td>
+<td>永久代换成元空间</td>
+<td>JVM 层变化，见补充说明</td>
+</tr>
+</tbody></table>
+<p>顺带一句 JVM 层的变化：JDK 8 移除永久代，改用元空间，细节见文末链接。</p>
+<h2 id="Stream-是什么"><a href="#Stream-是什么" class="headerlink" title="Stream 是什么"></a>Stream 是什么</h2><p>Stream 不是集合，它不存数据，只是对数据源的一层「视图」，而且<strong>只能消费一次</strong>。一次完整使用分三段：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">数据源 → 中间操作（惰性，返回 Stream）→ 终止操作（触发执行，返回结果）</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><strong>中间操作</strong>：<code>map</code>（含 <code>mapToInt</code>、<code>flatMap</code>）、<code>filter</code>、<code>distinct</code>、<code>sorted</code>、<code>peek</code>、<code>limit</code>、<code>skip</code>、<code>parallel</code>、<code>sequential</code>、<code>unordered</code>。</li>
+<li><strong>终止操作</strong>：<code>forEach</code>、<code>forEachOrdered</code>、<code>toArray</code>、<code>reduce</code>、<code>collect</code>、<code>min</code>、<code>max</code>、<code>count</code>、<code>anyMatch</code>、<code>allMatch</code>、<code>noneMatch</code>、<code>findFirst</code>、<code>findAny</code>、<code>iterator</code>。</li>
+</ul>
+<p>中间操作是惰性的：没有终止操作，<code>filter</code> 里的 lambda 一行都不会执行。这一点在调试时很关键——加了 <code>peek</code> 却没输出，通常是漏了终止操作。</p>
+<p>生成流有两种方式：<code>stream()</code> 串行，<code>parallelStream()</code> 并行（底层用 ForkJoinPool 的公共池）。</p>
+<h2 id="准备数据"><a href="#准备数据" class="headerlink" title="准备数据"></a>准备数据</h2><p>实体类 <code>Student</code> 有四个字段：id、name、age、address。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Student</span> &#123;</span><br><span class="line">    <span class="keyword">private</span> Long id;</span><br><span class="line">    <span class="keyword">private</span> String name;</span><br><span class="line">    <span class="keyword">private</span> <span class="type">int</span> age;</span><br><span class="line">    <span class="keyword">private</span> String address;</span><br><span class="line"></span><br><span class="line">    <span class="type">public</span> <span class="title function_">Student</span><span class="params">(Long id, String name, <span class="type">int</span> age, String address)</span> &#123;</span><br><span class="line">        <span class="built_in">this</span>.id = id;</span><br><span class="line">        <span class="built_in">this</span>.name = name;</span><br><span class="line">        <span class="built_in">this</span>.age = age;</span><br><span class="line">        <span class="built_in">this</span>.address = address;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="comment">// getter / setter / toString 省略</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">Student</span> <span class="variable">s1</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">Student</span>(<span class="number">1L</span>, <span class="string">&quot;肖战&quot;</span>, <span class="number">15</span>, <span class="string">&quot;浙江&quot;</span>);</span><br><span class="line"><span class="type">Student</span> <span class="variable">s2</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">Student</span>(<span class="number">2L</span>, <span class="string">&quot;王一博&quot;</span>, <span class="number">15</span>, <span class="string">&quot;湖北&quot;</span>);</span><br><span class="line"><span class="type">Student</span> <span class="variable">s3</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">Student</span>(<span class="number">3L</span>, <span class="string">&quot;杨紫&quot;</span>, <span class="number">17</span>, <span class="string">&quot;北京&quot;</span>);</span><br><span class="line"><span class="type">Student</span> <span class="variable">s4</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">Student</span>(<span class="number">4L</span>, <span class="string">&quot;李现&quot;</span>, <span class="number">17</span>, <span class="string">&quot;浙江&quot;</span>);</span><br><span class="line"></span><br><span class="line"><span class="type">List</span>&lt;Student&gt; <span class="variable">students</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">ArrayList</span>&lt;&gt;();</span><br><span class="line">students.add(s1);</span><br><span class="line">students.add(s2);</span><br><span class="line">students.add(s3);</span><br><span class="line">students.add(s4);</span><br></pre></td></tr></table></figure>
+
+<h2 id="常用算子"><a href="#常用算子" class="headerlink" title="常用算子"></a>常用算子</h2><p>下面按「筛选、转换、去重、排序、截取、聚合、匹配、收集」的顺序过一遍，每段都是可直接运行的片段，输出用 <code>text</code> 块给出。</p>
+<h3 id="filter：筛选"><a href="#filter：筛选" class="headerlink" title="filter：筛选"></a>filter：筛选</h3><p>保留地址是浙江的学生。<code>filter</code> 接收一个返回 boolean 的 <code>Predicate</code>，为 true 的元素进入下游。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">List</span>&lt;String&gt; <span class="variable">addresses</span> <span class="operator">=</span> students.stream().filter(s -&gt;</span><br><span class="line">			<span class="string">&quot;浙江&quot;</span>.equals(s.getAddress())).collect(Collectors.toList());</span><br></pre></td></tr></table></figure>
+
+<p>注意变量名 <code>addresses</code> 实际装的是 <code>Student</code>，类型写成 <code>List&lt;String&gt;</code> 会编译不过，正确写法是 <code>List&lt;Student&gt;</code>。</p>
+<h3 id="map：转换"><a href="#map：转换" class="headerlink" title="map：转换"></a>map：转换</h3><p>把每个学生映射成一句「住址:XX」，元素的类型从 <code>Student</code> 变成 <code>String</code>。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">List</span>&lt;String&gt; <span class="variable">addresses</span> <span class="operator">=</span> students.stream().map(s -&gt;<span class="string">&quot;住址:&quot;</span>+s.getAddress()).collect(Collectors.toList());</span><br><span class="line">addresses.forEach(a -&gt;System.out.println(a));</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">住址:浙江</span><br><span class="line">住址:湖北</span><br><span class="line">住址:北京</span><br><span class="line">住址:浙江</span><br></pre></td></tr></table></figure>
+
+<p><code>map</code> 是一对一，<code>flatMap</code> 是一对多再摊平，处理「每个元素又能拆出多个」的场景时用后者。</p>
+<h3 id="distinct：去重"><a href="#distinct：去重" class="headerlink" title="distinct：去重"></a>distinct：去重</h3><p>去重依赖 <code>equals</code> 和 <code>hashCode</code>。字符串可以直接去重：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">//简单字符串的去重</span></span><br><span class="line"><span class="type">List</span>&lt;String&gt; <span class="variable">list</span> <span class="operator">=</span> Arrays.asList(<span class="string">&quot;111&quot;</span>,<span class="string">&quot;222&quot;</span>,<span class="string">&quot;333&quot;</span>,<span class="string">&quot;111&quot;</span>,<span class="string">&quot;222&quot;</span>);</span><br><span class="line">list.stream().distinct().forEach(System.out::println);</span><br></pre></td></tr></table></figure>
+
+<p>实体类不重写这两个方法，<code>distinct</code> 基本无效——因为默认的 <code>equals</code> 比的是引用：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">//实体类去重</span></span><br><span class="line">students.stream().distinct().forEach(System.out::println);</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">//实体类去重必须重写equals和hashCode()方法</span></span><br><span class="line"><span class="meta">@Override</span></span><br><span class="line"><span class="keyword">public</span> <span class="type">boolean</span> <span class="title function_">equals</span><span class="params">(Object o)</span> &#123;</span><br><span class="line">    <span class="keyword">if</span> (<span class="built_in">this</span> == o) <span class="keyword">return</span> <span class="literal">true</span>;</span><br><span class="line">    <span class="keyword">if</span> (o == <span class="literal">null</span> || getClass() != o.getClass()) <span class="keyword">return</span> <span class="literal">false</span>;</span><br><span class="line">    <span class="type">Student</span> <span class="variable">student</span> <span class="operator">=</span> (Student) o;</span><br><span class="line">    <span class="keyword">return</span> age == student.age &amp;&amp;</span><br><span class="line">            Objects.equals(id, student.id) &amp;&amp;</span><br><span class="line">            Objects.equals(name, student.name) &amp;&amp;</span><br><span class="line">            Objects.equals(address, student.address);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="meta">@Override</span></span><br><span class="line"><span class="keyword">public</span> <span class="type">int</span> <span class="title function_">hashCode</span><span class="params">()</span> &#123;</span><br><span class="line">    <span class="keyword">return</span> Objects.hash(id, name, age, address);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h3 id="sorted：排序"><a href="#sorted：排序" class="headerlink" title="sorted：排序"></a>sorted：排序</h3><p>默认排序要求元素实现 <code>Comparable</code>：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">//简单字符串排序（默认排序）</span></span><br><span class="line"><span class="type">List</span>&lt;String&gt; <span class="variable">list</span> <span class="operator">=</span> Arrays.asList(<span class="string">&quot;333&quot;</span>,<span class="string">&quot;222&quot;</span>,<span class="string">&quot;111&quot;</span>);</span><br><span class="line">list.stream().sorted().forEach(System.out::println);</span><br></pre></td></tr></table></figure>
+
+<p>自定义排序传 <code>Comparator</code>，两个参数的顺序决定升序还是降序：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">//按id倒序后，再按age倒序</span></span><br><span class="line">students.stream()</span><br><span class="line">         .sorted((stu1,stu2) -&gt;Long.compare(stu2.getId(), stu1.getId()))</span><br><span class="line">         .sorted((stu1,stu2) -&gt; Integer.compare(stu2.getAge(),stu1.getAge()))</span><br><span class="line">         .forEach(System.out::println);</span><br></pre></td></tr></table></figure>
+
+<p>这里要澄清一个常见误解：<code>sorted</code> 是<strong>稳定排序</strong>，连续两次 <code>sorted</code> 时，后一次才是主序，前一次只决定「主序相等时」的次序。所以上面最终结果是按 age 倒序为主、age 相同时再按 id 倒序，而不是先按 id 排完就固定了。</p>
+<p>想表达「先按 A 再按 B」，更清晰的写法是用 <code>Comparator.thenComparing</code> 一次组合出来。</p>
+<h3 id="limit-与-skip：截取"><a href="#limit-与-skip：截取" class="headerlink" title="limit 与 skip：截取"></a>limit 与 skip：截取</h3><p><code>limit(n)</code> 取前 n 个，<code>skip(n)</code> 跳过前 n 个。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">List</span>&lt;String&gt; <span class="variable">list</span> <span class="operator">=</span> Arrays.asList(<span class="string">&quot;333&quot;</span>,<span class="string">&quot;222&quot;</span>,<span class="string">&quot;111&quot;</span>);</span><br><span class="line">list.stream().limit(<span class="number">2</span>).forEach(System.out::println);</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">333</span><br><span class="line">222</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">List</span>&lt;String&gt; <span class="variable">list</span> <span class="operator">=</span> Arrays.asList(<span class="string">&quot;333&quot;</span>,<span class="string">&quot;222&quot;</span>,<span class="string">&quot;111&quot;</span>);</span><br><span class="line">list.stream().skip(<span class="number">2</span>).forEach(System.out::println);</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">111</span><br></pre></td></tr></table></figure>
+
+<p>两者常配合分页：<code>skip((page - 1) * size).limit(size)</code>。但要注意这是「先取全量再截断」，数据量大时不如直接查库。</p>
+<h3 id="reduce：聚合"><a href="#reduce：聚合" class="headerlink" title="reduce：聚合"></a>reduce：聚合</h3><p>把所有元素折叠成一个值。第一个参数是初始值，第二个是二元操作：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">List</span>&lt;String&gt; <span class="variable">list</span> <span class="operator">=</span> Arrays.asList(<span class="string">&quot;欢&quot;</span>,<span class="string">&quot;迎&quot;</span>,<span class="string">&quot;你&quot;</span>);</span><br><span class="line"><span class="type">String</span> <span class="variable">appendStr</span> <span class="operator">=</span> list.stream().reduce(<span class="string">&quot;北京&quot;</span>,(a,b) -&gt; a+b);</span><br><span class="line">System.out.println(appendStr);</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">北京欢迎你</span><br></pre></td></tr></table></figure>
+
+<p>不传初始值的重载返回 <code>Optional</code>，因为空流没有结果。</p>
+<h3 id="min-max：最值"><a href="#min-max：最值" class="headerlink" title="min &#x2F; max：最值"></a>min &#x2F; max：最值</h3><p>接收 <code>Comparator</code>，返回 <code>Optional</code>，所以取用时要么 <code>get()</code>，要么 <code>orElse()</code>：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">Student</span> <span class="variable">minS</span> <span class="operator">=</span> students.stream().min((stu1,stu2) -&gt;Integer.compare(stu1.getAge(),stu2.getAge())).get();</span><br><span class="line">System.out.println(minS.toString());</span><br></pre></td></tr></table></figure>
+
+<p><code>sorted</code> + <code>findFirst</code> 也能取最值，但要对全部元素排序，<code>min</code> &#x2F; <code>max</code> 只遍历一次。</p>
+<h3 id="anyMatch-allMatch-noneMatch：匹配"><a href="#anyMatch-allMatch-noneMatch：匹配" class="headerlink" title="anyMatch &#x2F; allMatch &#x2F; noneMatch：匹配"></a>anyMatch &#x2F; allMatch &#x2F; noneMatch：匹配</h3><p>三个方法都返回 <code>boolean</code>，短路求值，找到一个能决定结果就停。</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>语义</th>
+<th>空流结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>anyMatch</code></td>
+<td>任意一个满足</td>
+<td>false</td>
+</tr>
+<tr>
+<td><code>allMatch</code></td>
+<td>全部满足</td>
+<td>true</td>
+</tr>
+<tr>
+<td><code>noneMatch</code></td>
+<td>没有一个满足</td>
+<td>true</td>
+</tr>
+</tbody></table>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">Boolean</span> <span class="variable">anyMatch</span> <span class="operator">=</span> students.stream().anyMatch(s -&gt;<span class="string">&quot;湖北&quot;</span>.equals(s.getAddress()));</span><br><span class="line">        <span class="keyword">if</span> (anyMatch) &#123;</span><br><span class="line">            System.out.println(<span class="string">&quot;有湖北人&quot;</span>);</span><br><span class="line">        &#125;</span><br><span class="line"> <span class="type">Boolean</span> <span class="variable">allMatch</span> <span class="operator">=</span> students.stream().allMatch(s -&gt; s.getAge()&gt;=<span class="number">15</span>);</span><br><span class="line">        <span class="keyword">if</span> (allMatch) &#123;</span><br><span class="line">            System.out.println(<span class="string">&quot;所有学生都满15周岁&quot;</span>);</span><br><span class="line">        &#125;</span><br><span class="line"> <span class="type">Boolean</span> <span class="variable">noneMatch</span> <span class="operator">=</span> students.stream().noneMatch(s -&gt; <span class="string">&quot;杨洋&quot;</span>.equals(s.getName()));</span><br><span class="line">        <span class="keyword">if</span> (noneMatch) &#123;</span><br><span class="line">            System.out.println(<span class="string">&quot;没有叫杨洋的同学&quot;</span>);</span><br><span class="line">        &#125;</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">有湖北人</span><br><span class="line">所有学生都满15周岁</span><br><span class="line">没有叫杨洋的同学</span><br></pre></td></tr></table></figure>
+
+<h3 id="collect：收集"><a href="#collect：收集" class="headerlink" title="collect：收集"></a>collect：收集</h3><p><code>collect</code> 是终止操作里最常用的一个，<code>Collectors</code> 提供了现成的收集器：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 按地址分组</span></span><br><span class="line"><span class="type">Map</span>&lt;String, List&lt;Student&gt;&gt; <span class="variable">byAddress</span> <span class="operator">=</span> students.stream()</span><br><span class="line">        .collect(Collectors.groupingBy(Student::getAddress));</span><br><span class="line"></span><br><span class="line"><span class="comment">// 拼接成字符串</span></span><br><span class="line"><span class="type">String</span> <span class="variable">names</span> <span class="operator">=</span> students.stream()</span><br><span class="line">        .map(Student::getName)</span><br><span class="line">        .collect(Collectors.joining(<span class="string">&quot;,&quot;</span>, <span class="string">&quot;学生：&quot;</span>, <span class="string">&quot;。&quot;</span>));</span><br><span class="line"></span><br><span class="line"><span class="comment">// 转 Map，key 重复时必须提供合并函数</span></span><br><span class="line"><span class="type">Map</span>&lt;Long, Student&gt; <span class="variable">byId</span> <span class="operator">=</span> students.stream()</span><br><span class="line">        .collect(Collectors.toMap(Student::getId, s -&gt; s, (a, b) -&gt; a));</span><br></pre></td></tr></table></figure>
+
+<h2 id="什么时候别用-Stream"><a href="#什么时候别用-Stream" class="headerlink" title="什么时候别用 Stream"></a>什么时候别用 Stream</h2><p>Stream 不是万能的，下面这些场景用普通 for 循环更好：</p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>建议</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>需要在循环里 <code>break</code> &#x2F; <code>continue</code> &#x2F; 提前 return</td>
+<td>用 for</td>
+</tr>
+<tr>
+<td>要修改外部变量（累加、计数）</td>
+<td>用 for，或改成 <code>reduce</code></td>
+</tr>
+<tr>
+<td>单层简单遍历</td>
+<td>for 更短也更快</td>
+</tr>
+<tr>
+<td>需要断点逐行调试</td>
+<td>for 更直观，Stream 可用 <code>peek</code> 临时观察</td>
+</tr>
+<tr>
+<td>IO 密集或涉及共享可变状态</td>
+<td>不要用并行流</td>
+</tr>
+</tbody></table>
+<p>并行流默认使用全局的 <code>ForkJoinPool.commonPool()</code>，里面跑了阻塞任务会拖慢整个 JVM 里所有并行流。</p>
+<h2 id="常见坑与排查"><a href="#常见坑与排查" class="headerlink" title="常见坑与排查"></a>常见坑与排查</h2><ul>
+<li><strong>流被消费两次</strong>：同一个 Stream 调两次终止操作会抛 <code>IllegalStateException: stream has already been operated upon or closed</code>，需要重新 <code>stream()</code>。</li>
+<li><strong><code>toMap</code> 的 key 重复</strong>：不传合并函数直接抛 <code>IllegalStateException: Duplicate key</code>，务必带上 <code>(a, b) -&gt; a</code>。</li>
+<li><strong>自动装箱</strong>：<code>List&lt;Integer&gt;</code> 求和用 <code>mapToInt(...).sum()</code>，避免一路 <code>Integer</code> 拆装箱。</li>
+<li><strong>在 <code>forEach</code> 里改外部集合</strong>：会抛 <code>ConcurrentModificationException</code>，收集结果用 <code>collect</code>。</li>
+<li><strong><code>parallelStream</code> 里用非线程安全的集合</strong>：并行下直接丢数据，改用 <code>collect</code> 或并发容器。</li>
+</ul>
+<h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><ul>
+<li>Stream 是「数据源 → 惰性中间操作 → 终止操作」的管道，只能消费一次。</li>
+<li><code>filter</code> 保留、<code>map</code> 转换、<code>flatMap</code> 摊平，是三个最基础也最常混的算子。</li>
+<li><code>distinct</code> 依赖 <code>equals</code>&#x2F;<code>hashCode</code>，实体类不重写就等于没去重。</li>
+<li>连续 <code>sorted</code> 是稳定排序，后一个才是主序，组合排序优先用 <code>thenComparing</code>。</li>
+<li>需要提前退出、修改外部变量或调试时，for 循环比 Stream 更合适。</li>
+</ul>
+<h2 id="延伸阅读"><a href="#延伸阅读" class="headerlink" title="延伸阅读"></a>延伸阅读</h2><p>JDK 8 用元空间替代永久代，这部分变化见 <a href="/2019/06/01/JVM%E5%86%85%E5%AD%98%E5%8C%BA/" title="JVM内存区">JVM 内存区</a>。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://www.zj183.top">是明菜啊</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://www.zj183.top/2019/06/21/Java8%E6%96%B0%E7%89%B9%E6%80%A7/">https://www.zj183.top/2019/06/21/Java8新特性/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://www.zj183.top" target="_blank">明菜の笔记</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E6%BA%90%E7%A0%81/">源码</a><a class="post-meta__tags" href="/tags/%E9%9B%86%E5%90%88/">集合</a></div><div class="post-share"><div class="social-share" data-image="https://cdn.zj183.top/images/covers/v2/cover-018-jvm.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2019/06/23/Mybatis%E5%AE%9E%E6%88%98%E7%AC%94%E8%AE%B016.%E5%88%86%E9%A1%B5%E5%B7%A5%E5%85%B7PagerHelper/" title="Mybatis实战笔记16.分页工具PagerHelper"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-072-mybatis.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post" loading='lazy'><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">Mybatis实战笔记16.分页工具PagerHelper</div></div><div class="info-2"><div class="info-item-1">      手写 limit 要管两条 SQL：一条查总数，一条查当前页，还要处理页码越界、总页数换算。PageHelper 把这些包起来，业务只需要调一次 startPage，再正常查列表。 结论：它不是改写所有查询，而是把分页参数暂存到当前线程，只作用于紧接着执行的第一条 SQL——这条规则决定了它会怎么坏。   先说名字篇名写的是 PagerHelper，但依赖、类名、API 都是 PageHelper（com.github.pagehelper）。原文用的是后者，这里按原文保留工具，不换。 依赖123456&lt;!-- MyBatis 分页插件 --&gt;&lt;depend...</div></div></div></a><a class="pagination-related" href="/2019/06/20/Mybatis%E5%AE%9E%E6%88%98%E7%AC%94%E8%AE%B015.%E8%A1%A5%E5%85%85%EF%BC%9Atrim%E6%A0%87%E8%AE%B0/" title="Mybatis实战笔记15.补充：trim标记"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-071-mybatis.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post" loading='lazy'><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">Mybatis实战笔记15.补充：trim标记</div></div><div class="info-2"><div class="info-item-1">      &lt;where&gt; 和 &lt;set&gt; 都是 &lt;trim&gt; 的封装，只覆盖了两种最常见的拼接需求。遇到「去掉结尾的逗号」「更新语句顺手带个 where」这类写法，就得用底层的 &lt;trim&gt;。 结论：&lt;trim&gt; 做四件事——加前缀、去前缀、加后缀、去后缀，四个属性一一对应；它的前缀后缀只在内部有内容时才输出，这一点决定了它会不会拼出残句。   拼 where12345select * from user&lt;trim prefix=&quot;WHERE&quot; prefixOverrides=&quot;AND |O...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2019/09/30/%E9%9B%86%E5%90%88%E6%BA%90%E7%A0%81%E8%A7%A3%E6%9E%90/" title="集合源码解析"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-034-algorithm.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2019-10-01</div><div class="info-item-2">集合源码解析</div></div><div class="info-2"><div class="info-item-1">      HashMap 的追问几乎都落在同几行源码上：(n - 1) &amp; hash 怎么定位、链表什么时候变红黑树、扩容为什么正好是 2 倍。把这几个点串起来，JDK 7 和 JDK 8 的差别也就自然清楚了。 一句话结论：JDK 8 的 HashMap 是「数组 + 链表 + 红黑树」，用 8、64、0.75 三个数字控制树化与扩容；1.7 到 1.8 最实质的改动是头插改尾插、扩容不再重新 hash。 下面按结构、put、扩容、踩坑的顺序讲，源码只留关键几行。   整体结构：一个数组加两种挂载HashMap 的主体就是 Node&lt;K, V&gt;[] table，每...</div></div></div></a><a class="pagination-related" href="/2019/06/01/JVM%E5%86%85%E5%AD%98%E5%8C%BA/" title="JVM内存区"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-017-jvm.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2019-06-02</div><div class="info-item-2">JVM内存区</div></div><div class="info-2"><div class="info-item-1">      排查 OOM 时第一件事是问「哪个区满了」。堆、方法区、栈、直接内存的溢出表现完全不同，对应的参数和修法也不一样。 结论先行：JVM 规范把运行时数据区分为五块，线程私有的三块（程序计数器、虚拟机栈、本地方法栈）随线程生灭，共享的两块（堆、方法区）才是 GC 的主战场；JDK 8 把方法区的实现从永久代换成了元空间。本文按区域逐个说明存什么、会怎么溢出，再串一遍对象的创建与访问。   先建立整体地图五个区域的归属和职责，一张表就够：    区域 线程归属 存什么 溢出表现    程序计数器（PC Register） 私有 当前线程执行的字节码行号 规范未定义 OOM   虚拟...</div></div></div></a><a class="pagination-related" href="/2020/04/09/Bean%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F/" title="Bean生命周期"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-016-toolchain.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2020-04-10</div><div class="info-item-2">Bean生命周期</div></div><div class="info-2"><div class="info-item-1">      「Spring Bean 的生命周期」常被背成八个字：实例化、属性赋值、初始化、销毁。但面试和排错真正问的是：每个阶段能插入什么扩展点，这些扩展点的先后顺序是什么。 一句话结论：把四个阶段和每阶段的回调顺序记住，@PostConstruct、afterPropertiesSet、init-method 的先后就不用死记。 本文给出阶段总表和完整回调顺序，再用代码说明三种自定义初始化方式，最后列出几个最常见的误区。   四个阶段与扩展点总览先看全局。Bean 从创建到销毁经过四个阶段，每个阶段都有对应的容器扩展点：    阶段 容器做什么 可介入的扩展点    实例化 反射调用...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.jpg?v=2" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="author-info-name">是明菜啊</div><div class="author-info-description">一只鱼被闷死在自己的梦里</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">89</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">29</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">14</div></a></div><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/18360732385" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:18360732385@163.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="https://music.163.com/#/user/home?id=54320974" target="_blank" title="网易云音乐"><i class="fas fa-headphones-alt" style="color: #C20C0C;"></i></a><a class="social-icon" href="https://x.com/zhangjian183" target="_blank" title="X"><i class="fab fa-x-twitter" style="color: #000000;"></i></a><a class="social-icon" href="/friends/" target="_blank" title="友链"><i class="fas fa-link" style="color: #1BA5B5;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">明菜の笔记 —— Java、分布式、数据库与微服务技术笔记</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#Java-8-%E5%88%B0%E5%BA%95%E6%94%B9%E4%BA%86%E4%BB%80%E4%B9%88"><span class="toc-number">1.</span> <span class="toc-text">Java 8 到底改了什么</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Stream-%E6%98%AF%E4%BB%80%E4%B9%88"><span class="toc-number">2.</span> <span class="toc-text">Stream 是什么</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%87%86%E5%A4%87%E6%95%B0%E6%8D%AE"><span class="toc-number">3.</span> <span class="toc-text">准备数据</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B8%B8%E7%94%A8%E7%AE%97%E5%AD%90"><span class="toc-number">4.</span> <span class="toc-text">常用算子</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#filter%EF%BC%9A%E7%AD%9B%E9%80%89"><span class="toc-number">4.1.</span> <span class="toc-text">filter：筛选</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#map%EF%BC%9A%E8%BD%AC%E6%8D%A2"><span class="toc-number">4.2.</span> <span class="toc-text">map：转换</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#distinct%EF%BC%9A%E5%8E%BB%E9%87%8D"><span class="toc-number">4.3.</span> <span class="toc-text">distinct：去重</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#sorted%EF%BC%9A%E6%8E%92%E5%BA%8F"><span class="toc-number">4.4.</span> <span class="toc-text">sorted：排序</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#limit-%E4%B8%8E-skip%EF%BC%9A%E6%88%AA%E5%8F%96"><span class="toc-number">4.5.</span> <span class="toc-text">limit 与 skip：截取</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#reduce%EF%BC%9A%E8%81%9A%E5%90%88"><span class="toc-number">4.6.</span> <span class="toc-text">reduce：聚合</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#min-max%EF%BC%9A%E6%9C%80%E5%80%BC"><span class="toc-number">4.7.</span> <span class="toc-text">min &#x2F; max：最值</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#anyMatch-allMatch-noneMatch%EF%BC%9A%E5%8C%B9%E9%85%8D"><span class="toc-number">4.8.</span> <span class="toc-text">anyMatch &#x2F; allMatch &#x2F; noneMatch：匹配</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#collect%EF%BC%9A%E6%94%B6%E9%9B%86"><span class="toc-number">4.9.</span> <span class="toc-text">collect：收集</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E5%88%AB%E7%94%A8-Stream"><span class="toc-number">5.</span> <span class="toc-text">什么时候别用 Stream</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B8%B8%E8%A7%81%E5%9D%91%E4%B8%8E%E6%8E%92%E6%9F%A5"><span class="toc-number">6.</span> <span class="toc-text">常见坑与排查</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B0%8F%E7%BB%93"><span class="toc-number">7.</span> <span class="toc-text">小结</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BB%B6%E4%BC%B8%E9%98%85%E8%AF%BB"><span class="toc-number">8.</span> <span class="toc-text">延伸阅读</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/12/Agent%20Skills%EF%BC%9Adescription%20%E5%86%B3%E5%AE%9A%E6%AD%A3%E6%96%87%E4%BC%9A%E4%B8%8D%E4%BC%9A%E8%A2%AB%E8%AF%BB%E5%88%B0/" title="Agent Skills：description 决定正文会不会被读到"><img src="https://cdn.zj183.top/images/covers/v2/cover-090-skills.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Agent Skills：description 决定正文会不会被读到" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/12/Agent%20Skills%EF%BC%9Adescription%20%E5%86%B3%E5%AE%9A%E6%AD%A3%E6%96%87%E4%BC%9A%E4%B8%8D%E4%BC%9A%E8%A2%AB%E8%AF%BB%E5%88%B0/" title="Agent Skills：description 决定正文会不会被读到">Agent Skills：description 决定正文会不会被读到</a><time datetime="2026-12-12T14:25:27.000Z" title="发表于 2026-12-12 22:25:27">2026-12-12</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/12/MCP%E5%85%A5%E9%97%A8%EF%BC%9A%E6%8A%8A%E5%B7%B2%E6%9C%89%E6%9C%8D%E5%8A%A1%E6%8E%A5%E5%88%B0AI%E5%8A%A9%E6%89%8B/" title="MCP入门：把已有服务接到AI助手"><img src="https://cdn.zj183.top/images/covers/v2/cover-088-toolchain-yh.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="MCP入门：把已有服务接到AI助手" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/12/MCP%E5%85%A5%E9%97%A8%EF%BC%9A%E6%8A%8A%E5%B7%B2%E6%9C%89%E6%9C%8D%E5%8A%A1%E6%8E%A5%E5%88%B0AI%E5%8A%A9%E6%89%8B/" title="MCP入门：把已有服务接到AI助手">MCP入门：把已有服务接到AI助手</a><time datetime="2026-12-12T09:30:00.000Z" title="发表于 2026-12-12 17:30:00">2026-12-12</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/02/Spec%20Coding%20%E6%8A%80%E6%9C%AF%E6%80%BB%E7%BB%93/" title="Spec Coding 技术总结：规格驱动的 AI 编码全流程"><img src="https://cdn.zj183.top/images/covers/v2/cover-087-spec-coding.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Spec Coding 技术总结：规格驱动的 AI 编码全流程" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/02/Spec%20Coding%20%E6%8A%80%E6%9C%AF%E6%80%BB%E7%BB%93/" title="Spec Coding 技术总结：规格驱动的 AI 编码全流程">Spec Coding 技术总结：规格驱动的 AI 编码全流程</a><time datetime="2026-12-02T08:00:00.000Z" title="发表于 2026-12-02 16:00:00">2026-12-02</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2020/10/07/ThreadLocal/" title="ThreadLocal"><img src="https://cdn.zj183.top/images/covers/v2/cover-006-concurrency.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="ThreadLocal" loading='lazy'/></a><div class="content"><a class="title" href="/2020/10/07/ThreadLocal/" title="ThreadLocal">ThreadLocal</a><time datetime="2020-10-07T16:00:00.000Z" title="发表于 2020-10-08 00:00:00">2020-10-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2020/06/09/%E5%8F%AF%E9%9D%A0%E6%B6%88%E6%81%AF%E6%9C%80%E7%BB%88%E4%B8%80%E8%87%B4%E6%80%A7%E6%96%B9%E6%A1%88/" title="可靠消息最终一致性方案"><img src="https://cdn.zj183.top/images/covers/v2/cover-030-distributed.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="可靠消息最终一致性方案" loading='lazy'/></a><div class="content"><a class="title" href="/2020/06/09/%E5%8F%AF%E9%9D%A0%E6%B6%88%E6%81%AF%E6%9C%80%E7%BB%88%E4%B8%80%E8%87%B4%E6%80%A7%E6%96%B9%E6%A1%88/" title="可靠消息最终一致性方案">可靠消息最终一致性方案</a><time datetime="2020-06-09T16:00:00.000Z" title="发表于 2020-06-10 00:00:00">2020-06-10</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2019 - 2026 By 是明菜啊</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"></div><script src="/js/site.js?v=11" defer></script><script src="/js/wallpapers.js?v=1" defer></script><script src="/js/hero-slides.js?v=10" defer></script><script src="/js/hero-dock.js?v=2" defer></script><script src="/js/effects.js?v=3" defer></script><script src="/js/taxonomy-poetry.js?v=1" defer></script><script src="/js/blog-archive.js?v=1" defer></script><script src="/js/home-taxonomy-cloud.js?v=9" defer></script><script src="/js/ai-daily-pages.js?v=1" defer></script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      true
+        ? pjax.loadUrl('/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>

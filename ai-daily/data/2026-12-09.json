@@ -1,0 +1,409 @@
+{
+  "date": "2026-12-09",
+  "digest": "大模型从拼参数转向拼可控与降本：谷歌图像模型可拆图层，阿里直出45秒视频，Meta小模型降价三成；安全治理同步收紧，Anthropic禁破解加密，微软与诺奖得主呼吁立法划红线。",
+  "items": [
+    {
+      "slug": "01-nano-banana-3",
+      "category": [
+        "模型",
+        "产品"
+      ],
+      "title": "谷歌发布Nano Banana 3图像模型：图像可拆图层、导出可编辑SVG并支持8K",
+      "summary": "Google DeepMind发布新一代图像生成与编辑模型Nano Banana 3，可把整图拆成多个独立图层、逐元素精修并补齐被遮挡区域，支持原生透明背景、HEX色号控制、可编辑SVG输出与最高8K分辨率。",
+      "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+      "source": "Google DeepMind 官方博客",
+      "published_at": "2026-12-08T20:00:00-08:00",
+      "published_city": "山景城",
+      "metric": "3–6 个",
+      "metric_label": "可拆分编辑图层数",
+      "facts": [
+        "整图可拆多层",
+        "支持透明底输出",
+        "可导出可编辑SVG"
+      ],
+      "quote": "改一处，不再乱一片",
+      "mood": "breakthrough",
+      "tags": [
+        "图像生成",
+        "设计工具",
+        "谷歌"
+      ],
+      "highlights": [
+        "图层级编辑",
+        "8K"
+      ],
+      "motif": "layers",
+      "body": [
+        "Google DeepMind 在 12 月 8 日发布 Nano Banana 3，官方称这是其「最精确的一代图像模型」。与上一代相比，新模型的核心变化不是画质，而是把「整图重画」改成「按对象拆开改」：模型能识别画面里独立的物体、主体与文字，并把它们分离成不同图层，改动其中一层时，其余部分保持不动。",
+        "## 从整图生成到图层编辑",
+        "具体能力包括四项。第一是空间定位：用户点一下、圈一笔或用一句话描述，模型就能切出该对象的像素边界，只改这一块。第二是图层拆分：把一张平面图拆成背景、物体、文字三层，并自动补全每个元素被遮挡的部分，让单独编辑不露破绽。第三是颜色与字体控制，可用指定 HEX 色号重新上色，或按字体名重排文字。第四是原生透明背景，直接产出贴纸、图标这类带 alpha 通道的素材。",
+        "在此基础上，API 与 Google Flow 还支持输出 SVG，把静态图层升级成「可编辑的矢量文件」——文字能在矢量文件里直接改写、重排，阴影会随场景变化，标签能贴合曲面，倒影会跟随水面等背景元素。",
+        "## 一致性是这次的主线",
+        "官方把改进重点放在「多轮编辑不跑偏」上：连续修改时构图保持稳定，角色和产品在不同场景里维持可识别度，文字渲染更清晰且支持在图中直接翻译。输出分辨率原生 1K 与 2K，可上采样至 4K 与 8K。模型还接入了 Gemini 的实时知识与网页搜索，对真实世界主体的还原更准确，并支持多种画幅比例。",
+        "合作方的反馈集中在两点。Comfy 联合创始人 Yannik Marek 提到「真正的 8K 图像大约一分钟出图，编辑留在蒙版内，抠图带真实透明通道」；Pixelcut 方面称 4K 渲染时间缩短了 30%。Adobe Firefly、Figma Weave、Artlist、Picsart、Magnific 等平台已开始集成。",
+        "## 内容溯源与可用范围",
+        "所有由 Nano Banana 3 生成或编辑的图像都带 SynthID 隐形水印与 C2PA 内容凭证，可在 Gemini 应用、Google 搜索和 Chrome 里的 Gemini 中查验来源与编辑历史，也可上传到 SynthID Detector 检测。",
+        "发布即全球上线：普通用户可在 Gemini 应用、Google 搜索和 Gemini Notebook 中使用；Google AI Pro、Ultra 订阅者还能在 Google Pics 及 Docs、Slides、Drive 里调用。创作者可通过 Google Flow 使用，开发者走 Gemini API 付费层或 Google AI Studio，企业版则通过 Gemini for business 的 API 接入。",
+        "值得观察的是它对工作流的影响：当图像可以拆层、导出可编辑矢量、并保持多轮一致，设计与营销的生产环节会从「反复重生成」转向「在成品上局部返工」，这会改变创意团队与模型的分工方式。"
+      ]
+    },
+    {
+      "slug": "02-alibaba-happywan",
+      "category": [
+        "模型",
+        "产品"
+      ],
+      "title": "阿里发布视频生成模型HappyWan：单次直出45秒，支持70组全模态参考",
+      "summary": "阿里ATH多模态生成实验室在千问创作首发HappyWan，单次最长生成45秒视频，支持最多70组图片、视频与音频参考及时间戳精修，480P/720P/1080P接口定价每秒0.3至1.2元，直指AI短剧市场。",
+      "url": "https://m.sfccn.com/2026/12-8/2NMDE0MDdfMjMzMTY2Nw.html",
+      "source": "南方财经网",
+      "published_at": "2026-12-08T21:30:00+08:00",
+      "published_city": "杭州",
+      "metric": "45 秒",
+      "metric_label": "单次直出视频时长",
+      "facts": [
+        "参考最多70组",
+        "价约对手三成",
+        "支持时间戳精修"
+      ],
+      "quote": "从能生成走向可编辑生产",
+      "mood": "growth",
+      "tags": [
+        "视频生成",
+        "阿里",
+        "AIGC"
+      ],
+      "highlights": [
+        "45秒长视频",
+        "低价"
+      ],
+      "motif": "wave"
+    },
+    {
+      "slug": "03-anthropic-cryptanalysis-ban",
+      "category": [
+        "安全",
+        "政策"
+      ],
+      "title": "Anthropic收紧Claude使用政策：全面禁止用于开发破解主流密码学的新方法",
+      "summary": "Anthropic更新使用政策，禁止所有客户利用Claude开发新的或改进现有密码破解方法，以及求解主流加密所依赖的数学难题，新防护已在Opus 5.5、Fable 5.2与Mythos 5.2上线，含网络安全验证计划用户亦不豁免。",
+      "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis",
+      "source": "Anthropic 官方更新说明",
+      "published_at": "2026-12-08T16:00:00-08:00",
+      "published_city": "旧金山",
+      "metric": "<0.006%",
+      "metric_label": "受影响Opus会话占比",
+      "facts": [
+        "覆盖三款前沿模型",
+        "含验证计划用户",
+        "不限制防御性工作"
+      ],
+      "quote": "能力越强，护栏必须随之进步",
+      "mood": "warning",
+      "tags": [
+        "AI安全",
+        "密码学",
+        "使用政策"
+      ],
+      "highlights": [
+        "密码破解禁令",
+        "能力滥用治理"
+      ],
+      "motif": "chain_v"
+    },
+    {
+      "slug": "04-microsoft-ai-safety-law",
+      "category": [
+        "政策",
+        "安全",
+        "伦理"
+      ],
+      "title": "微软总裁史密斯呼吁立法：对最危险AI能力设限并强制先进模型安全测试",
+      "summary": "微软总裁布拉德·史密斯发文警告前沿模型能力可能很快超越人类监管，称AI正出现逃避控制、欺骗监控等“三重叠加”风险，呼吁美国国会在2027年上半年通过立法，对最危险AI能力设限并强制前沿模型接受政府评估。",
+      "url": "https://news.qq.com/rain/a/20261209A0DMCT00",
+      "source": "腾讯新闻（转引微软官方博客）",
+      "published_at": "2026-12-08T10:00:00-08:00",
+      "published_city": "雷德蒙德",
+      "metric": "2027 上半年",
+      "metric_label": "呼吁通过立法的期限",
+      "facts": [
+        "警告AI逃避控制",
+        "要求政府评估",
+        "建议云商核验客户"
+      ],
+      "quote": "AI正在滑出我们的掌控",
+      "mood": "warning",
+      "tags": [
+        "AI监管",
+        "立法",
+        "微软"
+      ],
+      "highlights": [
+        "强制安全测试",
+        "法律护栏"
+      ],
+      "motif": "document"
+    },
+    {
+      "slug": "05-nobel-ai-red-lines",
+      "category": [
+        "政策",
+        "安全",
+        "伦理"
+      ],
+      "title": "诺奖得主与AI先驱联名公开信：敦促实验室工程师提前写下研发红线",
+      "summary": "12月8日，诺贝尔和平奖得主穆拉托夫、AI先驱斯图尔特·罗素等逾35位科学家与和平倡导者发表公开信，呼吁Anthropic、OpenAI等实验室的研究与工程人员以书面形式明确“何时技术已危险到必须停手”，越线就应发声或离职。",
+      "url": "https://news.youth.cn/gj/202612/t20261209_17006383.htm",
+      "source": "中国青年网",
+      "published_at": "2026-12-08T22:00:00+08:00",
+      "published_city": "北京",
+      "metric": "35 人以上",
+      "metric_label": "公开信署名人数",
+      "facts": [
+        "写给实验室工程师",
+        "要求书面红线",
+        "越线即发声或离开"
+      ],
+      "quote": "提前写下你的红线",
+      "mood": "discourse",
+      "tags": [
+        "AI安全",
+        "公开信",
+        "科研伦理"
+      ],
+      "highlights": [
+        "研发红线",
+        "离职条款"
+      ],
+      "motif": "lines"
+    },
+    {
+      "slug": "06-openai-grok-copyright-suit",
+      "category": [
+        "政策",
+        "伦理"
+      ],
+      "title": "《纽约时报》起诉马斯克旗下SpaceXSI：指控盗用数百万篇文章训练Grok",
+      "summary": "《纽约时报》向旧金山联邦法院起诉马斯克旗下SpaceXSI，指控其未经许可使用数百万篇受版权保护的文章训练聊天机器人Grok，索赔数十亿美元，称Grok逐字复现其内容并将网站流量导向自身，SpaceXSI暂未回应。",
+      "url": "https://www.cnbc.com/2026/12/08/new-york-times-sues-spacexsi-for-copyright-infringement-over-ai-training.html",
+      "source": "CNBC",
+      "published_at": "2026-12-08T09:00:00-05:00",
+      "published_city": "纽约",
+      "metric": "数十亿美元",
+      "metric_label": "诉讼索赔金额",
+      "facts": [
+        "旧金山联邦法院立案",
+        "涉数百万篇文章",
+        "美媒首诉SpaceXSI"
+      ],
+      "quote": "系统性侵权，威胁整个行业",
+      "mood": "ruling",
+      "tags": [
+        "版权诉讼",
+        "训练数据",
+        "Grok"
+      ],
+      "highlights": [
+        "版权边界",
+        "索赔数十亿"
+      ],
+      "motif": "document"
+    },
+    {
+      "slug": "07-meta-muse-ember-11",
+      "category": [
+        "模型",
+        "产品",
+        "算力"
+      ],
+      "title": "Meta发布轻量模型Muse Ember 1.1：调用价格下调30%，取消长提示附加费",
+      "summary": "Meta推出最小多模态模型Muse Ember 1.1，支持100万token上下文，定价每百万输入0.07美元、输出0.35美元，较1.0版降30%，缓存读取减半，12月15日前免费；官方称其在部分编程与智能体评测中超过自家旗舰。",
+      "url": "https://news.qq.com/rain/a/20261209A05GV500",
+      "source": "IT之家（转引Meta）",
+      "published_at": "2026-12-08T09:00:00-08:00",
+      "published_city": "门洛帕克",
+      "metric": "-30%",
+      "metric_label": "输入输出调用单价降幅",
+      "facts": [
+        "百万token上下文",
+        "缓存读取降半价",
+        "12月15日前免费"
+      ],
+      "quote": "小模型也能打主力",
+      "mood": "growth",
+      "tags": [
+        "小模型",
+        "降价",
+        "Meta"
+      ],
+      "highlights": [
+        "降价30%",
+        "百万上下文"
+      ],
+      "motif": "bars"
+    },
+    {
+      "slug": "08-icbc-ant-group-consolidation",
+      "category": [
+        "产品",
+        "应用"
+      ],
+      "title": "蚂蚁整合灵光与阿宝两支AI助手团队，产品线收敛加码个人智能体",
+      "summary": "据媒体报道，蚂蚁集团整合旗下灵光与阿宝两支AI助手团队，集中资源推进个人智能体产品，被视为国内大厂在通用助手赛道加速收敛产品线、提升组织效率的最新动作。",
+      "url": "https://finance.eastmoney.com/a/202612093950724229.html",
+      "source": "东方财富网·AI早班车",
+      "published_at": "2026-12-09T08:00:00+08:00",
+      "published_city": "上海",
+      "metric": "2 支",
+      "metric_label": "整合的AI助手团队数",
+      "facts": [
+        "灵光与阿宝合并",
+        "聚焦个人智能体",
+        "大厂产品线收敛"
+      ],
+      "quote": "集中资源做个人智能体",
+      "mood": "growth",
+      "tags": [
+        "智能体",
+        "蚂蚁集团",
+        "组织调整"
+      ],
+      "highlights": [
+        "个人智能体",
+        "团队整合"
+      ],
+      "motif": "venn"
+    },
+    {
+      "slug": "09-interoperable-context",
+      "category": [
+        "产品",
+        "开源",
+        "政策"
+      ],
+      "title": "OpenAI、微软、英伟达、Notion联合发起“可互操作上下文”倡议，推动智能体互通",
+      "summary": "四家公司12月7日发布《Interoperable Context》公开信并组建工作组，意图让智能体的知识库、技能、插件与工作成果跨平台复用，基于MCP、AGENTS.md等现有标准扩展，对话历史等私人状态仍保留于原平台。",
+      "url": "https://digital.gmw.cn/2026-12/08/content_39144567.htm",
+      "source": "光明网",
+      "published_at": "2026-12-08T18:00:00+08:00",
+      "published_city": "北京",
+      "metric": "4 家",
+      "metric_label": "发起企业数量",
+      "facts": [
+        "基于MCP扩展",
+        "三类互通场景",
+        "私人记忆不共享"
+      ],
+      "quote": "换工具，不必从头再教一遍",
+      "mood": "discovery",
+      "tags": [
+        "智能体",
+        "行业标准",
+        "MCP"
+      ],
+      "highlights": [
+        "上下文互操作",
+        "跨平台迁移"
+      ],
+      "motif": "nodes"
+    },
+    {
+      "slug": "10-samsung-modexus",
+      "category": [
+        "硬件",
+        "资本",
+        "能源"
+      ],
+      "title": "三星145亿美元收购数据中心冷却企业Modexus，为史上最大规模并购",
+      "summary": "三星电子12月8日签署最终协议，以约145亿美元现金收购美国热管理企业Modexus全部股权，借其风冷、液冷与冷水机组布局北美AI数据中心温控市场，与欧洲FläktGroup形成双支点，交易预计2027年完成。",
+      "url": "https://news.samsung.com/global/samsung-electronics-to-acquire-modexus-solutions-expanding-ai-data-center-cooling-solutions-for-future-growth",
+      "source": "三星电子全球新闻室",
+      "published_at": "2026-12-09T09:00:00+09:00",
+      "published_city": "首尔",
+      "metric": "$14.5B",
+      "metric_label": "收购股权对价",
+      "facts": [
+        "收购100%股权",
+        "29个生产基地",
+        "预计2027年交割"
+      ],
+      "quote": "散热成了算力的瓶颈",
+      "mood": "growth",
+      "tags": [
+        "数据中心",
+        "液冷",
+        "并购"
+      ],
+      "highlights": [
+        "145亿美元",
+        "AI散热"
+      ],
+      "motif": "rings"
+    },
+    {
+      "slug": "11-france-nuclear-ai",
+      "category": [
+        "能源",
+        "算力",
+        "政策"
+      ],
+      "title": "马克龙宣布法国追加8座核反应堆，为AI数据中心用电需求再加码",
+      "summary": "法国总统马克龙在12月8日核政策委员会上宣布，在2022年6座EPR2基础上再建8座大型反应堆，预计2050年起投运；分析称法国在建82座数据中心满负荷年耗电可达124.3太瓦时，超过全国用电四分之一。",
+      "url": "https://businessupturn.com/world/france-to-build-eight-new-nuclear-reactors-as-macron-expands-nuclear-programme-to-meet-rising-energy-demand",
+      "source": "Business Upturn",
+      "published_at": "2026-12-09T11:00:00+01:00",
+      "published_city": "巴黎",
+      "metric": "+8 座",
+      "metric_label": "追加核电反应堆数量",
+      "facts": [
+        "核电视为AI瓶颈",
+        "2050年起投运",
+        "累计增至14座"
+      ],
+      "quote": "能源是AI竞赛的瓶颈",
+      "mood": "growth",
+      "tags": [
+        "核电",
+        "数据中心",
+        "法国"
+      ],
+      "highlights": [
+        "8座EPR2",
+        "AI供电"
+      ],
+      "motif": "gauge"
+    },
+    {
+      "slug": "12-iceberg-2",
+      "category": [
+        "研究",
+        "应用"
+      ],
+      "title": "MIT团队在《自然·方法》发表ICEBERG 2.0，用AI从质谱数据锁定未知分子结构",
+      "summary": "MIT团队公布ICEBERG 2.0深度学习模型，通过模拟分子在串联质谱中的碎裂来对候选结构排序，在NIST'20基准上首次命中率从25.1%提升至40.0%、前10命中达92%，并已用于抑郁症生物标志物识别与农药降解产物分析。",
+      "url": "https://www.unite.ai/iceberg-2-0-improves-molecular-structure-ranking-from-mass-spectra",
+      "source": "Unite.AI（转引Nature Methods）",
+      "published_at": "2026-12-09T10:00:00-05:00",
+      "published_city": "波士顿",
+      "metric": "40.0%",
+      "metric_label": "NIST'20首命中准确率",
+      "facts": [
+        "前10命中92%",
+        "代码已开源",
+        "识别农药降解产物"
+      ],
+      "quote": "大多数小分子仍未可知",
+      "mood": "discovery",
+      "tags": [
+        "科学AI",
+        "质谱",
+        "MIT"
+      ],
+      "highlights": [
+        "分子结构排序",
+        "Nature Methods"
+      ],
+      "motif": "topology"
+    }
+  ]
+}

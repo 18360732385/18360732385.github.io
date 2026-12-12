@@ -1,0 +1,448 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Redis实操笔记5.String | 明菜の笔记</title><meta name="author" content="是明菜啊"><meta name="copyright" content="是明菜啊"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="Redis String 存的是字节串，数字只在 INCR 系列命令里才被解析；含读写、批量、计数、截取命令的实测回显与常见报错。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Redis实操笔记5.String">
+<meta property="og:url" content="https://www.zj183.top/2019/03/06/Redis%E5%AE%9E%E6%93%8D%E7%AC%94%E8%AE%B05.String/index.html">
+<meta property="og:site_name" content="明菜の笔记">
+<meta property="og:description" content="Redis String 存的是字节串，数字只在 INCR 系列命令里才被解析；含读写、批量、计数、截取命令的实测回显与常见报错。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://cdn.zj183.top/images/covers/v2/cover-077-redis.jpg">
+<meta property="article:published_time" content="2019-03-06T16:00:00.000Z">
+<meta property="article:modified_time" content="2019-03-06T16:00:00.000Z">
+<meta property="article:author" content="是明菜啊">
+<meta property="article:tag" content="Redis">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://cdn.zj183.top/images/covers/v2/cover-077-redis.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Redis实操笔记5.String",
+  "url": "https://www.zj183.top/2019/03/06/Redis%E5%AE%9E%E6%93%8D%E7%AC%94%E8%AE%B05.String/",
+  "image": "https://cdn.zj183.top/images/covers/v2/cover-077-redis.jpg",
+  "datePublished": "2019-03-06T16:00:00.000Z",
+  "dateModified": "2019-03-06T16:00:00.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "是明菜啊",
+      "url": "https://www.zj183.top"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.ico?v=2"><link rel="canonical" href="https://www.zj183.top/2019/03/06/Redis%E5%AE%9E%E6%93%8D%E7%AC%94%E8%AE%B05.String/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="/lib/fontawesome/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          const mediaQueryDark = window.matchMedia('(prefers-color-scheme: dark)')
+          const mediaQueryLight = window.matchMedia('(prefers-color-scheme: light)')
+
+          if (theme === undefined) {
+            if (mediaQueryLight.matches) activateLightMode()
+            else if (mediaQueryDark.matches) activateDarkMode()
+            else {
+              const hour = new Date().getHours()
+              const start = 6
+              const end = 18
+              const isNight =
+                start < end
+                    ? hour < start || hour >= end
+                    : hour >= start || hour < end
+              isNight ? activateDarkMode() : activateLightMode()
+            }
+            mediaQueryDark.addEventListener('change', e => {
+              if (saveToLocal.get('theme') === undefined) {
+                e.matches ? activateDarkMode() : activateLightMode()
+              }
+            })
+          } else {
+            theme === 'light' ? activateLightMode() : activateDarkMode()
+          }
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":300,"highlightFullpage":false,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: true
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Redis实操笔记5.String',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="preload" href="/fonts/mingshan-brush.woff2?v=4" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/design-system.css?v=35"><link rel="stylesheet" href="/css/article-structure.css?v=5"><link rel="stylesheet" href="/css/mobile-fix.css?v=10"><link rel="stylesheet" href="/css/brush-title.css?v=4"><link rel="stylesheet" href="/css/wallpapers.css?v=3"><link rel="stylesheet" href="/css/effects.css?v=4"><link rel="stylesheet" href="/css/taxonomy-poetry.css?v=1"><link rel="stylesheet" href="/css/blog-archive.css?v=2"><link rel="stylesheet" href="/css/home-taxonomy-cloud.css?v=6"><link rel="stylesheet" href="/css/ai-daily-pages.css?v=1"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.jpg?v=2" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">89</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">29</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">14</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-blog"></i><span> 博客</span></a></div><div class="menus_item"><a class="site-page" href="/mylist/"><i class="fa-fw fas fa-feather"></i><span> 诗集</span></a></div><div class="menus_item"><a class="site-page" href="/wallpapers/"><i class="fa-fw fas fa-image"></i><span> 壁纸</span></a></div><div class="menus_item"><a class="site-page" href="/ai-daily/"><i class="fa-fw fas fa-newspaper"></i><span> 日报</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(https://cdn.zj183.top/images/covers/v2/cover-077-redis.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><img class="site-icon" src="/img/avatar.jpg?v=2" alt="Logo" loading='lazy'><span class="site-name">明菜の笔记</span></a><a class="nav-page-title" href="/"><span class="site-name">Redis实操笔记5.String</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-blog"></i><span> 博客</span></a></div><div class="menus_item"><a class="site-page" href="/mylist/"><i class="fa-fw fas fa-feather"></i><span> 诗集</span></a></div><div class="menus_item"><a class="site-page" href="/wallpapers/"><i class="fa-fw fas fa-image"></i><span> 壁纸</span></a></div><div class="menus_item"><a class="site-page" href="/ai-daily/"><i class="fa-fw fas fa-newspaper"></i><span> 日报</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">Redis实操笔记5.String</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="fa-fw post-meta-icon far fa-calendar-alt"></i><span class="post-meta-label">发表于</span><time datetime="2019-03-06T16:00:00.000Z" title="发表于 2019-03-07 00:00:00">2019-03-07</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E4%B8%AD%E9%97%B4%E4%BB%B6/">中间件</a><i class="fas fa-angle-right post-meta-separator"></i><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E4%B8%AD%E9%97%B4%E4%BB%B6/Redis/">Redis</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">1622</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>7 分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><figure class="post-cover">
+  <img src="https://cdn.zj183.top/images/covers/v2/cover-077-redis.jpg" alt="《Redis实操笔记5.String》封面" loading="eager">
+</figure>
+
+<p>Redis 的 String 常被当成「只会 <code>SET</code>&#x2F;<code>GET</code> 的类型」，但它同时是计数器、限流、缓存对象的默认载体。一句话结论：它存的是字节串，命令层面没有整数类型，数字只在 <code>INCR</code> 系列命令里才被解析一次。下面把当年零散记下的命令按场景重新分组，命令与回显分开，最后附一张速查表和几个会真报错的坑。</p>
+<span id="more"></span>
+
+<h2 id="为什么计数场景绕不开-String"><a href="#为什么计数场景绕不开-String" class="headerlink" title="为什么计数场景绕不开 String"></a>为什么计数场景绕不开 String</h2><p>先回答一个疑问：缓存一个对象可以用 Hash，为什么计数器偏偏用 String？</p>
+<p>因为自增这件事只有 String 能一步做完。<code>INCR</code> 是一条命令，读值、加一、写回全在 Redis 内部完成；换成「<code>GET</code> 出来、应用里加一、再 <code>SET</code> 回去」，这三步之间就有别的请求插进来，计数会丢。限流、UV 统计这类场景默认用 String，原因就在这里。</p>
+<p>另外，Redis 的 key 统一用 SDS（Simple Dynamic String）表示，String 类型的值也是 SDS，所以它能存二进制安全的任意字节，不只是可读文本。要存结构化对象、又只想改其中某个字段，再考虑 <a href="/2019/03/07/Redis%E5%AE%9E%E6%93%8D%E7%AC%94%E8%AE%B06.Hash/" title="Redis实操笔记6.Hash">Hash 类型</a>。</p>
+<h2 id="核心机制：值永远是字节串"><a href="#核心机制：值永远是字节串" class="headerlink" title="核心机制：值永远是字节串"></a>核心机制：值永远是字节串</h2><p>这一节只解释一件事：为什么存进去的 <code>12</code> 能被 <code>INCR</code>，<code>GET</code> 回来却是字符串。</p>
+<h3 id="命令层面没有整数类型"><a href="#命令层面没有整数类型" class="headerlink" title="命令层面没有整数类型"></a>命令层面没有整数类型</h3><p>笔记里最早记下的两条现象，其实是同一件事的两面：</p>
+<ul>
+<li><code>SET k1 v1</code> 之后再 <code>INCR k1</code>，直接报错</li>
+<li><code>SET k1 12</code> 之后再 <code>GET k1</code>，拿回来的是字符串 <code>&quot;12&quot;</code>，不是整数</li>
+</ul>
+<p>原因是 <code>GET</code> 返回的永远是 bulk string，协议里没有整数类型；整型只是 <code>INCR</code>&#x2F;<code>DECR</code> 这类命令执行时的一次性解析结果。两种情况对照如下。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">SET k1 v1</span><br><span class="line">INCR k1</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">(error) ERR value is not an integer or out of range</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>写入</th>
+<th>执行</th>
+<th>结果</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>SET k1 v1</code></td>
+<td><code>GET k1</code></td>
+<td><code>&quot;v1&quot;</code></td>
+<td>原样返回字节串</td>
+</tr>
+<tr>
+<td><code>SET k1 v1</code></td>
+<td><code>INCR k1</code></td>
+<td>报错</td>
+<td>值无法解析为 64 位有符号整数</td>
+</tr>
+<tr>
+<td><code>SET k1 12</code></td>
+<td><code>GET k1</code></td>
+<td><code>&quot;12&quot;</code></td>
+<td>返回仍是 bulk string</td>
+</tr>
+<tr>
+<td><code>SET k1 12</code></td>
+<td><code>INCR k1</code></td>
+<td><code>(integer) 13</code></td>
+<td>只有计数命令内部按整数处理</td>
+</tr>
+</tbody></table>
+<h3 id="原子性来自单条命令"><a href="#原子性来自单条命令" class="headerlink" title="原子性来自单条命令"></a>原子性来自单条命令</h3><p><code>INCR</code>、<code>DECR</code>、<code>APPEND</code>、<code>GETSET</code> 都是单条命令，服务端一次执行完，不需要客户端加锁。反过来，任何「先读后写」的应用层组合都不具备这个性质，这也是选命令时最该先想清楚的一点。</p>
+<h2 id="怎么用：按场景分组的命令速查"><a href="#怎么用：按场景分组的命令速查" class="headerlink" title="怎么用：按场景分组的命令速查"></a>怎么用：按场景分组的命令速查</h2><p>下面按用途分成六组，命令在前、回显在后，key 名沿用当年笔记里的写法，方便和输出对照。</p>
+<h3 id="基础读写：SET-GET-GETSET"><a href="#基础读写：SET-GET-GETSET" class="headerlink" title="基础读写：SET &#x2F; GET &#x2F; GETSET"></a>基础读写：SET &#x2F; GET &#x2F; GETSET</h3><p><code>GETSET</code> 把「取旧值」和「写新值」合并成一步，返回的是旧值。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">SET name zhangsan</span><br><span class="line">GET name</span><br><span class="line">GETSET mykey <span class="string">&quot;hello&quot;</span></span><br><span class="line">GETSET mykey <span class="string">&quot;new hello&quot;</span></span><br></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">&quot;zhangsan&quot;</span><br><span class="line">(nil)</span><br><span class="line">&quot;hello&quot;</span><br></pre></td></tr></table></figure>
+
+<p>第一次 <code>GETSET</code> 返回 <code>(nil)</code>，说明 key 不存在时它会先创建再写入；第二次返回 <code>&quot;hello&quot;</code>，那就是上一次写进去的旧值。</p>
+<h3 id="批量读写：MSET-MGET"><a href="#批量读写：MSET-MGET" class="headerlink" title="批量读写：MSET &#x2F; MGET"></a>批量读写：MSET &#x2F; MGET</h3><p><code>MSET</code> 一次写入多个键值对，<code>MGET</code> 按传入顺序返回数组。某个 key 不存在时，对应位置是 <code>(nil)</code>，不会让整条命令失败，这点比逐条 <code>GET</code> 好用。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">MSET k1 v1 k2 v2 k3 v3</span><br><span class="line">MGET k1 k2 k3 name</span><br></pre></td></tr></table></figure>
+
+<h3 id="截取与长度：GETRANGE-STRLEN"><a href="#截取与长度：GETRANGE-STRLEN" class="headerlink" title="截取与长度：GETRANGE &#x2F; STRLEN"></a>截取与长度：GETRANGE &#x2F; STRLEN</h3><p><code>GETRANGE</code> 的索引是闭区间，<code>0 3</code> 取到的是 4 个字符；<code>-1</code> 表示最后一个字符，所以 <code>0 -1</code> 就是取全部。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">GETRANGE <span class="built_in">test</span> 0 3</span><br><span class="line">GETRANGE <span class="built_in">test</span> 0 -1</span><br><span class="line">STRLEN info</span><br></pre></td></tr></table></figure>
+
+<p><code>STRLEN</code> 返回的是字节长度而不是字符数，中文按 UTF-8 编码算，一个汉字通常占 3 个字节。</p>
+<h3 id="计数：INCR-INCRBY-DECR-DECRBY"><a href="#计数：INCR-INCRBY-DECR-DECRBY" class="headerlink" title="计数：INCR &#x2F; INCRBY &#x2F; DECR &#x2F; DECRBY"></a>计数：INCR &#x2F; INCRBY &#x2F; DECR &#x2F; DECRBY</h3><p>四个命令的返回值都是操作后的新值，类型为 integer。默认步长是 1，<code>INCRBY</code>&#x2F;<code>DECRBY</code> 用来指定步长。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">SET money 100</span><br><span class="line">INCR money        <span class="comment"># 默认 +1</span></span><br><span class="line">INCRBY money 10   <span class="comment"># 步长 10</span></span><br><span class="line">DECR money        <span class="comment"># 默认 -1</span></span><br><span class="line">DECRBY money 10   <span class="comment"># 步长 10</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="追加：APPEND"><a href="#追加：APPEND" class="headerlink" title="追加：APPEND"></a>追加：APPEND</h3><p><code>APPEND</code> 返回追加后的总长度（integer），不是追加的内容。它只是拼接，不会自动补分隔符。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">SET info hello</span><br><span class="line">APPEND info world</span><br><span class="line">APPEND info <span class="string">&#x27; world&#x27;</span></span><br><span class="line">GET info</span><br></pre></td></tr></table></figure>
+
+<p>第一次 <code>APPEND</code> 完成后是 <code>&quot;helloworld&quot;</code>，第二次带了前导空格，才变成 <code>&quot;helloworld world&quot;</code>。命令行里带空格的值必须用引号括起来，否则空格后面的内容会被当成下一个参数。</p>
+<h3 id="键管理：DEL-KEYS"><a href="#键管理：DEL-KEYS" class="headerlink" title="键管理：DEL &#x2F; KEYS"></a>键管理：DEL &#x2F; KEYS</h3><p><code>DEL</code> 返回实际删除的 key 数量，<code>KEYS *</code> 列出当前库的所有 key。前者是日常操作，后者只适合本地调试。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">DEL name</span><br><span class="line">KEYS *</span><br></pre></td></tr></table></figure>
+
+<h3 id="一张速查表"><a href="#一张速查表" class="headerlink" title="一张速查表"></a>一张速查表</h3><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+<th>返回值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>SET</code></td>
+<td>设置值</td>
+<td><code>OK</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td>取值</td>
+<td>值或 <code>(nil)</code></td>
+</tr>
+<tr>
+<td><code>GETSET</code></td>
+<td>写新值并返回旧值</td>
+<td>旧值或 <code>(nil)</code></td>
+</tr>
+<tr>
+<td><code>MSET</code> &#x2F; <code>MGET</code></td>
+<td>批量写 &#x2F; 批量读</td>
+<td><code>OK</code> &#x2F; 数组</td>
+</tr>
+<tr>
+<td><code>GETRANGE</code></td>
+<td>按下标截取子串</td>
+<td>子串</td>
+</tr>
+<tr>
+<td><code>STRLEN</code></td>
+<td>字节长度</td>
+<td>integer</td>
+</tr>
+<tr>
+<td><code>INCR</code> &#x2F; <code>INCRBY</code></td>
+<td>自增，步长可选</td>
+<td>integer 新值</td>
+</tr>
+<tr>
+<td><code>DECR</code> &#x2F; <code>DECRBY</code></td>
+<td>自减，步长可选</td>
+<td>integer 新值</td>
+</tr>
+<tr>
+<td><code>APPEND</code></td>
+<td>尾部追加</td>
+<td>integer 追加后长度</td>
+</tr>
+<tr>
+<td><code>DEL</code></td>
+<td>删除 key</td>
+<td>integer 删除个数</td>
+</tr>
+<tr>
+<td><code>KEYS</code></td>
+<td>按模式匹配 key</td>
+<td>数组</td>
+</tr>
+</tbody></table>
+<h2 id="常见坑与排查"><a href="#常见坑与排查" class="headerlink" title="常见坑与排查"></a>常见坑与排查</h2><p>这一节的四条，都是笔记里真实撞到、或者后来补上的。</p>
+<ol>
+<li><code>INCR</code> 报 <code>ERR value is not an integer or out of range</code>。先 <code>GET</code> 看真实值：空串、带前导空格、超出 64 位范围，都会触发这个错。<code>SET k1 &quot; 12&quot;</code> 这种带空格的值最容易漏看。</li>
+<li><code>GET</code> 回来是字符串。Java 侧用 <code>Integer.parseInt</code> 之前要判空，<code>(nil)</code> 在客户端一般映射为 <code>null</code>，直接解析会抛 <code>NumberFormatException</code>。</li>
+<li><code>APPEND</code> 不做分隔。多次追加同一个字段很容易拼成 <code>helloworld</code>，需要分隔符就自己在值里带上。</li>
+<li><code>KEYS *</code> 是全量遍历，数据量大时会长时间占用主线程。生产环境改用 <code>SCAN</code> 游标渐进遍历。</li>
+</ol>
+<h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><ul>
+<li>String 存的是字节串，命令层面没有整数类型，<code>GET</code> 永远返回字符串。</li>
+<li>数字只在 <code>INCR</code>&#x2F;<code>DECR</code> 系列里被解析为 64 位整数，解析失败直接报错，不会静默变成 0。</li>
+<li>计数优先用 <code>INCR</code>&#x2F;<code>INCRBY</code>，不要「GET 出来加一再 SET」，那样有竞态。</li>
+<li><code>GETSET</code> 等于取旧值加写新值，key 不存在时返回 <code>(nil)</code> 并创建。</li>
+<li><code>MSET</code>&#x2F;<code>MGET</code> 减少往返次数；<code>KEYS *</code> 只用于本地调试，线上用 <code>SCAN</code>。</li>
+</ul>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://www.zj183.top">是明菜啊</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://www.zj183.top/2019/03/06/Redis%E5%AE%9E%E6%93%8D%E7%AC%94%E8%AE%B05.String/">https://www.zj183.top/2019/03/06/Redis实操笔记5.String/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://www.zj183.top" target="_blank">明菜の笔记</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Redis/">Redis</a></div><div class="post-share"><div class="social-share" data-image="https://cdn.zj183.top/images/covers/v2/cover-077-redis.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2019/03/07/Redis%E5%AE%9E%E6%93%8D%E7%AC%94%E8%AE%B06.Hash/" title="Redis实操笔记6.Hash"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-078-redis.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post" loading='lazy'><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">Redis实操笔记6.Hash</div></div><div class="info-2"><div class="info-item-1">      缓存一个用户对象，最直接的做法是把整个对象序列化成 JSON 塞进 String。问题在于，只要改了其中一个字段，就得反序列化、改、再整体写回。Hash 解决的正是这件事：一个 key 下挂一张字段表，可以只读、只改其中几个字段。一句话结论：Hash 适合存「字段少、改动频繁」的对象，但它没有字段级过期，这一点直接决定了单点登录最终没选它。   为什么用 Hash 存对象先把三种存法的差别摆出来，选型时对照看：    存法 结构 改一个字段的代价 适合的场景    String + JSON 一个 key 一整个对象 读出来、反序列化、改、序列化、写回，全程要加锁防覆盖 对象...</div></div></div></a><a class="pagination-related" href="/2019/03/06/Redis%E5%AE%9E%E6%93%8D%E7%AC%94%E8%AE%B04.%E6%95%B0%E6%8D%AE%E5%BA%93%E6%93%8D%E4%BD%9C/" title="Redis实操笔记4.数据库操作"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-076-redis.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post" loading='lazy'><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">Redis实操笔记4.数据库操作</div></div><div class="info-2"><div class="info-item-1">      单机 Redis 默认开了 16 个库，用 SELECT 切来切去，很像 MySQL 的 use db。但两者只是形似：这些库共享同一个进程、同一份内存、同一份持久化文件。一句话结论：库只是 key 的命名空间，不是隔离手段，生产上更常见的是「一个业务一个实例 + key 前缀」，而不是靠分库。   16 个库是怎么来的数量由配置文件里的 databases 决定，默认 16，编号从 0 到 15： 1databases 16  改这个值要重启，且只对新启动的实例生效。库本身不占额外内存，key 不存在时库就是空的，不用提前创建。库的编号是固定的，没有「新建库」「删除库」的命...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2019/03/05/Redis%E5%AE%9E%E6%93%8D%E7%AC%94%E8%AE%B03.%E6%90%AD%E5%BB%BARedis%E9%9B%86%E7%BE%A4/" title="Redis实操笔记3.搭建Redis集群"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-075-redis.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2019-03-06</div><div class="info-item-2">Redis实操笔记3.搭建Redis集群</div></div><div class="info-2"><div class="info-item-1">      单机跑一台 Redis，主从能解决备份和读扩展，但写入仍然压在一个节点上。集群把 16384 个槽分散到多个主节点，写压力才真正摊开。一句话结论：Redis 5.0 之后建集群不再需要 ruby，redis-cli --cluster create 一条命令就够；难点不在命令，而在六个实例的配置要逐项对齐。   目标与拓扑目标是在一台机器上起六个实例，端口 7001 到 7006，三主三从，每个主节点带一个副本。生产环境应该分机器部署，这里同机只是为了把流程跑通。    版本 建群方式 额外依赖    5.0 之前 redis-trib.rb create ruby、ruby...</div></div></div></a><a class="pagination-related" href="/2019/03/03/Redis%E5%AE%9E%E6%93%8D%E7%AC%94%E8%AE%B01.%E5%AE%89%E8%A3%85/" title="Redis实操笔记1.安装"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-073-redis.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2019-03-04</div><div class="info-item-2">Redis实操笔记1.安装</div></div><div class="info-2"><div class="info-item-1">      Linux 上装 Redis 有两条路：包管理器一条命令装完，或者下源码自己编译。这篇记录的是后者，也是我后来一直用的方式。一句话结论：make install 只是把二进制丢进 /usr/local/bin，真正决定 Redis 行为的仍然是启动时显式指定的那份 redis.conf。下面按「准备环境 → 编译安装 → 改配置 → 验证」走一遍，命令可以照着敲。   目标与前提先明确这一趟要拿到什么：两个可执行文件 redis-server 和 redis-cli，一个能在后台常驻、监听 6379 的进程。前提是一台能联网的 Linux（当年的机器是 CentOS 7 一类...</div></div></div></a><a class="pagination-related" href="/2019/03/08/Redis%E5%AE%9E%E6%93%8D%E7%AC%94%E8%AE%B07.List/" title="Redis实操笔记7.List"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-079-redis.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2019-03-09</div><div class="info-item-2">Redis实操笔记7.List</div></div><div class="info-2"><div class="info-item-1">      List 是 Redis 里唯一一个「按下标访问、按插入顺序保存」的结构，两端增删都是 O(1)。所以队列、栈、时间线、分页这四类需求都能用它兜住。一句话结论：做 FIFO 队列用 LPUSH + RPOP，做栈用 LPUSH + LPOP，做分页用 LRANGE；但 LRANGE 0 -1 在大列表上会阻塞，别拿它当遍历用。   适合什么场景List 的能力边界很清楚：两端快、中间慢、可以重复、有顺序。按这个特性组合命令，能覆盖的场景如下。    需求 命令组合 语义    消息队列（FIFO） LPUSH + RPOP（或 BRPOP） 左边进、右边出，先进先出   栈（...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.jpg?v=2" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="author-info-name">是明菜啊</div><div class="author-info-description">一只鱼被闷死在自己的梦里</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">89</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">29</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">14</div></a></div><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/18360732385" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:18360732385@163.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="https://music.163.com/#/user/home?id=54320974" target="_blank" title="网易云音乐"><i class="fas fa-headphones-alt" style="color: #C20C0C;"></i></a><a class="social-icon" href="https://x.com/zhangjian183" target="_blank" title="X"><i class="fab fa-x-twitter" style="color: #000000;"></i></a><a class="social-icon" href="/friends/" target="_blank" title="友链"><i class="fas fa-link" style="color: #1BA5B5;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">明菜の笔记 —— Java、分布式、数据库与微服务技术笔记</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E8%AE%A1%E6%95%B0%E5%9C%BA%E6%99%AF%E7%BB%95%E4%B8%8D%E5%BC%80-String"><span class="toc-number">1.</span> <span class="toc-text">为什么计数场景绕不开 String</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%A0%B8%E5%BF%83%E6%9C%BA%E5%88%B6%EF%BC%9A%E5%80%BC%E6%B0%B8%E8%BF%9C%E6%98%AF%E5%AD%97%E8%8A%82%E4%B8%B2"><span class="toc-number">2.</span> <span class="toc-text">核心机制：值永远是字节串</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%91%BD%E4%BB%A4%E5%B1%82%E9%9D%A2%E6%B2%A1%E6%9C%89%E6%95%B4%E6%95%B0%E7%B1%BB%E5%9E%8B"><span class="toc-number">2.1.</span> <span class="toc-text">命令层面没有整数类型</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8E%9F%E5%AD%90%E6%80%A7%E6%9D%A5%E8%87%AA%E5%8D%95%E6%9D%A1%E5%91%BD%E4%BB%A4"><span class="toc-number">2.2.</span> <span class="toc-text">原子性来自单条命令</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%80%8E%E4%B9%88%E7%94%A8%EF%BC%9A%E6%8C%89%E5%9C%BA%E6%99%AF%E5%88%86%E7%BB%84%E7%9A%84%E5%91%BD%E4%BB%A4%E9%80%9F%E6%9F%A5"><span class="toc-number">3.</span> <span class="toc-text">怎么用：按场景分组的命令速查</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9F%BA%E7%A1%80%E8%AF%BB%E5%86%99%EF%BC%9ASET-GET-GETSET"><span class="toc-number">3.1.</span> <span class="toc-text">基础读写：SET &#x2F; GET &#x2F; GETSET</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%89%B9%E9%87%8F%E8%AF%BB%E5%86%99%EF%BC%9AMSET-MGET"><span class="toc-number">3.2.</span> <span class="toc-text">批量读写：MSET &#x2F; MGET</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%88%AA%E5%8F%96%E4%B8%8E%E9%95%BF%E5%BA%A6%EF%BC%9AGETRANGE-STRLEN"><span class="toc-number">3.3.</span> <span class="toc-text">截取与长度：GETRANGE &#x2F; STRLEN</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%AE%A1%E6%95%B0%EF%BC%9AINCR-INCRBY-DECR-DECRBY"><span class="toc-number">3.4.</span> <span class="toc-text">计数：INCR &#x2F; INCRBY &#x2F; DECR &#x2F; DECRBY</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%BF%BD%E5%8A%A0%EF%BC%9AAPPEND"><span class="toc-number">3.5.</span> <span class="toc-text">追加：APPEND</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%94%AE%E7%AE%A1%E7%90%86%EF%BC%9ADEL-KEYS"><span class="toc-number">3.6.</span> <span class="toc-text">键管理：DEL &#x2F; KEYS</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%80%E5%BC%A0%E9%80%9F%E6%9F%A5%E8%A1%A8"><span class="toc-number">3.7.</span> <span class="toc-text">一张速查表</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B8%B8%E8%A7%81%E5%9D%91%E4%B8%8E%E6%8E%92%E6%9F%A5"><span class="toc-number">4.</span> <span class="toc-text">常见坑与排查</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B0%8F%E7%BB%93"><span class="toc-number">5.</span> <span class="toc-text">小结</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/12/Agent%20Skills%EF%BC%9Adescription%20%E5%86%B3%E5%AE%9A%E6%AD%A3%E6%96%87%E4%BC%9A%E4%B8%8D%E4%BC%9A%E8%A2%AB%E8%AF%BB%E5%88%B0/" title="Agent Skills：description 决定正文会不会被读到"><img src="https://cdn.zj183.top/images/covers/v2/cover-090-skills.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Agent Skills：description 决定正文会不会被读到" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/12/Agent%20Skills%EF%BC%9Adescription%20%E5%86%B3%E5%AE%9A%E6%AD%A3%E6%96%87%E4%BC%9A%E4%B8%8D%E4%BC%9A%E8%A2%AB%E8%AF%BB%E5%88%B0/" title="Agent Skills：description 决定正文会不会被读到">Agent Skills：description 决定正文会不会被读到</a><time datetime="2026-12-12T14:25:27.000Z" title="发表于 2026-12-12 22:25:27">2026-12-12</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/12/MCP%E5%85%A5%E9%97%A8%EF%BC%9A%E6%8A%8A%E5%B7%B2%E6%9C%89%E6%9C%8D%E5%8A%A1%E6%8E%A5%E5%88%B0AI%E5%8A%A9%E6%89%8B/" title="MCP入门：把已有服务接到AI助手"><img src="https://cdn.zj183.top/images/covers/v2/cover-088-toolchain-yh.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="MCP入门：把已有服务接到AI助手" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/12/MCP%E5%85%A5%E9%97%A8%EF%BC%9A%E6%8A%8A%E5%B7%B2%E6%9C%89%E6%9C%8D%E5%8A%A1%E6%8E%A5%E5%88%B0AI%E5%8A%A9%E6%89%8B/" title="MCP入门：把已有服务接到AI助手">MCP入门：把已有服务接到AI助手</a><time datetime="2026-12-12T09:30:00.000Z" title="发表于 2026-12-12 17:30:00">2026-12-12</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/02/Spec%20Coding%20%E6%8A%80%E6%9C%AF%E6%80%BB%E7%BB%93/" title="Spec Coding 技术总结：规格驱动的 AI 编码全流程"><img src="https://cdn.zj183.top/images/covers/v2/cover-087-spec-coding.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Spec Coding 技术总结：规格驱动的 AI 编码全流程" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/02/Spec%20Coding%20%E6%8A%80%E6%9C%AF%E6%80%BB%E7%BB%93/" title="Spec Coding 技术总结：规格驱动的 AI 编码全流程">Spec Coding 技术总结：规格驱动的 AI 编码全流程</a><time datetime="2026-12-02T08:00:00.000Z" title="发表于 2026-12-02 16:00:00">2026-12-02</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2020/10/07/ThreadLocal/" title="ThreadLocal"><img src="https://cdn.zj183.top/images/covers/v2/cover-006-concurrency.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="ThreadLocal" loading='lazy'/></a><div class="content"><a class="title" href="/2020/10/07/ThreadLocal/" title="ThreadLocal">ThreadLocal</a><time datetime="2020-10-07T16:00:00.000Z" title="发表于 2020-10-08 00:00:00">2020-10-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2020/06/09/%E5%8F%AF%E9%9D%A0%E6%B6%88%E6%81%AF%E6%9C%80%E7%BB%88%E4%B8%80%E8%87%B4%E6%80%A7%E6%96%B9%E6%A1%88/" title="可靠消息最终一致性方案"><img src="https://cdn.zj183.top/images/covers/v2/cover-030-distributed.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="可靠消息最终一致性方案" loading='lazy'/></a><div class="content"><a class="title" href="/2020/06/09/%E5%8F%AF%E9%9D%A0%E6%B6%88%E6%81%AF%E6%9C%80%E7%BB%88%E4%B8%80%E8%87%B4%E6%80%A7%E6%96%B9%E6%A1%88/" title="可靠消息最终一致性方案">可靠消息最终一致性方案</a><time datetime="2020-06-09T16:00:00.000Z" title="发表于 2020-06-10 00:00:00">2020-06-10</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2019 - 2026 By 是明菜啊</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"></div><script src="/js/site.js?v=11" defer></script><script src="/js/wallpapers.js?v=1" defer></script><script src="/js/hero-slides.js?v=10" defer></script><script src="/js/hero-dock.js?v=2" defer></script><script src="/js/effects.js?v=3" defer></script><script src="/js/taxonomy-poetry.js?v=1" defer></script><script src="/js/blog-archive.js?v=1" defer></script><script src="/js/home-taxonomy-cloud.js?v=9" defer></script><script src="/js/ai-daily-pages.js?v=1" defer></script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      true
+        ? pjax.loadUrl('/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>

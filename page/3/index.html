@@ -1,0 +1,345 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>明菜の笔记</title><meta name="author" content="是明菜啊"><meta name="copyright" content="是明菜啊"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="明菜の笔记 - Java、分布式、数据库与微服务技术笔记">
+<meta property="og:type" content="website">
+<meta property="og:title" content="明菜の笔记">
+<meta property="og:url" content="https://www.zj183.top/page/3/index.html">
+<meta property="og:site_name" content="明菜の笔记">
+<meta property="og:description" content="明菜の笔记 - Java、分布式、数据库与微服务技术笔记">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.zj183.top/img/avatar.jpg?v=2">
+<meta property="article:author" content="是明菜啊">
+<meta property="article:tag" content="明菜の笔记, 是明菜啊, Java, 分布式, 数据库, 微服务">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://www.zj183.top/img/avatar.jpg?v=2"><script type="application/ld+json"></script><link rel="shortcut icon" href="/img/favicon.ico?v=2"><link rel="canonical" href="https://www.zj183.top/page/3/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="/lib/fontawesome/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          const mediaQueryDark = window.matchMedia('(prefers-color-scheme: dark)')
+          const mediaQueryLight = window.matchMedia('(prefers-color-scheme: light)')
+
+          if (theme === undefined) {
+            if (mediaQueryLight.matches) activateLightMode()
+            else if (mediaQueryDark.matches) activateDarkMode()
+            else {
+              const hour = new Date().getHours()
+              const start = 6
+              const end = 18
+              const isNight =
+                start < end
+                    ? hour < start || hour >= end
+                    : hour >= start || hour < end
+              isNight ? activateDarkMode() : activateLightMode()
+            }
+            mediaQueryDark.addEventListener('change', e => {
+              if (saveToLocal.get('theme') === undefined) {
+                e.matches ? activateDarkMode() : activateLightMode()
+              }
+            })
+          } else {
+            theme === 'light' ? activateLightMode() : activateDarkMode()
+          }
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":300,"highlightFullpage":false,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: true
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '明菜の笔记',
+  isHighlightShrink: false,
+  isToc: false,
+  pageType: 'home'
+}</script><link rel="preload" href="/fonts/mingshan-brush.woff2?v=4" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/design-system.css?v=35"><link rel="stylesheet" href="/css/article-structure.css?v=5"><link rel="stylesheet" href="/css/mobile-fix.css?v=10"><link rel="stylesheet" href="/css/brush-title.css?v=4"><link rel="stylesheet" href="/css/wallpapers.css?v=3"><link rel="stylesheet" href="/css/effects.css?v=4"><link rel="stylesheet" href="/css/taxonomy-poetry.css?v=1"><link rel="stylesheet" href="/css/blog-archive.css?v=2"><link rel="stylesheet" href="/css/home-taxonomy-cloud.css?v=6"><link rel="stylesheet" href="/css/ai-daily-pages.css?v=1"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.jpg?v=2" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">89</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">29</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">14</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-blog"></i><span> 博客</span></a></div><div class="menus_item"><a class="site-page" href="/mylist/"><i class="fa-fw fas fa-feather"></i><span> 诗集</span></a></div><div class="menus_item"><a class="site-page" href="/wallpapers/"><i class="fa-fw fas fa-image"></i><span> 壁纸</span></a></div><div class="menus_item"><a class="site-page" href="/ai-daily/"><i class="fa-fw fas fa-newspaper"></i><span> 日报</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div></div></div></div><div class="page" id="body-wrap"><script type="application/json" class="taxonomy-sidebar-data">{"scope":"taxonomy-sidebar","cats":[{"n":"数据库","c":28,"u":"/categories/%E6%95%B0%E6%8D%AE%E5%BA%93/","f":"mybatis","k":[{"n":"MyBatis","c":16,"u":"/categories/%E6%95%B0%E6%8D%AE%E5%BA%93/MyBatis/","f":"mybatis"},{"n":"MySQL","c":12,"u":"/categories/%E6%95%B0%E6%8D%AE%E5%BA%93/MySQL/","f":"mysql"}]},{"n":"中间件","c":18,"u":"/categories/%E4%B8%AD%E9%97%B4%E4%BB%B6/","f":"redis","k":[{"n":"Redis","c":14,"u":"/categories/%E4%B8%AD%E9%97%B4%E4%BB%B6/Redis/","f":"redis"},{"n":"消息队列","c":2,"u":"/categories/%E4%B8%AD%E9%97%B4%E4%BB%B6/%E6%B6%88%E6%81%AF%E9%98%9F%E5%88%97/","f":"distributed"},{"n":"注册中心","c":2,"u":"/categories/%E4%B8%AD%E9%97%B4%E4%BB%B6/%E6%B3%A8%E5%86%8C%E4%B8%AD%E5%BF%83/","f":"distributed"}]},{"n":"Java基础","c":12,"u":"/categories/Java%E5%9F%BA%E7%A1%80/","f":"algorithm","k":[]},{"n":"分布式与微服务","c":8,"u":"/categories/%E5%88%86%E5%B8%83%E5%BC%8F%E4%B8%8E%E5%BE%AE%E6%9C%8D%E5%8A%A1/","f":"distributed","k":[]},{"n":"设计模式","c":7,"u":"/categories/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F/","f":"algorithm","k":[]},{"n":"工具与工程化","c":6,"u":"/categories/%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E5%8C%96/","f":"toolchain","k":[]},{"n":"Java并发","c":6,"u":"/categories/Java%E5%B9%B6%E5%8F%91/","f":"concurrency","k":[]},{"n":"JVM","c":3,"u":"/categories/JVM/","f":"jvm","k":[]},{"n":"Skills","c":1,"u":"/categories/Skills/","f":"skills","k":[]}],"tags":[{"n":"MyBatis","c":16,"u":"/tags/MyBatis/","f":"mybatis"},{"n":"Redis","c":14,"u":"/tags/Redis/","f":"redis"},{"n":"MySQL","c":12,"u":"/tags/MySQL/","f":"mysql"},{"n":"并发","c":9,"u":"/tags/%E5%B9%B6%E5%8F%91/","f":"concurrency"},{"n":"分布式","c":9,"u":"/tags/%E5%88%86%E5%B8%83%E5%BC%8F/","f":"distributed"},{"n":"SQL","c":9,"u":"/tags/SQL/","f":"mysql"},{"n":"设计模式","c":7,"u":"/tags/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F/","f":"algorithm"},{"n":"源码","c":7,"u":"/tags/%E6%BA%90%E7%A0%81/","f":"concurrency"},{"n":"高可用","c":6,"u":"/tags/%E9%AB%98%E5%8F%AF%E7%94%A8/","f":"distributed"},{"n":"工具","c":6,"u":"/tags/%E5%B7%A5%E5%85%B7/","f":"toolchain"},{"n":"索引","c":5,"u":"/tags/%E7%B4%A2%E5%BC%95/","f":"mysql"},{"n":"锁","c":5,"u":"/tags/%E9%94%81/","f":"concurrency"},{"n":"分布式锁","c":4,"u":"/tags/%E5%88%86%E5%B8%83%E5%BC%8F%E9%94%81/","f":"redis"},{"n":"工程化","c":4,"u":"/tags/%E5%B7%A5%E7%A8%8B%E5%8C%96/","f":"toolchain"},{"n":"缓存","c":4,"u":"/tags/%E7%BC%93%E5%AD%98/","f":"distributed"},{"n":"事务","c":4,"u":"/tags/%E4%BA%8B%E5%8A%A1/","f":"distributed"},{"n":"微服务","c":4,"u":"/tags/%E5%BE%AE%E6%9C%8D%E5%8A%A1/","f":"toolchain"},{"n":"消息队列","c":4,"u":"/tags/%E6%B6%88%E6%81%AF%E9%98%9F%E5%88%97/","f":"distributed"},{"n":"JVM","c":4,"u":"/tags/JVM/","f":"jvm"},{"n":"Spring","c":4,"u":"/tags/Spring/","f":"toolchain"},{"n":"集合","c":3,"u":"/tags/%E9%9B%86%E5%90%88/","f":"algorithm"},{"n":"算法","c":3,"u":"/tags/%E7%AE%97%E6%B3%95/","f":"algorithm"},{"n":"加解密","c":2,"u":"/tags/%E5%8A%A0%E8%A7%A3%E5%AF%86/","f":"algorithm"},{"n":"AQS","c":2,"u":"/tags/AQS/","f":"concurrency"},{"n":"Docker","c":2,"u":"/tags/Docker/","f":"toolchain"},{"n":"GC","c":2,"u":"/tags/GC/","f":"jvm"},{"n":"IO","c":1,"u":"/tags/IO/","f":"toolchain"},{"n":"Skills","c":1,"u":"/tags/Skills/","f":"skills"},{"n":"ZooKeeper","c":1,"u":"/tags/ZooKeeper/","f":"distributed"}]}</script><header class="full_page fixed" id="page-header" style="background-image: url(/img/cover.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><img class="site-icon" src="/img/avatar.jpg?v=2" alt="Logo" loading='lazy'><span class="site-name">明菜の笔记</span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-blog"></i><span> 博客</span></a></div><div class="menus_item"><a class="site-page" href="/mylist/"><i class="fa-fw fas fa-feather"></i><span> 诗集</span></a></div><div class="menus_item"><a class="site-page" href="/wallpapers/"><i class="fa-fw fas fa-image"></i><span> 壁纸</span></a></div><div class="menus_item"><a class="site-page" href="/ai-daily/"><i class="fa-fw fas fa-newspaper"></i><span> 日报</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="site-info"><h1 id="site-title">明菜の笔记</h1><div id="site-subtitle"><span id="subtitle"></span></div><div id="site_social_icons"><a class="social-icon" href="https://github.com/18360732385" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:18360732385@163.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="https://music.163.com/#/user/home?id=54320974" target="_blank" title="网易云音乐"><i class="fas fa-headphones-alt" style="color: #C20C0C;"></i></a><a class="social-icon" href="https://x.com/zhangjian183" target="_blank" title="X"><i class="fab fa-x-twitter" style="color: #000000;"></i></a><a class="social-icon" href="/friends/" target="_blank" title="友链"><i class="fas fa-link" style="color: #1BA5B5;"></i></a></div></div><div id="scroll-down"><i class="fas fa-angle-down scroll-down-effects"></i></div></header><main class="layout" id="content-inner"><div class="recent-posts nc" id="recent-posts"><div class="recent-post-items"><div class="recent-post-item"><div class="post_cover left"><a href="/2020/03/01/Docker%E5%91%BD%E4%BB%A4/" title="Docker命令"><img class="post-bg" src="https://cdn.zj183.top/images/covers/v2/cover-014-toolchain.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Docker命令" loading='lazy'></a></div><div class="recent-post-info"><a class="article-title" href="/2020/03/01/Docker%E5%91%BD%E4%BB%A4/" title="Docker命令">Docker命令</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2020-03-01T16:00:00.000Z" title="发表于 2020-03-02 00:00:00">2020-03-02</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E5%8C%96/">工具与工程化</a></span></div><div class="content">      这篇是速查表，不解释 Docker 原理，只解决「命令忘了、参数记不清」。按镜像、容器、网络、数据卷、清理五组归类，每条给用途，容易出错的单独标出来。 所有命令都在 Linux 上验证过，镜像名和容器名按自己的业务替换。   安装与开机自启CentOS 上最省事的写法是先更新源再装发行版自带的 docker： 12yum -y updateyum install docker -y  发行版仓库里的版本通常偏旧。要装新版得先加 docker-ce 源，CentOS 8 之后包管理器也变成 dnf，具体步骤视发行版版本而定。 服务管理统一走 systemctl： 12345sy...</div></div></div><div class="recent-post-item"><div class="post_cover right"><a href="/2020/03/01/Docker%E8%BF%9B%E9%98%B6/" title="Docker进阶"><img class="post-bg" src="https://cdn.zj183.top/images/covers/v2/cover-013-toolchain.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Docker进阶" loading='lazy'></a></div><div class="recent-post-info"><a class="article-title" href="/2020/03/01/Docker%E8%BF%9B%E9%98%B6/" title="Docker进阶">Docker进阶</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2020-03-01T16:00:00.000Z" title="发表于 2020-03-02 00:00:00">2020-03-02</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E5%8C%96/">工具与工程化</a></span></div><div class="content">      会敲 docker run 只算入门。真正的日常工作有三件事：用 Dockerfile 稳定地产出镜像、把镜像推到私有仓库、用 Compose 把多个容器串起来跑。 本文用一个 Flask + Redis 的小应用串完这条链路，命令都是可执行的，Dockerfile 会给「能跑」和「构建快」两个版本。   一个可运行的最小镜像三个文件放在同一目录：Dockerfile、requirements.txt、app.py。 1234567891011121314151617181920# 在 python:2.7-slim 基础上构建（仅沿用原文示例，2.7 已停止维护）FROM ...</div></div></div><div class="recent-post-item"><div class="post_cover left"><a href="/2019/11/13/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F%E6%89%8B%E5%86%8C6.%E8%A3%85%E9%A5%B0%E8%80%85%E6%A8%A1%E5%BC%8F/" title="设计模式手册6.装饰者模式"><img class="post-bg" src="https://cdn.zj183.top/images/covers/v2/cover-040-algorithm.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="设计模式手册6.装饰者模式" loading='lazy'></a></div><div class="recent-post-info"><a class="article-title" href="/2019/11/13/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F%E6%89%8B%E5%86%8C6.%E8%A3%85%E9%A5%B0%E8%80%85%E6%A8%A1%E5%BC%8F/" title="设计模式手册6.装饰者模式">设计模式手册6.装饰者模式</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2019-11-13T16:00:00.000Z" title="发表于 2019-11-14 00:00:00">2019-11-14</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F/">设计模式</a></span></div><div class="content">      装饰者在不修改原类的前提下，给对象动态添加职责。它和继承的最大区别是：继承在编译期定死，装饰者在运行期一层层套上去。本文用「香肠加面包、奶油、蔬菜」的例子说明调用链怎么走，再重点讲清它和代理、继承的边界——这三者结构太像，面试和评审时最容易被追问。   为什么需要它一份基础食物，可以加面包、奶油、蔬菜，也可以任意组合。如果用继承，每种组合都要一个子类：BreadCreamFood、BreadVegetableFood、BreadCreamVegetableFood……配料有 n 种，子类数量就是 2 的 n 次方，改一个价格逻辑要改几十个类。 装饰者的思路相反：每种配料只写一...</div></div></div><div class="recent-post-item"><div class="post_cover right"><a href="/2019/11/12/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F%E6%89%8B%E5%86%8C5.%E8%A7%82%E5%AF%9F%E8%80%85%E6%A8%A1%E5%BC%8F/" title="设计模式手册5.观察者模式"><img class="post-bg" src="https://cdn.zj183.top/images/covers/v2/cover-039-algorithm.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="设计模式手册5.观察者模式" loading='lazy'></a></div><div class="recent-post-info"><a class="article-title" href="/2019/11/12/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F%E6%89%8B%E5%86%8C5.%E8%A7%82%E5%AF%9F%E8%80%85%E6%A8%A1%E5%BC%8F/" title="设计模式手册5.观察者模式">设计模式手册5.观察者模式</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2019-11-12T16:00:00.000Z" title="发表于 2019-11-13 00:00:00">2019-11-13</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F/">设计模式</a></span></div><div class="content">      当对象之间存在一对多关系，且「一个变了，其他要跟着动」时，轮询既浪费又延迟。观察者模式让被观察者维护一份订阅名单，状态变化时逐个通知，双方只依赖抽象。本文用一个最小可运行的例子讲清结构，再补上通知过程中增删观察者、异常中断这些真实会遇到的问题。   为什么需要它拍卖是典型场景：拍卖师盯着最高价，价格一变就通知所有竞价者。如果让每个竞价者自己轮询「现在多少钱」，请求量和延迟都不可接受。 代码里的例子更多：订单状态变更要通知库存、积分、消息推送；配置中心配置刷新要通知所有监听方；Spring 的 ApplicationEvent 也是这个思路。 不用观察者，被观察者就得知道所有下...</div></div></div><div class="recent-post-item"><div class="post_cover left"><a href="/2019/11/11/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F%E6%89%8B%E5%86%8C4.%E5%B7%A5%E5%8E%82%E6%A8%A1%E5%BC%8F/" title="设计模式手册4.工厂模式"><img class="post-bg" src="https://cdn.zj183.top/images/covers/v2/cover-038-algorithm.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="设计模式手册4.工厂模式" loading='lazy'></a></div><div class="recent-post-info"><a class="article-title" href="/2019/11/11/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F%E6%89%8B%E5%86%8C4.%E5%B7%A5%E5%8E%82%E6%A8%A1%E5%BC%8F/" title="设计模式手册4.工厂模式">设计模式手册4.工厂模式</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2019-11-11T16:00:00.000Z" title="发表于 2019-11-12 00:00:00">2019-11-12</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F/">设计模式</a></span></div><div class="content">      工厂模式把 new 的动作从调用方挪到工厂里，让使用和创建解耦。它常被讲成四种写法，其实演进主线只有一条：新增一个产品时，需要改动谁。沿着这条线看，简单工厂、工厂方法、抽象工厂的差别就清楚了。   为什么需要它new MailSender() 散落在十个业务类里，某天要换成短信、或者给构造器加参数，就得全局搜索替换；单元测试也没法把真实发送方换成 mock。 工厂把「选哪个实现、怎么创建」集中到一处，调用方只依赖接口。代价是多了一个类，理解成本略高，所以简单场景不必强上。 简单工厂：一个方法 + if-else最简单的做法：所有产品实现同一接口，工厂按传入的类型字符串决定 n...</div></div></div><div class="recent-post-item"><div class="post_cover right"><a href="/2019/11/08/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F%E6%89%8B%E5%86%8C3.%E4%BB%A3%E7%90%86%E6%A8%A1%E5%BC%8F%E5%92%8CAOP/" title="设计模式手册3.代理模式和AOP"><img class="post-bg" src="https://cdn.zj183.top/images/covers/v2/cover-037-algorithm.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="设计模式手册3.代理模式和AOP" loading='lazy'></a></div><div class="recent-post-info"><a class="article-title" href="/2019/11/08/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F%E6%89%8B%E5%86%8C3.%E4%BB%A3%E7%90%86%E6%A8%A1%E5%BC%8F%E5%92%8CAOP/" title="设计模式手册3.代理模式和AOP">设计模式手册3.代理模式和AOP</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2019-11-08T16:00:00.000Z" title="发表于 2019-11-09 00:00:00">2019-11-09</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F/">设计模式</a></span></div><div class="content">      代理解决的问题很直接：原对象只负责业务，事务、日志、权限这些横切逻辑放到代理里，在调用前后织入。难点在于代理怎么生成——手写、JDK 反射还是 CGLIB，以及 Spring AOP 到底用了哪一种。本文从静态代理讲到两种动态代理，最后落到 Spring 的选择规则和失效场景。   为什么需要它官方定义是：为其他对象提供一种代理以控制对这个对象的访问。 换成人话：A 对象要做一件事，没有代理时自己做；有了代理，调用先到代理 B，由 B 决定什么时候、以什么方式转给 A。代理是在原实例前后加了一层处理，这也是 AOP 的雏形。 不用代理，save() 里就会变成「开事务 → 存...</div></div></div><div class="recent-post-item"><div class="post_cover left"><a href="/2019/11/07/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F%E6%89%8B%E5%86%8C2.%E5%8D%95%E4%BE%8B%E6%A8%A1%E5%BC%8F/" title="设计模式手册2.单例模式"><img class="post-bg" src="https://cdn.zj183.top/images/covers/v2/cover-036-algorithm.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="设计模式手册2.单例模式" loading='lazy'></a></div><div class="recent-post-info"><a class="article-title" href="/2019/11/07/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F%E6%89%8B%E5%86%8C2.%E5%8D%95%E4%BE%8B%E6%A8%A1%E5%BC%8F/" title="设计模式手册2.单例模式">设计模式手册2.单例模式</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2019-11-07T16:00:00.000Z" title="发表于 2019-11-08 00:00:00">2019-11-08</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F/">设计模式</a></span></div><div class="content">      单例要保证一个类只有一个实例，并给出全局访问点。真正的难点不是「怎么 new 一次」，而是在多线程、反射和反序列化面前还能不能守住「只有一个」。本文只讲工程里最常用的三种写法：双重检查、静态内部类、枚举，并把 volatile 的作用和各自的失效场景说透。   为什么需要它配置中心客户端、连接池、注册表、日志器，这些对象要么创建成本高，要么必须共享同一份状态。如果每次用都 new 一个，轻则浪费资源，重则状态不一致——比如两个「全局」缓存各存一半数据。 不用单例的替代方案是依赖注入：把实例创建一次，通过构造函数传下去。这在 Spring 项目里通常更好，因为依赖是显式的、可替...</div></div></div><div class="recent-post-item"><div class="post_cover right"><a href="/2019/11/06/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F%E6%89%8B%E5%86%8C1.%E9%80%82%E9%85%8D%E5%99%A8%E6%A8%A1%E5%BC%8F/" title="设计模式手册1.适配器模式"><img class="post-bg" src="https://cdn.zj183.top/images/covers/v2/cover-035-algorithm.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="设计模式手册1.适配器模式" loading='lazy'></a></div><div class="recent-post-info"><a class="article-title" href="/2019/11/06/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F%E6%89%8B%E5%86%8C1.%E9%80%82%E9%85%8D%E5%99%A8%E6%A8%A1%E5%BC%8F/" title="设计模式手册1.适配器模式">设计模式手册1.适配器模式</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2019-11-06T16:00:00.000Z" title="发表于 2019-11-07 00:00:00">2019-11-07</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F/">设计模式</a></span></div><div class="content">      手上有个能用的老类，但它的方法签名和系统要求的新接口对不上；直接改老类会波及别的调用方，在每个业务点手写转换又到处都是重复代码。适配器的做法是在中间加一层薄包装，把调用翻译过去，两端都不动。下面按类适配器、对象适配器、接口适配器三种写法展开，最后说清它和装饰者、代理的边界。   为什么需要它接口不匹配是集成时的常态：老系统的 Source 只有一个 method1()，新代码却依赖 Targetable 的 method1() 和 method2()。 不用适配器只有两条路。一是改 Source，让它实现 Targetable——但 Source 可能来自第三方 jar，或者...</div></div></div></div><nav id="pagination"><div class="pagination"><a class="extend prev" rel="prev" href="/page/2/#content-inner"><i class="fas fa-chevron-left fa-fw"></i></a><a class="page-number" href="/">1</a><a class="page-number" href="/page/2/#content-inner">2</a><span class="page-number current">3</span><a class="page-number" href="/page/4/#content-inner">4</a><span class="space">&hellip;</span><a class="page-number" href="/page/12/#content-inner">12</a><a class="extend next" rel="next" href="/page/4/#content-inner"><i class="fas fa-chevron-right fa-fw"></i></a></div></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.jpg?v=2" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="author-info-name">是明菜啊</div><div class="author-info-description">一只鱼被闷死在自己的梦里</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">89</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">29</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">14</div></a></div><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/18360732385" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:18360732385@163.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="https://music.163.com/#/user/home?id=54320974" target="_blank" title="网易云音乐"><i class="fas fa-headphones-alt" style="color: #C20C0C;"></i></a><a class="social-icon" href="https://x.com/zhangjian183" target="_blank" title="X"><i class="fab fa-x-twitter" style="color: #000000;"></i></a><a class="social-icon" href="/friends/" target="_blank" title="友链"><i class="fas fa-link" style="color: #1BA5B5;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">明菜の笔记 —— Java、分布式、数据库与微服务技术笔记</div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/12/Agent%20Skills%EF%BC%9Adescription%20%E5%86%B3%E5%AE%9A%E6%AD%A3%E6%96%87%E4%BC%9A%E4%B8%8D%E4%BC%9A%E8%A2%AB%E8%AF%BB%E5%88%B0/" title="Agent Skills：description 决定正文会不会被读到"><img src="https://cdn.zj183.top/images/covers/v2/cover-090-skills.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Agent Skills：description 决定正文会不会被读到" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/12/Agent%20Skills%EF%BC%9Adescription%20%E5%86%B3%E5%AE%9A%E6%AD%A3%E6%96%87%E4%BC%9A%E4%B8%8D%E4%BC%9A%E8%A2%AB%E8%AF%BB%E5%88%B0/" title="Agent Skills：description 决定正文会不会被读到">Agent Skills：description 决定正文会不会被读到</a><time datetime="2026-12-12T14:25:27.000Z" title="发表于 2026-12-12 22:25:27">2026-12-12</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/12/MCP%E5%85%A5%E9%97%A8%EF%BC%9A%E6%8A%8A%E5%B7%B2%E6%9C%89%E6%9C%8D%E5%8A%A1%E6%8E%A5%E5%88%B0AI%E5%8A%A9%E6%89%8B/" title="MCP入门：把已有服务接到AI助手"><img src="https://cdn.zj183.top/images/covers/v2/cover-088-toolchain-yh.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="MCP入门：把已有服务接到AI助手" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/12/MCP%E5%85%A5%E9%97%A8%EF%BC%9A%E6%8A%8A%E5%B7%B2%E6%9C%89%E6%9C%8D%E5%8A%A1%E6%8E%A5%E5%88%B0AI%E5%8A%A9%E6%89%8B/" title="MCP入门：把已有服务接到AI助手">MCP入门：把已有服务接到AI助手</a><time datetime="2026-12-12T09:30:00.000Z" title="发表于 2026-12-12 17:30:00">2026-12-12</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/02/Spec%20Coding%20%E6%8A%80%E6%9C%AF%E6%80%BB%E7%BB%93/" title="Spec Coding 技术总结：规格驱动的 AI 编码全流程"><img src="https://cdn.zj183.top/images/covers/v2/cover-087-spec-coding.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Spec Coding 技术总结：规格驱动的 AI 编码全流程" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/02/Spec%20Coding%20%E6%8A%80%E6%9C%AF%E6%80%BB%E7%BB%93/" title="Spec Coding 技术总结：规格驱动的 AI 编码全流程">Spec Coding 技术总结：规格驱动的 AI 编码全流程</a><time datetime="2026-12-02T08:00:00.000Z" title="发表于 2026-12-02 16:00:00">2026-12-02</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2020/10/07/ThreadLocal/" title="ThreadLocal"><img src="https://cdn.zj183.top/images/covers/v2/cover-006-concurrency.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="ThreadLocal" loading='lazy'/></a><div class="content"><a class="title" href="/2020/10/07/ThreadLocal/" title="ThreadLocal">ThreadLocal</a><time datetime="2020-10-07T16:00:00.000Z" title="发表于 2020-10-08 00:00:00">2020-10-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2020/06/09/%E5%8F%AF%E9%9D%A0%E6%B6%88%E6%81%AF%E6%9C%80%E7%BB%88%E4%B8%80%E8%87%B4%E6%80%A7%E6%96%B9%E6%A1%88/" title="可靠消息最终一致性方案"><img src="https://cdn.zj183.top/images/covers/v2/cover-030-distributed.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="可靠消息最终一致性方案" loading='lazy'/></a><div class="content"><a class="title" href="/2020/06/09/%E5%8F%AF%E9%9D%A0%E6%B6%88%E6%81%AF%E6%9C%80%E7%BB%88%E4%B8%80%E8%87%B4%E6%80%A7%E6%96%B9%E6%A1%88/" title="可靠消息最终一致性方案">可靠消息最终一致性方案</a><time datetime="2020-06-09T16:00:00.000Z" title="发表于 2020-06-10 00:00:00">2020-06-10</time></div></div></div></div><div class="card-widget card-categories"><div class="item-headline"><i class="fas fa-folder-open"></i><span>分类</span><a class="card-more-btn" href="/categories/" title="查看更多">
+      <i class="fas fa-angle-right"></i></a></div>
+          <ul class="card-category-list" id="aside-cat-list">
+            <li class="card-category-list-item "><a class="card-category-list-link" href="/categories/JVM/"><span class="card-category-list-name">JVM</span><span class="card-category-list-count">3</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/Java%E5%9F%BA%E7%A1%80/"><span class="card-category-list-name">Java基础</span><span class="card-category-list-count">12</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/Java%E5%B9%B6%E5%8F%91/"><span class="card-category-list-name">Java并发</span><span class="card-category-list-count">6</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/Skills/"><span class="card-category-list-name">Skills</span><span class="card-category-list-count">1</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E4%B8%AD%E9%97%B4%E4%BB%B6/"><span class="card-category-list-name">中间件</span><span class="card-category-list-count">18</span></a><ul class="card-category-list child"><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E4%B8%AD%E9%97%B4%E4%BB%B6/Redis/"><span class="card-category-list-name">Redis</span><span class="card-category-list-count">14</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E4%B8%AD%E9%97%B4%E4%BB%B6/%E6%B3%A8%E5%86%8C%E4%B8%AD%E5%BF%83/"><span class="card-category-list-name">注册中心</span><span class="card-category-list-count">2</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E4%B8%AD%E9%97%B4%E4%BB%B6/%E6%B6%88%E6%81%AF%E9%98%9F%E5%88%97/"><span class="card-category-list-name">消息队列</span><span class="card-category-list-count">2</span></a></li></ul></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E5%88%86%E5%B8%83%E5%BC%8F%E4%B8%8E%E5%BE%AE%E6%9C%8D%E5%8A%A1/"><span class="card-category-list-name">分布式与微服务</span><span class="card-category-list-count">8</span></a></li>
+          </ul></div><div class="card-widget card-tags"><div class="item-headline"><i class="fas fa-tags"></i><span>标签</span></div><div class="card-tag-cloud"><a href="/tags/%E7%B4%A2%E5%BC%95/" style="font-size: 1.27em; color: rgb(50, 132, 198);">索引</a><a href="/tags/Skills/" style="font-size: 1.15em; color: rgb(192, 58, 50);">Skills</a><a href="/tags/%E9%AB%98%E5%8F%AF%E7%94%A8/" style="font-size: 1.3em; color: rgb(85, 179, 50);">高可用</a><a href="/tags/MySQL/" style="font-size: 1.39em; color: rgb(85, 165, 198);">MySQL</a><a href="/tags/Docker/" style="font-size: 1.18em; color: rgb(50, 111, 166);">Docker</a><a href="/tags/SQL/" style="font-size: 1.36em; color: rgb(50, 50, 125);">SQL</a><a href="/tags/GC/" style="font-size: 1.18em; color: rgb(50, 57, 50);">GC</a><a href="/tags/Redis/" style="font-size: 1.42em; color: rgb(50, 50, 50);">Redis</a><a href="/tags/IO/" style="font-size: 1.15em; color: rgb(115, 50, 195);">IO</a><a href="/tags/%E9%94%81/" style="font-size: 1.27em; color: rgb(140, 50, 197);">锁</a><a href="/tags/MyBatis/" style="font-size: 1.45em; color: rgb(120, 88, 65);">MyBatis</a><a href="/tags/%E4%BA%8B%E5%8A%A1/" style="font-size: 1.24em; color: rgb(75, 50, 50);">事务</a><a href="/tags/%E5%B7%A5%E7%A8%8B%E5%8C%96/" style="font-size: 1.24em; color: rgb(50, 77, 94);">工程化</a><a href="/tags/%E5%B9%B6%E5%8F%91/" style="font-size: 1.36em; color: rgb(78, 50, 95);">并发</a><a href="/tags/%E5%88%86%E5%B8%83%E5%BC%8F/" style="font-size: 1.36em; color: rgb(76, 146, 102);">分布式</a><a href="/tags/AQS/" style="font-size: 1.18em; color: rgb(50, 117, 113);">AQS</a><a href="/tags/%E5%B7%A5%E5%85%B7/" style="font-size: 1.3em; color: rgb(197, 84, 72);">工具</a><a href="/tags/%E6%B6%88%E6%81%AF%E9%98%9F%E5%88%97/" style="font-size: 1.24em; color: rgb(50, 62, 131);">消息队列</a><a href="/tags/%E6%BA%90%E7%A0%81/" style="font-size: 1.33em; color: rgb(156, 184, 88);">源码</a><a href="/tags/%E9%9B%86%E5%90%88/" style="font-size: 1.21em; color: rgb(50, 114, 181);">集合</a><a href="/tags/JVM/" style="font-size: 1.24em; color: rgb(86, 198, 50);">JVM</a><a href="/tags/%E7%BC%93%E5%AD%98/" style="font-size: 1.24em; color: rgb(50, 194, 106);">缓存</a><a href="/tags/Spring/" style="font-size: 1.24em; color: rgb(62, 162, 89);">Spring</a><a href="/tags/%E5%88%86%E5%B8%83%E5%BC%8F%E9%94%81/" style="font-size: 1.24em; color: rgb(180, 59, 82);">分布式锁</a></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2019 - 2026 By 是明菜啊</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"><script>window.typedJSFn = {
+  _seq: 0,
+  init: str => {
+    window.typed = new Typed('#subtitle', Object.assign({
+      strings: str,
+      startDelay: 300,
+      typeSpeed: 150,
+      loop: true,
+      backSpeed: 50,
+    }, null))
+  },
+  run: subtitleType => {
+    const seq = ++window.typedJSFn._seq
+    const invoke = () => {
+      if (seq === window.typedJSFn._seq) subtitleType()
+    }
+
+    if (true) {
+      if (typeof Typed === 'function') invoke()
+      else btf.getScript('/js/vendor/typed.umd.min.js').then(invoke)
+    } else {
+      invoke()
+    }
+  },
+  fetchSubtitle: (fetcher, parser) => {
+    const seq = window.typedJSFn._seq
+    Promise.resolve()
+      .then(fetcher)
+      .then(parser)
+      .then(({ content, extra = [] }) => {
+        if (seq !== window.typedJSFn._seq) return
+        typedJSFn.processSubtitle(content, extra)
+      })
+      .catch(err => {
+        if (seq !== window.typedJSFn._seq) return
+        console.error('Failed to get the subtitle API:', err)
+        typedJSFn.processSubtitle(["一只鱼被闷死在自己的梦里","Java · 分布式 · 数据库 · 微服务"])
+      })
+  },
+  processSubtitle: (content, extraContents = []) => {
+    if (true) {
+      const sub = ["一只鱼被闷死在自己的梦里","Java · 分布式 · 数据库 · 微服务"].slice()
+
+      if (extraContents.length > 0) {
+        sub.unshift(...extraContents)
+      }
+
+      if (typeof content === 'string') {
+        sub.unshift(content)
+      } else if (Array.isArray(content)) {
+        sub.unshift(...content)
+      }
+
+      sub.length > 0 && typedJSFn.init(sub)
+    } else {
+      document.getElementById('subtitle').textContent = typeof content === 'string' ? content :
+        (Array.isArray(content) && content.length > 0 ? content[0] : '')
+    }
+  }
+}
+btf.addGlobalFn('pjaxSendOnce', () => {
+  window.typedJSFn._seq++
+  typed && typed.destroy()
+  window.typed = null
+}, 'typedDestroy')
+</script><script>function subtitleType () {
+  typedJSFn.processSubtitle(["一只鱼被闷死在自己的梦里","Java · 分布式 · 数据库 · 微服务"])
+}
+typedJSFn.run(subtitleType)</script></div><script src="/js/site.js?v=11" defer></script><script src="/js/wallpapers.js?v=1" defer></script><script src="/js/hero-slides.js?v=10" defer></script><script src="/js/hero-dock.js?v=2" defer></script><script src="/js/effects.js?v=3" defer></script><script src="/js/taxonomy-poetry.js?v=1" defer></script><script src="/js/blog-archive.js?v=1" defer></script><script src="/js/home-taxonomy-cloud.js?v=9" defer></script><script src="/js/ai-daily-pages.js?v=1" defer></script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      true
+        ? pjax.loadUrl('/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>

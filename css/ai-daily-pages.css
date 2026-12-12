@@ -1,0 +1,578 @@
+/* AI daily pages embedded in the Butterfly page shell */
+
+body[data-ai-daily] #content-inner,
+body[data-ai-daily] #page {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+body[data-ai-daily] #content-inner {
+  display: block;
+}
+
+body[data-ai-daily] #page {
+  background: transparent;
+}
+
+body[data-ai-daily] #article-container {
+  width: 100%;
+}
+
+body[data-ai-daily] #aside-content {
+  display: none;
+}
+
+.ai-daily-scope {
+  --paper: #faf9f5;
+  --page: #ebe8e0;
+  --ink: #1c2530;
+  --muted: #626a73;
+  --rule: #d9d5ca;
+  --red: #b23a2b;
+  --blue: #2b4b63;
+  --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.7;
+  padding: 28px 16px 64px;
+}
+
+.ai-daily-scope *,
+.ai-daily-scope *::before,
+.ai-daily-scope *::after {
+  box-sizing: border-box;
+}
+
+.ai-daily-scope a {
+  color: var(--red);
+  text-decoration: none;
+  border-bottom: 1px solid #d6a69e;
+}
+
+.ai-daily-scope a:hover {
+  border-bottom-color: var(--red);
+}
+
+.ai-daily-scope a:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+
+.ai-daily-scope .topbar {
+  max-width: 1240px;
+  margin: 0 auto 12px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #8c8578;
+}
+
+.ai-daily-scope .topbar a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid #cfc9bc;
+}
+
+.ai-daily-scope .sheet {
+  max-width: 1240px;
+  margin: 0 auto;
+  background: var(--paper);
+  border: 1px solid #d4d0c4;
+  box-shadow: 9px 9px 0 #dfdbd0;
+  padding: 40px 52px 44px;
+}
+
+.ai-daily-scope header {
+  border-bottom: 3px double var(--ink);
+  padding-bottom: 18px;
+  margin-bottom: 8px;
+}
+
+.ai-daily-scope .mast-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 9px;
+}
+
+.ai-daily-scope .mast-title {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 0 12px;
+}
+
+.ai-daily-scope .mast-title h1 {
+  font-family: var(--serif);
+  font-size: clamp(34px, 5vw, 60px);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.ai-daily-scope .mast-title h1::before {
+  content: "";
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  background: var(--red);
+  margin-right: 14px;
+  vertical-align: 0.22em;
+}
+
+.ai-daily-scope .mast-stamp {
+  font-family: var(--serif);
+  font-size: 13px;
+  color: var(--blue);
+  border: 1px solid var(--blue);
+  padding: 5px 10px;
+  white-space: nowrap;
+  transform: rotate(-2deg);
+}
+
+.ai-daily-scope .mast-sub {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.ai-daily-scope .digest {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.ai-daily-scope .digest-label {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--blue);
+  white-space: nowrap;
+}
+
+.ai-daily-scope .digest p {
+  margin: 0;
+  font-size: 14px;
+  color: #3b444e;
+}
+
+.ai-daily-scope .digest-meta {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  margin-left: auto;
+}
+
+.ai-daily-scope .feed {
+  padding: 0 32px;
+}
+
+.ai-daily-scope .story {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(0, 3fr);
+  gap: 38px;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--rule);
+  color: inherit;
+  text-decoration: none;
+  border-bottom-width: 1px;
+  transition: background 0.2s ease;
+}
+
+.ai-daily-scope .story:hover {
+  background: #f4f2eb;
+}
+
+.ai-daily-scope .story:hover h3 {
+  color: var(--red);
+}
+
+.ai-daily-scope .story:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+.ai-daily-scope .story--flip {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2.2fr);
+}
+
+.ai-daily-scope .story--flip .story-cover {
+  order: 2;
+}
+
+.ai-daily-scope .story--flip .story-copy {
+  order: 1;
+}
+
+.ai-daily-scope .story-cover {
+  margin: 0;
+  min-width: 0;
+}
+
+.ai-daily-scope .story-cover img {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 1px solid var(--rule);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.ai-daily-scope .story-cover img:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(28, 37, 48, 0.14);
+}
+
+.ai-daily-scope .story-copy {
+  min-width: 0;
+}
+
+.ai-daily-scope .cat {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  font-size: 12px;
+  color: var(--blue);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  margin-bottom: 12px;
+}
+
+.ai-daily-scope .folio {
+  font-family: var(--serif);
+  font-size: 24px;
+  color: #b9b2a4;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  margin-right: 2px;
+}
+
+.ai-daily-scope .tag {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 1px 8px;
+  border: 1px solid transparent;
+  line-height: 1.7;
+}
+
+.ai-daily-scope .story h3 {
+  font-family: var(--serif);
+  font-size: clamp(21px, 2.1vw, 27px);
+  line-height: 1.4;
+  margin: 0 0 12px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  transition: color 0.2s ease;
+}
+
+.ai-daily-scope .story p {
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: var(--muted);
+  max-width: 46ch;
+}
+
+.ai-daily-scope .byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 18px;
+  font-size: 13px;
+}
+
+.ai-daily-scope .byline a {
+  font-size: 13px;
+}
+
+.ai-daily-scope .published {
+  font-size: 11.5px;
+  color: #8a8f96;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ai-daily-scope footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+  padding-top: 14px;
+  border-top: 3px double var(--ink);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Archive index */
+
+.ai-daily-scope.ai-daily-archive .topbar {
+  max-width: 960px;
+}
+
+.ai-daily-scope.ai-daily-archive .sheet {
+  max-width: 960px;
+  padding: 34px 48px 40px;
+}
+
+.ai-daily-scope.ai-daily-archive h1 {
+  font-family: var(--serif);
+  font-size: clamp(30px, 4.4vw, 46px);
+  margin: 0 0 6px;
+  letter-spacing: 0.04em;
+}
+
+.ai-daily-scope .sub {
+  color: var(--muted);
+  font-size: 13px;
+  padding-bottom: 16px;
+  border-bottom: 3px double var(--ink);
+}
+
+.ai-daily-scope .row {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr) 140px;
+  gap: 18px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
+  align-items: center;
+}
+
+.ai-daily-scope .date {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.ai-daily-scope .date small {
+  display: block;
+  font-family: var(--sans);
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.ai-daily-scope .headline {
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.ai-daily-scope .headline a {
+  color: var(--ink);
+  border: 0;
+}
+
+.ai-daily-scope .headline a:hover {
+  color: var(--red);
+}
+
+.ai-daily-scope .meta {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.ai-daily-scope .chips {
+  display: grid;
+  grid-template-columns: repeat(3, 32px);
+  grid-template-rows: repeat(3, 32px);
+  gap: 0;
+  font-size: 11px;
+  color: var(--muted);
+  justify-content: end;
+}
+
+.ai-daily-scope .piece {
+  display: grid;
+  gap: 1px;
+}
+
+.ai-daily-scope .chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  border: 0;
+  padding: 0;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ai-daily-scope .empty {
+  color: var(--muted);
+  font-size: 14px;
+  padding: 30px 0;
+}
+
+/* Tags */
+
+.ai-daily-scope .tag-模型 {
+  background: #dbe6e3;
+  color: #135b61;
+  border-color: #abc7c6;
+}
+
+.ai-daily-scope .tag-应用 {
+  background: #dfe8e0;
+  color: #2a6d53;
+  border-color: #b4cec0;
+}
+
+.ai-daily-scope .tag-硬件 {
+  background: #ede6d9;
+  color: #835d21;
+  border-color: #d9c8ab;
+}
+
+.ai-daily-scope .tag-资本 {
+  background: #dfe4e8;
+  color: #295283;
+  border-color: #b3c3d4;
+}
+
+.ai-daily-scope .tag-政策 {
+  background: #efe0db;
+  color: #8e3b31;
+  border-color: #deb8b2;
+}
+
+.ai-daily-scope .tag-安全 {
+  background: #e7e2e9;
+  color: #5b4386;
+  border-color: #c9bdd6;
+}
+
+.ai-daily-scope .tag-开源 {
+  background: #dce8e5;
+  color: #176a71;
+  border-color: #accdcd;
+}
+
+.ai-daily-scope .tag-机器人 {
+  background: #ece6d8;
+  color: #7a5b1a;
+  border-color: #d5c7a9;
+}
+
+.ai-daily-scope .tag-自动驾驶 {
+  background: #e3e6e5;
+  color: #415b71;
+  border-color: #bec7cd;
+}
+
+.ai-daily-scope .tag-算力 {
+  background: #f0e3db;
+  color: #98492f;
+  border-color: #e2c0b1;
+}
+
+.ai-daily-scope .tag-研究 {
+  background: #e7e9dc;
+  color: #5c6e38;
+  border-color: #c9cfb5;
+}
+
+.ai-daily-scope .tag-伦理 {
+  background: #efe2e3;
+  color: #8e4662;
+  border-color: #debeb7;
+}
+
+.ai-daily-scope .tag-产品 {
+  background: #e9e4e4;
+  color: #6b506b;
+  border-color: #cfc2ca;
+}
+
+.ai-daily-scope .tag-能源 {
+  background: #e5e8d9;
+  color: #526824;
+  border-color: #c4ccad;
+}
+
+@media (max-width: 860px) {
+  .ai-daily-scope {
+    padding: 18px 10px 40px;
+  }
+
+  .ai-daily-scope .sheet {
+    padding: 24px 20px 30px;
+    box-shadow: 5px 5px 0 #dfdbd0;
+  }
+
+  .ai-daily-scope.ai-daily-archive .sheet {
+    padding: 22px 20px 28px;
+  }
+
+  .ai-daily-scope .mast-title {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .ai-daily-scope .digest {
+    flex-wrap: wrap;
+    gap: 4px 14px;
+  }
+
+  .ai-daily-scope .digest-meta {
+    margin-left: 0;
+  }
+
+  .ai-daily-scope .feed {
+    padding: 0;
+  }
+
+  .ai-daily-scope .story,
+  .ai-daily-scope .story--flip {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 18px 0;
+  }
+
+  .ai-daily-scope .story--flip .story-cover,
+  .ai-daily-scope .story--flip .story-copy {
+    order: initial;
+  }
+}
+
+@media (max-width: 760px) {
+  .ai-daily-scope .row {
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .ai-daily-scope .chips {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-daily-scope * {
+    transition: none !important;
+  }
+}

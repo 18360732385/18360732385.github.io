@@ -1,0 +1,336 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>博客 | 明菜の笔记</title><meta name="author" content="是明菜啊"><meta name="copyright" content="是明菜啊"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="明菜の笔记的博客索引：按年份和月份浏览全部文章，并可按分类、标签或关键词筛选。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="博客">
+<meta property="og:url" content="https://www.zj183.top/blog/index.html">
+<meta property="og:site_name" content="明菜の笔记">
+<meta property="og:description" content="明菜の笔记的博客索引：按年份和月份浏览全部文章，并可按分类、标签或关键词筛选。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.zj183.top/img/avatar.jpg?v=2">
+<meta property="article:published_time" content="2026-12-11T02:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-12T14:27:36.082Z">
+<meta property="article:author" content="是明菜啊">
+<meta property="article:tag" content="明菜の笔记, 是明菜啊, Java, 分布式, 数据库, 微服务">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://www.zj183.top/img/avatar.jpg?v=2"><script type="application/ld+json"></script><link rel="shortcut icon" href="/img/favicon.ico?v=2"><link rel="canonical" href="https://www.zj183.top/blog/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="/lib/fontawesome/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          const mediaQueryDark = window.matchMedia('(prefers-color-scheme: dark)')
+          const mediaQueryLight = window.matchMedia('(prefers-color-scheme: light)')
+
+          if (theme === undefined) {
+            if (mediaQueryLight.matches) activateLightMode()
+            else if (mediaQueryDark.matches) activateDarkMode()
+            else {
+              const hour = new Date().getHours()
+              const start = 6
+              const end = 18
+              const isNight =
+                start < end
+                    ? hour < start || hour >= end
+                    : hour >= start || hour < end
+              isNight ? activateDarkMode() : activateLightMode()
+            }
+            mediaQueryDark.addEventListener('change', e => {
+              if (saveToLocal.get('theme') === undefined) {
+                e.matches ? activateDarkMode() : activateLightMode()
+              }
+            })
+          } else {
+            theme === 'light' ? activateLightMode() : activateDarkMode()
+          }
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":300,"highlightFullpage":false,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: true
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '博客',
+  isHighlightShrink: false,
+  isToc: false,
+  pageType: 'page'
+}</script><link rel="preload" href="/fonts/mingshan-brush.woff2?v=4" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/design-system.css?v=35"><link rel="stylesheet" href="/css/article-structure.css?v=5"><link rel="stylesheet" href="/css/mobile-fix.css?v=10"><link rel="stylesheet" href="/css/brush-title.css?v=4"><link rel="stylesheet" href="/css/wallpapers.css?v=3"><link rel="stylesheet" href="/css/effects.css?v=4"><link rel="stylesheet" href="/css/taxonomy-poetry.css?v=1"><link rel="stylesheet" href="/css/blog-archive.css?v=2"><link rel="stylesheet" href="/css/home-taxonomy-cloud.css?v=6"><link rel="stylesheet" href="/css/ai-daily-pages.css?v=1"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.jpg?v=2" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">89</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">29</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">14</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-blog"></i><span> 博客</span></a></div><div class="menus_item"><a class="site-page" href="/mylist/"><i class="fa-fw fas fa-feather"></i><span> 诗集</span></a></div><div class="menus_item"><a class="site-page" href="/wallpapers/"><i class="fa-fw fas fa-image"></i><span> 壁纸</span></a></div><div class="menus_item"><a class="site-page" href="/ai-daily/"><i class="fa-fw fas fa-newspaper"></i><span> 日报</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div></div></div></div><div class="page" id="body-wrap"><header class="not-top-img fixed" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><img class="site-icon" src="/img/avatar.jpg?v=2" alt="Logo" loading='lazy'><span class="site-name">明菜の笔记</span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-blog"></i><span> 博客</span></a></div><div class="menus_item"><a class="site-page" href="/mylist/"><i class="fa-fw fas fa-feather"></i><span> 诗集</span></a></div><div class="menus_item"><a class="site-page" href="/wallpapers/"><i class="fa-fw fas fa-image"></i><span> 壁纸</span></a></div><div class="menus_item"><a class="site-page" href="/ai-daily/"><i class="fa-fw fas fa-newspaper"></i><span> 日报</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><h1 class="title-seo">博客</h1></header><main class="layout hide-aside" id="content-inner"><div id="page"><div class="page-title">博客</div><div class="container" id="article-container"><div class="bl-shell" data-page="blog">
+<div class="bl-wrap">
+
+<section class="bl-hero">
+  <div class="bl-hero-copy">
+    <h1 class="bl-title">博客</h1>
+    <div class="bl-stats">
+      <span><b id="blStatPosts">–</b>篇文章</span>
+      <span><b id="blStatCats">–</b>个大类</span>
+      <span><b id="blStatTags">–</b>个标签</span>
+      <span><b id="blStatPages">–</b>页</span>
+    </div>
+    <div class="bl-years" id="blYears" aria-label="按年份筛选"></div>
+  </div>
+  <div class="bl-carousel" id="blCarousel" role="group" aria-label="封面轮播，每 5 秒自动切换" tabindex="0">
+    <div class="bl-stage" id="blStage"></div>
+    <button class="bl-arrow bl-prev" id="blPrev" type="button" aria-label="上一张封面">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+    <button class="bl-arrow bl-next" id="blNext" type="button" aria-label="下一张封面">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+    <span class="bl-sr-only" id="blCoverStatus" aria-live="polite"></span>
+  </div>
+</section>
+
+<section class="bl-grid">
+  <section class="bl-main" id="blMain" aria-label="博客文章">
+    <div class="bl-list-head">
+      <h2>册页</h2>
+      <span class="bl-result" id="blResult" aria-live="polite"></span>
+      <button class="bl-clear" id="blClear" type="button" hidden>清除筛选</button>
+      <button class="bl-filter-jump" id="blFilterJump" type="button">筛选</button>
+    </div>
+    <div class="bl-album" id="blAlbum"></div>
+    <p class="bl-empty" id="blEmpty" hidden>没有匹配的文章。换一个关键词，或清除筛选。</p>
+    <nav class="bl-pager" id="blPager" aria-label="分页"></nav>
+  </section>
+
+  <aside class="bl-side" aria-label="分类与标签索引">
+    <label class="bl-search">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input type="search" id="blSearch" placeholder="搜索文章、分类或标签" autocomplete="off">
+      <kbd>/</kbd>
+    </label>
+    <section class="bl-sec">
+      <div class="bl-sec-head"><h2>分类</h2><span id="blCatCount"></span></div>
+      <div class="bl-cats" id="blCats"></div>
+    </section>
+    <section class="bl-sec">
+      <div class="bl-sec-head"><h2>标签</h2><span id="blTagCount"></span></div>
+      <div class="bl-tags" id="blTags"></div>
+      <p class="bl-note">按篇数排序，字号即热度；每一道涂抹都取自封面配色。</p>
+    </section>
+  </aside>
+</section>
+
+</div>
+</div>
+
+<script type="application/json" class="taxonomy-data">{"scope":"taxonomy","stats":{"posts":89,"cats":9,"allCats":14,"tags":29},"posts":[{"t":"Agent Skills：description 决定正文会不会被读到","u":"/2026/12/12/Agent%20Skills%EF%BC%9Adescription%20%E5%86%B3%E5%AE%9A%E6%AD%A3%E6%96%87%E4%BC%9A%E4%B8%8D%E4%BC%9A%E8%A2%AB%E8%AF%BB%E5%88%B0/","d":"2026-12-12","c":["Skills"],"g":["Skills"],"x":"发版核对放进技能目录，启动时只读名字和描述，正文等任务对上再读","v":"https://cdn.zj183.top/images/covers/v2/cover-090-skills.jpg","f":"skills"},{"t":"MCP入门：把已有服务接到AI助手","u":"/2026/12/12/MCP%E5%85%A5%E9%97%A8%EF%BC%9A%E6%8A%8A%E5%B7%B2%E6%9C%89%E6%9C%8D%E5%8A%A1%E6%8E%A5%E5%88%B0AI%E5%8A%A9%E6%89%8B/","d":"2026-12-12","c":["工具与工程化"],"g":["Spring","工具","工程化"],"x":"用 Spring AI 2.1 把只读查询暴露成 MCP 工具，并分清两代协议不能混用","v":"https://cdn.zj183.top/images/covers/v2/cover-088-toolchain-yh.jpg","f":"toolchain-yh"},{"t":"Spec Coding 技术总结：规格驱动的 AI 编码全流程","u":"/2026/12/02/Spec%20Coding%20%E6%8A%80%E6%9C%AF%E6%80%BB%E7%BB%93/","d":"2026-12-02","c":["工具与工程化"],"g":["工程化"],"x":"用 OpenSpec 定规格、Superpowers 转计划、gstack 守质量的三层 AI 编码工作流","v":"https://cdn.zj183.top/images/covers/v2/cover-087-spec-coding.jpg","f":"spec"},{"t":"ThreadLocal","u":"/2020/10/07/ThreadLocal/","d":"2020-10-07","c":["Java并发"],"g":["并发"],"x":"ThreadLocal 把共享变量变成线程私有，值存线程自己的 Map 里，用完必须 remove","v":"https://cdn.zj183.top/images/covers/v2/cover-006-concurrency.jpg","f":"concurrency"},{"t":"可靠消息最终一致性方案","u":"/2020/06/09/%E5%8F%AF%E9%9D%A0%E6%B6%88%E6%81%AF%E6%9C%80%E7%BB%88%E4%B8%80%E8%87%B4%E6%80%A7%E6%96%B9%E6%A1%88/","d":"2020-06-09","c":["分布式与微服务"],"g":["消息队列","分布式","事务"],"x":"消息先落库、本地事务成功再确认，待确认/已发送/已完成三态加补偿与幂等","v":"https://cdn.zj183.top/images/covers/v2/cover-030-distributed.jpg","f":"distributed"},{"t":"GC调优","u":"/2020/05/31/GC%E8%B0%83%E4%BC%98/","d":"2020-05-31","c":["JVM"],"g":["JVM","GC"],"x":"多数应用不需要调 GC，先架构后代码，五个策略与参数速查加两个真实 OOM 案例","v":"https://cdn.zj183.top/images/covers/v2/cover-020-jvm.jpg","f":"jvm"},{"t":"手写双向链表","u":"/2020/05/17/%E6%89%8B%E5%86%99%E5%8F%8C%E5%90%91%E9%93%BE%E8%A1%A8/","d":"2020-05-17","c":["Java基础"],"g":["算法"],"x":"从节点定义到头尾插入、按索引定位与删除，手写双向链表并标出越界、单节点等边界问题","v":"https://cdn.zj183.top/images/covers/v2/cover-044-algorithm.jpg","f":"algorithm"},{"t":"设计模式手册7.策略模式","u":"/2020/05/14/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F%E6%89%8B%E5%86%8C7.%E7%AD%96%E7%95%A5%E6%A8%A1%E5%BC%8F/","d":"2020-05-14","c":["设计模式"],"g":["设计模式"],"x":"把膨胀的 if-else 拆成可替换的策略，附枚举注册写法，并说明与状态模式、工厂的区别","v":"https://cdn.zj183.top/images/covers/v2/cover-043-algorithm.jpg","f":"algorithm"},{"t":"加解密流程","u":"/2020/05/13/%E5%8A%A0%E8%A7%A3%E5%AF%86%E6%B5%81%E7%A8%8B/","d":"2020-05-13","c":["Java基础"],"g":["加解密"],"x":"一次请求里报文加密、签名、传输、验签、解密的完整链路，写清客户端与服务端各自持有哪些密钥","v":"https://cdn.zj183.top/images/covers/v2/cover-042-algorithm.jpg","f":"algorithm"},{"t":"AQS抽象队列同步器","u":"/2020/05/09/AQS%E6%8A%BD%E8%B1%A1%E9%98%9F%E5%88%97%E5%90%8C%E6%AD%A5%E5%99%A8/","d":"2020-05-09","c":["Java并发"],"g":["并发","AQS","锁","源码"],"x":"AQS 用一个 int 状态加一条等待队列，把加锁、排队、唤醒收敛成模板方法","v":"https://cdn.zj183.top/images/covers/v2/cover-005-concurrency.jpg","f":"concurrency"},{"t":"加解密算法","u":"/2020/05/04/%E5%8A%A0%E8%A7%A3%E5%AF%86%E7%AE%97%E6%B3%95/","d":"2020-05-04","c":["Java基础"],"g":["加解密"],"x":"对称、非对称、散列、国密四类算法的密钥长度、速度与典型用途，附 ECB/CBC/GCM 模式差异和 IV 使用误区","v":"https://cdn.zj183.top/images/covers/v2/cover-041-algorithm.jpg","f":"algorithm"},{"t":"Redission分布式锁","u":"/2020/05/04/Redission%E5%88%86%E5%B8%83%E5%BC%8F%E9%94%81/","d":"2020-05-04","c":["中间件","Redis"],"g":["分布式","Redis","分布式锁"],"x":"Redisson 加锁 Lua、看门狗续期、可重入释放，以及主从切换下双持有的边界","v":"https://cdn.zj183.top/images/covers/v2/cover-086-redis.jpg","f":"redis"},{"t":"JVM垃圾回收","u":"/2020/04/26/JVM%E5%9E%83%E5%9C%BE%E5%9B%9E%E6%94%B6/","d":"2020-04-26","c":["JVM"],"g":["JVM","GC"],"x":"分代结构、存活判定与三种回收算法，说明一次 GC 到底回收了哪些对象","v":"https://cdn.zj183.top/images/covers/v2/cover-019-jvm.jpg","f":"jvm"},{"t":"Bean生命周期","u":"/2020/04/09/Bean%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F/","d":"2020-04-09","c":["Java基础"],"g":["源码","Spring"],"x":"Bean 四个阶段与各阶段扩展点的执行顺序，附 @PostConstruct、原型 Bean 等高频误区","v":"https://cdn.zj183.top/images/covers/v2/cover-016-toolchain.jpg","f":"toolchain"},{"t":"微服务的高可用和线程池参数设计","u":"/2020/04/05/%E5%BE%AE%E6%9C%8D%E5%8A%A1%E7%9A%84%E9%AB%98%E5%8F%AF%E7%94%A8%E5%92%8C%E7%BA%BF%E7%A8%8B%E6%B1%A0%E5%8F%82%E6%95%B0%E8%AE%BE%E8%AE%A1/","d":"2020-04-05","c":["分布式与微服务"],"g":["并发","高可用","微服务"],"x":"冗余、超时、重试、熔断、隔离、降级六件事，以及线程池核心数与超时时间的反推方法","v":"https://cdn.zj183.top/images/covers/v2/cover-015-toolchain.jpg","f":"toolchain"},{"t":"Kafka消息队列","u":"/2020/04/04/Kafka%E6%B6%88%E6%81%AF%E9%98%9F%E5%88%97/","d":"2020-04-04","c":["中间件","消息队列"],"g":["消息队列","高可用"],"x":"分区内有序、ISR 副本、acks 与手动提交，讲清 Kafka 不丢消息的三段配置与边界","v":"https://cdn.zj183.top/images/covers/v2/cover-029-distributed.jpg","f":"distributed"},{"t":"Docker进阶","u":"/2020/03/01/Docker%E8%BF%9B%E9%98%B6/","d":"2020-03-01","c":["工具与工程化"],"g":["Docker","工具","工程化"],"x":"Dockerfile 分层缓存优化、阿里云镜像仓库推拉、自定义网络与数据卷、Compose 最小可用示例","v":"https://cdn.zj183.top/images/covers/v2/cover-013-toolchain.jpg","f":"toolchain"},{"t":"Docker命令","u":"/2020/03/01/Docker%E5%91%BD%E4%BB%A4/","d":"2020-03-01","c":["工具与工程化"],"g":["Docker","工具"],"x":"镜像、容器、网络、数据卷、清理五组命令速查，附参数含义与容易踩的坑","v":"https://cdn.zj183.top/images/covers/v2/cover-014-toolchain.jpg","f":"toolchain"},{"t":"设计模式手册6.装饰者模式","u":"/2019/11/13/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F%E6%89%8B%E5%86%8C6.%E8%A3%85%E9%A5%B0%E8%80%85%E6%A8%A1%E5%BC%8F/","d":"2019-11-13","c":["设计模式"],"g":["设计模式"],"x":"用组合在运行时叠加职责，避免继承导致的类爆炸，并划清它与代理、继承的边界","v":"https://cdn.zj183.top/images/covers/v2/cover-040-algorithm.jpg","f":"algorithm"},{"t":"设计模式手册5.观察者模式","u":"/2019/11/12/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F%E6%89%8B%E5%86%8C5.%E8%A7%82%E5%AF%9F%E8%80%85%E6%A8%A1%E5%BC%8F/","d":"2019-11-12","c":["设计模式"],"g":["设计模式"],"x":"一对多依赖的解耦方案：状态变化自动通知观察者，含推拉模型、通知顺序与内存泄漏坑","v":"https://cdn.zj183.top/images/covers/v2/cover-039-algorithm.jpg","f":"algorithm"},{"t":"设计模式手册4.工厂模式","u":"/2019/11/11/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F%E6%89%8B%E5%86%8C4.%E5%B7%A5%E5%8E%82%E6%A8%A1%E5%BC%8F/","d":"2019-11-11","c":["设计模式"],"g":["设计模式"],"x":"用新增产品时要改谁这条主线，理清简单工厂、工厂方法、抽象工厂的演进与适用边界","v":"https://cdn.zj183.top/images/covers/v2/cover-038-algorithm.jpg","f":"algorithm"},{"t":"设计模式手册3.代理模式和AOP","u":"/2019/11/08/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F%E6%89%8B%E5%86%8C3.%E4%BB%A3%E7%90%86%E6%A8%A1%E5%BC%8F%E5%92%8CAOP/","d":"2019-11-08","c":["设计模式"],"g":["Spring","设计模式"],"x":"代理在不改目标对象的前提下插入逻辑，理清静态代理、JDK 动态代理、CGLIB 与 Spring AOP 的选择","v":"https://cdn.zj183.top/images/covers/v2/cover-037-algorithm.jpg","f":"algorithm"},{"t":"设计模式手册2.单例模式","u":"/2019/11/07/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F%E6%89%8B%E5%86%8C2.%E5%8D%95%E4%BE%8B%E6%A8%A1%E5%BC%8F/","d":"2019-11-07","c":["设计模式"],"g":["并发","设计模式"],"x":"单例的难点不是写法而是并发与反射，对比 DCL、静态内部类、枚举三种方案的取舍","v":"https://cdn.zj183.top/images/covers/v2/cover-036-algorithm.jpg","f":"algorithm"},{"t":"设计模式手册1.适配器模式","u":"/2019/11/06/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F%E6%89%8B%E5%86%8C1.%E9%80%82%E9%85%8D%E5%99%A8%E6%A8%A1%E5%BC%8F/","d":"2019-11-06","c":["设计模式"],"g":["设计模式"],"x":"把一个类的接口翻译成客户端期望的形式，不改两端代码，含类、对象、接口三种适配器写法","v":"https://cdn.zj183.top/images/covers/v2/cover-035-algorithm.jpg","f":"algorithm"},{"t":"集合源码解析","u":"/2019/09/30/%E9%9B%86%E5%90%88%E6%BA%90%E7%A0%81%E8%A7%A3%E6%9E%90/","d":"2019-09-30","c":["Java基础"],"g":["源码","集合"],"x":"JDK 8 HashMap 的数组加链表红黑树、put 流程、8/64/0.75 三个阈值，以及 1.7 头插与 1.8 尾插的差别","v":"https://cdn.zj183.top/images/covers/v2/cover-034-algorithm.jpg","f":"algorithm"},{"t":"MySQL乐观锁MVCC机制","u":"/2019/09/23/MySQL%E4%B9%90%E8%A7%82%E9%94%81MVCC%E6%9C%BA%E5%88%B6/","d":"2019-09-23","c":["数据库","MySQL"],"g":["锁","MySQL","事务"],"x":"MVCC 靠版本链与 Read View 实现快照读，拆解可见性判断和长事务代价","v":"https://cdn.zj183.top/images/covers/v2/cover-056-mysql.jpg","f":"mysql"},{"t":"分布式锁和分布式事务概念","u":"/2019/09/22/%E5%88%86%E5%B8%83%E5%BC%8F%E9%94%81%E5%92%8C%E5%88%86%E5%B8%83%E5%BC%8F%E4%BA%8B%E5%8A%A1%E6%A6%82%E5%BF%B5/","d":"2019-09-22","c":["分布式与微服务"],"g":["分布式","事务","分布式锁"],"x":"锁管并发、事务管一致性，讲清本地锁与分布式锁、2PC/TCC/可靠消息的选型顺序","v":"https://cdn.zj183.top/images/covers/v2/cover-028-distributed.jpg","f":"distributed"},{"t":"分布式系统开发设计","u":"/2019/09/21/%E5%88%86%E5%B8%83%E5%BC%8F%E7%B3%BB%E7%BB%9F%E5%BC%80%E5%8F%91%E8%AE%BE%E8%AE%A1/","d":"2019-09-21","c":["分布式与微服务"],"g":["分布式","微服务"],"x":"单体拆成多服务后，通信、事务、锁、缓存、消息、搜索各自要补什么","v":"https://cdn.zj183.top/images/covers/v2/cover-026-distributed.jpg","f":"distributed"},{"t":"分布式系ID方案","u":"/2019/09/21/%E5%88%86%E5%B8%83%E5%BC%8F%E7%B3%BBID%E6%96%B9%E6%A1%88/","d":"2019-09-21","c":["分布式与微服务"],"g":["分布式"],"x":"从 UUID 到 Snowflake，六种分布式 ID 方案的顺序性、依赖与时钟回拨风险","v":"https://cdn.zj183.top/images/covers/v2/cover-027-distributed.jpg","f":"distributed"},{"t":"微服务、分布式和集群的异同点","u":"/2019/09/21/%E5%BE%AE%E6%9C%8D%E5%8A%A1%E3%80%81%E5%88%86%E5%B8%83%E5%BC%8F%E5%92%8C%E9%9B%86%E7%BE%A4%E7%9A%84%E5%BC%82%E5%90%8C%E7%82%B9/","d":"2019-09-21","c":["分布式与微服务"],"g":["分布式","微服务"],"x":"集群是多副本、分布式是拆任务、微服务是架构风格，用一张表和两个例子分清三者","v":"https://cdn.zj183.top/images/covers/v2/cover-012-toolchain.jpg","f":"toolchain"},{"t":"分布式事务方案","u":"/2019/09/20/%E5%88%86%E5%B8%83%E5%BC%8F%E4%BA%8B%E5%8A%A1%E6%96%B9%E6%A1%88/","d":"2019-09-20","c":["分布式与微服务"],"g":["分布式","事务"],"x":"2PC、3PC、TCC 与最大努力通知的流程、失败场景和选型对比","v":"https://cdn.zj183.top/images/covers/v2/cover-025-distributed.jpg","f":"distributed"},{"t":"秒杀系统","u":"/2019/08/31/%E7%A7%92%E6%9D%80%E7%B3%BB%E7%BB%9F/","d":"2019-08-31","c":["分布式与微服务"],"g":["消息队列","高可用","缓存"],"x":"三道闸门：静态化与 CDN、网关分段限流、Redis 原子扣减加 MQ 异步落库","v":"https://cdn.zj183.top/images/covers/v2/cover-024-distributed.jpg","f":"distributed"},{"t":"MQ的高可用的降级方案","u":"/2019/08/24/MQ%E7%9A%84%E9%AB%98%E5%8F%AF%E7%94%A8%E7%9A%84%E9%99%8D%E7%BA%A7%E6%96%B9%E6%A1%88/","d":"2019-08-24","c":["中间件","消息队列"],"g":["消息队列","高可用","分布式"],"x":"MQ 全挂时改用 KV 队列：降级开关、并发消费、恢复切回与大 key 热 key 的代价","v":"https://cdn.zj183.top/images/covers/v2/cover-023-distributed.jpg","f":"distributed"},{"t":"链表实现栈","u":"/2019/08/22/%E9%93%BE%E8%A1%A8%E5%AE%9E%E7%8E%B0%E6%A0%88/","d":"2019-08-22","c":["Java基础"],"g":["算法"],"x":"用单链表头插实现栈，push 与 pop 均为 O(1)，含空栈、单节点和连续出栈的测试输出","v":"https://cdn.zj183.top/images/covers/v2/cover-033-algorithm.jpg","f":"algorithm"},{"t":"排序算法","u":"/2019/08/20/%E6%8E%92%E5%BA%8F%E7%AE%97%E6%B3%95/","d":"2019-08-20","c":["Java基础"],"g":["算法"],"x":"八种排序的思想、代码、复杂度与稳定性对照，按数据规模和是否要求稳定给出选型建议","v":"https://cdn.zj183.top/images/covers/v2/cover-032-algorithm.jpg","f":"algorithm"},{"t":"IO模式","u":"/2019/08/19/IO%E6%A8%A1%E5%BC%8F/","d":"2019-08-19","c":["Java基础"],"g":["并发","IO"],"x":"阻塞与非阻塞、同步与异步两组概念的区别，五种 IO 模型对比，以及 select/poll/epoll 的取舍","v":"https://cdn.zj183.top/images/covers/v2/cover-011-toolchain.jpg","f":"toolchain"},{"t":"List去重的几种方法","u":"/2019/08/17/List%E5%8E%BB%E9%87%8D%E7%9A%84%E5%87%A0%E7%A7%8D%E6%96%B9%E6%B3%95/","d":"2019-08-17","c":["Java基础"],"g":["集合"],"x":"HashSet、TreeSet、Stream、LinkedHashSet 与 contains 去重的保序性、是否改原集合和复杂度对比","v":"https://cdn.zj183.top/images/covers/v2/cover-031-algorithm.jpg","f":"algorithm"},{"t":"Linux下查看日志命令","u":"/2019/08/15/Linux%E4%B8%8B%E6%9F%A5%E7%9C%8B%E6%97%A5%E5%BF%97%E5%91%BD%E4%BB%A4/","d":"2019-08-15","c":["工具与工程化"],"g":["工具"],"x":"tail、grep、awk、sed、journalctl 的组合用法：定位、过滤、统计、实时追踪与切割，附常见坑","v":"https://cdn.zj183.top/images/covers/v2/cover-010-toolchain.jpg","f":"toolchain"},{"t":"IDEA插件和模板","u":"/2019/08/14/IDEA%E6%8F%92%E4%BB%B6%E5%92%8C%E6%A8%A1%E6%9D%BF/","d":"2019-08-14","c":["工具与工程化"],"g":["工具","工程化"],"x":"IDEA 效率插件、代码规范插件，以及类模板、方法模板和 logger 模板的配置清单与用途","v":"https://cdn.zj183.top/images/covers/v2/cover-009-toolchain.jpg","f":"toolchain"},{"t":"ZooKeeper入门认知","u":"/2019/08/12/ZooKeeper%E5%85%A5%E9%97%A8%E8%AE%A4%E7%9F%A5/","d":"2019-08-12","c":["中间件","注册中心"],"g":["分布式","分布式锁","ZooKeeper"],"x":"ZAB 如何提交写请求、watch 为何只触发一次，以及配置、选主与锁的实现","v":"https://cdn.zj183.top/images/covers/v2/cover-022-distributed.jpg","f":"distributed"},{"t":"MySQL索引","u":"/2019/08/11/MySQL%E7%B4%A2%E5%BC%95/","d":"2019-08-11","c":["数据库","MySQL"],"g":["MySQL","索引","SQL"],"x":"从 B+ 树结构讲到聚簇索引、最左前缀和 EXPLAIN 的各项指标","v":"https://cdn.zj183.top/images/covers/v2/cover-055-mysql.jpg","f":"mysql"},{"t":"fastJson用法","u":"/2019/08/04/fastJson%E7%94%A8%E6%B3%95/","d":"2019-08-04","c":["Java基础"],"g":["工具"],"x":"fastjson 对象与 JSON 互转、List 和 Map 处理、日期格式、@JSONField 用法以及几个高频踩坑点","v":"https://cdn.zj183.top/images/covers/v2/cover-008-toolchain.jpg","f":"toolchain"},{"t":"MySql进阶6.索引失效","u":"/2019/07/19/MySql%E8%BF%9B%E9%98%B66.%E7%B4%A2%E5%BC%95%E5%A4%B1%E6%95%88/","d":"2019-07-19","c":["数据库","MySQL"],"g":["MySQL","索引"],"x":"联合索引的十种失效场景，用最左前缀与 B+ 树结构解释原因","v":"https://cdn.zj183.top/images/covers/v2/cover-054-mysql.jpg","f":"mysql"},{"t":"MySql进阶5.视图","u":"/2019/07/17/MySql%E8%BF%9B%E9%98%B65.%E8%A7%86%E5%9B%BE/","d":"2019-07-17","c":["数据库","MySQL"],"g":["MySQL"],"x":"视图只存 SQL 逻辑不存数据，讲清可更新条件与增删改的实际影响","v":"https://cdn.zj183.top/images/covers/v2/cover-053-mysql.jpg","f":"mysql"},{"t":"MySql进阶4.流程控制","u":"/2019/07/11/MySql%E8%BF%9B%E9%98%B64.%E6%B5%81%E7%A8%8B%E6%8E%A7%E5%88%B6/","d":"2019-07-11","c":["数据库","MySQL"],"g":["MySQL"],"x":"IF、CASE 与三种循环的写法，配批量插入的完整存储过程示例","v":"https://cdn.zj183.top/images/covers/v2/cover-052-mysql.jpg","f":"mysql"},{"t":"MySql进阶2.存储过程","u":"/2019/07/10/MySql%E8%BF%9B%E9%98%B62.%E5%AD%98%E5%82%A8%E8%BF%87%E7%A8%8B/","d":"2019-07-10","c":["数据库","MySQL"],"g":["MySQL"],"x":"存储过程的定义、IN/OUT/INOUT 三类参数与调用方式，附完整示例","v":"https://cdn.zj183.top/images/covers/v2/cover-051-mysql.jpg","f":"mysql"},{"t":"MySql进阶1.变量","u":"/2019/07/09/MySql%E8%BF%9B%E9%98%B61.%E5%8F%98%E9%87%8F/","d":"2019-07-09","c":["数据库","MySQL"],"g":["MySQL"],"x":"系统变量、用户变量、局部变量的作用域与赋值语法，附可复现示例","v":"https://cdn.zj183.top/images/covers/v2/cover-050-mysql.jpg","f":"mysql"},{"t":"MySql进阶3.函数","u":"/2019/07/07/MySql%E8%BF%9B%E9%98%B63.%E5%87%BD%E6%95%B0/","d":"2019-07-07","c":["数据库","MySQL"],"g":["MySQL"],"x":"自定义函数的创建与调用，含形参同名列的陷阱和开启 binlog 时的限制","v":"https://cdn.zj183.top/images/covers/v2/cover-049-mysql.jpg","f":"mysql"},{"t":"过滤器、拦截器、切片异同点","u":"/2019/07/06/%E8%BF%87%E6%BB%A4%E5%99%A8%E3%80%81%E6%8B%A6%E6%88%AA%E5%99%A8%E3%80%81%E5%88%87%E7%89%87%E5%BC%82%E5%90%8C%E7%82%B9/","d":"2019-07-06","c":["Java基础"],"g":["Spring"],"x":"Filter 在容器层、Interceptor 在 MVC 层、Aspect 在方法层，能拿到的信息不同，附顺序与选型建议。","v":"https://cdn.zj183.top/images/covers/v2/cover-007-toolchain.jpg","f":"toolchain"},{"t":"在千万级的数据库查询中，如何提高效率","u":"/2019/07/04/%E5%9C%A8%E5%8D%83%E4%B8%87%E7%BA%A7%E7%9A%84%E6%95%B0%E6%8D%AE%E5%BA%93%E6%9F%A5%E8%AF%A2%E4%B8%AD%EF%BC%8C%E5%A6%82%E4%BD%95%E6%8F%90%E9%AB%98%E6%95%88%E7%8E%87/","d":"2019-07-04","c":["数据库","MySQL"],"g":["MySQL","索引","SQL"],"x":"千万级数据下从表结构、索引到 SQL 与 Java 侧的分层优化清单","v":"https://cdn.zj183.top/images/covers/v2/cover-048-mysql.jpg","f":"mysql"},{"t":"SQL Select 语句完整的执行顺序","u":"/2019/07/03/SQL%20Select%20%E8%AF%AD%E5%8F%A5%E5%AE%8C%E6%95%B4%E7%9A%84%E6%89%A7%E8%A1%8C%E9%A1%BA%E5%BA%8F/","d":"2019-07-03","c":["数据库","MySQL"],"g":["MySQL","SQL"],"x":"按 FROM 到 LIMIT 的十个阶段拆解一条 SELECT，并解释别名与聚合的可见性","v":"https://cdn.zj183.top/images/covers/v2/cover-047-mysql.jpg","f":"mysql"},{"t":"MySQL语句优化","u":"/2019/07/01/MySQL%E8%AF%AD%E5%8F%A5%E4%BC%98%E5%8C%96/","d":"2019-07-01","c":["数据库","MySQL"],"g":["MySQL","索引","SQL"],"x":"从 select * 到深分页，五条改写规则配上可复现 SQL 与等价性说明","v":"https://cdn.zj183.top/images/covers/v2/cover-046-mysql.jpg","f":"mysql"},{"t":"Mysql性能优化","u":"/2019/06/30/Mysql%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/","d":"2019-06-30","c":["数据库","MySQL"],"g":["MySQL","索引","SQL"],"x":"单表查询的四个低成本优化点，从 limit 1 到引擎选择与索引列写法","v":"https://cdn.zj183.top/images/covers/v2/cover-045-mysql.jpg","f":"mysql"},{"t":"Mybatis实战笔记16.分页工具PagerHelper","u":"/2019/06/23/Mybatis%E5%AE%9E%E6%88%98%E7%AC%94%E8%AE%B016.%E5%88%86%E9%A1%B5%E5%B7%A5%E5%85%B7PagerHelper/","d":"2019-06-23","c":["数据库","MyBatis"],"g":["MyBatis"],"x":"篇名写 PagerHelper，实际用的是 PageHelper：startPage 只对紧随其后的那一条查询生效。","v":"https://cdn.zj183.top/images/covers/v2/cover-072-mybatis.jpg","f":"mybatis"},{"t":"Java8新特性","u":"/2019/06/21/Java8%E6%96%B0%E7%89%B9%E6%80%A7/","d":"2019-06-21","c":["Java基础"],"g":["源码","集合"],"x":"用一组学生数据把 Stream 的 filter、map、sorted、reduce 等常用算子串起来讲","v":"https://cdn.zj183.top/images/covers/v2/cover-018-jvm.jpg","f":"jvm"},{"t":"Mybatis实战笔记15.补充：trim标记","u":"/2019/06/20/Mybatis%E5%AE%9E%E6%88%98%E7%AC%94%E8%AE%B015.%E8%A1%A5%E5%85%85%EF%BC%9Atrim%E6%A0%87%E8%AE%B0/","d":"2019-06-20","c":["数据库","MyBatis"],"g":["MyBatis"],"x":"trim 是 where 和 set 的通用版，靠 prefix、suffix 与 overrides 决定加什么、去掉什么。","v":"https://cdn.zj183.top/images/covers/v2/cover-071-mybatis.jpg","f":"mybatis"},{"t":"Mybatis实战笔记14.多条数据操作","u":"/2019/06/18/Mybatis%E5%AE%9E%E6%88%98%E7%AC%94%E8%AE%B014.%E5%A4%9A%E6%9D%A1%E6%95%B0%E6%8D%AE%E6%93%8D%E4%BD%9C/","d":"2019-06-18","c":["数据库","MyBatis"],"g":["MyBatis"],"x":"foreach 把集合摊成 in 列表，set 去尾逗号，choose 做分支赋值，覆盖批量删与条件更新。","v":"https://cdn.zj183.top/images/covers/v2/cover-070-mybatis.jpg","f":"mybatis"},{"t":"Mybatis实战笔记13.多条件检索（动态sql语句）","u":"/2019/06/16/Mybatis%E5%AE%9E%E6%88%98%E7%AC%94%E8%AE%B013.%E5%A4%9A%E6%9D%A1%E4%BB%B6%E6%A3%80%E7%B4%A2%EF%BC%88%E5%8A%A8%E6%80%81sql%E8%AF%AD%E5%8F%A5%EF%BC%89/","d":"2019-06-16","c":["数据库","MyBatis"],"g":["SQL","MyBatis"],"x":"用 CustomerVo 承载可选条件，if 逐个拼 where，同时把三张字典表映射成三个关联对象。","v":"https://cdn.zj183.top/images/covers/v2/cover-069-mybatis.jpg","f":"mybatis"},{"t":"Mybatis实战笔记12.sql片段","u":"/2019/06/15/Mybatis%E5%AE%9E%E6%88%98%E7%AC%94%E8%AE%B012.sql%E7%89%87%E6%AE%B5/","d":"2019-06-15","c":["数据库","MyBatis"],"g":["MyBatis"],"x":"把重复的列清单抽成 sql 片段用 include 复用，顺带说清 where 与单参数取值的两个易错点。","v":"https://cdn.zj183.top/images/covers/v2/cover-068-mybatis.jpg","f":"mybatis"},{"t":"Mybatis实战笔记11.比较全的多表查询","u":"/2019/06/14/Mybatis%E5%AE%9E%E6%88%98%E7%AC%94%E8%AE%B011.%E6%AF%94%E8%BE%83%E5%85%A8%E7%9A%84%E5%A4%9A%E8%A1%A8%E6%9F%A5%E8%AF%A2/","d":"2019-06-14","c":["数据库","MyBatis"],"g":["SQL","MyBatis"],"x":"一条 SQL 查 tuser、torder、item、orderDetail，用嵌套 resultMap 映射成订单对象树。","v":"https://cdn.zj183.top/images/covers/v2/cover-067-mybatis.jpg","f":"mybatis"},{"t":"Mybatis实战笔记10.懒加载机制","u":"/2019/06/13/Mybatis%E5%AE%9E%E6%88%98%E7%AC%94%E8%AE%B010.%E6%87%92%E5%8A%A0%E8%BD%BD%E6%9C%BA%E5%88%B6/","d":"2019-06-13","c":["数据库","MyBatis"],"g":["MyBatis"],"x":"懒加载靠 resultMap 的嵌套 select 按需二次查询，开关语义在 3.4.1 前后不同，要按版本确认。","v":"https://cdn.zj183.top/images/covers/v2/cover-066-mybatis.jpg","f":"mybatis"},{"t":"Mybatis实战笔记9.开启二级缓存：cache","u":"/2019/06/12/Mybatis%E5%AE%9E%E6%88%98%E7%AC%94%E8%AE%B09.%E5%BC%80%E5%90%AF%E4%BA%8C%E7%BA%A7%E7%BC%93%E5%AD%98%EF%BC%9Acache/","d":"2019-06-12","c":["数据库","MyBatis"],"g":["MyBatis","缓存"],"x":"二级缓存按 namespace 生效，事务提交后才对其他会话可见，跨 mapper 默认不共享。","v":"https://cdn.zj183.top/images/covers/v2/cover-065-mybatis.jpg","f":"mybatis"},{"t":"Mybatis实战笔记8.自增长主键返回","u":"/2019/06/10/Mybatis%E5%AE%9E%E6%88%98%E7%AC%94%E8%AE%B08.%E8%87%AA%E5%A2%9E%E9%95%BF%E4%B8%BB%E9%94%AE%E8%BF%94%E5%9B%9E/","d":"2019-06-10","c":["数据库","MyBatis"],"g":["MyBatis"],"x":"insert 之后如何把自增主键写回对象，selectKey 的四个属性与 useGeneratedKeys 的两种写法对比。","v":"https://cdn.zj183.top/images/covers/v2/cover-064-mybatis.jpg","f":"mybatis"},{"t":"Mybatis实战笔记7.模糊查询","u":"/2019/06/09/Mybatis%E5%AE%9E%E6%88%98%E7%AC%94%E8%AE%B07.%E6%A8%A1%E7%B3%8A%E6%9F%A5%E8%AF%A2/","d":"2019-06-09","c":["数据库","MyBatis"],"g":["SQL","MyBatis"],"x":"模糊查询的两种写法对比，说清","v":"https://cdn.zj183.top/images/covers/v2/cover-063-mybatis.jpg","f":"mybatis"},{"t":"Mybatis实战笔记6.resultMap的继承和collection的使用","u":"/2019/06/08/Mybatis%E5%AE%9E%E6%88%98%E7%AC%94%E8%AE%B06.resultMap%E7%9A%84%E7%BB%A7%E6%89%BF%E5%92%8Ccollection%E7%9A%84%E4%BD%BF%E7%94%A8/","d":"2019-06-08","c":["数据库","MyBatis"],"g":["MyBatis"],"x":"一对多查询用 collection 把子表行聚成集合，配合 extends 复用已有 resultMap，避免映射重复定义。","v":"https://cdn.zj183.top/images/covers/v2/cover-062-mybatis.jpg","f":"mybatis"},{"t":"Mybatis实战笔记5.多表查询、关联查询（resultMap）","u":"/2019/06/06/Mybatis%E5%AE%9E%E6%88%98%E7%AC%94%E8%AE%B05.%E5%A4%9A%E8%A1%A8%E6%9F%A5%E8%AF%A2%E3%80%81%E5%85%B3%E8%81%94%E6%9F%A5%E8%AF%A2%EF%BC%88resultMap%EF%BC%89/","d":"2019-06-06","c":["数据库","MyBatis"],"g":["SQL","MyBatis"],"x":"关联查询要用 association 把另一张表的字段装进对象属性，resultMap 配合 autoMapping 就能完成。","v":"https://cdn.zj183.top/images/covers/v2/cover-061-mybatis.jpg","f":"mybatis"},{"t":"Redis集群模式","u":"/2019/06/06/Redis%E9%9B%86%E7%BE%A4%E6%A8%A1%E5%BC%8F/","d":"2019-06-06","c":["中间件","Redis"],"g":["高可用","Redis"],"x":"主从、哨兵、Cluster 的分工，复制、故障转移、16384 个槽与迁移时的 ASK 和 MOVED","v":"https://cdn.zj183.top/images/covers/v2/cover-085-redis.jpg","f":"redis"},{"t":"Mybatis实战笔记3.当传参传入多个参数时（4种方法）","u":"/2019/06/05/Mybatis%E5%AE%9E%E6%88%98%E7%AC%94%E8%AE%B03.%E5%BD%93%E4%BC%A0%E5%8F%82%E4%BC%A0%E5%85%A5%E5%A4%9A%E4%B8%AA%E5%8F%82%E6%95%B0%E6%97%B6%EF%BC%884%E7%A7%8D%E6%96%B9%E6%B3%95%EF%BC%89/","d":"2019-06-05","c":["数据库","MyBatis"],"g":["MyBatis"],"x":"多参数时 parameterType 失效，@Param、JavaBean、Map、顺序传参四种写法的取舍与踩坑点。","v":"https://cdn.zj183.top/images/covers/v2/cover-059-mybatis.jpg","f":"mybatis"},{"t":"Mybatis实战笔记4.resultMap的简单使用","u":"/2019/06/05/Mybatis%E5%AE%9E%E6%88%98%E7%AC%94%E8%AE%B04.resultMap%E7%9A%84%E7%AE%80%E5%8D%95%E4%BD%BF%E7%94%A8/","d":"2019-06-05","c":["数据库","MyBatis"],"g":["MyBatis"],"x":"列名与属性名不一致时 resultType 会静默漏映射，resultMap 用 id 和 result 建立对应关系解决它。","v":"https://cdn.zj183.top/images/covers/v2/cover-060-mybatis.jpg","f":"mybatis"},{"t":"Redis持久化","u":"/2019/06/05/Redis%E6%8C%81%E4%B9%85%E5%8C%96/","d":"2019-06-05","c":["中间件","Redis"],"g":["Redis"],"x":"RDB 存快照、AOF 存写命令，两者的触发、fork 阻塞点与重写流程，以及 4.0 混合持久化为什么能加快重启。","v":"https://cdn.zj183.top/images/covers/v2/cover-082-redis.jpg","f":"redis"},{"t":"Redis分段锁优化","u":"/2019/06/05/Redis%E5%88%86%E6%AE%B5%E9%94%81%E4%BC%98%E5%8C%96/","d":"2019-06-05","c":["中间件","Redis"],"g":["锁","Redis","分布式锁"],"x":"把一份库存拆成多段、每段一把锁，讲清分段锁的收益、碎片问题和适用边界","v":"https://cdn.zj183.top/images/covers/v2/cover-083-redis.jpg","f":"redis"},{"t":"Redis缓存设计问题","u":"/2019/06/05/Redis%E7%BC%93%E5%AD%98%E8%AE%BE%E8%AE%A1%E9%97%AE%E9%A2%98/","d":"2019-06-05","c":["中间件","Redis"],"g":["缓存","Redis"],"x":"穿透、击穿、雪崩不是一回事，从触发条件到布隆过滤器、互斥重建和过期打散的取舍","v":"https://cdn.zj183.top/images/covers/v2/cover-084-redis.jpg","f":"redis"},{"t":"Mybatis实战笔记2.简单的parameterType和resultType介绍","u":"/2019/06/04/Mybatis%E5%AE%9E%E6%88%98%E7%AC%94%E8%AE%B02.%E7%AE%80%E5%8D%95%E7%9A%84parameterType%E5%92%8CresultType%E4%BB%8B%E7%BB%8D/","d":"2019-06-04","c":["数据库","MyBatis"],"g":["MyBatis"],"x":"parameterType 决定参数怎么取，resultType 决定一行结果怎么装，两个方向各讲清写法和省略规则。","v":"https://cdn.zj183.top/images/covers/v2/cover-058-mybatis.jpg","f":"mybatis"},{"t":"Mybatis实战笔记1.SqlMapConfig.xml文件配置","u":"/2019/06/03/Mybatis%E5%AE%9E%E6%88%98%E7%AC%94%E8%AE%B01.SqlMapConfig.xml%E6%96%87%E4%BB%B6%E9%85%8D%E7%BD%AE/","d":"2019-06-03","c":["数据库","MyBatis"],"g":["MyBatis"],"x":"全局配置文件里真正要动的只有别名、mapper 注册、settings 和插件四块，讲清各自写法与顺序约束。","v":"https://cdn.zj183.top/images/covers/v2/cover-057-mybatis.jpg","f":"mybatis"},{"t":"JVM内存区","u":"/2019/06/01/JVM%E5%86%85%E5%AD%98%E5%8C%BA/","d":"2019-06-01","c":["JVM"],"g":["源码","JVM"],"x":"JVM 运行时数据区的划分、线程归属，以及 1.7 到 1.8 方法区从永久代到元空间的变化","v":"https://cdn.zj183.top/images/covers/v2/cover-017-jvm.jpg","f":"jvm"},{"t":"volatile","u":"/2019/05/12/volatile/","d":"2019-05-12","c":["Java并发"],"g":["并发","JVM"],"x":"volatile 只保证可见性和有序性，不保证原子性，用错的地方几乎都源于这一点","v":"https://cdn.zj183.top/images/covers/v2/cover-004-concurrency.jpg","f":"concurrency"},{"t":"CAS自旋","u":"/2019/05/11/CAS%E8%87%AA%E6%97%8B/","d":"2019-05-11","c":["Java并发"],"g":["并发","锁"],"x":"CAS 用一条 CPU 指令完成比较并写回，是无锁编程的地基，代价是自旋、ABA 和范围有限","v":"https://cdn.zj183.top/images/covers/v2/cover-002-concurrency.jpg","f":"concurrency"},{"t":"synchronized","u":"/2019/05/11/synchronized/","d":"2019-05-11","c":["Java并发"],"g":["并发","锁","源码"],"x":"synchronized 锁的是对象而非代码，靠 Mark Word 与 monitor 实现，还带锁升级优化","v":"https://cdn.zj183.top/images/covers/v2/cover-003-concurrency.jpg","f":"concurrency"},{"t":"AQS组件原理及使用","u":"/2019/05/10/AQS%E7%BB%84%E4%BB%B6%E5%8E%9F%E7%90%86%E5%8F%8A%E4%BD%BF%E7%94%A8/","d":"2019-05-10","c":["Java并发"],"g":["并发","AQS"],"x":"Semaphore 限并发、CountDownLatch 等完成、CyclicBarrier 等会合，讲清三者差异与写法","v":"https://cdn.zj183.top/images/covers/v2/cover-001-concurrency.jpg","f":"concurrency"},{"t":"注册中心—多级缓存设计","u":"/2019/05/02/%E6%B3%A8%E5%86%8C%E4%B8%AD%E5%BF%83%E2%80%94%E5%A4%9A%E7%BA%A7%E7%BC%93%E5%AD%98%E8%AE%BE%E8%AE%A1/","d":"2019-05-02","c":["中间件","注册中心"],"g":["源码","缓存","微服务"],"x":"Eureka 注册表为什么用读写锁，三级缓存如何把读请求从锁里挪出来","v":"https://cdn.zj183.top/images/covers/v2/cover-021-distributed.jpg","f":"distributed"},{"t":"Redis实操笔记9.SortedSet","u":"/2019/03/10/Redis%E5%AE%9E%E6%93%8D%E7%AC%94%E8%AE%B09.SortedSet/","d":"2019-03-10","c":["中间件","Redis"],"g":["Redis"],"x":"SortedSet 按 score 排序：ZADD/ZRANGE 做排行榜、ZRANGEBYSCORE 做延时队列，附排名与陷阱。","v":"https://cdn.zj183.top/images/covers/v2/cover-081-redis.jpg","f":"redis"},{"t":"Redis实操笔记8.Set","u":"/2019/03/09/Redis%E5%AE%9E%E6%93%8D%E7%AC%94%E8%AE%B08.Set/","d":"2019-03-09","c":["中间件","Redis"],"g":["Redis"],"x":"Set 是无序不重复集合，去重与判存在都是 O(1)；用 SADD 去重、SINTER 求共同好友、SDIFF 求差集，附抽奖与陷阱。","v":"https://cdn.zj183.top/images/covers/v2/cover-080-redis.jpg","f":"redis"},{"t":"Redis实操笔记7.List","u":"/2019/03/08/Redis%E5%AE%9E%E6%93%8D%E7%AC%94%E8%AE%B07.List/","d":"2019-03-08","c":["中间件","Redis"],"g":["Redis"],"x":"List 是双向链表，两端 O(1)：LPUSH+RPOP 做队列、LTRIM 做时间线、LRANGE 分页与坑。","v":"https://cdn.zj183.top/images/covers/v2/cover-079-redis.jpg","f":"redis"},{"t":"Redis实操笔记6.Hash","u":"/2019/03/07/Redis%E5%AE%9E%E6%93%8D%E7%AC%94%E8%AE%B06.Hash/","d":"2019-03-07","c":["中间件","Redis"],"g":["Redis"],"x":"Hash 是一个 key 下挂一张字段表，可只改对象某个字段；字段无法单独过期是它的硬限制。","v":"https://cdn.zj183.top/images/covers/v2/cover-078-redis.jpg","f":"redis"},{"t":"Redis实操笔记4.数据库操作","u":"/2019/03/06/Redis%E5%AE%9E%E6%93%8D%E7%AC%94%E8%AE%B04.%E6%95%B0%E6%8D%AE%E5%BA%93%E6%93%8D%E4%BD%9C/","d":"2019-03-06","c":["中间件","Redis"],"g":["Redis"],"x":"Redis 默认 16 个库，SELECT 切换、FLUSHDB 与 FLUSHALL 的区别，以及多库不是多实例。","v":"https://cdn.zj183.top/images/covers/v2/cover-076-redis.jpg","f":"redis"},{"t":"Redis实操笔记5.String","u":"/2019/03/06/Redis%E5%AE%9E%E6%93%8D%E7%AC%94%E8%AE%B05.String/","d":"2019-03-06","c":["中间件","Redis"],"g":["Redis"],"x":"Redis String 存的是字节串，数字只在 INCR 系列命令里才被解析；含读写、批量、计数、截取命令的实测回显与常见报错。","v":"https://cdn.zj183.top/images/covers/v2/cover-077-redis.jpg","f":"redis"},{"t":"Redis实操笔记3.搭建Redis集群","u":"/2019/03/05/Redis%E5%AE%9E%E6%93%8D%E7%AC%94%E8%AE%B03.%E6%90%AD%E5%BB%BARedis%E9%9B%86%E7%BE%A4/","d":"2019-03-05","c":["中间件","Redis"],"g":["高可用","Redis"],"x":"6 个实例三主三从，redis-cli --cluster 一条命令建 Redis 5.0 集群，含配置项与故障排查。","v":"https://cdn.zj183.top/images/covers/v2/cover-075-redis.jpg","f":"redis"},{"t":"Redis实操笔记2.配置","u":"/2019/03/04/Redis%E5%AE%9E%E6%93%8D%E7%AC%94%E8%AE%B02.%E9%85%8D%E7%BD%AE/","d":"2019-03-04","c":["中间件","Redis"],"g":["Redis"],"x":"redis.conf 只有五六项必改：daemonize、bind、port、requirepass、dir，附生效方式与故障表。","v":"https://cdn.zj183.top/images/covers/v2/cover-074-redis.jpg","f":"redis"},{"t":"Redis实操笔记1.安装","u":"/2019/03/03/Redis%E5%AE%9E%E6%93%8D%E7%AC%94%E8%AE%B01.%E5%AE%89%E8%A3%85/","d":"2019-03-03","c":["中间件","Redis"],"g":["Redis"],"x":"源码编译装 Redis：gcc-c++、解压到 /opt、make install、daemonize 后台启动，附 ping 验证。","v":"https://cdn.zj183.top/images/covers/v2/cover-073-redis.jpg","f":"redis"}],"cats":[{"name":"数据库","count":28,"posts":[25,40,42,43,44,45,46,47,49,50,51,52,53,55,56,57,58,59,60,61,62,63,64,65,67,68,72,73],"u":"/categories/%E6%95%B0%E6%8D%AE%E5%BA%93/","children":[{"name":"MyBatis","count":16,"posts":[53,55,56,57,58,59,60,61,62,63,64,65,67,68,72,73],"u":"/categories/%E6%95%B0%E6%8D%AE%E5%BA%93/MyBatis/"},{"name":"MySQL","count":12,"posts":[25,40,42,43,44,45,46,47,49,50,51,52],"u":"/categories/%E6%95%B0%E6%8D%AE%E5%BA%93/MySQL/"}]},{"name":"中间件","count":18,"posts":[11,15,32,39,66,69,70,71,79,80,81,82,83,84,85,86,87,88],"u":"/categories/%E4%B8%AD%E9%97%B4%E4%BB%B6/","children":[{"name":"Redis","count":14,"posts":[11,66,69,70,71,80,81,82,83,84,85,86,87,88],"u":"/categories/%E4%B8%AD%E9%97%B4%E4%BB%B6/Redis/"},{"name":"消息队列","count":2,"posts":[15,32],"u":"/categories/%E4%B8%AD%E9%97%B4%E4%BB%B6/%E6%B6%88%E6%81%AF%E9%98%9F%E5%88%97/"},{"name":"注册中心","count":2,"posts":[39,79],"u":"/categories/%E4%B8%AD%E9%97%B4%E4%BB%B6/%E6%B3%A8%E5%86%8C%E4%B8%AD%E5%BF%83/"}]},{"name":"Java基础","count":12,"posts":[6,8,10,13,24,33,34,35,36,41,48,54],"u":"/categories/Java%E5%9F%BA%E7%A1%80/","children":[]},{"name":"分布式与微服务","count":8,"posts":[4,14,26,27,28,29,30,31],"u":"/categories/%E5%88%86%E5%B8%83%E5%BC%8F%E4%B8%8E%E5%BE%AE%E6%9C%8D%E5%8A%A1/","children":[]},{"name":"设计模式","count":7,"posts":[7,18,19,20,21,22,23],"u":"/categories/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F/","children":[]},{"name":"工具与工程化","count":6,"posts":[1,2,16,17,37,38],"u":"/categories/%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E5%8C%96/","children":[]},{"name":"Java并发","count":6,"posts":[3,9,75,76,77,78],"u":"/categories/Java%E5%B9%B6%E5%8F%91/","children":[]},{"name":"JVM","count":3,"posts":[5,12,74],"u":"/categories/JVM/","children":[]},{"name":"Skills","count":1,"posts":[0],"u":"/categories/Skills/","children":[]}],"tags":[{"name":"MyBatis","count":16,"posts":[53,55,56,57,58,59,60,61,62,63,64,65,67,68,72,73],"u":"/tags/MyBatis/"},{"name":"Redis","count":14,"posts":[11,66,69,70,71,80,81,82,83,84,85,86,87,88],"u":"/tags/Redis/"},{"name":"MySQL","count":12,"posts":[25,40,42,43,44,45,46,47,49,50,51,52],"u":"/tags/MySQL/"},{"name":"并发","count":9,"posts":[3,9,14,22,35,75,76,77,78],"u":"/tags/%E5%B9%B6%E5%8F%91/"},{"name":"分布式","count":9,"posts":[4,11,26,27,28,29,30,32,39],"u":"/tags/%E5%88%86%E5%B8%83%E5%BC%8F/"},{"name":"SQL","count":9,"posts":[40,49,50,51,52,57,59,63,65],"u":"/tags/SQL/"},{"name":"设计模式","count":7,"posts":[7,18,19,20,21,22,23],"u":"/tags/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F/"},{"name":"源码","count":7,"posts":[9,13,24,54,74,77,79],"u":"/tags/%E6%BA%90%E7%A0%81/"},{"name":"高可用","count":6,"posts":[14,15,31,32,66,86],"u":"/tags/%E9%AB%98%E5%8F%AF%E7%94%A8/"},{"name":"工具","count":6,"posts":[1,16,17,37,38,41],"u":"/tags/%E5%B7%A5%E5%85%B7/"},{"name":"索引","count":5,"posts":[40,42,49,51,52],"u":"/tags/%E7%B4%A2%E5%BC%95/"},{"name":"锁","count":5,"posts":[9,25,70,76,77],"u":"/tags/%E9%94%81/"},{"name":"分布式锁","count":4,"posts":[11,26,39,70],"u":"/tags/%E5%88%86%E5%B8%83%E5%BC%8F%E9%94%81/"},{"name":"工程化","count":4,"posts":[1,2,16,38],"u":"/tags/%E5%B7%A5%E7%A8%8B%E5%8C%96/"},{"name":"缓存","count":4,"posts":[31,61,71,79],"u":"/tags/%E7%BC%93%E5%AD%98/"},{"name":"事务","count":4,"posts":[4,25,26,30],"u":"/tags/%E4%BA%8B%E5%8A%A1/"},{"name":"微服务","count":4,"posts":[14,27,29,79],"u":"/tags/%E5%BE%AE%E6%9C%8D%E5%8A%A1/"},{"name":"消息队列","count":4,"posts":[4,15,31,32],"u":"/tags/%E6%B6%88%E6%81%AF%E9%98%9F%E5%88%97/"},{"name":"JVM","count":4,"posts":[5,12,74,75],"u":"/tags/JVM/"},{"name":"Spring","count":4,"posts":[1,13,21,48],"u":"/tags/Spring/"},{"name":"集合","count":3,"posts":[24,36,54],"u":"/tags/%E9%9B%86%E5%90%88/"},{"name":"算法","count":3,"posts":[6,33,34],"u":"/tags/%E7%AE%97%E6%B3%95/"},{"name":"加解密","count":2,"posts":[8,10],"u":"/tags/%E5%8A%A0%E8%A7%A3%E5%AF%86/"},{"name":"AQS","count":2,"posts":[9,78],"u":"/tags/AQS/"},{"name":"Docker","count":2,"posts":[16,17],"u":"/tags/Docker/"},{"name":"GC","count":2,"posts":[5,12],"u":"/tags/GC/"},{"name":"IO","count":1,"posts":[35],"u":"/tags/IO/"},{"name":"Skills","count":1,"posts":[0],"u":"/tags/Skills/"},{"name":"ZooKeeper","count":1,"posts":[39],"u":"/tags/ZooKeeper/"}]}</script>
+</div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2019 - 2026 By 是明菜啊</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"></div><script src="/js/site.js?v=11" defer></script><script src="/js/wallpapers.js?v=1" defer></script><script src="/js/hero-slides.js?v=10" defer></script><script src="/js/hero-dock.js?v=2" defer></script><script src="/js/effects.js?v=3" defer></script><script src="/js/taxonomy-poetry.js?v=1" defer></script><script src="/js/blog-archive.js?v=1" defer></script><script src="/js/home-taxonomy-cloud.js?v=9" defer></script><script src="/js/ai-daily-pages.js?v=1" defer></script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      true
+        ? pjax.loadUrl('/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>

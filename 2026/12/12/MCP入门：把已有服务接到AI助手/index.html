@@ -1,0 +1,445 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>MCP入门：把已有服务接到AI助手 | 明菜の笔记</title><meta name="author" content="是明菜啊"><meta name="copyright" content="是明菜啊"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="用 Spring AI 2.1 把只读查询暴露成 MCP 工具，并分清两代协议不能混用">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MCP入门：把已有服务接到AI助手">
+<meta property="og:url" content="https://www.zj183.top/2026/12/12/MCP%E5%85%A5%E9%97%A8%EF%BC%9A%E6%8A%8A%E5%B7%B2%E6%9C%89%E6%9C%8D%E5%8A%A1%E6%8E%A5%E5%88%B0AI%E5%8A%A9%E6%89%8B/index.html">
+<meta property="og:site_name" content="明菜の笔记">
+<meta property="og:description" content="用 Spring AI 2.1 把只读查询暴露成 MCP 工具，并分清两代协议不能混用">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://cdn.zj183.top/images/covers/v2/cover-088-toolchain-yh.jpg">
+<meta property="article:published_time" content="2026-12-12T09:30:00.000Z">
+<meta property="article:modified_time" content="2026-12-12T09:30:00.000Z">
+<meta property="article:author" content="是明菜啊">
+<meta property="article:tag" content="Spring">
+<meta property="article:tag" content="工具">
+<meta property="article:tag" content="工程化">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://cdn.zj183.top/images/covers/v2/cover-088-toolchain-yh.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "MCP入门：把已有服务接到AI助手",
+  "url": "https://www.zj183.top/2026/12/12/MCP%E5%85%A5%E9%97%A8%EF%BC%9A%E6%8A%8A%E5%B7%B2%E6%9C%89%E6%9C%8D%E5%8A%A1%E6%8E%A5%E5%88%B0AI%E5%8A%A9%E6%89%8B/",
+  "image": "https://cdn.zj183.top/images/covers/v2/cover-088-toolchain-yh.jpg",
+  "datePublished": "2026-12-12T09:30:00.000Z",
+  "dateModified": "2026-12-12T09:30:00.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "是明菜啊",
+      "url": "https://www.zj183.top"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.ico?v=2"><link rel="canonical" href="https://www.zj183.top/2026/12/12/MCP%E5%85%A5%E9%97%A8%EF%BC%9A%E6%8A%8A%E5%B7%B2%E6%9C%89%E6%9C%8D%E5%8A%A1%E6%8E%A5%E5%88%B0AI%E5%8A%A9%E6%89%8B/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="/lib/fontawesome/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          const mediaQueryDark = window.matchMedia('(prefers-color-scheme: dark)')
+          const mediaQueryLight = window.matchMedia('(prefers-color-scheme: light)')
+
+          if (theme === undefined) {
+            if (mediaQueryLight.matches) activateLightMode()
+            else if (mediaQueryDark.matches) activateDarkMode()
+            else {
+              const hour = new Date().getHours()
+              const start = 6
+              const end = 18
+              const isNight =
+                start < end
+                    ? hour < start || hour >= end
+                    : hour >= start || hour < end
+              isNight ? activateDarkMode() : activateLightMode()
+            }
+            mediaQueryDark.addEventListener('change', e => {
+              if (saveToLocal.get('theme') === undefined) {
+                e.matches ? activateDarkMode() : activateLightMode()
+              }
+            })
+          } else {
+            theme === 'light' ? activateLightMode() : activateDarkMode()
+          }
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":300,"highlightFullpage":false,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: true
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'MCP入门：把已有服务接到AI助手',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="preload" href="/fonts/mingshan-brush.woff2?v=4" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/design-system.css?v=35"><link rel="stylesheet" href="/css/article-structure.css?v=5"><link rel="stylesheet" href="/css/mobile-fix.css?v=10"><link rel="stylesheet" href="/css/brush-title.css?v=4"><link rel="stylesheet" href="/css/wallpapers.css?v=3"><link rel="stylesheet" href="/css/effects.css?v=4"><link rel="stylesheet" href="/css/taxonomy-poetry.css?v=1"><link rel="stylesheet" href="/css/blog-archive.css?v=2"><link rel="stylesheet" href="/css/home-taxonomy-cloud.css?v=6"><link rel="stylesheet" href="/css/ai-daily-pages.css?v=1"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.jpg?v=2" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">89</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">29</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">14</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-blog"></i><span> 博客</span></a></div><div class="menus_item"><a class="site-page" href="/mylist/"><i class="fa-fw fas fa-feather"></i><span> 诗集</span></a></div><div class="menus_item"><a class="site-page" href="/wallpapers/"><i class="fa-fw fas fa-image"></i><span> 壁纸</span></a></div><div class="menus_item"><a class="site-page" href="/ai-daily/"><i class="fa-fw fas fa-newspaper"></i><span> 日报</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(https://cdn.zj183.top/images/covers/v2/cover-088-toolchain-yh.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><img class="site-icon" src="/img/avatar.jpg?v=2" alt="Logo" loading='lazy'><span class="site-name">明菜の笔记</span></a><a class="nav-page-title" href="/"><span class="site-name">MCP入门：把已有服务接到AI助手</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-blog"></i><span> 博客</span></a></div><div class="menus_item"><a class="site-page" href="/mylist/"><i class="fa-fw fas fa-feather"></i><span> 诗集</span></a></div><div class="menus_item"><a class="site-page" href="/wallpapers/"><i class="fa-fw fas fa-image"></i><span> 壁纸</span></a></div><div class="menus_item"><a class="site-page" href="/ai-daily/"><i class="fa-fw fas fa-newspaper"></i><span> 日报</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">MCP入门：把已有服务接到AI助手</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="fa-fw post-meta-icon far fa-calendar-alt"></i><span class="post-meta-label">发表于</span><time datetime="2026-12-12T09:30:00.000Z" title="发表于 2026-12-12 17:30:00">2026-12-12</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E5%8C%96/">工具与工程化</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">3073</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>13 分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><figure class="post-cover">
+  <img src="https://cdn.zj183.top/images/covers/v2/cover-088-toolchain-yh.jpg" alt="《MCP入门：把已有服务接到AI助手》封面" loading="eager">
+</figure>
+
+<p>订单查询已经是服务里的一个方法。让 AI 助手调用它，不必把 SQL 写进提示词，也不必按厂商格式重写一层。</p>
+<p>一句话结论：MCP 规定的是发现能力、调用工具、把结果交回模型；业务代码仍只写一次。Java 服务用 Spring AI 2.1 的注解就能挂上，但客户端和服务器必须是同一代协议。</p>
+<p>本文按这个顺序写：它和函数调用差在哪，三种原语谁来控制，2025-11-25 和 2026-07-28 怎么对上，一个只读订单查询的最小服务器，以及端点暴露出去之前要挡住什么。编码流程见 <a href="/2026/12/02/Spec%20Coding%20%E6%8A%80%E6%9C%AF%E6%80%BB%E7%BB%93/" title="Spec Coding 技术总结：规格驱动的 AI 编码全流程">Spec Coding 技术总结：规格驱动的 AI 编码全流程</a>，这里不重复。</p>
+<span id="more"></span>
+
+<h2 id="协议补的是发现和调用"><a href="#协议补的是发现和调用" class="headerlink" title="协议补的是发现和调用"></a>协议补的是发现和调用</h2><p>把接口说明贴进对话，模型每次都要重新猜参数。按某一家的函数调用来包，schema 又绑在那家的 API 上。MCP（Model Context Protocol）把这件事收成一份 JSON-RPC 2.0 协议：服务器用 JSON Schema 描述工具，客户端先发现，再调用。协议不管你用哪家模型，也不规定模型怎么决定要不要调。</p>
+<table>
+<thead>
+<tr>
+<th>做法</th>
+<th>换一个 AI 客户端时</th>
+<th>适合</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>把接口文档贴进提示词</td>
+<td>每次重新解释，参数容易编错</td>
+<td>偶尔问一次</td>
+</tr>
+<tr>
+<td>厂商的函数调用</td>
+<td>schema 绑在这家模型的 API 上</td>
+<td>只服务一个模型</td>
+</tr>
+<tr>
+<td>MCP</td>
+<td>工具描述一次，客户端按协议发现和调用</td>
+<td>同一套服务给多个客户端用</td>
+</tr>
+</tbody></table>
+<p>官方架构把参与者分成三个角色。Host 是 AI 应用本身，比如桌面端或编辑器，负责开连、要用户同意、把各处的上下文合在一起。每个服务器配一个 Client，一对一。Server 提供工具、资源和提示，可以是本机进程，也可以是远程服务。本地文件系统服务器通常走 stdio，由 Host 拉起；Sentry 这类官方远程服务器走 Streamable HTTP，同时服务多个客户端。</p>
+<p>数据层是 JSON-RPC，传输层是 stdio 或 Streamable HTTP。换传输不改工具的描述。</p>
+<h2 id="三种原语，决定权不在同一边"><a href="#三种原语，决定权不在同一边" class="headerlink" title="三种原语，决定权不在同一边"></a>三种原语，决定权不在同一边</h2><p>服务器暴露的核心东西就三样。2026-07-28 规格里的控制权是分开的：</p>
+<table>
+<thead>
+<tr>
+<th>原语</th>
+<th>谁决定用不用</th>
+<th>做什么</th>
+<th>订单服务里的例子</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tools</td>
+<td>模型</td>
+<td>执行一个函数</td>
+<td>按订单号查询状态</td>
+</tr>
+<tr>
+<td>Resources</td>
+<td>客户端应用</td>
+<td>附上一段上下文</td>
+<td>表结构、状态枚举</td>
+</tr>
+<tr>
+<td>Prompts</td>
+<td>用户</td>
+<td>选用一段固定模板</td>
+<td>「按这个格式解释订单状态」</td>
+</tr>
+</tbody></table>
+<p>发现走 <code>tools/list</code>、<code>resources/list</code>、<code>prompts/list</code>。读取资源是 <code>resources/read</code>，取模板是 <code>prompts/get</code>，执行工具是 <code>tools/call</code>。工具的入参是 JSON Schema，没有写 <code>$schema</code> 时按 2020-12。</p>
+<p>工具调用失败要分成两条路。参数不合法、下游超时，这种改一改参数还能重试的，放在工具结果里，<code>isError</code> 设为 true。工具名不存在、请求格式不对，才返回 JSON-RPC error。规格建议把工具执行错误交给模型；协议错误客户端可以不交，模型就很难靠改参数恢复。</p>
+<p>另外四个布尔注解只是提示，规格写明不可信服务器上的注解不能拿来做安全决策。默认值偏保守：<code>readOnlyHint</code> 默认 false，<code>destructiveHint</code> 默认 true，<code>idempotentHint</code> 默认 false，<code>openWorldHint</code> 默认 true。不写注解的工具，会被看成会改环境、可能有破坏性、还可能碰到外部世界。</p>
+<h2 id="先对上协议版本"><a href="#先对上协议版本" class="headerlink" title="先对上协议版本"></a>先对上协议版本</h2><p>2026 年写 MCP，先看对方说的是哪一版。官方 Java SDK 从 2.2.0 起两套实现放在同一个 <code>mcp</code> 模块里，类型不共用。文档里的 legacy 只表示「2025-11-25 及更早」，不表示已经废弃。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>2025-11-25 及更早</th>
+<th>2026-07-28</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Java SDK 中的位置</td>
+<td><code>io.modelcontextprotocol.client</code> &#x2F; <code>server</code></td>
+<td><code>io.modelcontextprotocol.modern</code></td>
+</tr>
+<tr>
+<td>会话</td>
+<td><code>initialize</code> 握手之后保持会话</td>
+<td>无会话。每个请求在 <code>_meta</code> 里带协议版本和客户端能力</td>
+</tr>
+<tr>
+<td>能力协商</td>
+<td>握手时交换能力</td>
+<td>服务器必须实现 <code>server/discover</code></td>
+</tr>
+<tr>
+<td>HTTP</td>
+<td>Streamable HTTP：客户端 POST 一条消息；服务器可以回 JSON，也可以改用 SSE 流。它替换了 2024-11-05 的 HTTP+SSE</td>
+<td>只接受 POST。要推送进度时用一段短的 SSE，用完即关</td>
+</tr>
+<tr>
+<td>Spring AI 2.1</td>
+<td><code>protocol=STREAMABLE</code>。<code>SSE</code> 从 2.0.0 起标记废弃。<code>STATELESS</code> 是旧协议下不保留会话的部署方式</td>
+<td><code>protocol=MODERN</code>，需要 MCP Java SDK 2.2.0 这一线</td>
+</tr>
+<tr>
+<td>能否对上</td>
+<td>不能。SDK 写明 modern 客户端调不了 legacy 服务器，反过来也不行</td>
+<td>同样不能</td>
+</tr>
+</tbody></table>
+<p><code>STATELESS</code> 仍是旧协议，只是服务器不保存会话，方便多实例。<code>MODERN</code> 是 2026-07-28 这版规格：没有 <code>initialize</code>，能力协商改走 <code>server/discover</code>。</p>
+<p>Spring AI 2.1.0 于 2026-11-20 发布，构建在 Spring Boot 4.2 上，底层是 MCP Java SDK 2.2.0。同一套 <code>@McpTool</code>、<code>@McpResource</code>、<code>@McpPrompt</code> 可以挂在两代服务器上，注解不用因为换代重写。2.1.0 的公告把「一个进程同时应答两代客户端」放在探索项里，当前版本做不到。公告里的 2.1.1 计划在 12 月补 modern 客户端缺少的 STDIO 和 WebClient 传输；写本文时，Maven Central 上 <code>spring-ai-starter-mcp-server</code> 的最新版仍是 2.1.0。</p>
+<p>编辑器这边更要先对齐。Cursor 文档仍按 stdio、SSE、Streamable HTTP 三种传输来配，远程服务器只写一个 <code>url</code>，没有协议版本字段；docs.grok.com 上同一页的更新时间是 2026-12-09。这种客户端用 <code>STREAMABLE</code>。确认对方实现了 2026-07-28，再把 <code>spring.ai.mcp.server.protocol</code> 改成 <code>MODERN</code>。</p>
+<p>2026-07-28 把 roots、sampling 和协议层的 logging 标成废弃。替代分别是：目录和文件改由工具参数、资源 URI 或服务器配置传入；补全直接调模型厂商的 API；日志在 stdio 下写 stderr，或者用 OpenTelemetry。服务器要向用户追问时，不再在会话里反向发请求，而是在结果里说明还缺什么，客户端带上回答再请求一次。第一个只读工具用不到这些，但能解释为什么 2024 年的 SSE 示例对不上现在的 starter。</p>
+<p>Java 17 是底线。MCP Java SDK 要求 17 或更高，Spring Boot 4.2.0 同样从 17 起。2.1 和 Boot 4.2 一起升，只改 Spring AI 的版本号对不上。</p>
+<h2 id="只读查询的最小服务器"><a href="#只读查询的最小服务器" class="headerlink" title="只读查询的最小服务器"></a>只读查询的最小服务器</h2><p>下面这个服务只做一件事：按订单号读已有的查询服务。<code>OrderQueryService</code> 和 <code>OrderView</code> 是业务代码，不是 Spring AI 的类型。依赖用 BOM 锁在 2.1.0，服务器走 WebMVC 的 Streamable HTTP。</p>
+<figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">dependencyManagement</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">dependencies</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">dependency</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">groupId</span>&gt;</span>org.springframework.ai<span class="tag">&lt;/<span class="name">groupId</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">artifactId</span>&gt;</span>spring-ai-bom<span class="tag">&lt;/<span class="name">artifactId</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">version</span>&gt;</span>2.1.0<span class="tag">&lt;/<span class="name">version</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">type</span>&gt;</span>pom<span class="tag">&lt;/<span class="name">type</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">scope</span>&gt;</span>import<span class="tag">&lt;/<span class="name">scope</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;/<span class="name">dependency</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;/<span class="name">dependencies</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">dependencyManagement</span>&gt;</span></span><br><span class="line"></span><br><span class="line"><span class="tag">&lt;<span class="name">dependencies</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">dependency</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">groupId</span>&gt;</span>org.springframework.ai<span class="tag">&lt;/<span class="name">groupId</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">artifactId</span>&gt;</span>spring-ai-starter-mcp-server-webmvc<span class="tag">&lt;/<span class="name">artifactId</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;/<span class="name">dependency</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">dependencies</span>&gt;</span></span><br></pre></td></tr></table></figure>
+
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">spring:</span></span><br><span class="line">  <span class="attr">ai:</span></span><br><span class="line">    <span class="attr">mcp:</span></span><br><span class="line">      <span class="attr">server:</span></span><br><span class="line">        <span class="attr">protocol:</span> <span class="string">STREAMABLE</span></span><br><span class="line">        <span class="attr">name:</span> <span class="string">order-query</span></span><br><span class="line">        <span class="attr">type:</span> <span class="string">SYNC</span></span><br></pre></td></tr></table></figure>
+
+<p><code>type</code> 默认就是 <code>SYNC</code>。写出来是为了提醒：SYNC 只注册同步方法，返回 <code>Mono</code> 的方法会被忽略；改成 <code>ASYNC</code> 则反过来，普通的阻塞方法不会注册。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> org.springframework.ai.mcp.annotation.McpTool;</span><br><span class="line"><span class="keyword">import</span> org.springframework.ai.mcp.annotation.McpToolParam;</span><br><span class="line"><span class="keyword">import</span> org.springframework.stereotype.Component;</span><br><span class="line"></span><br><span class="line"><span class="meta">@Component</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">OrderQueryTools</span> &#123;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">private</span> <span class="keyword">final</span> OrderQueryService orders;</span><br><span class="line"></span><br><span class="line">    <span class="type">public</span> <span class="title function_">OrderQueryTools</span><span class="params">(OrderQueryService orders)</span> &#123;</span><br><span class="line">        <span class="built_in">this</span>.orders = orders;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="meta">@McpTool(</span></span><br><span class="line"><span class="meta">            name = &quot;get-order&quot;,</span></span><br><span class="line"><span class="meta">            description = &quot;按订单号查询状态、金额和创建时间。只读，不能修改订单。&quot;,</span></span><br><span class="line"><span class="meta">            annotations = @McpTool.McpAnnotations(</span></span><br><span class="line"><span class="meta">                    readOnlyHint = true,</span></span><br><span class="line"><span class="meta">                    openWorldHint = false</span></span><br><span class="line"><span class="meta">            )</span></span><br><span class="line"><span class="meta">    )</span></span><br><span class="line">    <span class="keyword">public</span> <span class="type">String</span> <span class="title function_">getOrder</span><span class="params">(</span></span><br><span class="line"><span class="params">            <span class="meta">@McpToolParam(description = &quot;业务订单号&quot;, required = true)</span> String orderId)</span> &#123;</span><br><span class="line">        <span class="keyword">if</span> (orderId == <span class="literal">null</span> || orderId.isBlank()) &#123;</span><br><span class="line">            <span class="keyword">throw</span> <span class="keyword">new</span> <span class="title class_">IllegalArgumentException</span>(<span class="string">&quot;订单号为空&quot;</span>);</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="type">OrderView</span> <span class="variable">view</span> <span class="operator">=</span> orders.findById(orderId.trim());</span><br><span class="line">        <span class="keyword">if</span> (view == <span class="literal">null</span>) &#123;</span><br><span class="line">            <span class="keyword">return</span> <span class="string">&quot;没有订单 &quot;</span> + orderId.trim();</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">return</span> <span class="string">&quot;订单 &quot;</span> + view.id()</span><br><span class="line">                + <span class="string">&quot; 状态 &quot;</span> + view.status()</span><br><span class="line">                + <span class="string">&quot; 金额 &quot;</span> + view.amount()</span><br><span class="line">                + <span class="string">&quot; 创建于 &quot;</span> + view.createdAt();</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><code>name</code> 和 <code>description</code> 省略时都会退回方法名。方法名对模型太短，描述要写清「读什么、不能写什么」。<code>readOnlyHint = true</code> 告诉客户端这是只读；<code>openWorldHint = false</code> 表示它只碰自己的订单域，不去搜外部世界。这两个都是提示。真正的只读靠查询账号：数据源用只读连接，工具里不要留一个能 <code>UPDATE</code> 的 <code>JdbcTemplate</code>。</p>
+<p>空订单号抛 <code>IllegalArgumentException</code>，走的是 Spring 注解文档里的约定：<code>RuntimeException</code> 转成错误的 <code>CallToolResult</code> 交给模型，模型可以改参数再试。查无此单返回普通字符串，因为这是查询的正常结果，工具本身没坏。不想让失败进入模型上下文时，在方法签名上声明受检异常并抛出，它会冒泡成调用失败，模型看不到这段内容。运行时异常的消息会回到模型，所以不要把 SQL、内部路径、下游地址写进去。</p>
+<p>带 <code>@McpTool</code> 的 Bean 会被自动扫到，应用类保持普通的 <code>@SpringBootApplication</code> 即可。安全一节写的默认端点是 <code>POST /mcp</code>。官方入门里的客户端示例把地址写成 <code>http://localhost:8080</code>，没有路径；接到编辑器时以服务器实际监听的路径为准。</p>
+<h2 id="接到编辑器"><a href="#接到编辑器" class="headerlink" title="接到编辑器"></a>接到编辑器</h2><p>远程服务器在项目的 <code>.cursor/mcp.json</code> 里写 <code>url</code>。密钥用 <code>$&#123;env:NAME&#125;</code>。这份文件如果提交给同事共用，不要把 token 写死。只给自己用时放在 <code>~/.cursor/mcp.json</code>。<code>command</code>、<code>args</code>、<code>env</code>、<code>url</code>、<code>headers</code> 里都可以用这种变量。</p>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;mcpServers&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">    <span class="attr">&quot;order-query&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">      <span class="attr">&quot;url&quot;</span><span class="punctuation">:</span> <span class="string">&quot;http://127.0.0.1:8080/mcp&quot;</span><span class="punctuation">,</span></span><br><span class="line">      <span class="attr">&quot;headers&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">        <span class="attr">&quot;Authorization&quot;</span><span class="punctuation">:</span> <span class="string">&quot;Bearer $&#123;env:ORDER_QUERY_TOKEN&#125;&quot;</span></span><br><span class="line">      <span class="punctuation">&#125;</span></span><br><span class="line">    <span class="punctuation">&#125;</span></span><br><span class="line">  <span class="punctuation">&#125;</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
+
+<p>本机单人调试可以改走 stdio：依赖换成 <code>spring-ai-starter-mcp-server</code>，加上 <code>spring.ai.mcp.server.stdio=true</code>，由编辑器用命令把进程拉起来。stdio 的传输规定 stdout 上只能有 JSON-RPC 消息，日志写 stderr，<code>System.out.println</code> 会把流弄脏。团队共用的订单服务不适合这条路，进程寿命绑在编辑器上，也绕开了原来的网关。</p>
+<h2 id="常见坑"><a href="#常见坑" class="headerlink" title="常见坑"></a>常见坑</h2><ul>
+<li>HTTP 传输默认不鉴权。SSE、Streamable HTTP、Stateless 都一样：谁能访问到端点，谁就能列出并调用全部工具、资源和提示。只监听 localhost 也不够，浏览器里的页面可以靠跨域和 DNS rebinding 打到本机。2025-11-25 的传输规范要求校验 <code>Origin</code>，非法来源返回 403，并建议本地只绑 <code>127.0.0.1</code> 而不是 <code>0.0.0.0</code>。Spring 的 starter 默认不做这件事，要在前面加 Spring Security、MCP Security（2.1.0 公告里写到 0.1.14 补了 Origin 校验），或自己给传输配 <code>DefaultServerTransportSecurityValidator</code>。stdio 不走网络，没有这个问题。</li>
+<li>注解不是权限。客户端还必须把不可信服务器的注解当成不可信。只读查询用只读账号，写操作不要和查询放在同一个服务器里碰运气。</li>
+<li>从网上抄 SSE 配置。Spring AI 从 2.0.0 起把 <code>protocol=SSE</code> 标成废弃，接到仍走旧协议的编辑器时用 <code>STREAMABLE</code>。旧服务器再去对 2026-07-28 的客户端，对方没有 <code>initialize</code>，直接对不上。</li>
+<li>SYNC 和 ASYNC 各只认一种方法。查日志发现工具列表是空的，先看方法是阻塞的还是返回 <code>Mono</code>，再看 <code>spring.ai.mcp.server.type</code>。</li>
+<li>把内部异常直接抛出去。运行时异常的消息会进入模型上下文；协议层的错误响应从 Spring AI 2.0.1 起不再塞异常原文，但这条修复管的是协议错误，不管你写进 <code>IllegalArgumentException</code> 的那句话。</li>
+</ul>
+<h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><ul>
+<li>MCP 解决的是能力怎么被发现和调用。订单查询仍放在原来的服务里，协议只是外面的一层约定。</li>
+<li>Tools 由模型决定调用，Resources 由客户端附上，Prompts 由用户选用。入参用 JSON Schema 描述。</li>
+<li>2025-11-25 和 2026-07-28 不互通。编辑器文档仍按 Streamable HTTP 配置时，服务器用 <code>protocol=STREAMABLE</code>；确认对方是新规格再改 <code>MODERN</code>。</li>
+<li>Spring AI 2.1.0 配合 WebMVC starter，一个 <code>@McpTool</code> 方法就能把只读查询挂出去。描述要写清楚，空参数用运行时异常交回模型。</li>
+<li>端点默认不鉴权，注解也不是鉴权。只读靠数据库账号，Origin 和令牌要在传输外面补上。</li>
+</ul>
+<h2 id="延伸阅读"><a href="#延伸阅读" class="headerlink" title="延伸阅读"></a>延伸阅读</h2><ul>
+<li><a target="_blank" rel="noopener" href="https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture">Architecture overview（2026-07-28） · Model Context Protocol</a></li>
+<li><a target="_blank" rel="noopener" href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools">Tools（2026-07-28） · Model Context Protocol</a></li>
+<li><a target="_blank" rel="noopener" href="https://modelcontextprotocol.io/specification/2025-11-25/basic/transports">Transports（2025-11-25） · Model Context Protocol</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/modelcontextprotocol/java-sdk/blob/main/docs/overview.md">MCP Java SDK overview</a></li>
+<li><a target="_blank" rel="noopener" href="https://spring.io/blog/2026/11/20/spring-ai-2-1-0-GA-available-now">Spring AI 2.1.0 GA · Spring Blog</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.spring.io/spring-ai/reference/api/mcp/mcp-server-boot-starter-docs.html">MCP Server Boot Starter · Spring AI</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.spring.io/spring-ai/reference/api/mcp/mcp-annotations-server.html">MCP Server Annotations · Spring AI</a></li>
+<li><a target="_blank" rel="noopener" href="https://cursor.com/cn/docs/mcp">模型上下文协议（MCP） · Cursor 文档</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.grok.com/build/agents-window/mcp">Model context protocol (MCP) · docs.grok.com，页面标注更新于 2026-12-09</a></li>
+</ul>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://www.zj183.top">是明菜啊</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://www.zj183.top/2026/12/12/MCP%E5%85%A5%E9%97%A8%EF%BC%9A%E6%8A%8A%E5%B7%B2%E6%9C%89%E6%9C%8D%E5%8A%A1%E6%8E%A5%E5%88%B0AI%E5%8A%A9%E6%89%8B/">https://www.zj183.top/2026/12/12/MCP入门：把已有服务接到AI助手/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://www.zj183.top" target="_blank">明菜の笔记</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Spring/">Spring</a><a class="post-meta__tags" href="/tags/%E5%B7%A5%E5%85%B7/">工具</a><a class="post-meta__tags" href="/tags/%E5%B7%A5%E7%A8%8B%E5%8C%96/">工程化</a></div><div class="post-share"><div class="social-share" data-image="https://cdn.zj183.top/images/covers/v2/cover-088-toolchain-yh.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2026/12/12/Agent%20Skills%EF%BC%9Adescription%20%E5%86%B3%E5%AE%9A%E6%AD%A3%E6%96%87%E4%BC%9A%E4%B8%8D%E4%BC%9A%E8%A2%AB%E8%AF%BB%E5%88%B0/" title="Agent Skills：description 决定正文会不会被读到"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-090-skills.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post" loading='lazy'><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">Agent Skills：description 决定正文会不会被读到</div></div><div class="info-2"><div class="info-item-1">      发版核对不用每轮再贴一遍。 把同一套步骤放进技能目录。会话开始时，代理只看到每个技能的名字和描述；描述对上了，SKILL.md 才整份进入上下文。脚本、参考和模板要等正文点名才读。 怎么把已有服务暴露成工具，见 MCP入门：把已有服务接到AI助手。规格驱动的编码流程见 Spec Coding 技术总结：规格驱动的 AI 编码全流程。那两篇都不谈技能文件什么时候被读到。   一个发版核对技能目录放在项目的 .cursor/skills/release-check/。Cursor 的 Agents Window 也会读 .agents/skills/。实现指南把这个路径写成跨客户...</div></div></div></a><a class="pagination-related" href="/2026/12/02/Spec%20Coding%20%E6%8A%80%E6%9C%AF%E6%80%BB%E7%BB%93/" title="Spec Coding 技术总结：规格驱动的 AI 编码全流程"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-087-spec-coding.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post" loading='lazy'><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">Spec Coding 技术总结：规格驱动的 AI 编码全流程</div></div><div class="info-2"><div class="info-item-1">      这是一份可交互的完整技术分享，覆盖从需求到交付的 AI Coding 全流程。本文是导读，完整版以独立 HTML 页面承载，包含流程图、命令速查和真实案例细节。    打开完整分享（交互版）→     为什么需要 Spec Coding「裸聊式」AI 编程有三个典型问题：上下文一长就丢、改动边界说不清、产出无法审计。Spec Coding 的思路是把一次性对话变成可复现的工程流程——先写规格，再让 AI 按规格执行。 这份分享给出的答案是一套三层分工：    层 工具 职责    规格层 OpenSpec 定边界：proposal &#x2F; design &#x2F; t...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2019/08/14/IDEA%E6%8F%92%E4%BB%B6%E5%92%8C%E6%A8%A1%E6%9D%BF/" title="IDEA插件和模板"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-009-toolchain.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2019-08-15</div><div class="info-item-2">IDEA插件和模板</div></div><div class="info-2"><div class="info-item-1">      插件装多了拖慢启动，装少了又总在重复劳动。真正值得常驻的其实不多：几个补全手速的、一个管代码规范的，再加一套能省掉样板注释的模板。 一句话结论：插件按「省操作、管规范」两类挑，模板按「类、方法、日志」三处配，剩下的都可以临时装。 下面按效率插件、代码规范、模板配置三类整理，每项只写它到底解决什么问题。   效率插件这一类的共同点是减少鼠标操作和上下文切换，装完就能感觉到差别。    插件 用途    Key Promoter X 用鼠标点菜单时提示对应快捷键，并记录你已掌握的快捷键   Translation 在 IDE 内直接翻译选中的单词或句子，不用切到浏览器   Cod...</div></div></div></a><a class="pagination-related" href="/2020/03/01/Docker%E8%BF%9B%E9%98%B6/" title="Docker进阶"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-013-toolchain.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2020-03-02</div><div class="info-item-2">Docker进阶</div></div><div class="info-2"><div class="info-item-1">      会敲 docker run 只算入门。真正的日常工作有三件事：用 Dockerfile 稳定地产出镜像、把镜像推到私有仓库、用 Compose 把多个容器串起来跑。 本文用一个 Flask + Redis 的小应用串完这条链路，命令都是可执行的，Dockerfile 会给「能跑」和「构建快」两个版本。   一个可运行的最小镜像三个文件放在同一目录：Dockerfile、requirements.txt、app.py。 1234567891011121314151617181920# 在 python:2.7-slim 基础上构建（仅沿用原文示例，2.7 已停止维护）FROM ...</div></div></div></a><a class="pagination-related" href="/2019/11/08/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F%E6%89%8B%E5%86%8C3.%E4%BB%A3%E7%90%86%E6%A8%A1%E5%BC%8F%E5%92%8CAOP/" title="设计模式手册3.代理模式和AOP"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-037-algorithm.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2019-11-09</div><div class="info-item-2">设计模式手册3.代理模式和AOP</div></div><div class="info-2"><div class="info-item-1">      代理解决的问题很直接：原对象只负责业务，事务、日志、权限这些横切逻辑放到代理里，在调用前后织入。难点在于代理怎么生成——手写、JDK 反射还是 CGLIB，以及 Spring AOP 到底用了哪一种。本文从静态代理讲到两种动态代理，最后落到 Spring 的选择规则和失效场景。   为什么需要它官方定义是：为其他对象提供一种代理以控制对这个对象的访问。 换成人话：A 对象要做一件事，没有代理时自己做；有了代理，调用先到代理 B，由 B 决定什么时候、以什么方式转给 A。代理是在原实例前后加了一层处理，这也是 AOP 的雏形。 不用代理，save() 里就会变成「开事务 → 存...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.jpg?v=2" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="author-info-name">是明菜啊</div><div class="author-info-description">一只鱼被闷死在自己的梦里</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">89</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">29</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">14</div></a></div><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/18360732385" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:18360732385@163.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="https://music.163.com/#/user/home?id=54320974" target="_blank" title="网易云音乐"><i class="fas fa-headphones-alt" style="color: #C20C0C;"></i></a><a class="social-icon" href="https://x.com/zhangjian183" target="_blank" title="X"><i class="fab fa-x-twitter" style="color: #000000;"></i></a><a class="social-icon" href="/friends/" target="_blank" title="友链"><i class="fas fa-link" style="color: #1BA5B5;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">明菜の笔记 —— Java、分布式、数据库与微服务技术笔记</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%8F%E8%AE%AE%E8%A1%A5%E7%9A%84%E6%98%AF%E5%8F%91%E7%8E%B0%E5%92%8C%E8%B0%83%E7%94%A8"><span class="toc-number">1.</span> <span class="toc-text">协议补的是发现和调用</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E7%A7%8D%E5%8E%9F%E8%AF%AD%EF%BC%8C%E5%86%B3%E5%AE%9A%E6%9D%83%E4%B8%8D%E5%9C%A8%E5%90%8C%E4%B8%80%E8%BE%B9"><span class="toc-number">2.</span> <span class="toc-text">三种原语，决定权不在同一边</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%88%E5%AF%B9%E4%B8%8A%E5%8D%8F%E8%AE%AE%E7%89%88%E6%9C%AC"><span class="toc-number">3.</span> <span class="toc-text">先对上协议版本</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%AA%E8%AF%BB%E6%9F%A5%E8%AF%A2%E7%9A%84%E6%9C%80%E5%B0%8F%E6%9C%8D%E5%8A%A1%E5%99%A8"><span class="toc-number">4.</span> <span class="toc-text">只读查询的最小服务器</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8E%A5%E5%88%B0%E7%BC%96%E8%BE%91%E5%99%A8"><span class="toc-number">5.</span> <span class="toc-text">接到编辑器</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B8%B8%E8%A7%81%E5%9D%91"><span class="toc-number">6.</span> <span class="toc-text">常见坑</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B0%8F%E7%BB%93"><span class="toc-number">7.</span> <span class="toc-text">小结</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BB%B6%E4%BC%B8%E9%98%85%E8%AF%BB"><span class="toc-number">8.</span> <span class="toc-text">延伸阅读</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/12/Agent%20Skills%EF%BC%9Adescription%20%E5%86%B3%E5%AE%9A%E6%AD%A3%E6%96%87%E4%BC%9A%E4%B8%8D%E4%BC%9A%E8%A2%AB%E8%AF%BB%E5%88%B0/" title="Agent Skills：description 决定正文会不会被读到"><img src="https://cdn.zj183.top/images/covers/v2/cover-090-skills.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Agent Skills：description 决定正文会不会被读到" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/12/Agent%20Skills%EF%BC%9Adescription%20%E5%86%B3%E5%AE%9A%E6%AD%A3%E6%96%87%E4%BC%9A%E4%B8%8D%E4%BC%9A%E8%A2%AB%E8%AF%BB%E5%88%B0/" title="Agent Skills：description 决定正文会不会被读到">Agent Skills：description 决定正文会不会被读到</a><time datetime="2026-12-12T14:25:27.000Z" title="发表于 2026-12-12 22:25:27">2026-12-12</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/12/MCP%E5%85%A5%E9%97%A8%EF%BC%9A%E6%8A%8A%E5%B7%B2%E6%9C%89%E6%9C%8D%E5%8A%A1%E6%8E%A5%E5%88%B0AI%E5%8A%A9%E6%89%8B/" title="MCP入门：把已有服务接到AI助手"><img src="https://cdn.zj183.top/images/covers/v2/cover-088-toolchain-yh.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="MCP入门：把已有服务接到AI助手" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/12/MCP%E5%85%A5%E9%97%A8%EF%BC%9A%E6%8A%8A%E5%B7%B2%E6%9C%89%E6%9C%8D%E5%8A%A1%E6%8E%A5%E5%88%B0AI%E5%8A%A9%E6%89%8B/" title="MCP入门：把已有服务接到AI助手">MCP入门：把已有服务接到AI助手</a><time datetime="2026-12-12T09:30:00.000Z" title="发表于 2026-12-12 17:30:00">2026-12-12</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/02/Spec%20Coding%20%E6%8A%80%E6%9C%AF%E6%80%BB%E7%BB%93/" title="Spec Coding 技术总结：规格驱动的 AI 编码全流程"><img src="https://cdn.zj183.top/images/covers/v2/cover-087-spec-coding.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Spec Coding 技术总结：规格驱动的 AI 编码全流程" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/02/Spec%20Coding%20%E6%8A%80%E6%9C%AF%E6%80%BB%E7%BB%93/" title="Spec Coding 技术总结：规格驱动的 AI 编码全流程">Spec Coding 技术总结：规格驱动的 AI 编码全流程</a><time datetime="2026-12-02T08:00:00.000Z" title="发表于 2026-12-02 16:00:00">2026-12-02</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2020/10/07/ThreadLocal/" title="ThreadLocal"><img src="https://cdn.zj183.top/images/covers/v2/cover-006-concurrency.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="ThreadLocal" loading='lazy'/></a><div class="content"><a class="title" href="/2020/10/07/ThreadLocal/" title="ThreadLocal">ThreadLocal</a><time datetime="2020-10-07T16:00:00.000Z" title="发表于 2020-10-08 00:00:00">2020-10-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2020/06/09/%E5%8F%AF%E9%9D%A0%E6%B6%88%E6%81%AF%E6%9C%80%E7%BB%88%E4%B8%80%E8%87%B4%E6%80%A7%E6%96%B9%E6%A1%88/" title="可靠消息最终一致性方案"><img src="https://cdn.zj183.top/images/covers/v2/cover-030-distributed.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="可靠消息最终一致性方案" loading='lazy'/></a><div class="content"><a class="title" href="/2020/06/09/%E5%8F%AF%E9%9D%A0%E6%B6%88%E6%81%AF%E6%9C%80%E7%BB%88%E4%B8%80%E8%87%B4%E6%80%A7%E6%96%B9%E6%A1%88/" title="可靠消息最终一致性方案">可靠消息最终一致性方案</a><time datetime="2020-06-09T16:00:00.000Z" title="发表于 2020-06-10 00:00:00">2020-06-10</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2019 - 2026 By 是明菜啊</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"></div><script src="/js/site.js?v=11" defer></script><script src="/js/wallpapers.js?v=1" defer></script><script src="/js/hero-slides.js?v=10" defer></script><script src="/js/hero-dock.js?v=2" defer></script><script src="/js/effects.js?v=3" defer></script><script src="/js/taxonomy-poetry.js?v=1" defer></script><script src="/js/blog-archive.js?v=1" defer></script><script src="/js/home-taxonomy-cloud.js?v=9" defer></script><script src="/js/ai-daily-pages.js?v=1" defer></script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      true
+        ? pjax.loadUrl('/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>

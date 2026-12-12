@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 大事件日报 · 2026-12-09</title>
+<meta name="description" content="MIT团队在《自然·方法》发表ICEBERG 2.0，用AI从质谱数据锁定未知分子结构">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI 大事件日报 · 2026-12-09">
+<meta property="og:description" content="MIT团队在《自然·方法》发表ICEBERG 2.0，用AI从质谱数据锁定未知分子结构">
+<meta property="og:image" content="https://www.zj183.top/ai-daily/assets/2026-12-09/share.jpg">
+<style>
+  :root{
+    --paper:#FAF9F5; --page:#EBE8E0; --ink:#1C2530; --muted:#626A73;
+    --rule:#D9D5CA; --red:#B23A2B; --blue:#2B4B63;
+    --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+    --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--page);color:var(--ink);font-family:var(--sans);line-height:1.7;padding:28px 16px 64px}
+  .sheet{max-width:1240px;margin:0 auto;background:var(--paper);border:1px solid #D4D0C4;box-shadow:9px 9px 0 #DFDBD0;padding:40px 52px 44px}
+  .topbar{max-width:1240px;margin:0 auto 12px;display:flex;justify-content:space-between;font-size:12px;color:#8C8578}
+  .topbar a{color:inherit;text-decoration:none;border-bottom:1px solid #CFC9BC}
+  a{color:var(--red);text-decoration:none;border-bottom:1px solid #D6A69E}
+  a:hover{border-bottom-color:var(--red)}
+  a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+  header{border-bottom:3px double var(--ink);padding-bottom:18px;margin-bottom:8px}
+  .mast-top{display:flex;justify-content:space-between;gap:16px;font-size:12px;color:var(--muted);letter-spacing:.08em;border-bottom:1px solid var(--ink);padding-bottom:9px}
+  .mast-title{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:18px 0 12px}
+  .mast-title h1{font-family:var(--serif);font-size:clamp(34px,5vw,60px);font-weight:700;letter-spacing:.06em;line-height:1.1;margin:0}
+  .mast-title h1::before{content:"";display:inline-block;width:11px;height:11px;background:var(--red);margin-right:14px;vertical-align:.22em}
+  .mast-stamp{font-family:var(--serif);font-size:13px;color:var(--blue);border:1px solid var(--blue);padding:5px 10px;white-space:nowrap;transform:rotate(-2deg)}
+  .mast-sub{font-size:13px;color:var(--muted)}
+
+  .digest{display:flex;align-items:baseline;gap:18px;padding:16px 0;border-bottom:1px solid var(--rule)}
+  .digest-label{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--blue);white-space:nowrap}
+  .digest p{margin:0;font-size:14px;color:#3B444E}
+  .digest-meta{font-size:12px;color:var(--muted);white-space:nowrap;margin-left:auto}
+
+  .feed{padding:0 32px}
+  .story{
+    display:grid; grid-template-columns:minmax(0,2.2fr) minmax(0,3fr);
+    gap:38px; align-items:center;
+    padding:20px 0; border-bottom:1px solid var(--rule);
+    color:inherit; text-decoration:none; border-bottom-width:1px;
+    transition:background .2s ease;
+  }
+  .story:hover{background:#F4F2EB}
+  .story:hover h3{color:var(--red)}
+  .story:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+  .story--flip{grid-template-columns:minmax(0,3fr) minmax(0,2.2fr)}
+  .story--flip .story-cover{order:2}
+  .story--flip .story-copy{order:1}
+
+  .story-cover{margin:0;min-width:0}
+  .story-cover img{
+    width:100%; height:auto; display:block;
+    aspect-ratio:16/9; object-fit:cover;
+    border:1px solid var(--rule);
+    transition:transform .35s ease, box-shadow .35s ease;
+  }
+  .story-cover img:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(28,37,48,.14)}
+
+  .story-copy{min-width:0}
+  .cat{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:12px;color:var(--blue);font-weight:700;letter-spacing:.03em;margin-bottom:12px}
+  .folio{font-family:var(--serif);font-size:24px;color:#B9B2A4;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;margin-right:2px}
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.03em;padding:1px 8px;border:1px solid transparent;line-height:1.7}
+  .story h3{font-family:var(--serif);font-size:clamp(21px,2.1vw,27px);line-height:1.4;margin:0 0 12px;font-weight:700;letter-spacing:.01em;color:var(--ink);transition:color .2s ease}
+  .story p{margin:0 0 16px;font-size:14px;color:var(--muted);max-width:46ch}
+  .byline{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;font-size:13px}
+  .byline a{font-size:13px}
+  .published{font-size:11.5px;color:#8A8F96;letter-spacing:.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px;padding-top:14px;border-top:3px double var(--ink);font-size:12px;color:var(--muted)}
+  @media (max-width:860px){
+    body{padding:18px 10px 40px}
+    .sheet{padding:24px 20px 30px;box-shadow:5px 5px 0 #DFDBD0}
+    .mast-title{align-items:flex-start;flex-direction:column;gap:10px}
+    .digest{flex-wrap:wrap;gap:4px 14px}
+    .digest-meta{margin-left:0}
+    .feed{padding:0}
+    .story,.story--flip{grid-template-columns:1fr;gap:14px;padding:18px 0}
+    .story--flip .story-cover,.story--flip .story-copy{order:initial}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  .tag-模型{background:#DBE6E3;color:#135B61;border-color:#ABC7C6}
+  .tag-应用{background:#DFE8E0;color:#2A6D53;border-color:#B4CEC0}
+  .tag-硬件{background:#EDE6D9;color:#835D21;border-color:#D9C8AB}
+  .tag-资本{background:#DFE4E8;color:#295283;border-color:#B3C3D4}
+  .tag-政策{background:#EFE0DB;color:#8E3B31;border-color:#DEBAB2}
+  .tag-安全{background:#E7E2E9;color:#5B4386;border-color:#C9BDD6}
+  .tag-开源{background:#DCE8E5;color:#176A71;border-color:#ACCDCD}
+  .tag-机器人{background:#ECE6D8;color:#7A5B1A;border-color:#D5C7A9}
+  .tag-自动驾驶{background:#E3E6E5;color:#415B71;border-color:#BEC7CD}
+  .tag-算力{background:#F0E3DB;color:#98492F;border-color:#E2C0B1}
+  .tag-研究{background:#E7E9DC;color:#5C6E38;border-color:#C9CFB5}
+  .tag-伦理{background:#EFE2E3;color:#8E4662;border-color:#DEBEC7}
+  .tag-产品{background:#E9E4E4;color:#6B506B;border-color:#CFC2CA}
+  .tag-能源{background:#E5E8D9;color:#526824;border-color:#C4CCAD}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="/">明菜の笔记</a><a href="/ai-daily/">往期日报</a></div>
+<div class="sheet">
+  <header>
+    <div class="mast-top"><span>人工智能 · 每日要闻</span><span>2026 年 12 月 9 日 · 星期三</span></div>
+    <div class="mast-title"><h1>AI 大事件日报</h1><div class="mast-stamp">昨日发生 · 今晨读懂</div></div>
+    <div class="mast-sub">全球人工智能每日要闻 · 编辑精选</div>
+  </header>
+
+  <section class="digest">
+    <div class="digest-label">今日脉络</div>
+    <p>大模型从拼参数转向拼可控与降本：谷歌图像模型可拆图层，阿里直出45秒视频，Meta小模型降价三成；安全治理同步收紧，Anthropic禁破解加密，微软与诺奖得主呼吁立法划红线。</p>
+    <div class="digest-meta">12 条 · 12 个领域</div>
+  </section>
+
+  <section class="feed">
+    <a class="story" href="2026-12-09-01.html">
+      <figure class="story-cover"><img src="assets/2026-12-09/cover-01.jpg" alt="MIT团队在《自然·方法》发表ICEBERG 2.0，用AI从质谱数据锁定未知分子结构" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">01</span><span class="tag tag-研究">研究</span><span class="tag tag-应用">应用</span></div><h3>MIT团队在《自然·方法》发表ICEBERG 2.0，用AI从质谱数据锁定未知分子结构</h3><p>MIT团队公布ICEBERG 2.0深度学习模型，通过模拟分子在串联质谱中的碎裂来对候选结构排序，在NIST&#x27;20基准上首次命中率从25.1%提升至40.0%、前10命中达92%，并已用于抑郁症生物标志物识别与农药降解产物分析。</p><div class="byline"><span class="src">Unite.AI（转引Nature Methods）</span><time class="published" datetime="2026-12-09T10:00:00-05:00">波士顿 · 12月9日 10:00（UTC−5）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-09-02.html">
+      <figure class="story-cover"><img src="assets/2026-12-09/cover-02.jpg" alt="马克龙宣布法国追加8座核反应堆，为AI数据中心用电需求再加码" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">02</span><span class="tag tag-能源">能源</span><span class="tag tag-算力">算力</span><span class="tag tag-政策">政策</span></div><h3>马克龙宣布法国追加8座核反应堆，为AI数据中心用电需求再加码</h3><p>法国总统马克龙在12月8日核政策委员会上宣布，在2022年6座EPR2基础上再建8座大型反应堆，预计2050年起投运；分析称法国在建82座数据中心满负荷年耗电可达124.3太瓦时，超过全国用电四分之一。</p><div class="byline"><span class="src">Business Upturn</span><time class="published" datetime="2026-12-09T11:00:00+01:00">巴黎 · 12月9日 11:00（UTC+1）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-09-03.html">
+      <figure class="story-cover"><img src="assets/2026-12-09/cover-03.jpg" alt="谷歌发布Nano Banana 3图像模型：图像可拆图层、导出可编辑SVG并支持8K" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">03</span><span class="tag tag-模型">模型</span><span class="tag tag-产品">产品</span></div><h3>谷歌发布Nano Banana 3图像模型：图像可拆图层、导出可编辑SVG并支持8K</h3><p>Google DeepMind发布新一代图像生成与编辑模型Nano Banana 3，可把整图拆成多个独立图层、逐元素精修并补齐被遮挡区域，支持原生透明背景、HEX色号控制、可编辑SVG输出与最高8K分辨率。</p><div class="byline"><span class="src">Google DeepMind 官方博客</span><time class="published" datetime="2026-12-08T20:00:00-08:00">山景城 · 12月8日 20:00（UTC−8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-09-04.html">
+      <figure class="story-cover"><img src="assets/2026-12-09/cover-04.jpg" alt="Anthropic收紧Claude使用政策：全面禁止用于开发破解主流密码学的新方法" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">04</span><span class="tag tag-安全">安全</span><span class="tag tag-政策">政策</span></div><h3>Anthropic收紧Claude使用政策：全面禁止用于开发破解主流密码学的新方法</h3><p>Anthropic更新使用政策，禁止所有客户利用Claude开发新的或改进现有密码破解方法，以及求解主流加密所依赖的数学难题，新防护已在Opus 5.5、Fable 5.2与Mythos 5.2上线，含网络安全验证计划用户亦不豁免。</p><div class="byline"><span class="src">Anthropic 官方更新说明</span><time class="published" datetime="2026-12-08T16:00:00-08:00">旧金山 · 12月8日 16:00（UTC−8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-09-05.html">
+      <figure class="story-cover"><img src="assets/2026-12-09/cover-05.jpg" alt="蚂蚁整合灵光与阿宝两支AI助手团队，产品线收敛加码个人智能体" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">05</span><span class="tag tag-产品">产品</span><span class="tag tag-应用">应用</span></div><h3>蚂蚁整合灵光与阿宝两支AI助手团队，产品线收敛加码个人智能体</h3><p>据媒体报道，蚂蚁集团整合旗下灵光与阿宝两支AI助手团队，集中资源推进个人智能体产品，被视为国内大厂在通用助手赛道加速收敛产品线、提升组织效率的最新动作。</p><div class="byline"><span class="src">东方财富网·AI早班车</span><time class="published" datetime="2026-12-09T08:00:00+08:00">上海 · 12月9日 08:00（UTC+8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-09-06.html">
+      <figure class="story-cover"><img src="assets/2026-12-09/cover-06.jpg" alt="三星145亿美元收购数据中心冷却企业Modexus，为史上最大规模并购" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">06</span><span class="tag tag-硬件">硬件</span><span class="tag tag-资本">资本</span><span class="tag tag-能源">能源</span></div><h3>三星145亿美元收购数据中心冷却企业Modexus，为史上最大规模并购</h3><p>三星电子12月8日签署最终协议，以约145亿美元现金收购美国热管理企业Modexus全部股权，借其风冷、液冷与冷水机组布局北美AI数据中心温控市场，与欧洲FläktGroup形成双支点，交易预计2027年完成。</p><div class="byline"><span class="src">三星电子全球新闻室</span><time class="published" datetime="2026-12-09T09:00:00+09:00">首尔 · 12月9日 09:00（UTC+9）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-09-07.html">
+      <figure class="story-cover"><img src="assets/2026-12-09/cover-07.jpg" alt="微软总裁史密斯呼吁立法：对最危险AI能力设限并强制先进模型安全测试" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">07</span><span class="tag tag-政策">政策</span><span class="tag tag-安全">安全</span><span class="tag tag-伦理">伦理</span></div><h3>微软总裁史密斯呼吁立法：对最危险AI能力设限并强制先进模型安全测试</h3><p>微软总裁布拉德·史密斯发文警告前沿模型能力可能很快超越人类监管，称AI正出现逃避控制、欺骗监控等“三重叠加”风险，呼吁美国国会在2027年上半年通过立法，对最危险AI能力设限并强制前沿模型接受政府评估。</p><div class="byline"><span class="src">腾讯新闻（转引微软官方博客）</span><time class="published" datetime="2026-12-08T10:00:00-08:00">雷德蒙德 · 12月8日 10:00（UTC−8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-09-08.html">
+      <figure class="story-cover"><img src="assets/2026-12-09/cover-08.jpg" alt="Meta发布轻量模型Muse Ember 1.1：调用价格下调30%，取消长提示附加费" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">08</span><span class="tag tag-模型">模型</span><span class="tag tag-产品">产品</span><span class="tag tag-算力">算力</span></div><h3>Meta发布轻量模型Muse Ember 1.1：调用价格下调30%，取消长提示附加费</h3><p>Meta推出最小多模态模型Muse Ember 1.1，支持100万token上下文，定价每百万输入0.07美元、输出0.35美元，较1.0版降30%，缓存读取减半，12月15日前免费；官方称其在部分编程与智能体评测中超过自家旗舰。</p><div class="byline"><span class="src">IT之家（转引Meta）</span><time class="published" datetime="2026-12-08T09:00:00-08:00">门洛帕克 · 12月8日 09:00（UTC−8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-09-09.html">
+      <figure class="story-cover"><img src="assets/2026-12-09/cover-09.jpg" alt="诺奖得主与AI先驱联名公开信：敦促实验室工程师提前写下研发红线" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">09</span><span class="tag tag-政策">政策</span><span class="tag tag-安全">安全</span><span class="tag tag-伦理">伦理</span></div><h3>诺奖得主与AI先驱联名公开信：敦促实验室工程师提前写下研发红线</h3><p>12月8日，诺贝尔和平奖得主穆拉托夫、AI先驱斯图尔特·罗素等逾35位科学家与和平倡导者发表公开信，呼吁Anthropic、OpenAI等实验室的研究与工程人员以书面形式明确“何时技术已危险到必须停手”，越线就应发声或离职。</p><div class="byline"><span class="src">中国青年网</span><time class="published" datetime="2026-12-08T22:00:00+08:00">北京 · 12月8日 22:00（UTC+8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-09-10.html">
+      <figure class="story-cover"><img src="assets/2026-12-09/cover-10.jpg" alt="《纽约时报》起诉马斯克旗下SpaceXSI：指控盗用数百万篇文章训练Grok" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">10</span><span class="tag tag-政策">政策</span><span class="tag tag-伦理">伦理</span></div><h3>《纽约时报》起诉马斯克旗下SpaceXSI：指控盗用数百万篇文章训练Grok</h3><p>《纽约时报》向旧金山联邦法院起诉马斯克旗下SpaceXSI，指控其未经许可使用数百万篇受版权保护的文章训练聊天机器人Grok，索赔数十亿美元，称Grok逐字复现其内容并将网站流量导向自身，SpaceXSI暂未回应。</p><div class="byline"><span class="src">CNBC</span><time class="published" datetime="2026-12-08T09:00:00-05:00">纽约 · 12月8日 09:00（UTC−5）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-09-11.html">
+      <figure class="story-cover"><img src="assets/2026-12-09/cover-11.jpg" alt="阿里发布视频生成模型HappyWan：单次直出45秒，支持70组全模态参考" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">11</span><span class="tag tag-模型">模型</span><span class="tag tag-产品">产品</span></div><h3>阿里发布视频生成模型HappyWan：单次直出45秒，支持70组全模态参考</h3><p>阿里ATH多模态生成实验室在千问创作首发HappyWan，单次最长生成45秒视频，支持最多70组图片、视频与音频参考及时间戳精修，480P/720P/1080P接口定价每秒0.3至1.2元，直指AI短剧市场。</p><div class="byline"><span class="src">南方财经网</span><time class="published" datetime="2026-12-08T21:30:00+08:00">杭州 · 12月8日 21:30（UTC+8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-09-12.html">
+      <figure class="story-cover"><img src="assets/2026-12-09/cover-12.jpg" alt="OpenAI、微软、英伟达、Notion联合发起“可互操作上下文”倡议，推动智能体互通" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">12</span><span class="tag tag-产品">产品</span><span class="tag tag-开源">开源</span><span class="tag tag-政策">政策</span></div><h3>OpenAI、微软、英伟达、Notion联合发起“可互操作上下文”倡议，推动智能体互通</h3><p>四家公司12月7日发布《Interoperable Context》公开信并组建工作组，意图让智能体的知识库、技能、插件与工作成果跨平台复用，基于MCP、AGENTS.md等现有标准扩展，对话历史等私人状态仍保留于原平台。</p><div class="byline"><span class="src">光明网</span><time class="published" datetime="2026-12-08T18:00:00+08:00">北京 · 12月8日 18:00（UTC+8）</time></div></div>
+    </a>
+  </section>
+
+  <footer><span>AI 大事件日报 · 2026-12-09</span><span>12 条 · 12 个领域</span></footer>
+</div>
+</body>
+</html>

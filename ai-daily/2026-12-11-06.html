@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>宇树开源机器人技能库RobotSkills，接入Agent免训练 · AI 大事件日报</title>
+<meta name="description" content="宇树科技12月11日开源Unitree RobotSkills，接入Codex、Claude Code等智能体让机器人绘画、下棋、叠衣，无需采集数据或训练模型，首批含10项技能。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="宇树开源机器人技能库RobotSkills，接入Agent免训练 · AI 大事件日报">
+<meta property="og:description" content="宇树科技12月11日开源Unitree RobotSkills，接入Codex、Claude Code等智能体让机器人绘画、下棋、叠衣，无需采集数据或训练模型，首批含10项技能。">
+<meta property="og:image" content="https://www.zj183.top/ai-daily/assets/2026-12-11/cover-06.jpg">
+<style>
+  :root{
+    --paper:#FAF9F5; --page:#EBE8E0; --ink:#1C2530; --muted:#626A73;
+    --rule:#D9D5CA; --red:#B23A2B; --blue:#2B4B63;
+    --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+    --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--page);color:var(--ink);font-family:var(--sans);line-height:1.75;padding:26px 16px 60px}
+  .sheet{max-width:1080px;margin:0 auto;background:var(--paper);border:1px solid #D4D0C4;box-shadow:9px 9px 0 #DFDBD0;padding:32px 50px 42px}
+  .topbar{max-width:1080px;margin:0 auto 12px;display:flex;justify-content:space-between;font-size:12px;color:#8C8578}
+  .topbar a{color:inherit;text-decoration:none;border-bottom:1px solid #CFC9BC}
+  a{color:var(--red);text-decoration:none;border-bottom:1px solid #D6A69E}
+  a:hover{border-bottom-color:var(--red)}
+  a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+  .crumb{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);padding-bottom:14px;border-bottom:1px solid var(--ink)}
+  .crumb a{color:var(--muted);border:0}
+  .crumb a:hover{color:var(--red)}
+  .crumb .sep{color:var(--rule)}
+
+  /* 标题：铺满整宽，不再限制字数 */
+  .head{padding:22px 0 20px}
+  .meta-top{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.03em;padding:2px 9px;border:1px solid transparent;line-height:1.7}
+  .stats{font-size:11.5px;color:#8A8F96}
+  h1{font-family:var(--serif);font-size:clamp(30px,3.5vw,44px);line-height:1.32;margin:0;font-weight:700;letter-spacing:.005em}
+
+  /* 封面占 2/3；右栏绝对定位锁死为封面高度，绝不撑高行高 */
+  .band{position:relative;padding:0 0 26px;border-bottom:1px solid var(--ink);
+    --aside-w:calc((100% - 34px) / 3.06);padding-right:calc(var(--aside-w) + 34px)}
+  .band-cover{display:block}
+  .band-cover img{width:100%;height:auto;display:block;border:1px solid var(--rule)}
+
+  .band-info{position:absolute;top:0;right:0;bottom:26px;width:var(--aside-w);
+    border-left:1px solid var(--rule);padding-left:30px;overflow:hidden;
+    display:flex;flex-direction:column;justify-content:flex-start;gap:18px;
+    font-size:12.5px;line-height:1.62}
+  .info-block{margin-bottom:0}
+  .info-label{font-size:10px;color:var(--muted);letter-spacing:.12em;margin-bottom:6px}
+  .info-sum{color:#3B444E;line-height:1.7;font-size:12.5px;overflow:hidden;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+  .toc-list{margin:0;padding-left:0;list-style:none;counter-reset:toc;color:#3B444E}
+  .toc-list li{position:relative;padding-left:24px;margin-bottom:5px;line-height:1.5;counter-increment:toc;font-size:12.5px}
+  .toc-list li:last-child{margin-bottom:0}
+  .toc-list li::before{content:counter(toc,decimal-leading-zero);position:absolute;left:0;top:.1em;font-size:10.5px;color:#A9A296;font-variant-numeric:tabular-nums}
+  .info-link{display:inline-block;max-width:100%;font-size:12px;line-height:1.55;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
+  .info-meta{font-size:11.5px;color:#8A8F96;font-variant-numeric:tabular-nums;line-height:1.6;margin-top:2px}
+
+  /* 正文：铺满整宽，左右留小间距，首行缩进 */
+  .article{padding:30px 4px 8px;font-size:16.5px;line-height:1.95;color:#28313B}
+  .article p{margin:0 0 18px;text-indent:2em}
+  .article p.lede{text-indent:2em}
+  .article h2{font-family:var(--serif);font-size:20px;margin:34px 0 14px;padding-left:12px;border-left:3px solid var(--red);line-height:1.5;text-indent:0}
+  .article blockquote{margin:26px 0;padding:18px 22px;border-left:3px solid var(--rule);background:#F4F2EB;font-family:var(--serif);font-size:17px;color:#3B444E;text-indent:0}
+  .article ul.fact-list{margin:0 0 22px;padding-left:20px}
+  .article ul.fact-list li{margin-bottom:8px;text-indent:0}
+  .article p:last-child{margin-bottom:0}
+  .article p.pending{font-size:13.5px;color:var(--muted);padding-top:4px;text-indent:0}
+
+  .source-box{margin-top:28px;padding-top:16px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted)}
+  .source-box a{font-size:13px}
+
+  .pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px;padding-top:24px;border-top:3px double var(--ink)}
+  .nav-card{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border:1px solid var(--rule);text-decoration:none;border-bottom-width:1px;transition:background .2s ease,border-color .2s ease}
+  .nav-card:hover{background:#F4F2EB;border-color:var(--ink)}
+  .nav-card.is-empty{opacity:.45;pointer-events:none}
+  .nav-dir{font-size:11.5px;color:var(--muted);letter-spacing:.04em}
+  .nav-title{font-family:var(--serif);font-size:14.5px;line-height:1.5;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .nav-next{text-align:right;align-items:flex-end}
+
+  footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--rule);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+  @media (max-width:900px){
+    .band{grid-template-columns:1fr;gap:20px}
+    .band-info{border-left:0;border-top:1px solid var(--rule);padding:18px 0 0}
+    .info-block{margin-bottom:14px}
+  }
+  @media (max-width:760px){
+    body{padding:16px 10px 40px}
+    .sheet{padding:24px 20px 30px;box-shadow:5px 5px 0 #DFDBD0}
+    .article{font-size:15.5px;line-height:1.9;padding:24px 0 6px}
+    .pager{grid-template-columns:1fr}
+    .nav-next{text-align:left;align-items:flex-start}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  .tag-模型{background:#DBE6E3;color:#135B61;border-color:#ABC7C6}
+  .tag-应用{background:#DFE8E0;color:#2A6D53;border-color:#B4CEC0}
+  .tag-硬件{background:#EDE6D9;color:#835D21;border-color:#D9C8AB}
+  .tag-资本{background:#DFE4E8;color:#295283;border-color:#B3C3D4}
+  .tag-政策{background:#EFE0DB;color:#8E3B31;border-color:#DEBAB2}
+  .tag-安全{background:#E7E2E9;color:#5B4386;border-color:#C9BDD6}
+  .tag-开源{background:#DCE8E5;color:#176A71;border-color:#ACCDCD}
+  .tag-机器人{background:#ECE6D8;color:#7A5B1A;border-color:#D5C7A9}
+  .tag-自动驾驶{background:#E3E6E5;color:#415B71;border-color:#BEC7CD}
+  .tag-算力{background:#F0E3DB;color:#98492F;border-color:#E2C0B1}
+  .tag-研究{background:#E7E9DC;color:#5C6E38;border-color:#C9CFB5}
+  .tag-伦理{background:#EFE2E3;color:#8E4662;border-color:#DEBEC7}
+  .tag-产品{background:#E9E4E4;color:#6B506B;border-color:#CFC2CA}
+  .tag-能源{background:#E5E8D9;color:#526824;border-color:#C4CCAD}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="/">明菜の笔记</a><a href="/ai-daily/">往期日报</a></div>
+<div class="sheet">
+  <div class="crumb">
+    <a href="/ai-daily/">AI 大事件日报</a><span class="sep">/</span>
+    <a href="2026-12-11.html">2026 年 12 月 11 日</a><span class="sep">/</span>
+    <span>第 06 条</span>
+  </div>
+
+  <header class="head">
+    <div class="meta-top"><span class="tag tag-机器人">机器人</span><span class="tag tag-开源">开源</span><span class="stats">535 字 · 约 1 分钟</span></div>
+    <h1>宇树开源机器人技能库RobotSkills，接入Agent免训练</h1>
+  </header>
+
+  <section class="band">
+    <div class="band-cover">
+      <img src="assets/2026-12-11/cover-06.jpg" alt="宇树开源机器人技能库RobotSkills，接入Agent免训练" loading="lazy">
+    </div>
+    <aside class="band-info">
+      <div class="info-block">
+        <div class="info-label">导读</div>
+        <div class="info-sum">宇树科技12月11日开源Unitree RobotSkills，接入Codex、Claude Code等智能体让机器人绘画、下棋、叠衣，…</div>
+      </div>
+      <div class="info-block"><div class="info-label">目录</div><ol class="toc-list"><li>无需训练的模型调用</li><li>多机型多模型兼容</li></ol></div>
+      <div class="info-block">
+        <div class="info-label">原文·时区</div>
+        <a class="info-link" href="https://news.qq.com/rain/a/20261211A0FSYQ00" target="_blank" rel="noopener">腾讯新闻</a>
+        <div class="info-meta">杭州 · 12月11日 20:30（UTC+8）</div>
+      </div>
+    </aside>
+  </section>
+
+  <div class="article">
+<p>宇树科技 12 月 11 日宣布开源机器人技能框架 Unitree RobotSkills，采用 Apache 2.0 许可。它的思路是把每项任务封装成一个技能，技能由面向智能体的 SKILL.md 文件与相应代码工具组成，接入 Codex、Claude Code 等智能体后即可执行。</p>
+<h2>无需训练的模型调用</h2>
+<p>与传统机器人学习不同，该项目不要求针对每项任务重新采集数据、训练模型。开发者只需编写或添加技能，就能让机器人获得新任务能力。首批提供 10 个技能、覆盖 8 类任务，包括自主导航、绘画、中国象棋、三明治制作、马克笔整理、洗漱台整理与叠衣服，且都已在真机上跑通。</p>
+<h2>多机型多模型兼容</h2>
+<p>硬件方面支持 R1-D、R1-7a、G1-D 等机型；底层兼容 DeepSeek、Qwen、Claude、GPT 等模型家族；智能体框架支持 DeepSeek-Harness、Claude Code 与 Codex。官方演示中，不同任务调用不同模型，例如部分棋类与绘画任务使用 Claude 系列，叠衣任务使用 Gemini 系列。</p>
+<p>宇树强调，演示视频经过加速并剪掉了模型思考与网络等待时间，视频速度不等于实际运行耗时。项目也未提供成功率与执行时长数据，机器人在复杂环境中的稳定性仍是未知数。但把能力从训练模型转向积累技能，确实降低了机器人应用的门槛。</p>
+  </div>
+
+  <nav class="pager">
+    <a class="nav-card nav-prev" href="2026-12-11-05.html"><span class="nav-dir">上一篇 · 05</span><span class="nav-title">谷歌Gemini智能眼镜美韩开售，支持70余种语言实时翻译</span></a>
+    <a class="nav-card nav-next" href="2026-12-11-07.html"><span class="nav-dir">下一篇 · 07</span><span class="nav-title">DeepMind发布AlphaFold Kinome，公开1.5亿条激酶预测</span></a>
+  </nav>
+
+  <footer><span>AI 大事件日报 · 2026-12-11</span><span>第 06 / 12 条</span></footer>
+</div>
+</body>
+</html>

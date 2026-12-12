@@ -1,0 +1,509 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>分布式系统开发设计 | 明菜の笔记</title><meta name="author" content="是明菜啊"><meta name="copyright" content="是明菜啊"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="单体拆成多服务后，通信、事务、锁、缓存、消息、搜索各自要补什么">
+<meta property="og:type" content="article">
+<meta property="og:title" content="分布式系统开发设计">
+<meta property="og:url" content="https://www.zj183.top/2019/09/21/%E5%88%86%E5%B8%83%E5%BC%8F%E7%B3%BB%E7%BB%9F%E5%BC%80%E5%8F%91%E8%AE%BE%E8%AE%A1/index.html">
+<meta property="og:site_name" content="明菜の笔记">
+<meta property="og:description" content="单体拆成多服务后，通信、事务、锁、缓存、消息、搜索各自要补什么">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://cdn.zj183.top/images/covers/v2/cover-026-distributed.jpg">
+<meta property="article:published_time" content="2019-09-21T16:00:00.000Z">
+<meta property="article:modified_time" content="2019-09-21T16:00:00.000Z">
+<meta property="article:author" content="是明菜啊">
+<meta property="article:tag" content="分布式">
+<meta property="article:tag" content="微服务">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://cdn.zj183.top/images/covers/v2/cover-026-distributed.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "分布式系统开发设计",
+  "url": "https://www.zj183.top/2019/09/21/%E5%88%86%E5%B8%83%E5%BC%8F%E7%B3%BB%E7%BB%9F%E5%BC%80%E5%8F%91%E8%AE%BE%E8%AE%A1/",
+  "image": "https://cdn.zj183.top/images/covers/v2/cover-026-distributed.jpg",
+  "datePublished": "2019-09-21T16:00:00.000Z",
+  "dateModified": "2019-09-21T16:00:00.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "是明菜啊",
+      "url": "https://www.zj183.top"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.ico?v=2"><link rel="canonical" href="https://www.zj183.top/2019/09/21/%E5%88%86%E5%B8%83%E5%BC%8F%E7%B3%BB%E7%BB%9F%E5%BC%80%E5%8F%91%E8%AE%BE%E8%AE%A1/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="/lib/fontawesome/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          const mediaQueryDark = window.matchMedia('(prefers-color-scheme: dark)')
+          const mediaQueryLight = window.matchMedia('(prefers-color-scheme: light)')
+
+          if (theme === undefined) {
+            if (mediaQueryLight.matches) activateLightMode()
+            else if (mediaQueryDark.matches) activateDarkMode()
+            else {
+              const hour = new Date().getHours()
+              const start = 6
+              const end = 18
+              const isNight =
+                start < end
+                    ? hour < start || hour >= end
+                    : hour >= start || hour < end
+              isNight ? activateDarkMode() : activateLightMode()
+            }
+            mediaQueryDark.addEventListener('change', e => {
+              if (saveToLocal.get('theme') === undefined) {
+                e.matches ? activateDarkMode() : activateLightMode()
+              }
+            })
+          } else {
+            theme === 'light' ? activateLightMode() : activateDarkMode()
+          }
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":300,"highlightFullpage":false,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: true
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '分布式系统开发设计',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="preload" href="/fonts/mingshan-brush.woff2?v=4" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/design-system.css?v=35"><link rel="stylesheet" href="/css/article-structure.css?v=5"><link rel="stylesheet" href="/css/mobile-fix.css?v=10"><link rel="stylesheet" href="/css/brush-title.css?v=4"><link rel="stylesheet" href="/css/wallpapers.css?v=3"><link rel="stylesheet" href="/css/effects.css?v=4"><link rel="stylesheet" href="/css/taxonomy-poetry.css?v=1"><link rel="stylesheet" href="/css/blog-archive.css?v=2"><link rel="stylesheet" href="/css/home-taxonomy-cloud.css?v=6"><link rel="stylesheet" href="/css/ai-daily-pages.css?v=1"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.jpg?v=2" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">89</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">29</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">14</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-blog"></i><span> 博客</span></a></div><div class="menus_item"><a class="site-page" href="/mylist/"><i class="fa-fw fas fa-feather"></i><span> 诗集</span></a></div><div class="menus_item"><a class="site-page" href="/wallpapers/"><i class="fa-fw fas fa-image"></i><span> 壁纸</span></a></div><div class="menus_item"><a class="site-page" href="/ai-daily/"><i class="fa-fw fas fa-newspaper"></i><span> 日报</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(https://cdn.zj183.top/images/covers/v2/cover-026-distributed.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><img class="site-icon" src="/img/avatar.jpg?v=2" alt="Logo" loading='lazy'><span class="site-name">明菜の笔记</span></a><a class="nav-page-title" href="/"><span class="site-name">分布式系统开发设计</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-blog"></i><span> 博客</span></a></div><div class="menus_item"><a class="site-page" href="/mylist/"><i class="fa-fw fas fa-feather"></i><span> 诗集</span></a></div><div class="menus_item"><a class="site-page" href="/wallpapers/"><i class="fa-fw fas fa-image"></i><span> 壁纸</span></a></div><div class="menus_item"><a class="site-page" href="/ai-daily/"><i class="fa-fw fas fa-newspaper"></i><span> 日报</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">分布式系统开发设计</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="fa-fw post-meta-icon far fa-calendar-alt"></i><span class="post-meta-label">发表于</span><time datetime="2019-09-21T16:00:00.000Z" title="发表于 2019-09-22 00:00:00">2019-09-22</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E5%88%86%E5%B8%83%E5%BC%8F%E4%B8%8E%E5%BE%AE%E6%9C%8D%E5%8A%A1/">分布式与微服务</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">2856</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>11 分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><figure class="post-cover">
+  <img src="https://cdn.zj183.top/images/covers/v2/cover-026-distributed.jpg" alt="《分布式系统开发设计》封面" loading="eager">
+</figure>
+
+<p>单体应用拆成多个服务，最先感受到的不是「扩展性」，而是原来在一个 JVM 内就能解决的事全部失效了：本地方法调用变成网络调用，本地事务变成跨库事务，<code>synchronized</code> 锁不住另一个进程。</p>
+<p>一句话结论：拆分的收益来自独立扩容和故障隔离，代价是你必须按「通信 → 一致性 → 协调 → 数据 → 异步 → 可观测」补齐一整套基础设施。</p>
+<p>本文按这个顺序梳理每类设施解决什么具体问题、选型时看什么，以及最常见的坑。</p>
+<span id="more"></span>
+
+<h2 id="拆分之后，哪些能力失效了"><a href="#拆分之后，哪些能力失效了" class="headerlink" title="拆分之后，哪些能力失效了"></a>拆分之后，哪些能力失效了</h2><p>先看一张对照表。它基本决定了你拆完服务之后要补哪些中间件。</p>
+<table>
+<thead>
+<tr>
+<th>单块系统里的做法</th>
+<th>拆分后为什么失效</th>
+<th>需要引入</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>本地方法调用</td>
+<td>对象在另一个进程，调用要跨网络</td>
+<td>RPC &#x2F; HTTP + 注册中心</td>
+</tr>
+<tr>
+<td><code>@Transactional</code></td>
+<td>一次业务写多个服务的库，本地事务管不住</td>
+<td>分布式事务</td>
+</tr>
+<tr>
+<td><code>synchronized</code> &#x2F; <code>ReentrantLock</code></td>
+<td>锁只在单个 JVM 内有效</td>
+<td>分布式锁</td>
+</tr>
+<tr>
+<td><code>HashMap</code> 本地缓存</td>
+<td>多实例各存一份，数据不一致</td>
+<td>分布式缓存</td>
+</tr>
+<tr>
+<td><code>LinkedList</code> 内存队列</td>
+<td>生产者和消费者不在同一个进程</td>
+<td>消息中间件</td>
+</tr>
+<tr>
+<td>内嵌 Lucene</td>
+<td>索引文件不能跨机器共享</td>
+<td>分布式搜索</td>
+</tr>
+<tr>
+<td><code>HttpSession</code></td>
+<td>请求可能落到另一台机器</td>
+<td>集中式会话</td>
+</tr>
+<tr>
+<td>本地配置文件、日志文件</td>
+<td>机器多、改配置要逐台登录</td>
+<td>配置中心、日志中心</td>
+</tr>
+</tbody></table>
+<p>这张表里的每一项都能单独写一篇文章。下面只讲每类设施在架构里的位置、选型判断和最容易踩的坑；分布式与集群的概念区别看 <a href="/2019/09/21/%E5%BE%AE%E6%9C%8D%E5%8A%A1%E3%80%81%E5%88%86%E5%B8%83%E5%BC%8F%E5%92%8C%E9%9B%86%E7%BE%A4%E7%9A%84%E5%BC%82%E5%90%8C%E7%82%B9/" title="微服务、分布式和集群的异同点">微服务、分布式和集群的异同点</a>。</p>
+<h2 id="分布式服务框架：先解决「怎么找到对方」"><a href="#分布式服务框架：先解决「怎么找到对方」" class="headerlink" title="分布式服务框架：先解决「怎么找到对方」"></a>分布式服务框架：先解决「怎么找到对方」</h2><p>服务拆开后的第一个问题是寻址：订单服务怎么知道库存服务在哪台机器、哪个端口。硬编码 IP 在扩容和宕机时必然失效，所以要有一套「注册 + 发现 + 调用」的框架。</p>
+<p>一个服务框架通常包含四件事：</p>
+<ol>
+<li><strong>注册与发现</strong>：服务启动时注册实例，调用方拉取实例列表并感知上下线；</li>
+<li><strong>负载均衡</strong>：轮询、随机、一致性哈希、最小连接数；</li>
+<li><strong>通信与序列化</strong>：HTTP + JSON，或自定义协议 + 二进制序列化；</li>
+<li><strong>容错</strong>：超时、重试、熔断、限流。</li>
+</ol>
+<p>常见选型是 Dubbo 和 Spring Cloud，大厂多数在两者基础上自研。</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>Dubbo</th>
+<th>Spring Cloud</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>通信方式</td>
+<td>默认长连接 + 二进制协议</td>
+<td>HTTP&#x2F;REST 为主</td>
+</tr>
+<tr>
+<td>服务定义</td>
+<td>接口级，强依赖共享 API 包</td>
+<td>按 HTTP 契约，语言无关</td>
+</tr>
+<tr>
+<td>生态</td>
+<td>RPC 治理能力集中</td>
+<td>组件多，按需组合</td>
+</tr>
+<tr>
+<td>适合</td>
+<td>内网、追求性能和治理</td>
+<td>多语言、团队已熟悉 HTTP</td>
+</tr>
+</tbody></table>
+<p>选型不只看性能。跨语言、跨团队时 HTTP 契约更省事；纯 Java 内网、调用量大时 RPC 更合适。</p>
+<h2 id="分布式事务：一个业务跨了多个库"><a href="#分布式事务：一个业务跨了多个库" class="headerlink" title="分布式事务：一个业务跨了多个库"></a>分布式事务：一个业务跨了多个库</h2><p>拆库之后，「下单扣库存、扣余额、写订单」分散在三个服务，任何一个本地事务都无法覆盖全局。可选方案有 2PC、TCC、可靠消息最终一致性和最大努力通知，各自的流程和失败场景在 <a href="/2019/09/20/%E5%88%86%E5%B8%83%E5%BC%8F%E4%BA%8B%E5%8A%A1%E6%96%B9%E6%A1%88/" title="分布式事务方案">分布式事务方案</a> 里展开。</p>
+<p>这里只强调选型顺序：</p>
+<ul>
+<li>能通过<strong>业务设计</strong>避免分布式事务最好，比如把强一致的操作收在同一个服务、同一个库里；</li>
+<li>必须强一致且事务短，考虑 2PC 或 TCC；</li>
+<li>能接受最终一致，优先可靠消息，用本地消息表或事务消息保证「业务落库」和「消息投递」同时成功；</li>
+<li>只涉及通知，用最大努力通知 + 对账兜底。</li>
+</ul>
+<p>不管选哪种，<strong>幂等、重试、状态机、对账</strong>这四件事都省不掉。没有它们，方案只停留在 PPT 上。</p>
+<h2 id="分布式锁：把互斥搬到-JVM-外"><a href="#分布式锁：把互斥搬到-JVM-外" class="headerlink" title="分布式锁：把互斥搬到 JVM 外"></a>分布式锁：把互斥搬到 JVM 外</h2><p>单机锁依赖 JVM 内的对象头，跨进程就失效。分布式锁要在一个外部系统里维护「谁持有锁」，常见实现有两类。</p>
+<p><strong>Redis</strong>：<code>SET key value NX PX 30000</code> 抢锁，释放时用 Lua 比对 value 再删除，避免误删别人的锁。业务执行时间不确定时，还需要看门狗续期。Redisson 已经把锁续期、可重入、公平锁封装好了。</p>
+<p><strong>ZooKeeper</strong>：在锁节点下创建临时顺序节点，序号最小的持有锁，其余监听前一个节点。客户端宕机后临时节点自动删除，不会出现「锁永远不释放」。</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>Redis</th>
+<th>ZooKeeper</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>性能</td>
+<td>高</td>
+<td>较低，写要过半确认</td>
+</tr>
+<tr>
+<td>锁释放</td>
+<td>依赖过期时间，可能业务没跑完就过期</td>
+<td>会话断开自动删除临时节点</td>
+</tr>
+<tr>
+<td>一致性</td>
+<td>主从切换时可能丢锁</td>
+<td>过半写入，一致性更强</td>
+</tr>
+<tr>
+<td>适合</td>
+<td>高并发、能接受极小概率失效</td>
+<td>强一致要求、并发不极端</td>
+</tr>
+</tbody></table>
+<p>分布式锁只能保证「同一时刻一个持有者」，保证不了「业务一定执行成功」。锁内操作仍要幂等，超时时间要大于业务耗时，否则会出现两个线程同时认为自己持锁。</p>
+<h2 id="分布式缓存：共享数据与会话"><a href="#分布式缓存：共享数据与会话" class="headerlink" title="分布式缓存：共享数据与会话"></a>分布式缓存：共享数据与会话</h2><p>本地缓存只服务当前进程，多实例下会出现「A 已经更新、B 还在读旧值」。共享数据要放到 Redis 这类集中式缓存；本地缓存只作为一级缓存，用来存热点数据，TTL 设得很短。</p>
+<p>引入缓存后要处理三件事：</p>
+<ul>
+<li><strong>一致性</strong>：常用「先更新数据库，再删除缓存」，并给缓存设置过期时间兜底；</li>
+<li><strong>穿透、击穿、雪崩</strong>：空值缓存或布隆过滤器、互斥重建、过期时间打散；</li>
+<li><strong>会话</strong>：把 <code>HttpSession</code> 换成 Spring Session + Redis，或者在网关层做无状态 Token。</li>
+</ul>
+<p>本地缓存 + 分布式缓存的两级结构能显著降低 Redis 压力，但一致性窗口更长，适合商品详情、配置这类能容忍短暂旧值的场景。</p>
+<h2 id="分布式消息系统：把同步调用改成异步"><a href="#分布式消息系统：把同步调用改成异步" class="headerlink" title="分布式消息系统：把同步调用改成异步"></a>分布式消息系统：把同步调用改成异步</h2><p>消息中间件在分布式系统里承担三个角色：</p>
+<ul>
+<li><strong>解耦</strong>：订单服务不再直接调用积分、短信、推荐，只发一条「订单已支付」事件；</li>
+<li><strong>削峰</strong>：把瞬时的高并发写请求堆到队列里，消费者按自己的能力拉取；</li>
+<li><strong>最终一致</strong>：配合本地消息表，让下游最终收到变更。</li>
+</ul>
+<p>Kafka 吞吐高、按分区有序，适合日志、事件流；RabbitMQ 路由灵活、延迟低，适合业务消息。选型之外，先回答三个问题：</p>
+<ol>
+<li>消息会不会丢？生产端确认、Broker 持久化、消费端手动 ACK，三道都要有；</li>
+<li>会不会重复？至少一次投递必然重复，消费端用业务唯一键做幂等；</li>
+<li>顺序要不要保证？需要顺序就按业务主键分区，且只让一个消费者处理该分区。</li>
+</ol>
+<h2 id="分布式搜索：Lucene-不能跨进程共享"><a href="#分布式搜索：Lucene-不能跨进程共享" class="headerlink" title="分布式搜索：Lucene 不能跨进程共享"></a>分布式搜索：Lucene 不能跨进程共享</h2><p>单机时可以直接在应用里嵌 Lucene 建索引，多实例后每台机器只能看到自己那份索引文件，搜索结果不完整。这时需要把索引抽成独立服务，典型选择是 Elasticsearch。</p>
+<p>ES 把索引切成多个分片，每个分片有副本。写入先落 translog 保证持久性，再通过 refresh 生成可搜索的段，所以是<strong>近实时</strong>而不是实时。引入 ES 后要额外维护一条数据同步链路：双写、订阅 binlog（如 Canal）、或者由业务发消息驱动。同步链路断了，搜索页就会和数据库对不上。</p>
+<h2 id="配置、日志、监控与链路追踪"><a href="#配置、日志、监控与链路追踪" class="headerlink" title="配置、日志、监控与链路追踪"></a>配置、日志、监控与链路追踪</h2><p>这些设施不直接承载业务，但决定了出问题时你能不能定位。</p>
+<table>
+<thead>
+<tr>
+<th>设施</th>
+<th>解决什么</th>
+<th>常见选择</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>配置中心</td>
+<td>多机配置统一修改、灰度、回滚</td>
+<td>Nacos、Apollo</td>
+</tr>
+<tr>
+<td>日志中心</td>
+<td>分散在多台机器的日志集中检索</td>
+<td>ELK &#x2F; Loki</td>
+</tr>
+<tr>
+<td>监控告警</td>
+<td>指标采集、阈值告警</td>
+<td>Prometheus + Grafana</td>
+</tr>
+<tr>
+<td>链路追踪</td>
+<td>一次请求跨了哪些服务、慢在哪</td>
+<td>SkyWalking、Zipkin</td>
+</tr>
+</tbody></table>
+<p>一个请求跨 8 个服务，没有 traceId 就只能逐个服务翻日志。链路追踪要在项目初期就接入，事后补的成本很高。</p>
+<h2 id="落地顺序"><a href="#落地顺序" class="headerlink" title="落地顺序"></a>落地顺序</h2><p>基础设施不是越多越好，按业务实际痛点排优先级：</p>
+<ol>
+<li><strong>先做通信和可观测</strong>：注册发现、超时重试、traceId、集中日志。没有这些，后面所有问题都定位不了；</li>
+<li><strong>再做缓存和消息</strong>：这两类能直接解决性能和耦合问题，收益最快；</li>
+<li><strong>然后补分布式锁</strong>：只有确实存在跨服务互斥时才引入；</li>
+<li><strong>最后考虑分布式事务</strong>：优先用业务手段规避，确实需要再上 TCC 或可靠消息。</li>
+</ol>
+<h2 id="常见坑与排查"><a href="#常见坑与排查" class="headerlink" title="常见坑与排查"></a>常见坑与排查</h2><ul>
+<li><strong>服务拆了，库没拆</strong>：多个服务连同一个库，分布式事务成了伪需求，但数据库仍是单点。</li>
+<li><strong>重试没有幂等</strong>：超时重试把一次下单变成两次，库存多扣。</li>
+<li><strong>超时时间拍脑袋</strong>：调用方 1 秒超时、被调方 3 秒才返回，重试风暴直接把下游打挂。</li>
+<li><strong>本地缓存不设上限</strong>：热点数据把堆撑爆，GC 时间飙升。</li>
+<li><strong>只监控机器指标</strong>：CPU、内存都正常，但接口成功率已经掉到 90%，业务指标必须单独埋点。</li>
+</ul>
+<h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><ul>
+<li>拆分的本质是把进程内调用换成网络调用，所有基础设施都是为这个变化补课。</li>
+<li>服务框架解决寻址和治理，事务、锁、缓存、消息分别解决一致性、互斥、共享和异步。</li>
+<li>搜索、配置、日志、监控、追踪属于「不写业务但必须有」的部分，越晚补越贵。</li>
+<li>落地顺序按痛点走：先通信与可观测，再缓存与消息，最后才是锁和事务。</li>
+<li>任何跨进程调用都要同时考虑超时、重试、幂等和降级，缺一个就会在流量高峰暴露。</li>
+</ul>
+<h2 id="延伸阅读"><a href="#延伸阅读" class="headerlink" title="延伸阅读"></a>延伸阅读</h2><ul>
+<li>原文参考（CSDN）：<a target="_blank" rel="noopener" href="https://blog.csdn.net/lissic_blog/article/details/81216508">https://blog.csdn.net/lissic_blog/article/details/81216508</a></li>
+</ul>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://www.zj183.top">是明菜啊</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://www.zj183.top/2019/09/21/%E5%88%86%E5%B8%83%E5%BC%8F%E7%B3%BB%E7%BB%9F%E5%BC%80%E5%8F%91%E8%AE%BE%E8%AE%A1/">https://www.zj183.top/2019/09/21/分布式系统开发设计/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://www.zj183.top" target="_blank">明菜の笔记</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E5%88%86%E5%B8%83%E5%BC%8F/">分布式</a><a class="post-meta__tags" href="/tags/%E5%BE%AE%E6%9C%8D%E5%8A%A1/">微服务</a></div><div class="post-share"><div class="social-share" data-image="https://cdn.zj183.top/images/covers/v2/cover-026-distributed.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2019/09/21/%E5%BE%AE%E6%9C%8D%E5%8A%A1%E3%80%81%E5%88%86%E5%B8%83%E5%BC%8F%E5%92%8C%E9%9B%86%E7%BE%A4%E7%9A%84%E5%BC%82%E5%90%8C%E7%82%B9/" title="微服务、分布式和集群的异同点"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-012-toolchain.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post" loading='lazy'><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">微服务、分布式和集群的异同点</div></div><div class="info-2"><div class="info-item-1">      「我们上了微服务，所以是分布式架构，后面再加集群」——这句话里三个词混用了三种口径：一个讲架构风格，两个讲部署方式。 它们并不互斥，也不是同一件事的不同叫法。本文用一张表把三者摆开，再用「10 个子任务」的例子说明分布式和集群到底差在哪。   三个词说的不是一件事先把定义钉死，后面才不会绕：  集群：多台服务器跑同一套业务，每台都能独立完成完整请求。 分布式：多台服务器分工，各自负责整体业务的一部分，合起来才是一次完整服务。 微服务：一种架构风格，把一个大应用按业务能力拆成一组小服务，每个服务独立开发、部署、扩容。  前两个是「怎么部署」，第三个是「怎么切分」。所以问「微服务...</div></div></div></a><a class="pagination-related" href="/2019/09/21/%E5%88%86%E5%B8%83%E5%BC%8F%E7%B3%BBID%E6%96%B9%E6%A1%88/" title="分布式系ID方案"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-027-distributed.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post" loading='lazy'><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">分布式系ID方案</div></div><div class="info-2"><div class="info-item-1">      分库分表之后，主键怎么保证全局唯一？如果这张表是订单，还希望 ID 趋势递增，最好一眼能看出下单时间。 一句话结论：没有银弹，先确认「要不要有序、能接受哪种外部依赖」，再在 UUID、数据库、Redis、Snowflake 之间选。 本文按生成位置分成三类，逐个讲每种方案的代价，最后说清楚时钟回拨这个绕不过去的坑。   为什么单机自增不够用单库单表时，auto_increment 简单可靠。拆成多个库表后，每张表都从 1 开始自增，订单表 A 和订单表 B 会生成相同的 ID，合并数据、按 ID 查询、迁移历史都会出问题。 即使不做分库，全局唯一 ID 通常还有两个隐含要求：...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2019/09/21/%E5%BE%AE%E6%9C%8D%E5%8A%A1%E3%80%81%E5%88%86%E5%B8%83%E5%BC%8F%E5%92%8C%E9%9B%86%E7%BE%A4%E7%9A%84%E5%BC%82%E5%90%8C%E7%82%B9/" title="微服务、分布式和集群的异同点"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-012-toolchain.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2019-09-22</div><div class="info-item-2">微服务、分布式和集群的异同点</div></div><div class="info-2"><div class="info-item-1">      「我们上了微服务，所以是分布式架构，后面再加集群」——这句话里三个词混用了三种口径：一个讲架构风格，两个讲部署方式。 它们并不互斥，也不是同一件事的不同叫法。本文用一张表把三者摆开，再用「10 个子任务」的例子说明分布式和集群到底差在哪。   三个词说的不是一件事先把定义钉死，后面才不会绕：  集群：多台服务器跑同一套业务，每台都能独立完成完整请求。 分布式：多台服务器分工，各自负责整体业务的一部分，合起来才是一次完整服务。 微服务：一种架构风格，把一个大应用按业务能力拆成一组小服务，每个服务独立开发、部署、扩容。  前两个是「怎么部署」，第三个是「怎么切分」。所以问「微服务...</div></div></div></a><a class="pagination-related" href="/2020/06/09/%E5%8F%AF%E9%9D%A0%E6%B6%88%E6%81%AF%E6%9C%80%E7%BB%88%E4%B8%80%E8%87%B4%E6%80%A7%E6%96%B9%E6%A1%88/" title="可靠消息最终一致性方案"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-030-distributed.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2020-06-10</div><div class="info-item-2">可靠消息最终一致性方案</div></div><div class="info-2"><div class="info-item-1">      上游本地事务成功了，消息却没发出去；消息发出去了，上游事务又回滚了；下游消费失败，消息却已经 ack 了——这三个缺口决定了「可靠消息」不能只靠一次 send。一句话结论：消息先落库，用本地事务的结果驱动「确认 &#x2F; 删除」，再用「待确认 &#x2F; 已发送 &#x2F; 已完成」三态加后台补偿保证至少一次投递，最后让下游用幂等消化重复。 本文讲一条消息从上游到下游的完整链路和补偿；2PC、TCC 等同步方案的对比看 分布式事务方案。   三个缺口先看清楚消息会在哪些地方断掉，后面的设计才有针对性。    缺口 场景 对应机制    本地事务成功，消息没发 写完数据...</div></div></div></a><a class="pagination-related" href="/2020/05/04/Redission%E5%88%86%E5%B8%83%E5%BC%8F%E9%94%81/" title="Redission分布式锁"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-086-redis.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2020-05-05</div><div class="info-item-2">Redission分布式锁</div></div><div class="info-2"><div class="info-item-1">      Redisson 的 RLock 用起来只有 lock() 和 unlock() 两行，真正难的是背后那套约定：锁在 Redis 里怎么表示、过期了谁来续、主从切换时会不会两个人同时拿到锁。一句话结论：它用 hash 结构加 Lua 脚本保证互斥和可重入，看门狗负责续期，但主从异步复制下仍可能出现双持有，RedLock 也未被证明绝对安全。 本文只讲「一个客户端怎么加锁、怎么释放、哪里会失效」；分布式锁和本地锁、事务的区别，放到《分布式锁和分布式事务概念》里讲。   锁在 Redis 里长什么样Redisson 的锁不是简单的 SET key value，而是一个 hash：...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.jpg?v=2" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="author-info-name">是明菜啊</div><div class="author-info-description">一只鱼被闷死在自己的梦里</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">89</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">29</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">14</div></a></div><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/18360732385" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:18360732385@163.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="https://music.163.com/#/user/home?id=54320974" target="_blank" title="网易云音乐"><i class="fas fa-headphones-alt" style="color: #C20C0C;"></i></a><a class="social-icon" href="https://x.com/zhangjian183" target="_blank" title="X"><i class="fab fa-x-twitter" style="color: #000000;"></i></a><a class="social-icon" href="/friends/" target="_blank" title="友链"><i class="fas fa-link" style="color: #1BA5B5;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">明菜の笔记 —— Java、分布式、数据库与微服务技术笔记</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8B%86%E5%88%86%E4%B9%8B%E5%90%8E%EF%BC%8C%E5%93%AA%E4%BA%9B%E8%83%BD%E5%8A%9B%E5%A4%B1%E6%95%88%E4%BA%86"><span class="toc-number">1.</span> <span class="toc-text">拆分之后，哪些能力失效了</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%88%86%E5%B8%83%E5%BC%8F%E6%9C%8D%E5%8A%A1%E6%A1%86%E6%9E%B6%EF%BC%9A%E5%85%88%E8%A7%A3%E5%86%B3%E3%80%8C%E6%80%8E%E4%B9%88%E6%89%BE%E5%88%B0%E5%AF%B9%E6%96%B9%E3%80%8D"><span class="toc-number">2.</span> <span class="toc-text">分布式服务框架：先解决「怎么找到对方」</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%88%86%E5%B8%83%E5%BC%8F%E4%BA%8B%E5%8A%A1%EF%BC%9A%E4%B8%80%E4%B8%AA%E4%B8%9A%E5%8A%A1%E8%B7%A8%E4%BA%86%E5%A4%9A%E4%B8%AA%E5%BA%93"><span class="toc-number">3.</span> <span class="toc-text">分布式事务：一个业务跨了多个库</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%88%86%E5%B8%83%E5%BC%8F%E9%94%81%EF%BC%9A%E6%8A%8A%E4%BA%92%E6%96%A5%E6%90%AC%E5%88%B0-JVM-%E5%A4%96"><span class="toc-number">4.</span> <span class="toc-text">分布式锁：把互斥搬到 JVM 外</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%88%86%E5%B8%83%E5%BC%8F%E7%BC%93%E5%AD%98%EF%BC%9A%E5%85%B1%E4%BA%AB%E6%95%B0%E6%8D%AE%E4%B8%8E%E4%BC%9A%E8%AF%9D"><span class="toc-number">5.</span> <span class="toc-text">分布式缓存：共享数据与会话</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%88%86%E5%B8%83%E5%BC%8F%E6%B6%88%E6%81%AF%E7%B3%BB%E7%BB%9F%EF%BC%9A%E6%8A%8A%E5%90%8C%E6%AD%A5%E8%B0%83%E7%94%A8%E6%94%B9%E6%88%90%E5%BC%82%E6%AD%A5"><span class="toc-number">6.</span> <span class="toc-text">分布式消息系统：把同步调用改成异步</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%88%86%E5%B8%83%E5%BC%8F%E6%90%9C%E7%B4%A2%EF%BC%9ALucene-%E4%B8%8D%E8%83%BD%E8%B7%A8%E8%BF%9B%E7%A8%8B%E5%85%B1%E4%BA%AB"><span class="toc-number">7.</span> <span class="toc-text">分布式搜索：Lucene 不能跨进程共享</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%85%8D%E7%BD%AE%E3%80%81%E6%97%A5%E5%BF%97%E3%80%81%E7%9B%91%E6%8E%A7%E4%B8%8E%E9%93%BE%E8%B7%AF%E8%BF%BD%E8%B8%AA"><span class="toc-number">8.</span> <span class="toc-text">配置、日志、监控与链路追踪</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%90%BD%E5%9C%B0%E9%A1%BA%E5%BA%8F"><span class="toc-number">9.</span> <span class="toc-text">落地顺序</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B8%B8%E8%A7%81%E5%9D%91%E4%B8%8E%E6%8E%92%E6%9F%A5"><span class="toc-number">10.</span> <span class="toc-text">常见坑与排查</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B0%8F%E7%BB%93"><span class="toc-number">11.</span> <span class="toc-text">小结</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BB%B6%E4%BC%B8%E9%98%85%E8%AF%BB"><span class="toc-number">12.</span> <span class="toc-text">延伸阅读</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/12/Agent%20Skills%EF%BC%9Adescription%20%E5%86%B3%E5%AE%9A%E6%AD%A3%E6%96%87%E4%BC%9A%E4%B8%8D%E4%BC%9A%E8%A2%AB%E8%AF%BB%E5%88%B0/" title="Agent Skills：description 决定正文会不会被读到"><img src="https://cdn.zj183.top/images/covers/v2/cover-090-skills.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Agent Skills：description 决定正文会不会被读到" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/12/Agent%20Skills%EF%BC%9Adescription%20%E5%86%B3%E5%AE%9A%E6%AD%A3%E6%96%87%E4%BC%9A%E4%B8%8D%E4%BC%9A%E8%A2%AB%E8%AF%BB%E5%88%B0/" title="Agent Skills：description 决定正文会不会被读到">Agent Skills：description 决定正文会不会被读到</a><time datetime="2026-12-12T14:25:27.000Z" title="发表于 2026-12-12 22:25:27">2026-12-12</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/12/MCP%E5%85%A5%E9%97%A8%EF%BC%9A%E6%8A%8A%E5%B7%B2%E6%9C%89%E6%9C%8D%E5%8A%A1%E6%8E%A5%E5%88%B0AI%E5%8A%A9%E6%89%8B/" title="MCP入门：把已有服务接到AI助手"><img src="https://cdn.zj183.top/images/covers/v2/cover-088-toolchain-yh.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="MCP入门：把已有服务接到AI助手" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/12/MCP%E5%85%A5%E9%97%A8%EF%BC%9A%E6%8A%8A%E5%B7%B2%E6%9C%89%E6%9C%8D%E5%8A%A1%E6%8E%A5%E5%88%B0AI%E5%8A%A9%E6%89%8B/" title="MCP入门：把已有服务接到AI助手">MCP入门：把已有服务接到AI助手</a><time datetime="2026-12-12T09:30:00.000Z" title="发表于 2026-12-12 17:30:00">2026-12-12</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/02/Spec%20Coding%20%E6%8A%80%E6%9C%AF%E6%80%BB%E7%BB%93/" title="Spec Coding 技术总结：规格驱动的 AI 编码全流程"><img src="https://cdn.zj183.top/images/covers/v2/cover-087-spec-coding.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Spec Coding 技术总结：规格驱动的 AI 编码全流程" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/02/Spec%20Coding%20%E6%8A%80%E6%9C%AF%E6%80%BB%E7%BB%93/" title="Spec Coding 技术总结：规格驱动的 AI 编码全流程">Spec Coding 技术总结：规格驱动的 AI 编码全流程</a><time datetime="2026-12-02T08:00:00.000Z" title="发表于 2026-12-02 16:00:00">2026-12-02</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2020/10/07/ThreadLocal/" title="ThreadLocal"><img src="https://cdn.zj183.top/images/covers/v2/cover-006-concurrency.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="ThreadLocal" loading='lazy'/></a><div class="content"><a class="title" href="/2020/10/07/ThreadLocal/" title="ThreadLocal">ThreadLocal</a><time datetime="2020-10-07T16:00:00.000Z" title="发表于 2020-10-08 00:00:00">2020-10-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2020/06/09/%E5%8F%AF%E9%9D%A0%E6%B6%88%E6%81%AF%E6%9C%80%E7%BB%88%E4%B8%80%E8%87%B4%E6%80%A7%E6%96%B9%E6%A1%88/" title="可靠消息最终一致性方案"><img src="https://cdn.zj183.top/images/covers/v2/cover-030-distributed.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="可靠消息最终一致性方案" loading='lazy'/></a><div class="content"><a class="title" href="/2020/06/09/%E5%8F%AF%E9%9D%A0%E6%B6%88%E6%81%AF%E6%9C%80%E7%BB%88%E4%B8%80%E8%87%B4%E6%80%A7%E6%96%B9%E6%A1%88/" title="可靠消息最终一致性方案">可靠消息最终一致性方案</a><time datetime="2020-06-09T16:00:00.000Z" title="发表于 2020-06-10 00:00:00">2020-06-10</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2019 - 2026 By 是明菜啊</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"></div><script src="/js/site.js?v=11" defer></script><script src="/js/wallpapers.js?v=1" defer></script><script src="/js/hero-slides.js?v=10" defer></script><script src="/js/hero-dock.js?v=2" defer></script><script src="/js/effects.js?v=3" defer></script><script src="/js/taxonomy-poetry.js?v=1" defer></script><script src="/js/blog-archive.js?v=1" defer></script><script src="/js/home-taxonomy-cloud.js?v=9" defer></script><script src="/js/ai-daily-pages.js?v=1" defer></script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      true
+        ? pjax.loadUrl('/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>

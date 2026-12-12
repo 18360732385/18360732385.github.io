@@ -1,0 +1,435 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>fastJson用法 | 明菜の笔记</title><meta name="author" content="是明菜啊"><meta name="copyright" content="是明菜啊"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="fastjson 对象与 JSON 互转、List 和 Map 处理、日期格式、@JSONField 用法以及几个高频踩坑点">
+<meta property="og:type" content="article">
+<meta property="og:title" content="fastJson用法">
+<meta property="og:url" content="https://www.zj183.top/2019/08/04/fastJson%E7%94%A8%E6%B3%95/index.html">
+<meta property="og:site_name" content="明菜の笔记">
+<meta property="og:description" content="fastjson 对象与 JSON 互转、List 和 Map 处理、日期格式、@JSONField 用法以及几个高频踩坑点">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://cdn.zj183.top/images/covers/v2/cover-008-toolchain.jpg">
+<meta property="article:published_time" content="2019-08-04T16:00:00.000Z">
+<meta property="article:modified_time" content="2019-08-04T16:00:00.000Z">
+<meta property="article:author" content="是明菜啊">
+<meta property="article:tag" content="工具">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://cdn.zj183.top/images/covers/v2/cover-008-toolchain.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "fastJson用法",
+  "url": "https://www.zj183.top/2019/08/04/fastJson%E7%94%A8%E6%B3%95/",
+  "image": "https://cdn.zj183.top/images/covers/v2/cover-008-toolchain.jpg",
+  "datePublished": "2019-08-04T16:00:00.000Z",
+  "dateModified": "2019-08-04T16:00:00.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "是明菜啊",
+      "url": "https://www.zj183.top"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.ico?v=2"><link rel="canonical" href="https://www.zj183.top/2019/08/04/fastJson%E7%94%A8%E6%B3%95/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="/lib/fontawesome/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          const mediaQueryDark = window.matchMedia('(prefers-color-scheme: dark)')
+          const mediaQueryLight = window.matchMedia('(prefers-color-scheme: light)')
+
+          if (theme === undefined) {
+            if (mediaQueryLight.matches) activateLightMode()
+            else if (mediaQueryDark.matches) activateDarkMode()
+            else {
+              const hour = new Date().getHours()
+              const start = 6
+              const end = 18
+              const isNight =
+                start < end
+                    ? hour < start || hour >= end
+                    : hour >= start || hour < end
+              isNight ? activateDarkMode() : activateLightMode()
+            }
+            mediaQueryDark.addEventListener('change', e => {
+              if (saveToLocal.get('theme') === undefined) {
+                e.matches ? activateDarkMode() : activateLightMode()
+              }
+            })
+          } else {
+            theme === 'light' ? activateLightMode() : activateDarkMode()
+          }
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":300,"highlightFullpage":false,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: true
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'fastJson用法',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="preload" href="/fonts/mingshan-brush.woff2?v=4" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/design-system.css?v=35"><link rel="stylesheet" href="/css/article-structure.css?v=5"><link rel="stylesheet" href="/css/mobile-fix.css?v=10"><link rel="stylesheet" href="/css/brush-title.css?v=4"><link rel="stylesheet" href="/css/wallpapers.css?v=3"><link rel="stylesheet" href="/css/effects.css?v=4"><link rel="stylesheet" href="/css/taxonomy-poetry.css?v=1"><link rel="stylesheet" href="/css/blog-archive.css?v=2"><link rel="stylesheet" href="/css/home-taxonomy-cloud.css?v=6"><link rel="stylesheet" href="/css/ai-daily-pages.css?v=1"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.jpg?v=2" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">89</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">29</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">14</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-blog"></i><span> 博客</span></a></div><div class="menus_item"><a class="site-page" href="/mylist/"><i class="fa-fw fas fa-feather"></i><span> 诗集</span></a></div><div class="menus_item"><a class="site-page" href="/wallpapers/"><i class="fa-fw fas fa-image"></i><span> 壁纸</span></a></div><div class="menus_item"><a class="site-page" href="/ai-daily/"><i class="fa-fw fas fa-newspaper"></i><span> 日报</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(https://cdn.zj183.top/images/covers/v2/cover-008-toolchain.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><img class="site-icon" src="/img/avatar.jpg?v=2" alt="Logo" loading='lazy'><span class="site-name">明菜の笔记</span></a><a class="nav-page-title" href="/"><span class="site-name">fastJson用法</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-blog"></i><span> 博客</span></a></div><div class="menus_item"><a class="site-page" href="/mylist/"><i class="fa-fw fas fa-feather"></i><span> 诗集</span></a></div><div class="menus_item"><a class="site-page" href="/wallpapers/"><i class="fa-fw fas fa-image"></i><span> 壁纸</span></a></div><div class="menus_item"><a class="site-page" href="/ai-daily/"><i class="fa-fw fas fa-newspaper"></i><span> 日报</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">fastJson用法</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="fa-fw post-meta-icon far fa-calendar-alt"></i><span class="post-meta-label">发表于</span><time datetime="2019-08-04T16:00:00.000Z" title="发表于 2019-08-05 00:00:00">2019-08-05</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Java%E5%9F%BA%E7%A1%80/">Java基础</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">1272</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>6 分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><figure class="post-cover">
+  <img src="https://cdn.zj183.top/images/covers/v2/cover-008-toolchain.jpg" alt="《fastJson用法》封面" loading="eager">
+</figure>
+
+<p>fastjson 的 API 数量不多，真正容易忘的是「哪个方法对应哪种类型」。同一份 JSON，转成 JavaBean、转成 <code>JSONObject</code>、转成 <code>List</code>，用的都是不同入口。</p>
+<p>一句话结论：序列化统一用 <code>JSON.toJSONString</code>，反序列化按目标类型选 <code>parseObject</code>、<code>parseArray</code> 或 <code>toJavaObject</code>，类型信息别丢。</p>
+<p>下面按对象、集合、日期、注解、坑的顺序整理。</p>
+<span id="more"></span>
+
+<h2 id="准备一个测试类"><a href="#准备一个测试类" class="headerlink" title="准备一个测试类"></a>准备一个测试类</h2><p>后面的示例都基于这个类。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Student</span> &#123;</span><br><span class="line">    <span class="keyword">private</span> String name;</span><br><span class="line">    <span class="keyword">private</span> <span class="type">int</span> age;</span><br><span class="line"></span><br><span class="line">    <span class="type">public</span> <span class="title function_">Student</span><span class="params">()</span> &#123;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="type">public</span> <span class="title function_">Student</span><span class="params">(String name, <span class="type">int</span> age)</span> &#123;</span><br><span class="line">        <span class="built_in">this</span>.name = name;</span><br><span class="line">        <span class="built_in">this</span>.age = age;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 省略 get、set、toString 方法</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>注意保留无参构造：反序列化要靠它创建实例。</p>
+<h2 id="对象与-JSON-字符串互转"><a href="#对象与-JSON-字符串互转" class="headerlink" title="对象与 JSON 字符串互转"></a>对象与 JSON 字符串互转</h2><p>先记住一张对照表，比翻文档快。</p>
+<table>
+<thead>
+<tr>
+<th>方向</th>
+<th>API</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>JavaBean → String</td>
+<td><code>JSON.toJSONString(bean)</code></td>
+</tr>
+<tr>
+<td>String → JavaBean</td>
+<td><code>JSON.parseObject(str, Student.class)</code></td>
+</tr>
+<tr>
+<td>String → JSONObject</td>
+<td><code>JSON.parseObject(str)</code></td>
+</tr>
+<tr>
+<td>JSONObject → JavaBean</td>
+<td><code>JSON.toJavaObject(jsonObject, Student.class)</code></td>
+</tr>
+<tr>
+<td>List → String</td>
+<td><code>JSON.toJSONString(list)</code></td>
+</tr>
+<tr>
+<td>String → List</td>
+<td><code>JSON.parseArray(str, Student.class)</code></td>
+</tr>
+</tbody></table>
+<h3 id="JavaBean-转-JSON-字符串"><a href="#JavaBean-转-JSON-字符串" class="headerlink" title="JavaBean 转 JSON 字符串"></a>JavaBean 转 JSON 字符串</h3><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">Student</span> <span class="variable">student</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">Student</span>(<span class="string">&quot;张三&quot;</span>, <span class="number">24</span>);</span><br><span class="line"><span class="type">String</span> <span class="variable">str1</span> <span class="operator">=</span> JSON.toJSONString(student);</span><br></pre></td></tr></table></figure>
+
+<p>输出：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&#123;&quot;age&quot;:24,&quot;name&quot;:&quot;张三&quot;&#125;</span><br></pre></td></tr></table></figure>
+
+<h3 id="JSON-字符串转-JavaBean"><a href="#JSON-字符串转-JavaBean" class="headerlink" title="JSON 字符串转 JavaBean"></a>JSON 字符串转 JavaBean</h3><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">Student</span> <span class="variable">stu1</span> <span class="operator">=</span> JSON.parseObject(str1, Student.class);</span><br></pre></td></tr></table></figure>
+
+<p>输出：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">student [name=张三, age=24]</span><br></pre></td></tr></table></figure>
+
+<h2 id="List-与-JSON-数组"><a href="#List-与-JSON-数组" class="headerlink" title="List 与 JSON 数组"></a>List 与 JSON 数组</h2><p><code>List</code> 序列化后就是 JSON 数组，反序列化时要注意把元素类型一起传进去。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">List</span>&lt;Student&gt; <span class="variable">list</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">ArrayList</span>&lt;&gt;();</span><br><span class="line">list.add(<span class="keyword">new</span> <span class="title class_">Student</span>(<span class="string">&quot;张三&quot;</span>, <span class="number">24</span>));</span><br><span class="line">list.add(<span class="keyword">new</span> <span class="title class_">Student</span>(<span class="string">&quot;李四&quot;</span>, <span class="number">23</span>));</span><br><span class="line"></span><br><span class="line"><span class="type">String</span> <span class="variable">str2</span> <span class="operator">=</span> JSON.toJSONString(list);</span><br></pre></td></tr></table></figure>
+
+<p>输出：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[&#123;&quot;age&quot;:24,&quot;name&quot;:&quot;张三&quot;&#125;,&#123;&quot;age&quot;:23,&quot;name&quot;:&quot;李四&quot;&#125;]</span><br></pre></td></tr></table></figure>
+
+<p>反过来解析时，<code>JSON.parseArray(str2)</code> 得到的是 <code>JSONArray</code>，里面的元素是 <code>JSONObject</code>，不是 <code>Student</code>。想直接拿到对象列表，必须传 <code>Class</code>：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">List</span>&lt;Student&gt; <span class="variable">students</span> <span class="operator">=</span> JSON.parseArray(str2, Student.class);</span><br></pre></td></tr></table></figure>
+
+<p>如果目标类型本身带泛型，比如 <code>List&lt;Student&gt;</code> 包在 <code>Result&lt;T&gt;</code> 里，就用 <code>TypeReference</code> 把泛型信息留住，否则只能拿到 <code>JSONObject</code>。</p>
+<h2 id="JSONObject-与-JSONArray"><a href="#JSONObject-与-JSONArray" class="headerlink" title="JSONObject 与 JSONArray"></a>JSONObject 与 JSONArray</h2><p><code>JSONObject</code> 本质是一个 <code>Map&lt;String, Object&gt;</code>，<code>JSONArray</code> 是一个 <code>List&lt;Object&gt;</code>。它们适合在字段不固定的场景里做中转。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">Student</span> <span class="variable">student</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">Student</span>(<span class="string">&quot;张三&quot;</span>, <span class="number">24</span>);</span><br><span class="line"></span><br><span class="line"><span class="type">JSONObject</span> <span class="variable">jsonObject1</span> <span class="operator">=</span> (JSONObject) JSON.toJSON(student);</span><br><span class="line"><span class="type">String</span> <span class="variable">str4</span> <span class="operator">=</span> JSON.toJSONString(jsonObject1);</span><br><span class="line"></span><br><span class="line"><span class="type">String</span> <span class="variable">name</span> <span class="operator">=</span> jsonObject1.getString(<span class="string">&quot;name&quot;</span>);</span><br></pre></td></tr></table></figure>
+
+<p>输出分别是：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&#123;&quot;name&quot;:&quot;张三&quot;,&quot;age&quot;:24&#125;</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">张三</span><br></pre></td></tr></table></figure>
+
+<p>从 <code>JSONArray</code> 里逐个取对象再转实体：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">JSONArray</span> <span class="variable">jsonArrays</span> <span class="operator">=</span> (JSONArray) JSON.toJSON(list);</span><br><span class="line"></span><br><span class="line"><span class="keyword">for</span> (<span class="type">int</span> <span class="variable">i</span> <span class="operator">=</span> <span class="number">0</span>; i &lt; jsonArrays.size(); i++) &#123;</span><br><span class="line">    System.out.println(jsonArrays.getJSONObject(i));</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>如果要还原成对象列表：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">List</span>&lt;Student&gt; <span class="variable">myList</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">ArrayList</span>&lt;&gt;();</span><br><span class="line"><span class="keyword">for</span> (<span class="type">int</span> <span class="variable">i</span> <span class="operator">=</span> <span class="number">0</span>; i &lt; jsonArrays.size(); i++) &#123;</span><br><span class="line">    <span class="type">Student</span> <span class="variable">student3</span> <span class="operator">=</span> JSON.toJavaObject(jsonArrays.getJSONObject(i), Student.class);</span><br><span class="line">    myList.add(student3);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h2 id="日期格式"><a href="#日期格式" class="headerlink" title="日期格式"></a>日期格式</h2><p>fastjson 默认把 <code>Date</code> 序列化成毫秒时间戳（<code>long</code>），前端拿到的是一个数字，通常不是想要的格式。有两种改法。</p>
+<p><strong>单次调用指定格式</strong>：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">String</span> <span class="variable">json</span> <span class="operator">=</span> JSON.toJSONStringWithDateFormat(</span><br><span class="line">        student, <span class="string">&quot;yyyy-MM-dd HH:mm:ss&quot;</span>, SerializerFeature.WriteDateUseDateFormat);</span><br></pre></td></tr></table></figure>
+
+<p><strong>字段级指定格式</strong>，适合只在个别字段上生效：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@JSONField(format = &quot;yyyy-MM-dd HH:mm:ss&quot;)</span></span><br><span class="line"><span class="keyword">private</span> Date createTime;</span><br></pre></td></tr></table></figure>
+
+<p>反序列化时，<code>@JSONField(format = ...)</code> 会按同样的模式解析，所以两端的格式必须一致。</p>
+<p>还要注意时区：fastjson 默认使用 JVM 的默认时区，服务器和客户端时区不同时，同一个时间戳会被格式化成不同的字符串。跨时区系统里，建议统一存时间戳或用 UTC。</p>
+<h2 id="JSONField-常用属性"><a href="#JSONField-常用属性" class="headerlink" title="@JSONField 常用属性"></a>@JSONField 常用属性</h2><table>
+<thead>
+<tr>
+<th>属性</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>name</code></td>
+<td>指定序列化后的字段名，解决驼峰与下划线不一致</td>
+</tr>
+<tr>
+<td><code>format</code></td>
+<td>日期格式化模式</td>
+</tr>
+<tr>
+<td><code>serialize</code></td>
+<td>是否参与序列化，<code>false</code> 时该字段不输出</td>
+</tr>
+<tr>
+<td><code>deserialize</code></td>
+<td>是否参与反序列化，<code>false</code> 时该字段不会被赋值</td>
+</tr>
+<tr>
+<td><code>ordinal</code></td>
+<td>指定字段输出顺序</td>
+</tr>
+<tr>
+<td><code>serializeUsing</code> &#x2F; <code>deserializeUsing</code></td>
+<td>指定自定义的序列化 &#x2F; 反序列化器</td>
+</tr>
+<tr>
+<td><code>alternateNames</code></td>
+<td>反序列化时兼容的备用字段名</td>
+</tr>
+</tbody></table>
+<p>示例：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Order</span> &#123;</span><br><span class="line">    <span class="meta">@JSONField(name = &quot;order_id&quot;)</span></span><br><span class="line">    <span class="keyword">private</span> String orderId;</span><br><span class="line"></span><br><span class="line">    <span class="meta">@JSONField(format = &quot;yyyy-MM-dd&quot;)</span></span><br><span class="line">    <span class="keyword">private</span> Date createDate;</span><br><span class="line"></span><br><span class="line">    <span class="meta">@JSONField(serialize = false)</span></span><br><span class="line">    <span class="keyword">private</span> String internalToken;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h2 id="常见坑"><a href="#常见坑" class="headerlink" title="常见坑"></a>常见坑</h2><ul>
+<li><strong>泛型丢失。</strong> <code>parseObject(str, Student.class)</code> 只能还原简单对象；集合要 <code>parseArray(str, Student.class)</code>，嵌套泛型要 <code>TypeReference</code>。</li>
+<li><strong>null 字段消失。</strong> 默认不输出值为 <code>null</code> 的字段，需要保留时加 <code>SerializerFeature.WriteMapNullValue</code>。</li>
+<li><strong>字段顺序不固定。</strong> 默认输出顺序不保证与声明一致，依赖顺序时用 <code>@JSONField(ordinal = ...)</code> 或 <code>Feature.OrderedField</code>。</li>
+<li><strong>内部类反序列化失败。</strong> 非静态内部类没有无参构造，必须声明成 <code>static</code>。</li>
+<li><strong>循环引用打转。</strong> 对象互相引用时默认输出 <code>{&quot;$ref&quot;:&quot;$&quot;}</code>，能接受就留着，不能接受再关掉循环引用检测，但要先确认不会无限递归。</li>
+<li><strong>大整数精度。</strong> 超过 2^53 的 <code>Long</code> 传到前端 JS 会丢精度，用字符串传更稳。</li>
+<li><strong>命名不规范。</strong> <code>getURL()</code> 这类字段生成的 JSON 名可能和预期不同，统一按 <code>@JSONField(name = ...)</code> 显式指定最保险。</li>
+<li><strong>安全。</strong> 生产环境要关注反序列化风险与版本更新，不要对不可信输入开启 autoType。</li>
+</ul>
+<h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><ul>
+<li>序列化只有一个入口：<code>JSON.toJSONString</code>，日期格式用 <code>toJSONStringWithDateFormat</code> 或 <code>@JSONField(format)</code> 指定。</li>
+<li>反序列化按目标类型选方法：对象用 <code>parseObject</code>，集合用 <code>parseArray</code>，<code>JSONObject</code> 转实体用 <code>toJavaObject</code>。</li>
+<li>集合和泛型场景一定要带 <code>Class</code> 或 <code>TypeReference</code>，否则只能拿到 <code>JSONObject</code>。</li>
+<li><code>@JSONField</code> 主要管四件事：改名、日期格式、序列化开关、字段顺序。</li>
+<li>无参构造、静态内部类、null 输出、泛型擦除，是排查「字段为空」问题的第一顺序。</li>
+</ul>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://www.zj183.top">是明菜啊</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://www.zj183.top/2019/08/04/fastJson%E7%94%A8%E6%B3%95/">https://www.zj183.top/2019/08/04/fastJson用法/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://www.zj183.top" target="_blank">明菜の笔记</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E5%B7%A5%E5%85%B7/">工具</a></div><div class="post-share"><div class="social-share" data-image="https://cdn.zj183.top/images/covers/v2/cover-008-toolchain.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2019/08/11/MySQL%E7%B4%A2%E5%BC%95/" title="MySQL索引"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-055-mysql.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post" loading='lazy'><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">MySQL索引</div></div><div class="info-2"><div class="info-item-1">      索引是为了提高查询效率而建立的数据结构，以文件形式落在磁盘上。它把「逐行扫描」换成「按 key 定位」，代价是占用空间、拖慢写入。InnoDB 的常规索引是 B+ 树，理解它的结构，联合索引、最左前缀、回表、覆盖索引这些概念就都能串起来。这篇先讲结构，再讲怎么建，最后讲怎么用 EXPLAIN 验证。   三种候选结构选什么结构，取决于要支持哪些查询、写入有多频繁。    结构 等值查询 范围查询 写入代价 结论    哈希表 O(1) 不支持 低 只适合等值，区间查询要全扫   有序数组 O(log n) 快 高，插入要挪数据 只适合静态数据、不再修改的表   B+ 树 O(...</div></div></div></a><a class="pagination-related" href="/2019/07/19/MySql%E8%BF%9B%E9%98%B66.%E7%B4%A2%E5%BC%95%E5%A4%B1%E6%95%88/" title="MySql进阶6.索引失效"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-054-mysql.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post" loading='lazy'><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">MySql进阶6.索引失效</div></div><div class="info-2"><div class="info-item-1">      索引建了不代表会用上。同一个联合索引，where a = 1 and b = 2 能走，where b = 2 就走不了，差别不在写法风格，而在 B+ 树只能按索引列的顺序定位。这篇把常见的失效场景按原因归类，每条都给可复现的 SQL，并说明怎么验证。   先准备一张表和两个索引后面所有示例都基于这张表，字段类型刻意区分了字符串和数字。 1234567891011CREATE TABLE user (  id      INT PRIMARY KEY AUTO_INCREMENT,  username VARCHAR(20),  no      VARCHAR(20),  p...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2020/03/01/Docker%E8%BF%9B%E9%98%B6/" title="Docker进阶"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-013-toolchain.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2020-03-02</div><div class="info-item-2">Docker进阶</div></div><div class="info-2"><div class="info-item-1">      会敲 docker run 只算入门。真正的日常工作有三件事：用 Dockerfile 稳定地产出镜像、把镜像推到私有仓库、用 Compose 把多个容器串起来跑。 本文用一个 Flask + Redis 的小应用串完这条链路，命令都是可执行的，Dockerfile 会给「能跑」和「构建快」两个版本。   一个可运行的最小镜像三个文件放在同一目录：Dockerfile、requirements.txt、app.py。 1234567891011121314151617181920# 在 python:2.7-slim 基础上构建（仅沿用原文示例，2.7 已停止维护）FROM ...</div></div></div></a><a class="pagination-related" href="/2020/03/01/Docker%E5%91%BD%E4%BB%A4/" title="Docker命令"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-014-toolchain.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2020-03-02</div><div class="info-item-2">Docker命令</div></div><div class="info-2"><div class="info-item-1">      这篇是速查表，不解释 Docker 原理，只解决「命令忘了、参数记不清」。按镜像、容器、网络、数据卷、清理五组归类，每条给用途，容易出错的单独标出来。 所有命令都在 Linux 上验证过，镜像名和容器名按自己的业务替换。   安装与开机自启CentOS 上最省事的写法是先更新源再装发行版自带的 docker： 12yum -y updateyum install docker -y  发行版仓库里的版本通常偏旧。要装新版得先加 docker-ce 源，CentOS 8 之后包管理器也变成 dnf，具体步骤视发行版版本而定。 服务管理统一走 systemctl： 12345sy...</div></div></div></a><a class="pagination-related" href="/2019/08/14/IDEA%E6%8F%92%E4%BB%B6%E5%92%8C%E6%A8%A1%E6%9D%BF/" title="IDEA插件和模板"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-009-toolchain.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2019-08-15</div><div class="info-item-2">IDEA插件和模板</div></div><div class="info-2"><div class="info-item-1">      插件装多了拖慢启动，装少了又总在重复劳动。真正值得常驻的其实不多：几个补全手速的、一个管代码规范的，再加一套能省掉样板注释的模板。 一句话结论：插件按「省操作、管规范」两类挑，模板按「类、方法、日志」三处配，剩下的都可以临时装。 下面按效率插件、代码规范、模板配置三类整理，每项只写它到底解决什么问题。   效率插件这一类的共同点是减少鼠标操作和上下文切换，装完就能感觉到差别。    插件 用途    Key Promoter X 用鼠标点菜单时提示对应快捷键，并记录你已掌握的快捷键   Translation 在 IDE 内直接翻译选中的单词或句子，不用切到浏览器   Cod...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.jpg?v=2" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="author-info-name">是明菜啊</div><div class="author-info-description">一只鱼被闷死在自己的梦里</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">89</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">29</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">14</div></a></div><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/18360732385" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:18360732385@163.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="https://music.163.com/#/user/home?id=54320974" target="_blank" title="网易云音乐"><i class="fas fa-headphones-alt" style="color: #C20C0C;"></i></a><a class="social-icon" href="https://x.com/zhangjian183" target="_blank" title="X"><i class="fab fa-x-twitter" style="color: #000000;"></i></a><a class="social-icon" href="/friends/" target="_blank" title="友链"><i class="fas fa-link" style="color: #1BA5B5;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">明菜の笔记 —— Java、分布式、数据库与微服务技术笔记</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%87%86%E5%A4%87%E4%B8%80%E4%B8%AA%E6%B5%8B%E8%AF%95%E7%B1%BB"><span class="toc-number">1.</span> <span class="toc-text">准备一个测试类</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AF%B9%E8%B1%A1%E4%B8%8E-JSON-%E5%AD%97%E7%AC%A6%E4%B8%B2%E4%BA%92%E8%BD%AC"><span class="toc-number">2.</span> <span class="toc-text">对象与 JSON 字符串互转</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#JavaBean-%E8%BD%AC-JSON-%E5%AD%97%E7%AC%A6%E4%B8%B2"><span class="toc-number">2.1.</span> <span class="toc-text">JavaBean 转 JSON 字符串</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#JSON-%E5%AD%97%E7%AC%A6%E4%B8%B2%E8%BD%AC-JavaBean"><span class="toc-number">2.2.</span> <span class="toc-text">JSON 字符串转 JavaBean</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#List-%E4%B8%8E-JSON-%E6%95%B0%E7%BB%84"><span class="toc-number">3.</span> <span class="toc-text">List 与 JSON 数组</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#JSONObject-%E4%B8%8E-JSONArray"><span class="toc-number">4.</span> <span class="toc-text">JSONObject 与 JSONArray</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%97%A5%E6%9C%9F%E6%A0%BC%E5%BC%8F"><span class="toc-number">5.</span> <span class="toc-text">日期格式</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#JSONField-%E5%B8%B8%E7%94%A8%E5%B1%9E%E6%80%A7"><span class="toc-number">6.</span> <span class="toc-text">@JSONField 常用属性</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B8%B8%E8%A7%81%E5%9D%91"><span class="toc-number">7.</span> <span class="toc-text">常见坑</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B0%8F%E7%BB%93"><span class="toc-number">8.</span> <span class="toc-text">小结</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/12/Agent%20Skills%EF%BC%9Adescription%20%E5%86%B3%E5%AE%9A%E6%AD%A3%E6%96%87%E4%BC%9A%E4%B8%8D%E4%BC%9A%E8%A2%AB%E8%AF%BB%E5%88%B0/" title="Agent Skills：description 决定正文会不会被读到"><img src="https://cdn.zj183.top/images/covers/v2/cover-090-skills.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Agent Skills：description 决定正文会不会被读到" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/12/Agent%20Skills%EF%BC%9Adescription%20%E5%86%B3%E5%AE%9A%E6%AD%A3%E6%96%87%E4%BC%9A%E4%B8%8D%E4%BC%9A%E8%A2%AB%E8%AF%BB%E5%88%B0/" title="Agent Skills：description 决定正文会不会被读到">Agent Skills：description 决定正文会不会被读到</a><time datetime="2026-12-12T14:25:27.000Z" title="发表于 2026-12-12 22:25:27">2026-12-12</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/12/MCP%E5%85%A5%E9%97%A8%EF%BC%9A%E6%8A%8A%E5%B7%B2%E6%9C%89%E6%9C%8D%E5%8A%A1%E6%8E%A5%E5%88%B0AI%E5%8A%A9%E6%89%8B/" title="MCP入门：把已有服务接到AI助手"><img src="https://cdn.zj183.top/images/covers/v2/cover-088-toolchain-yh.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="MCP入门：把已有服务接到AI助手" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/12/MCP%E5%85%A5%E9%97%A8%EF%BC%9A%E6%8A%8A%E5%B7%B2%E6%9C%89%E6%9C%8D%E5%8A%A1%E6%8E%A5%E5%88%B0AI%E5%8A%A9%E6%89%8B/" title="MCP入门：把已有服务接到AI助手">MCP入门：把已有服务接到AI助手</a><time datetime="2026-12-12T09:30:00.000Z" title="发表于 2026-12-12 17:30:00">2026-12-12</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/02/Spec%20Coding%20%E6%8A%80%E6%9C%AF%E6%80%BB%E7%BB%93/" title="Spec Coding 技术总结：规格驱动的 AI 编码全流程"><img src="https://cdn.zj183.top/images/covers/v2/cover-087-spec-coding.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Spec Coding 技术总结：规格驱动的 AI 编码全流程" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/02/Spec%20Coding%20%E6%8A%80%E6%9C%AF%E6%80%BB%E7%BB%93/" title="Spec Coding 技术总结：规格驱动的 AI 编码全流程">Spec Coding 技术总结：规格驱动的 AI 编码全流程</a><time datetime="2026-12-02T08:00:00.000Z" title="发表于 2026-12-02 16:00:00">2026-12-02</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2020/10/07/ThreadLocal/" title="ThreadLocal"><img src="https://cdn.zj183.top/images/covers/v2/cover-006-concurrency.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="ThreadLocal" loading='lazy'/></a><div class="content"><a class="title" href="/2020/10/07/ThreadLocal/" title="ThreadLocal">ThreadLocal</a><time datetime="2020-10-07T16:00:00.000Z" title="发表于 2020-10-08 00:00:00">2020-10-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2020/06/09/%E5%8F%AF%E9%9D%A0%E6%B6%88%E6%81%AF%E6%9C%80%E7%BB%88%E4%B8%80%E8%87%B4%E6%80%A7%E6%96%B9%E6%A1%88/" title="可靠消息最终一致性方案"><img src="https://cdn.zj183.top/images/covers/v2/cover-030-distributed.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="可靠消息最终一致性方案" loading='lazy'/></a><div class="content"><a class="title" href="/2020/06/09/%E5%8F%AF%E9%9D%A0%E6%B6%88%E6%81%AF%E6%9C%80%E7%BB%88%E4%B8%80%E8%87%B4%E6%80%A7%E6%96%B9%E6%A1%88/" title="可靠消息最终一致性方案">可靠消息最终一致性方案</a><time datetime="2020-06-09T16:00:00.000Z" title="发表于 2020-06-10 00:00:00">2020-06-10</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2019 - 2026 By 是明菜啊</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"></div><script src="/js/site.js?v=11" defer></script><script src="/js/wallpapers.js?v=1" defer></script><script src="/js/hero-slides.js?v=10" defer></script><script src="/js/hero-dock.js?v=2" defer></script><script src="/js/effects.js?v=3" defer></script><script src="/js/taxonomy-poetry.js?v=1" defer></script><script src="/js/blog-archive.js?v=1" defer></script><script src="/js/home-taxonomy-cloud.js?v=9" defer></script><script src="/js/ai-daily-pages.js?v=1" defer></script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      true
+        ? pjax.loadUrl('/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>

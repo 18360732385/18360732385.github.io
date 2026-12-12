@@ -1,0 +1,535 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Docker命令 | 明菜の笔记</title><meta name="author" content="是明菜啊"><meta name="copyright" content="是明菜啊"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="镜像、容器、网络、数据卷、清理五组命令速查，附参数含义与容易踩的坑">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Docker命令">
+<meta property="og:url" content="https://www.zj183.top/2020/03/01/Docker%E5%91%BD%E4%BB%A4/index.html">
+<meta property="og:site_name" content="明菜の笔记">
+<meta property="og:description" content="镜像、容器、网络、数据卷、清理五组命令速查，附参数含义与容易踩的坑">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://cdn.zj183.top/images/covers/v2/cover-014-toolchain.jpg">
+<meta property="article:published_time" content="2020-03-01T16:00:00.000Z">
+<meta property="article:modified_time" content="2020-03-01T16:00:00.000Z">
+<meta property="article:author" content="是明菜啊">
+<meta property="article:tag" content="Docker">
+<meta property="article:tag" content="工具">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://cdn.zj183.top/images/covers/v2/cover-014-toolchain.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Docker命令",
+  "url": "https://www.zj183.top/2020/03/01/Docker%E5%91%BD%E4%BB%A4/",
+  "image": "https://cdn.zj183.top/images/covers/v2/cover-014-toolchain.jpg",
+  "datePublished": "2020-03-01T16:00:00.000Z",
+  "dateModified": "2020-03-01T16:00:00.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "是明菜啊",
+      "url": "https://www.zj183.top"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.ico?v=2"><link rel="canonical" href="https://www.zj183.top/2020/03/01/Docker%E5%91%BD%E4%BB%A4/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="/lib/fontawesome/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          const mediaQueryDark = window.matchMedia('(prefers-color-scheme: dark)')
+          const mediaQueryLight = window.matchMedia('(prefers-color-scheme: light)')
+
+          if (theme === undefined) {
+            if (mediaQueryLight.matches) activateLightMode()
+            else if (mediaQueryDark.matches) activateDarkMode()
+            else {
+              const hour = new Date().getHours()
+              const start = 6
+              const end = 18
+              const isNight =
+                start < end
+                    ? hour < start || hour >= end
+                    : hour >= start || hour < end
+              isNight ? activateDarkMode() : activateLightMode()
+            }
+            mediaQueryDark.addEventListener('change', e => {
+              if (saveToLocal.get('theme') === undefined) {
+                e.matches ? activateDarkMode() : activateLightMode()
+              }
+            })
+          } else {
+            theme === 'light' ? activateLightMode() : activateDarkMode()
+          }
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":300,"highlightFullpage":false,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: true
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Docker命令',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="preload" href="/fonts/mingshan-brush.woff2?v=4" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/design-system.css?v=35"><link rel="stylesheet" href="/css/article-structure.css?v=5"><link rel="stylesheet" href="/css/mobile-fix.css?v=10"><link rel="stylesheet" href="/css/brush-title.css?v=4"><link rel="stylesheet" href="/css/wallpapers.css?v=3"><link rel="stylesheet" href="/css/effects.css?v=4"><link rel="stylesheet" href="/css/taxonomy-poetry.css?v=1"><link rel="stylesheet" href="/css/blog-archive.css?v=2"><link rel="stylesheet" href="/css/home-taxonomy-cloud.css?v=6"><link rel="stylesheet" href="/css/ai-daily-pages.css?v=1"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.jpg?v=2" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">89</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">29</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">14</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-blog"></i><span> 博客</span></a></div><div class="menus_item"><a class="site-page" href="/mylist/"><i class="fa-fw fas fa-feather"></i><span> 诗集</span></a></div><div class="menus_item"><a class="site-page" href="/wallpapers/"><i class="fa-fw fas fa-image"></i><span> 壁纸</span></a></div><div class="menus_item"><a class="site-page" href="/ai-daily/"><i class="fa-fw fas fa-newspaper"></i><span> 日报</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(https://cdn.zj183.top/images/covers/v2/cover-014-toolchain.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><img class="site-icon" src="/img/avatar.jpg?v=2" alt="Logo" loading='lazy'><span class="site-name">明菜の笔记</span></a><a class="nav-page-title" href="/"><span class="site-name">Docker命令</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-blog"></i><span> 博客</span></a></div><div class="menus_item"><a class="site-page" href="/mylist/"><i class="fa-fw fas fa-feather"></i><span> 诗集</span></a></div><div class="menus_item"><a class="site-page" href="/wallpapers/"><i class="fa-fw fas fa-image"></i><span> 壁纸</span></a></div><div class="menus_item"><a class="site-page" href="/ai-daily/"><i class="fa-fw fas fa-newspaper"></i><span> 日报</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">Docker命令</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="fa-fw post-meta-icon far fa-calendar-alt"></i><span class="post-meta-label">发表于</span><time datetime="2020-03-01T16:00:00.000Z" title="发表于 2020-03-02 00:00:00">2020-03-02</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E5%8C%96/">工具与工程化</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">2042</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>9 分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><figure class="post-cover">
+  <img src="https://cdn.zj183.top/images/covers/v2/cover-014-toolchain.jpg" alt="《Docker命令》封面" loading="eager">
+</figure>
+
+<p>这篇是速查表，不解释 Docker 原理，只解决「命令忘了、参数记不清」。按镜像、容器、网络、数据卷、清理五组归类，每条给用途，容易出错的单独标出来。</p>
+<p>所有命令都在 Linux 上验证过，镜像名和容器名按自己的业务替换。</p>
+<span id="more"></span>
+
+<h2 id="安装与开机自启"><a href="#安装与开机自启" class="headerlink" title="安装与开机自启"></a>安装与开机自启</h2><p>CentOS 上最省事的写法是先更新源再装发行版自带的 docker：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">yum -y update</span><br><span class="line">yum install docker -y</span><br></pre></td></tr></table></figure>
+
+<p>发行版仓库里的版本通常偏旧。要装新版得先加 docker-ce 源，CentOS 8 之后包管理器也变成 <code>dnf</code>，<strong>具体步骤视发行版版本而定</strong>。</p>
+<p>服务管理统一走 systemctl：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">systemctl start docker.service      <span class="comment"># 启动</span></span><br><span class="line">systemctl status docker.service     <span class="comment"># 查看状态</span></span><br><span class="line">systemctl stop docker.service       <span class="comment"># 停止</span></span><br><span class="line">systemctl restart docker.service    <span class="comment"># 重启</span></span><br><span class="line"><span class="built_in">sudo</span> systemctl <span class="built_in">enable</span> docker        <span class="comment"># 加入开机自启</span></span><br></pre></td></tr></table></figure>
+
+<h2 id="配置镜像加速器"><a href="#配置镜像加速器" class="headerlink" title="配置镜像加速器"></a>配置镜像加速器</h2><p>国内直连 Docker Hub 拉镜像很慢，配一个镜像加速地址：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> <span class="built_in">mkdir</span> -p /etc/docker</span><br><span class="line"><span class="built_in">sudo</span> <span class="built_in">tee</span> /etc/docker/daemon.json &lt;&lt;-<span class="string">&#x27;EOF&#x27;</span></span><br><span class="line">&#123;</span><br><span class="line">  <span class="string">&quot;registry-mirrors&quot;</span>: [<span class="string">&quot;https://hvmf8r55.mirror.aliyuncs.com&quot;</span>]</span><br><span class="line">&#125;</span><br><span class="line">EOF</span><br><span class="line"><span class="built_in">sudo</span> systemctl daemon-reload</span><br><span class="line"><span class="built_in">sudo</span> systemctl restart docker</span><br></pre></td></tr></table></figure>
+
+<p>注意 <code>daemon.json</code> 里的地址是当年个人申请的，现在多半已失效，换成自己账号下的加速地址。改完必须 <code>daemon-reload</code> 再重启，否则配置不生效。</p>
+<p>确认生效不要只看文件内容，<code>docker info</code> 里能看到实际生效的 <code>Registry Mirrors</code> 才作数：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">tail</span> /etc/docker/daemon.json</span><br><span class="line">docker info | grep -A 3 <span class="string">&quot;Registry Mirrors&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p>顺手把排查常用的工具装上：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">yum install iproute ftp bind-utils net-tools wget -y</span><br></pre></td></tr></table></figure>
+
+<h2 id="镜像：拉、看、删、打标、推"><a href="#镜像：拉、看、删、打标、推" class="headerlink" title="镜像：拉、看、删、打标、推"></a>镜像：拉、看、删、打标、推</h2><p>镜像相关的操作最常用，先记这张表。</p>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>命令</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>搜镜像</td>
+<td><code>docker search nginx</code></td>
+</tr>
+<tr>
+<td>拉镜像</td>
+<td><code>docker pull nginx:1.19</code></td>
+</tr>
+<tr>
+<td>看本地镜像</td>
+<td><code>docker images</code></td>
+</tr>
+<tr>
+<td>删镜像</td>
+<td><code>docker rmi nginx:1.19</code></td>
+</tr>
+<tr>
+<td>删全部镜像</td>
+<td><code>docker rmi $(docker images -q)</code></td>
+</tr>
+<tr>
+<td>打标签</td>
+<td><code>docker tag 源镜像:tag 新镜像:tag</code></td>
+</tr>
+<tr>
+<td>登录仓库</td>
+<td><code>docker login</code></td>
+</tr>
+<tr>
+<td>推镜像</td>
+<td><code>docker push 用户名/镜像名:tag</code></td>
+</tr>
+<tr>
+<td>导出镜像</td>
+<td><code>docker save -o nginx.tar nginx:1.19</code></td>
+</tr>
+<tr>
+<td>导入镜像</td>
+<td><code>docker load -i nginx.tar</code></td>
+</tr>
+</tbody></table>
+<p><code>docker tag</code> 只是给同一个镜像 ID 再起一个名字，不复制数据，所以 <code>docker images</code> 里会出现两行 ID 相同的记录：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker tag nginx:1.19 registry.cn-hangzhou.aliyuncs.com/jueduifeng/zj:p1</span><br></pre></td></tr></table></figure>
+
+<p>推送到私有仓库时，镜像名必须带仓库地址，且<strong>推之前就得 tag 成带地址的名字</strong>，推的时候现改来不及：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">docker login registry.cn-hangzhou.aliyuncs.com</span><br><span class="line">docker push registry.cn-hangzhou.aliyuncs.com/jueduifeng/zj:p1</span><br></pre></td></tr></table></figure>
+
+<p>镜像被容器引用时 <code>docker rmi</code> 会报 <code>image is being used by running container</code>，得先删容器，或者 <code>-f</code> 强删（不推荐，容易留下悬空容器）。</p>
+<h2 id="容器：从-run-到-rm"><a href="#容器：从-run-到-rm" class="headerlink" title="容器：从 run 到 rm"></a>容器：从 run 到 rm</h2><p>容器的生命周期命令按顺序记：</p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>命令</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>创建不启动</td>
+<td><code>docker create</code></td>
+</tr>
+<tr>
+<td>创建并运行</td>
+<td><code>docker run</code></td>
+</tr>
+<tr>
+<td>启动 &#x2F; 停止 &#x2F; 重启</td>
+<td><code>docker start</code> &#x2F; <code>docker stop</code> &#x2F; <code>docker restart</code></td>
+</tr>
+<tr>
+<td>暂停 &#x2F; 恢复</td>
+<td><code>docker pause</code> &#x2F; <code>docker unpause</code></td>
+</tr>
+<tr>
+<td>进容器</td>
+<td><code>docker exec -it 容器名 /bin/bash</code></td>
+</tr>
+<tr>
+<td>看运行中容器</td>
+<td><code>docker ps</code></td>
+</tr>
+<tr>
+<td>看全部容器</td>
+<td><code>docker ps -a</code></td>
+</tr>
+<tr>
+<td>看详情</td>
+<td><code>docker inspect 容器名</code></td>
+</tr>
+<tr>
+<td>看日志</td>
+<td><code>docker logs 容器名</code></td>
+</tr>
+<tr>
+<td>删容器</td>
+<td><code>docker rm 容器名</code></td>
+</tr>
+</tbody></table>
+<p>一条典型的 <code>docker run</code> 把所有参数都用上了：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">docker run -dit --privileged -p 21:21 -p 80:80 -p 8080:8080 -p 30000-30010:30000-30010 \</span><br><span class="line">  --name how2jtmall how2j/tmall:latest /usr/sbin/init</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>-d</code></td>
+<td>后台运行</td>
+</tr>
+<tr>
+<td><code>-i</code></td>
+<td>保持标准输入打开</td>
+</tr>
+<tr>
+<td><code>-t</code></td>
+<td>分配伪终端，<code>-it</code> 才有交互式 shell</td>
+</tr>
+<tr>
+<td><code>--privileged</code></td>
+<td>把宿主机权限带进容器，慎用</td>
+</tr>
+<tr>
+<td><code>-p 80:80</code></td>
+<td>前面是宿主机端口，后面是容器端口</td>
+</tr>
+<tr>
+<td><code>-p 30000-30010:30000-30010</code></td>
+<td>端口段映射，两边数量要一致</td>
+</tr>
+<tr>
+<td><code>--name</code></td>
+<td>容器别名，不写会随机生成</td>
+</tr>
+<tr>
+<td><code>/usr/sbin/init</code></td>
+<td>容器启动后执行的命令，这里是用 init 做初始化</td>
+</tr>
+</tbody></table>
+<p>常用操作：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">docker <span class="built_in">exec</span> -it 容器名 /bin/bash                  <span class="comment"># 进容器，exit 退出</span></span><br><span class="line">docker logs -f --<span class="built_in">tail</span>=100 -t 容器名               <span class="comment"># 实时日志，带时间戳，只看最近 100 条</span></span><br><span class="line">docker <span class="built_in">cp</span> ./blog/docker/index.html nginx:/usr/share/nginx/html/   <span class="comment"># 宿主机 → 容器</span></span><br><span class="line">docker commit 容器名 镜像名:tag                   <span class="comment"># 把容器当前状态固化成镜像</span></span><br></pre></td></tr></table></figure>
+
+<p><code>docker commit</code> 只适合临时保存现场，正式构建应该写 Dockerfile，否则镜像里会残留一堆手工改动，无法复现。</p>
+<p>容器和镜像的导入导出不是一回事，别混用：</p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>对象</th>
+<th>保留内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>docker export 容器名 &gt; nginx.tar</code></td>
+<td>容器文件系统</td>
+<td>只有文件，丢掉 <code>CMD</code>、<code>ENV</code> 等元数据</td>
+</tr>
+<tr>
+<td><code>docker import nginx.tar 新镜像:tag</code></td>
+<td>tar 包 → 镜像</td>
+<td>导入后需重新指定启动命令</td>
+</tr>
+<tr>
+<td><code>docker save -o nginx.tar 镜像名</code></td>
+<td>镜像</td>
+<td>完整保留所有层和元数据</td>
+</tr>
+<tr>
+<td><code>docker load -i nginx.tar</code></td>
+<td>tar 包 → 镜像</td>
+<td>与 save 对应</td>
+</tr>
+</tbody></table>
+<p>批量删容器别直接抄反引号写法，先确认再执行：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker <span class="built_in">rm</span> -f $(docker ps -aq)      <span class="comment"># 删除所有容器，包括运行中的</span></span><br></pre></td></tr></table></figure>
+
+<h2 id="网络"><a href="#网络" class="headerlink" title="网络"></a>网络</h2><p>默认的 <code>bridge</code> 网络里容器只能靠 IP 互访，IP 每次重建都会变，所以要自建网络，让容器名可以当域名解析。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">docker network <span class="built_in">ls</span>                        <span class="comment"># 列出网络</span></span><br><span class="line">docker network create app-net            <span class="comment"># 创建自定义 bridge 网络</span></span><br><span class="line">docker network inspect app-net           <span class="comment"># 看这个网络里有哪些容器</span></span><br><span class="line">docker run -d --name redis --network app-net redis:alpine</span><br><span class="line">docker network connect app-net 容器名     <span class="comment"># 把已存在的容器接进来</span></span><br><span class="line">docker network disconnect app-net 容器名</span><br><span class="line">docker network <span class="built_in">rm</span> app-net</span><br></pre></td></tr></table></figure>
+
+<p>自定义网络内置 DNS，容器之间直接 <code>ping redis</code> 就能通；默认 bridge 没有这个能力，早年靠 <code>--link</code> 实现，现在已废弃。跨主机通信需要 overlay 网络或编排工具，单机场景用不到。</p>
+<h2 id="数据卷"><a href="#数据卷" class="headerlink" title="数据卷"></a>数据卷</h2><p>挂载分两种：bind mount（直接挂宿主机目录）和 volume（Docker 管理的目录）。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker run -itd --name nginx2 -v /home/blog:/usr/share/nginx/html -p 80:80 nginx</span><br></pre></td></tr></table></figure>
+
+<p><code>-v</code> 的宿主机路径<strong>必须是绝对路径</strong>，写 <code>./home</code> 会直接报 <code>invalid mount path</code>。挂载后改宿主机文件，容器里立刻能看到。</p>
+<p>卷的管理命令：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">docker volume create mydata</span><br><span class="line">docker volume <span class="built_in">ls</span></span><br><span class="line">docker volume inspect mydata</span><br><span class="line">docker volume <span class="built_in">rm</span> mydata</span><br><span class="line">docker volume prune          <span class="comment"># 删除所有未被容器使用的卷</span></span><br></pre></td></tr></table></figure>
+
+<p><code>docker volume prune</code> 不接受卷名参数，它删的是「所有没人用的卷」，原笔记里写成 <code>docker volume prune 卷名</code> 是错的，执行前务必 <code>docker volume ls</code> 确认一遍。</p>
+<p>数据卷容器是早期共享卷的做法，现在更推荐直接挂同一个命名卷，但 <code>--volumes-from</code> 仍可用：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">docker run -itd -v /usr/share/nginx/html --name mydata centos</span><br><span class="line">docker run -itd --volumes-from mydata -p 81:80 --name nginx1 nginx</span><br><span class="line">docker run -itd --volumes-from mydata -p 82:80 --name nginx2 nginx</span><br></pre></td></tr></table></figure>
+
+<p>三个容器共享同一个卷目录，任意一处改动三处可见。注意 <code>--volumes-from</code> 拼写，少写一个 <code>e</code> 会报未知参数；另外两台 nginx 都映射 80 会端口冲突，这里分别用了 81、82。</p>
+<h2 id="清理"><a href="#清理" class="headerlink" title="清理"></a>清理</h2><p>磁盘被镜像层和悬空卷吃满是常态，按占用从大到小清：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">docker system <span class="built_in">df</span>                    <span class="comment"># 先看谁占地方</span></span><br><span class="line">docker container prune              <span class="comment"># 删所有已停止的容器</span></span><br><span class="line">docker image prune                  <span class="comment"># 删悬空镜像（none:none）</span></span><br><span class="line">docker image prune -a               <span class="comment"># 删所有没被容器引用的镜像</span></span><br><span class="line">docker network prune                <span class="comment"># 删未使用的网络</span></span><br><span class="line">docker volume prune                 <span class="comment"># 删未使用的卷</span></span><br><span class="line">docker system prune -a --volumes    <span class="comment"># 一把清空，含卷，慎用</span></span><br></pre></td></tr></table></figure>
+
+<p><code>--volumes</code> 会连数据一起删，生产环境执行前务必确认没有容器在用命名卷存数据。</p>
+<h2 id="常见坑"><a href="#常见坑" class="headerlink" title="常见坑"></a>常见坑</h2><ul>
+<li><code>docker run</code> 少了 <code>-d</code>，终端一退出容器就停，看着像「启动失败」。</li>
+<li><code>-p 8080:80</code> 写反了，访问宿主机 80 打不开——前面永远是宿主机端口。</li>
+<li>容器里改了配置文件，重启后全没了：改动没落到镜像，要么 <code>commit</code>，要么写进 Dockerfile。</li>
+<li><code>docker ps</code> 看不到容器不代表容器不存在，可能已经退出，用 <code>ps -a</code> 再看。</li>
+<li>端口被占用时报 <code>port is already allocated</code>，先 <code>ss -lntp | grep 8080</code> 找出占用进程。</li>
+</ul>
+<h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><ul>
+<li>镜像按「search → pull → tag → push」走，tag 决定推送到哪个仓库。</li>
+<li>容器按 create &#x2F; run &#x2F; exec &#x2F; stop &#x2F; rm 记，<code>docker run</code> 的关键是 <code>-d</code>、<code>-p</code>、<code>--name</code>。</li>
+<li>自定义 bridge 网络才有容器名 DNS，默认 bridge 没有。</li>
+<li><code>-v</code> 的宿主机路径必须绝对路径，<code>--volumes-from</code> 适合容器间共享卷。</li>
+<li>清理先用 <code>docker system df</code> 看占用，<code>prune -a --volumes</code> 会删数据，别在线上随手执行。</li>
+</ul>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://www.zj183.top">是明菜啊</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://www.zj183.top/2020/03/01/Docker%E5%91%BD%E4%BB%A4/">https://www.zj183.top/2020/03/01/Docker命令/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://www.zj183.top" target="_blank">明菜の笔记</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Docker/">Docker</a><a class="post-meta__tags" href="/tags/%E5%B7%A5%E5%85%B7/">工具</a></div><div class="post-share"><div class="social-share" data-image="https://cdn.zj183.top/images/covers/v2/cover-014-toolchain.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2020/03/01/Docker%E8%BF%9B%E9%98%B6/" title="Docker进阶"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-013-toolchain.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post" loading='lazy'><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">Docker进阶</div></div><div class="info-2"><div class="info-item-1">      会敲 docker run 只算入门。真正的日常工作有三件事：用 Dockerfile 稳定地产出镜像、把镜像推到私有仓库、用 Compose 把多个容器串起来跑。 本文用一个 Flask + Redis 的小应用串完这条链路，命令都是可执行的，Dockerfile 会给「能跑」和「构建快」两个版本。   一个可运行的最小镜像三个文件放在同一目录：Dockerfile、requirements.txt、app.py。 1234567891011121314151617181920# 在 python:2.7-slim 基础上构建（仅沿用原文示例，2.7 已停止维护）FROM ...</div></div></div></a><a class="pagination-related" href="/2019/11/13/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F%E6%89%8B%E5%86%8C6.%E8%A3%85%E9%A5%B0%E8%80%85%E6%A8%A1%E5%BC%8F/" title="设计模式手册6.装饰者模式"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-040-algorithm.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post" loading='lazy'><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">设计模式手册6.装饰者模式</div></div><div class="info-2"><div class="info-item-1">      装饰者在不修改原类的前提下，给对象动态添加职责。它和继承的最大区别是：继承在编译期定死，装饰者在运行期一层层套上去。本文用「香肠加面包、奶油、蔬菜」的例子说明调用链怎么走，再重点讲清它和代理、继承的边界——这三者结构太像，面试和评审时最容易被追问。   为什么需要它一份基础食物，可以加面包、奶油、蔬菜，也可以任意组合。如果用继承，每种组合都要一个子类：BreadCreamFood、BreadVegetableFood、BreadCreamVegetableFood……配料有 n 种，子类数量就是 2 的 n 次方，改一个价格逻辑要改几十个类。 装饰者的思路相反：每种配料只写一...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2020/03/01/Docker%E8%BF%9B%E9%98%B6/" title="Docker进阶"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-013-toolchain.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2020-03-02</div><div class="info-item-2">Docker进阶</div></div><div class="info-2"><div class="info-item-1">      会敲 docker run 只算入门。真正的日常工作有三件事：用 Dockerfile 稳定地产出镜像、把镜像推到私有仓库、用 Compose 把多个容器串起来跑。 本文用一个 Flask + Redis 的小应用串完这条链路，命令都是可执行的，Dockerfile 会给「能跑」和「构建快」两个版本。   一个可运行的最小镜像三个文件放在同一目录：Dockerfile、requirements.txt、app.py。 1234567891011121314151617181920# 在 python:2.7-slim 基础上构建（仅沿用原文示例，2.7 已停止维护）FROM ...</div></div></div></a><a class="pagination-related" href="/2019/08/04/fastJson%E7%94%A8%E6%B3%95/" title="fastJson用法"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-008-toolchain.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2019-08-05</div><div class="info-item-2">fastJson用法</div></div><div class="info-2"><div class="info-item-1">      fastjson 的 API 数量不多，真正容易忘的是「哪个方法对应哪种类型」。同一份 JSON，转成 JavaBean、转成 JSONObject、转成 List，用的都是不同入口。 一句话结论：序列化统一用 JSON.toJSONString，反序列化按目标类型选 parseObject、parseArray 或 toJavaObject，类型信息别丢。 下面按对象、集合、日期、注解、坑的顺序整理。   准备一个测试类后面的示例都基于这个类。 1234567891011121314public class Student &#123;    private String ...</div></div></div></a><a class="pagination-related" href="/2026/12/12/MCP%E5%85%A5%E9%97%A8%EF%BC%9A%E6%8A%8A%E5%B7%B2%E6%9C%89%E6%9C%8D%E5%8A%A1%E6%8E%A5%E5%88%B0AI%E5%8A%A9%E6%89%8B/" title="MCP入门：把已有服务接到AI助手"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-088-toolchain-yh.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-12</div><div class="info-item-2">MCP入门：把已有服务接到AI助手</div></div><div class="info-2"><div class="info-item-1">      订单查询已经是服务里的一个方法。让 AI 助手调用它，不必把 SQL 写进提示词，也不必按厂商格式重写一层。 一句话结论：MCP 规定的是发现能力、调用工具、把结果交回模型；业务代码仍只写一次。Java 服务用 Spring AI 2.1 的注解就能挂上，但客户端和服务器必须是同一代协议。 本文按这个顺序写：它和函数调用差在哪，三种原语谁来控制，2025-11-25 和 2026-07-28 怎么对上，一个只读订单查询的最小服务器，以及端点暴露出去之前要挡住什么。编码流程见 Spec Coding 技术总结：规格驱动的 AI 编码全流程，这里不重复。   协议补的是发现和调用...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.jpg?v=2" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="author-info-name">是明菜啊</div><div class="author-info-description">一只鱼被闷死在自己的梦里</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">89</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">29</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">14</div></a></div><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/18360732385" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:18360732385@163.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="https://music.163.com/#/user/home?id=54320974" target="_blank" title="网易云音乐"><i class="fas fa-headphones-alt" style="color: #C20C0C;"></i></a><a class="social-icon" href="https://x.com/zhangjian183" target="_blank" title="X"><i class="fab fa-x-twitter" style="color: #000000;"></i></a><a class="social-icon" href="/friends/" target="_blank" title="友链"><i class="fas fa-link" style="color: #1BA5B5;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">明菜の笔记 —— Java、分布式、数据库与微服务技术笔记</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%89%E8%A3%85%E4%B8%8E%E5%BC%80%E6%9C%BA%E8%87%AA%E5%90%AF"><span class="toc-number">1.</span> <span class="toc-text">安装与开机自启</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%85%8D%E7%BD%AE%E9%95%9C%E5%83%8F%E5%8A%A0%E9%80%9F%E5%99%A8"><span class="toc-number">2.</span> <span class="toc-text">配置镜像加速器</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%95%9C%E5%83%8F%EF%BC%9A%E6%8B%89%E3%80%81%E7%9C%8B%E3%80%81%E5%88%A0%E3%80%81%E6%89%93%E6%A0%87%E3%80%81%E6%8E%A8"><span class="toc-number">3.</span> <span class="toc-text">镜像：拉、看、删、打标、推</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%B9%E5%99%A8%EF%BC%9A%E4%BB%8E-run-%E5%88%B0-rm"><span class="toc-number">4.</span> <span class="toc-text">容器：从 run 到 rm</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BD%91%E7%BB%9C"><span class="toc-number">5.</span> <span class="toc-text">网络</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%95%B0%E6%8D%AE%E5%8D%B7"><span class="toc-number">6.</span> <span class="toc-text">数据卷</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%B8%85%E7%90%86"><span class="toc-number">7.</span> <span class="toc-text">清理</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B8%B8%E8%A7%81%E5%9D%91"><span class="toc-number">8.</span> <span class="toc-text">常见坑</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B0%8F%E7%BB%93"><span class="toc-number">9.</span> <span class="toc-text">小结</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/12/Agent%20Skills%EF%BC%9Adescription%20%E5%86%B3%E5%AE%9A%E6%AD%A3%E6%96%87%E4%BC%9A%E4%B8%8D%E4%BC%9A%E8%A2%AB%E8%AF%BB%E5%88%B0/" title="Agent Skills：description 决定正文会不会被读到"><img src="https://cdn.zj183.top/images/covers/v2/cover-090-skills.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Agent Skills：description 决定正文会不会被读到" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/12/Agent%20Skills%EF%BC%9Adescription%20%E5%86%B3%E5%AE%9A%E6%AD%A3%E6%96%87%E4%BC%9A%E4%B8%8D%E4%BC%9A%E8%A2%AB%E8%AF%BB%E5%88%B0/" title="Agent Skills：description 决定正文会不会被读到">Agent Skills：description 决定正文会不会被读到</a><time datetime="2026-12-12T14:25:27.000Z" title="发表于 2026-12-12 22:25:27">2026-12-12</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/12/MCP%E5%85%A5%E9%97%A8%EF%BC%9A%E6%8A%8A%E5%B7%B2%E6%9C%89%E6%9C%8D%E5%8A%A1%E6%8E%A5%E5%88%B0AI%E5%8A%A9%E6%89%8B/" title="MCP入门：把已有服务接到AI助手"><img src="https://cdn.zj183.top/images/covers/v2/cover-088-toolchain-yh.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="MCP入门：把已有服务接到AI助手" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/12/MCP%E5%85%A5%E9%97%A8%EF%BC%9A%E6%8A%8A%E5%B7%B2%E6%9C%89%E6%9C%8D%E5%8A%A1%E6%8E%A5%E5%88%B0AI%E5%8A%A9%E6%89%8B/" title="MCP入门：把已有服务接到AI助手">MCP入门：把已有服务接到AI助手</a><time datetime="2026-12-12T09:30:00.000Z" title="发表于 2026-12-12 17:30:00">2026-12-12</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/02/Spec%20Coding%20%E6%8A%80%E6%9C%AF%E6%80%BB%E7%BB%93/" title="Spec Coding 技术总结：规格驱动的 AI 编码全流程"><img src="https://cdn.zj183.top/images/covers/v2/cover-087-spec-coding.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Spec Coding 技术总结：规格驱动的 AI 编码全流程" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/02/Spec%20Coding%20%E6%8A%80%E6%9C%AF%E6%80%BB%E7%BB%93/" title="Spec Coding 技术总结：规格驱动的 AI 编码全流程">Spec Coding 技术总结：规格驱动的 AI 编码全流程</a><time datetime="2026-12-02T08:00:00.000Z" title="发表于 2026-12-02 16:00:00">2026-12-02</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2020/10/07/ThreadLocal/" title="ThreadLocal"><img src="https://cdn.zj183.top/images/covers/v2/cover-006-concurrency.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="ThreadLocal" loading='lazy'/></a><div class="content"><a class="title" href="/2020/10/07/ThreadLocal/" title="ThreadLocal">ThreadLocal</a><time datetime="2020-10-07T16:00:00.000Z" title="发表于 2020-10-08 00:00:00">2020-10-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2020/06/09/%E5%8F%AF%E9%9D%A0%E6%B6%88%E6%81%AF%E6%9C%80%E7%BB%88%E4%B8%80%E8%87%B4%E6%80%A7%E6%96%B9%E6%A1%88/" title="可靠消息最终一致性方案"><img src="https://cdn.zj183.top/images/covers/v2/cover-030-distributed.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="可靠消息最终一致性方案" loading='lazy'/></a><div class="content"><a class="title" href="/2020/06/09/%E5%8F%AF%E9%9D%A0%E6%B6%88%E6%81%AF%E6%9C%80%E7%BB%88%E4%B8%80%E8%87%B4%E6%80%A7%E6%96%B9%E6%A1%88/" title="可靠消息最终一致性方案">可靠消息最终一致性方案</a><time datetime="2020-06-09T16:00:00.000Z" title="发表于 2020-06-10 00:00:00">2020-06-10</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2019 - 2026 By 是明菜啊</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"></div><script src="/js/site.js?v=11" defer></script><script src="/js/wallpapers.js?v=1" defer></script><script src="/js/hero-slides.js?v=10" defer></script><script src="/js/hero-dock.js?v=2" defer></script><script src="/js/effects.js?v=3" defer></script><script src="/js/taxonomy-poetry.js?v=1" defer></script><script src="/js/blog-archive.js?v=1" defer></script><script src="/js/home-taxonomy-cloud.js?v=9" defer></script><script src="/js/ai-daily-pages.js?v=1" defer></script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      true
+        ? pjax.loadUrl('/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>
