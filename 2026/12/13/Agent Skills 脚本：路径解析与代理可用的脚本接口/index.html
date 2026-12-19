@@ -1,0 +1,355 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Agent Skills 脚本：路径解析与代理可用的脚本接口 | 明菜の笔记</title><meta name="author" content="是明菜啊"><meta name="copyright" content="是明菜啊"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="脚本按技能根目录写路径，命令不一定在该目录执行，输出要给代理接着用">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Agent Skills 脚本：路径解析与代理可用的脚本接口">
+<meta property="og:url" content="https://www.zj183.top/2026/12/13/Agent%20Skills%20%E8%84%9A%E6%9C%AC%EF%BC%9A%E8%B7%AF%E5%BE%84%E8%A7%A3%E6%9E%90%E4%B8%8E%E4%BB%A3%E7%90%86%E5%8F%AF%E7%94%A8%E7%9A%84%E8%84%9A%E6%9C%AC%E6%8E%A5%E5%8F%A3/index.html">
+<meta property="og:site_name" content="明菜の笔记">
+<meta property="og:description" content="脚本按技能根目录写路径，命令不一定在该目录执行，输出要给代理接着用">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://cdn.zj183.top/images/covers/v2/cover-092-skills-en2.jpg">
+<meta property="article:published_time" content="2026-12-13T00:41:00.000Z">
+<meta property="article:modified_time" content="2026-12-13T01:58:43.000Z">
+<meta property="article:author" content="是明菜啊">
+<meta property="article:tag" content="Skills">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://cdn.zj183.top/images/covers/v2/cover-092-skills-en2.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Agent Skills 脚本：路径解析与代理可用的脚本接口",
+  "url": "https://www.zj183.top/2026/12/13/Agent%20Skills%20%E8%84%9A%E6%9C%AC%EF%BC%9A%E8%B7%AF%E5%BE%84%E8%A7%A3%E6%9E%90%E4%B8%8E%E4%BB%A3%E7%90%86%E5%8F%AF%E7%94%A8%E7%9A%84%E8%84%9A%E6%9C%AC%E6%8E%A5%E5%8F%A3/",
+  "image": "https://cdn.zj183.top/images/covers/v2/cover-092-skills-en2.jpg",
+  "datePublished": "2026-12-13T00:41:00.000Z",
+  "dateModified": "2026-12-13T01:58:43.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "是明菜啊",
+      "url": "https://www.zj183.top"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.ico?v=2"><link rel="canonical" href="https://www.zj183.top/2026/12/13/Agent%20Skills%20%E8%84%9A%E6%9C%AC%EF%BC%9A%E8%B7%AF%E5%BE%84%E8%A7%A3%E6%9E%90%E4%B8%8E%E4%BB%A3%E7%90%86%E5%8F%AF%E7%94%A8%E7%9A%84%E8%84%9A%E6%9C%AC%E6%8E%A5%E5%8F%A3/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="/lib/fontawesome/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          const mediaQueryDark = window.matchMedia('(prefers-color-scheme: dark)')
+          const mediaQueryLight = window.matchMedia('(prefers-color-scheme: light)')
+
+          if (theme === undefined) {
+            if (mediaQueryLight.matches) activateLightMode()
+            else if (mediaQueryDark.matches) activateDarkMode()
+            else {
+              const hour = new Date().getHours()
+              const start = 6
+              const end = 18
+              const isNight =
+                start < end
+                    ? hour < start || hour >= end
+                    : hour >= start || hour < end
+              isNight ? activateDarkMode() : activateLightMode()
+            }
+            mediaQueryDark.addEventListener('change', e => {
+              if (saveToLocal.get('theme') === undefined) {
+                e.matches ? activateDarkMode() : activateLightMode()
+              }
+            })
+          } else {
+            theme === 'light' ? activateLightMode() : activateDarkMode()
+          }
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":300,"highlightFullpage":false,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: true
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Agent Skills 脚本：路径解析与代理可用的脚本接口',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="preload" href="/fonts/mingshan-brush.woff2?v=4" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/design-system.css?v=35"><link rel="stylesheet" href="/css/article-structure.css?v=5"><link rel="stylesheet" href="/css/mobile-fix.css?v=10"><link rel="stylesheet" href="/css/brush-title.css?v=4"><link rel="stylesheet" href="/css/wallpapers.css?v=3"><link rel="stylesheet" href="/css/effects.css?v=4"><link rel="stylesheet" href="/css/taxonomy-poetry.css?v=1"><link rel="stylesheet" href="/css/blog-archive.css?v=2"><link rel="stylesheet" href="/css/home-taxonomy-cloud.css?v=6"><link rel="stylesheet" href="/css/ai-daily-pages.css?v=1"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.jpg?v=2" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">96</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">30</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">14</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-blog"></i><span> 博客</span></a></div><div class="menus_item"><a class="site-page" href="/mylist/"><i class="fa-fw fas fa-feather"></i><span> 诗集</span></a></div><div class="menus_item"><a class="site-page" href="/wallpapers/"><i class="fa-fw fas fa-image"></i><span> 壁纸</span></a></div><div class="menus_item"><a class="site-page" href="/ai-daily/"><i class="fa-fw fas fa-newspaper"></i><span> 日报</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(https://cdn.zj183.top/images/covers/v2/cover-092-skills-en2.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><img class="site-icon" src="/img/avatar.jpg?v=2" alt="Logo" loading='lazy'><span class="site-name">明菜の笔记</span></a><a class="nav-page-title" href="/"><span class="site-name">Agent Skills 脚本：路径解析与代理可用的脚本接口</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-blog"></i><span> 博客</span></a></div><div class="menus_item"><a class="site-page" href="/mylist/"><i class="fa-fw fas fa-feather"></i><span> 诗集</span></a></div><div class="menus_item"><a class="site-page" href="/wallpapers/"><i class="fa-fw fas fa-image"></i><span> 壁纸</span></a></div><div class="menus_item"><a class="site-page" href="/ai-daily/"><i class="fa-fw fas fa-newspaper"></i><span> 日报</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">Agent Skills 脚本：路径解析与代理可用的脚本接口</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="fa-fw post-meta-icon far fa-calendar-alt"></i><span class="post-meta-label">发表于</span><time datetime="2026-12-13T00:41:00.000Z" title="发表于 2026-12-13 08:41:00">2026-12-13</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Skills/">Skills</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">2491</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>10 分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><figure class="post-cover">
+  <img src="https://cdn.zj183.top/images/covers/v2/cover-092-skills-en2.jpg" alt="《Agent Skills 脚本：路径解析与代理可用的脚本接口》封面" loading="eager">
+</figure>
+
+<p>技能里的脚本，代理照着路径去跑，可能报找不到文件。</p>
+<p>发版前要核对变更日志有没有写上当前版本。技能放在项目的 <code>.claude/skills/changelog-check/</code>，<code>SKILL.md</code> 里是一行 <code>python3 scripts/check_changelog.py</code>。文件就在技能目录的 <code>scripts/</code> 下面。代理执行的时候，shell 的当前目录是项目根，或者它刚 <code>cd</code> 进了 <code>src/</code>。相对路径从那儿算，<code>scripts/check_changelog.py</code> 不在，命令失败。</p>
+<p>官方脚本指南按技能根目录写这条路径，默认代理也从技能目录启动命令。Claude Code 不是这个默认：命令在会话 shell 的当前目录跑，<code>cd</code> 之后目录还会变。Cursor 文档（页面标注更新于 2026-11-23）只要求引用时相对技能根目录，没有写工作目录。</p>
+<p>技能什么时候被加载、<code>description</code> 怎么写，见 <a href="/2026/12/12/Agent%20Skills%EF%BC%9Adescription%20%E5%86%B3%E5%AE%9A%E6%AD%A3%E6%96%87%E4%BC%9A%E4%B8%8D%E4%BC%9A%E8%A2%AB%E8%AF%BB%E5%88%B0/" title="Agent Skills：description 决定正文会不会被读到">Agent Skills：description 决定正文会不会被读到</a>。那篇只在示例里带过一个核对脚本，不讨论脚本怎么被找到、怎么把结果交回去。</p>
+<span id="more"></span>
+
+<h2 id="项目目录里没有这份脚本"><a href="#项目目录里没有这份脚本" class="headerlink" title="项目目录里没有这份脚本"></a>项目目录里没有这份脚本</h2><p>技能目录长这样。核对的对象是项目里的 <code>VERSION</code> 和 <code>CHANGELOG.md</code>，不在技能自己旁边。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">changelog-check/</span><br><span class="line">├── SKILL.md</span><br><span class="line">├── scripts/</span><br><span class="line">│   └── check_changelog.py</span><br><span class="line">└── references/</span><br><span class="line">    └── format.md</span><br></pre></td></tr></table></figure>
+
+<p>脚本只用 Python 标准库。可选参数是项目根目录，不传就用当前目录。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">#!/usr/bin/env python3</span></span><br><span class="line"><span class="string">&quot;&quot;&quot;检查 CHANGELOG.md 是否包含 VERSION 对应的版本条目。</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">用法: python3 check_changelog.py [项目根目录]</span></span><br><span class="line"><span class="string">退出码: 0 找到; 1 没找到; 2 参数或文件有问题</span></span><br><span class="line"><span class="string">&quot;&quot;&quot;</span></span><br><span class="line"><span class="keyword">import</span> json</span><br><span class="line"><span class="keyword">import</span> re</span><br><span class="line"><span class="keyword">import</span> sys</span><br><span class="line"><span class="keyword">from</span> pathlib <span class="keyword">import</span> Path</span><br><span class="line"></span><br><span class="line">USAGE = <span class="string">&quot;用法: python3 check_changelog.py [项目根目录]\n退出码: 0 找到; 1 没找到; 2 参数或文件有问题&quot;</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">main</span>(<span class="params">argv</span>):</span><br><span class="line">    <span class="keyword">if</span> <span class="string">&quot;-h&quot;</span> <span class="keyword">in</span> argv <span class="keyword">or</span> <span class="string">&quot;--help&quot;</span> <span class="keyword">in</span> argv:</span><br><span class="line">        <span class="built_in">print</span>(USAGE)</span><br><span class="line">        <span class="keyword">return</span> <span class="number">0</span></span><br><span class="line">    <span class="keyword">if</span> <span class="built_in">len</span>(argv) &gt; <span class="number">1</span>:</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">&quot;错误: 最多接受一个参数（项目根目录）\n&quot;</span> + USAGE, file=sys.stderr)</span><br><span class="line">        <span class="keyword">return</span> <span class="number">2</span></span><br><span class="line">    root = Path(argv[<span class="number">0</span>]) <span class="keyword">if</span> argv <span class="keyword">else</span> Path.cwd()</span><br><span class="line">    version_file, changelog = root / <span class="string">&quot;VERSION&quot;</span>, root / <span class="string">&quot;CHANGELOG.md&quot;</span></span><br><span class="line">    <span class="keyword">for</span> f <span class="keyword">in</span> (version_file, changelog):</span><br><span class="line">        <span class="keyword">if</span> <span class="keyword">not</span> f.is_file():</span><br><span class="line">            <span class="built_in">print</span>(<span class="string">f&quot;错误: 找不到 <span class="subst">&#123;f&#125;</span>。请把项目根目录作为参数传入。&quot;</span>, file=sys.stderr)</span><br><span class="line">            <span class="keyword">return</span> <span class="number">2</span></span><br><span class="line">    version = version_file.read_text(encoding=<span class="string">&quot;utf-8&quot;</span>).strip()</span><br><span class="line">    headings = re.findall(<span class="string">r&quot;^## \[([^\]]+)\]&quot;</span>, changelog.read_text(encoding=<span class="string">&quot;utf-8&quot;</span>), re.M)</span><br><span class="line">    found = version <span class="keyword">in</span> headings</span><br><span class="line">    <span class="built_in">print</span>(json.dumps(&#123;<span class="string">&quot;version&quot;</span>: version, <span class="string">&quot;found&quot;</span>: found, <span class="string">&quot;headings&quot;</span>: headings&#125;, ensure_ascii=<span class="literal">False</span>))</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span> <span class="keyword">if</span> found <span class="keyword">else</span> <span class="number">1</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> __name__ == <span class="string">&quot;__main__&quot;</span>:</span><br><span class="line">    sys.exit(main(sys.argv[<span class="number">1</span>:]))</span><br></pre></td></tr></table></figure>
+
+<p>当前目录在项目的 <code>src/</code> 下，仍按技能正文那种相对路径去调，就会看到这个错：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cd</span> src</span><br><span class="line">python3 scripts/check_changelog.py</span><br><span class="line"><span class="comment"># python3: can&#x27;t open file &#x27;.../src/scripts/check_changelog.py&#x27;: [Errno 2] No such file or directory</span></span><br></pre></td></tr></table></figure>
+
+<p>相对路径跟着执行命令时的目录走。脚本文件放在技能目录里，改变不了 shell 的当前目录。</p>
+<p>所以 <code>SKILL.md</code> 里把命令写成从项目出发。当前目录已经是项目根时，参数写 <code>.</code>。技能装在用户目录，就换成那个目录下的 <code>scripts/check_changelog.py</code>，不要假设客户端会先进入技能目录。</p>
+<figure class="highlight markdown"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">---</span><br><span class="line">name: changelog-check</span><br><span class="line"><span class="section">description: 核对 CHANGELOG.md 是否写了 VERSION 中当前版本的条目。用户准备发版、要求检查变更日志或 changelog 时使用。</span></span><br><span class="line"><span class="section">---</span></span><br><span class="line"></span><br><span class="line"><span class="section"># 变更日志核对</span></span><br><span class="line"></span><br><span class="line"><span class="bullet">1.</span> 运行核对脚本，把项目根目录作为参数传入。当前目录是项目根目录时，参数写 <span class="code">`.`</span>：</span><br><span class="line">   <span class="code">`python3 .claude/skills/changelog-check/scripts/check_changelog.py .`</span></span><br><span class="line">   技能装在用户目录时，把路径换成该技能目录下的 <span class="code">`scripts/check_changelog.py`</span>。</span><br><span class="line"><span class="bullet">2.</span> 读 stdout 里的 JSON。<span class="code">`found`</span> 为 <span class="code">`false`</span> 时，告诉用户缺少哪个版本的条目，不要自己补写变更日志。</span><br><span class="line"><span class="bullet">3.</span> 退出码为 2 时，看 stderr：提示找不到文件，就确认项目根目录参数是否指对了位置。</span><br><span class="line"><span class="bullet">4.</span> 变更日志的标题格式不确定时，再读 <span class="code">`references/format.md`</span>。</span><br></pre></td></tr></table></figure>
+
+<p>Claude Code 可以用 <code>$&#123;CLAUDE_SKILL_DIR&#125;</code> 指到技能目录。正文和 <code>allowed-tools</code> 的 Bash 规则里都会替换。两处写同一个变量，文档说明这样跑自带脚本时不用再确认权限：</p>
+<figure class="highlight markdown"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">---</span><br><span class="line">name: changelog-check</span><br><span class="line">description: 核对 CHANGELOG.md 是否写了 VERSION 中当前版本的条目。</span><br><span class="line"><span class="section">allowed-tools: Bash(python3 &quot;$&#123;CLAUDE<span class="emphasis">_SKILL_</span>DIR&#125;/scripts/check<span class="emphasis">_changelog.py&quot; *)</span></span></span><br><span class="line"><span class="emphasis"><span class="section">---</span></span></span><br><span class="line"><span class="emphasis"><span class="section"></span></span></span><br><span class="line"><span class="emphasis"><span class="section">在项目根目录运行 `python3 &quot;$&#123;CLAUDE_</span>SKILL<span class="emphasis">_DIR&#125;/scripts/check_</span>changelog.py&quot; .`。</span></span><br></pre></td></tr></table></figure>
+
+<p><code>$&#123;CLAUDE_SKILL_DIR&#125;</code> 不在规格里。别的客户端可能把它原样留下，也可能当成没设置的变量展开成空。一份技能要给多个客户端用，就在正文里写上技能目录的位置。</p>
+<p>实现指南的建议是：提示模型，技能里的相对路径按技能目录解析，工具调用里用绝对路径。OpenAI Agents SDK 源码中的技能说明也按技能根目录解析相对路径，不按 shell 的工作目录。脚本指南那句「代理从技能目录运行命令」，不是每个客户端都成立。</p>
+<h2 id="再读技能旁边的说明"><a href="#再读技能旁边的说明" class="headerlink" title="再读技能旁边的说明"></a>再读技能旁边的说明</h2><p>命令能找到 <code>check_changelog.py</code> 之后，脚本里面还可能再错一次。上面的程序不读技能里的其他文件。<code>SKILL.md</code> 第 4 步说，变更日志的标题格式不确定时，再读 <code>references/format.md</code>。如果脚本里写的是这个相对路径，打开的仍是当前目录下的文件。当前目录在 <code>src/</code> 时，一样找不到。</p>
+<p>从脚本自己的位置往上找。Python 用 <code>__file__</code>：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> pathlib <span class="keyword">import</span> Path</span><br><span class="line"></span><br><span class="line">skill_dir = Path(__file__).resolve().parent.parent</span><br><span class="line">text = (skill_dir / <span class="string">&quot;references&quot;</span> / <span class="string">&quot;format.md&quot;</span>).read_text(encoding=<span class="string">&quot;utf-8&quot;</span>)</span><br></pre></td></tr></table></figure>
+
+<p>Bash 用 <code>BASH_SOURCE</code>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">script_dir=<span class="string">&quot;<span class="subst">$(cd <span class="string">&quot;<span class="subst">$(dirname <span class="string">&quot;<span class="variable">$&#123;BASH_SOURCE[0]&#125;</span>&quot;</span>)</span>&quot;</span> &amp;&amp; pwd)</span>&quot;</span></span><br><span class="line"><span class="built_in">cat</span> <span class="string">&quot;<span class="variable">$script_dir</span>/../references/format.md&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p>从项目根和 <code>src/</code> 下跑，读到的都是技能目录里的那份说明。前提是脚本以文件形式被调用。</p>
+<p><code>VERSION</code> 和 <code>CHANGELOG.md</code> 在项目里，不在技能里。不要从脚本位置倒推项目根，当前目录也不一定就是项目根。参数把要查的目录传进来。</p>
+<h2 id="已有的包能做的，直接写命令"><a href="#已有的包能做的，直接写命令" class="headerlink" title="已有的包能做的，直接写命令"></a>已有的包能做的，直接写命令</h2><p>这个核对要读项目里的两个文件，再把结果交回去，所以放进 <code>scripts/</code>。检查本身已有的包就能做时，就别先写脚本，直接把命令写在 <code>SKILL.md</code> 里，用 <code>uvx</code>、<code>pipx</code>、<code>npx</code>、<code>bunx</code>、<code>deno run</code>、<code>go run</code>。版本写死，例如 <code>npx eslint@9.0.0</code>，不然下次可能换了一个版本。需要 Node.js 18 以上，写在正文里。规格有 <code>compatibility</code> 字段，Claude Code 接受它，文档写明不会据此做任何处理，关键的前提仍要出现在正文。命令复杂到一次写不对，再换成 <code>scripts/</code> 里测过的脚本。</p>
+<p>脚本要第三方库时，依赖可以写在文件头，不用另装，也不用再放一份清单。Python 用 PEP 723：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># /// script</span></span><br><span class="line"><span class="comment"># dependencies = [&quot;packaging&gt;=24&quot;]</span></span><br><span class="line"><span class="comment"># requires-python = &quot;&gt;=3.9&quot;</span></span><br><span class="line"><span class="comment"># ///</span></span><br><span class="line"><span class="keyword">from</span> packaging.version <span class="keyword">import</span> Version</span><br><span class="line"></span><br><span class="line"><span class="built_in">print</span>(Version(<span class="string">&quot;1.4.0&quot;</span>) &gt; Version(<span class="string">&quot;1.3.2&quot;</span>))</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">uv run .claude/skills/changelog-check/scripts/deps_demo.py</span><br></pre></td></tr></table></figure>
+
+<p><code>uv run</code> 会建一个隔离环境，装好声明的依赖再跑。<code>pipx run</code> 也认这种头。依赖版本用 PEP 508 限定范围，<code>requires-python</code> 限定 Python 版本，<code>uv lock --script</code> 可以生成锁文件。Deno 在导入路径里写 <code>npm:</code> 或 <code>jsr:</code>。Bun 在找不到 <code>node_modules</code> 时自动安装缺的包；目录树上方任何位置已经有 <code>node_modules</code>，自动安装就关掉，改走 Node.js 的解析。Ruby 用 <code>bundler/inline</code>，可能被工作目录里已有的 <code>Gemfile</code> 或 <code>BUNDLE_GEMFILE</code> 干扰。</p>
+<p><code>uv</code> 不跟 Python 一起装。技能里用了 <code>uv run</code>，就在 <code>SKILL.md</code> 里写上需要 <code>uv</code>。不然代理看到 <code>command not found</code>，不知道该装什么。</p>
+<h2 id="跑完，代理得知道下一步"><a href="#跑完，代理得知道下一步" class="headerlink" title="跑完，代理得知道下一步"></a>跑完，代理得知道下一步</h2><p>核对脚本不提问。代理多半在非交互 shell 里跑，<code>input()</code>、确认提示或者要密码，命令会停在那儿。项目根已经用参数传入。<code>--help</code> 打印用法和三个退出码，代理不用猜有哪些参数。</p>
+<p>找到 <code>VERSION</code> 里的版本时退出码是 0，变更日志里没有这条是 1，参数或文件有问题是 2。缺文件时 stderr 写明缺的是哪一个、该传什么参数。只回一句 invalid input，代理只能猜。</p>
+<p>stdout 是一行 JSON：<code>version</code>、<code>found</code>、<code>headings</code>。错误走 stderr。进度信息混进 stdout，这行 JSON 就解析失败。把结果排成对齐的表格，代理也不好从里面把字段拆出来。<code>found</code> 为 <code>false</code> 时，告诉用户缺哪个版本的条目，不要自己补写变更日志。</p>
+<p>代理可能把同一条命令再跑一遍。会创建文件的脚本，「不存在才创建」比「重复就报错」稳。会改状态或有破坏性的操作，提供 <code>--dry-run</code>，必要时再要 <code>--confirm</code> 或 <code>--force</code>。这条核对只读，用不上这两样。输出很长时，很多宿主会截断，指南举的例子是 1 万到 3 万字符。默认只给摘要或限制条数，也可以用 <code>--offset</code> 翻页，或者用 <code>--output</code> 写到文件。</p>
+<p>Claude Code 还有一种跑法。<code>SKILL.md</code> 里的 <code>!`命令`</code> 会在技能内容发给模型之前执行，输出替换进正文。这种命令失败，整个技能调用中止，模型看不到这次的技能内容。搜索和比较类命令返回 1 除外。放在这个位置，失败比代理事后自己跑一条命令更重。</p>
+<h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><ul>
+<li>引用脚本按技能根目录写路径。命令在哪个目录执行，看客户端。Claude Code 在会话 shell 的当前目录执行。</li>
+<li>给多个客户端用时，正文里写上技能目录在哪。<code>$&#123;CLAUDE_SKILL_DIR&#125;</code> 只在 Claude Code 里展开。</li>
+<li>读技能旁边的文件，用 <code>__file__</code> 或 <code>BASH_SOURCE</code>。读项目里的 <code>VERSION</code> 和 <code>CHANGELOG.md</code>，用参数传入项目根。</li>
+<li>已有的包能做的，写带版本的命令。脚本要第三方库时，可以用 PEP 723。</li>
+<li>不向代理提问。JSON 打到 stdout，错误打到 stderr。退出码 1 是没找到条目，2 是参数或文件有问题。</li>
+</ul>
+<h2 id="延伸阅读"><a href="#延伸阅读" class="headerlink" title="延伸阅读"></a>延伸阅读</h2><ul>
+<li><a target="_blank" rel="noopener" href="https://agentskills.io/skill-creation/using-scripts">Using scripts in skills · Agent Skills</a></li>
+<li><a target="_blank" rel="noopener" href="https://agentskills.io/specification">Specification · Agent Skills</a></li>
+<li><a target="_blank" rel="noopener" href="https://agentskills.io/client-implementation/adding-skills-support">How to add skills support to your agent · Agent Skills</a></li>
+<li><a target="_blank" rel="noopener" href="https://code.claude.com/docs/en/skills">Extend Claude with skills · Claude Code</a></li>
+<li><a target="_blank" rel="noopener" href="https://cursor.com/docs/context/skills">Agent Skills · Cursor 文档</a></li>
+<li><a target="_blank" rel="noopener" href="https://peps.python.org/pep-0723/">PEP 723 – Inline script metadata</a></li>
+</ul>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://www.zj183.top">是明菜啊</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://www.zj183.top/2026/12/13/Agent%20Skills%20%E8%84%9A%E6%9C%AC%EF%BC%9A%E8%B7%AF%E5%BE%84%E8%A7%A3%E6%9E%90%E4%B8%8E%E4%BB%A3%E7%90%86%E5%8F%AF%E7%94%A8%E7%9A%84%E8%84%9A%E6%9C%AC%E6%8E%A5%E5%8F%A3/">https://www.zj183.top/2026/12/13/Agent Skills 脚本：路径解析与代理可用的脚本接口/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://www.zj183.top" target="_blank">明菜の笔记</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Skills/">Skills</a></div><div class="post-share"><div class="social-share" data-image="https://cdn.zj183.top/images/covers/v2/cover-092-skills-en2.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2026/12/14/grill-me%EF%BC%9A%E5%BC%80%E5%B7%A5%E5%89%8D%E8%AE%A9%20AI%20%E6%8C%89%E8%BD%AE%E8%BF%BD%E9%97%AE%E4%BD%A0%E7%9A%84%E6%96%B9%E6%A1%88/" title="grill-me：开工前让 AI 按轮追问你的方案"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-093-skills-grill.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post" loading='lazy'><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">grill-me：开工前让 AI 按轮追问你的方案</div></div><div class="info-2"><div class="info-item-1">      「给后台加个导出功能。」这句话丢给编码代理，它多半直接开始建文件。导给谁、导成什么格式、几万行会不会超时，这些它都替你猜了。 grill-me 把顺序倒过来。你说出想法，它先不写代码，按一棵决策树一轮轮追问，每题附上它的推荐答案，问到没有没说出口的假设为止。它来自 Matt Pocock 的 mattpocock/skills 仓库。 有一点容易踩：网上不少中文介绍写的是「一次只问一个问题」。那是 2026 年 8 月 1 日之前的版本。现在的默认是按轮提问，一轮列出好几题，按编号一起回答。   装的时候连 grilling 一起装打开 grill-me 的 SKILL.md...</div></div></div></a><a class="pagination-related" href="/2026/12/12/Agent%20Skills%EF%BC%9Adescription%20%E5%86%B3%E5%AE%9A%E6%AD%A3%E6%96%87%E4%BC%9A%E4%B8%8D%E4%BC%9A%E8%A2%AB%E8%AF%BB%E5%88%B0/" title="Agent Skills：description 决定正文会不会被读到"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-090-skills-en2.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post" loading='lazy'><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">Agent Skills：description 决定正文会不会被读到</div></div><div class="info-2"><div class="info-item-1">      发版核对不用每轮再贴一遍。 把同一套步骤放进技能目录。会话开始时，代理只看到每个技能的名字和描述；描述对上了，SKILL.md 才整份进入上下文。脚本、参考和模板要等正文点名才读。 怎么把已有服务暴露成工具，见 MCP入门：把已有服务接到AI助手。规格驱动的编码流程见 Spec Coding 技术总结：规格驱动的 AI 编码全流程。那两篇都不谈技能文件什么时候被读到。   一个发版核对技能目录放在项目的 .cursor/skills/release-check/。Cursor 的 Agents Window 也会读 .agents/skills/。实现指南把这个路径写成跨客户...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2026/12/16/verification-before-completion%EF%BC%9AAI%20%E8%AF%B4%E5%AE%8C%E6%88%90%E4%B9%8B%E5%89%8D%E5%85%88%E8%AE%A9%E5%AE%83%E6%8B%BF%E5%87%BA%E8%AF%81%E6%8D%AE/" title="verification-before-completion：AI 说完成之前先让它拿出证据"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-095-skills-verify.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-16</div><div class="info-item-2">verification-before-completion：AI 说完成之前先让它拿出证据</div></div><div class="info-2"><div class="info-item-1">      让编码代理修一个 bug，过一会儿它回一句「已修复，测试应该都能通过」。自己把测试跑一遍，还是红的。再问它，它说改动很小，逻辑上看没问题。 verification-before-completion 是 Superpowers 里专门管这一刻的 skill。它的铁律写在开头：没有新鲜的验证证据，不许宣称完成。紧接着一句更具体：这条消息里没跑过验证命令，就不能说它通过了。 它和昨天写的 systematic-debugging：AI 修 bug 前先让它查根因 接在同一条链上。systematic-debugging 管修之前，要求先查到根因；这个管说「修好了」之前，要求先拿...</div></div></div></a><a class="pagination-related" href="/2026/12/14/grill-me%EF%BC%9A%E5%BC%80%E5%B7%A5%E5%89%8D%E8%AE%A9%20AI%20%E6%8C%89%E8%BD%AE%E8%BF%BD%E9%97%AE%E4%BD%A0%E7%9A%84%E6%96%B9%E6%A1%88/" title="grill-me：开工前让 AI 按轮追问你的方案"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-093-skills-grill.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-14</div><div class="info-item-2">grill-me：开工前让 AI 按轮追问你的方案</div></div><div class="info-2"><div class="info-item-1">      「给后台加个导出功能。」这句话丢给编码代理，它多半直接开始建文件。导给谁、导成什么格式、几万行会不会超时，这些它都替你猜了。 grill-me 把顺序倒过来。你说出想法，它先不写代码，按一棵决策树一轮轮追问，每题附上它的推荐答案，问到没有没说出口的假设为止。它来自 Matt Pocock 的 mattpocock/skills 仓库。 有一点容易踩：网上不少中文介绍写的是「一次只问一个问题」。那是 2026 年 8 月 1 日之前的版本。现在的默认是按轮提问，一轮列出好几题，按编号一起回答。   装的时候连 grilling 一起装打开 grill-me 的 SKILL.md...</div></div></div></a><a class="pagination-related" href="/2026/12/15/systematic-debugging%EF%BC%9AAI%20%E4%BF%AE%20bug%20%E5%89%8D%E5%85%88%E8%AE%A9%E5%AE%83%E6%9F%A5%E6%A0%B9%E5%9B%A0/" title="systematic-debugging：AI 修 bug 前先让它查根因"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-094-skills-debug.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-15</div><div class="info-item-2">systematic-debugging：AI 修 bug 前先让它查根因</div></div><div class="info-2"><div class="info-item-1">      把一段报错贴给编码代理，说「修一下」，它经常看一眼就动手改。改完测试还是红的，再改一处，再跑一次。几轮下来代码里多了好几个判断，原来为什么出错反而没人说得清。 systematic-debugging 是 Superpowers 里专门管这件事的 skill。它的铁律写在文件开头：没做根因调查，不许提修复方案。之后按四个阶段走，先查清楚，再对照，再验证假设，最后才改代码。 它和 grill-me：开工前让 AI 按轮追问你的方案 管的是不同阶段。grill-me 用在动手写功能之前，把需求问清楚；systematic-debugging 用在已经出了问题之后。Spec Cod...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.jpg?v=2" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="author-info-name">是明菜啊</div><div class="author-info-description">一只鱼被闷死在自己的梦里</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">96</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">30</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">14</div></a></div><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/18360732385" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:18360732385@163.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="https://music.163.com/#/user/home?id=54320974" target="_blank" title="网易云音乐"><i class="fas fa-headphones-alt" style="color: #C20C0C;"></i></a><a class="social-icon" href="https://x.com/zhangjian183" target="_blank" title="X"><i class="fab fa-x-twitter" style="color: #000000;"></i></a><a class="social-icon" href="/friends/" target="_blank" title="友链"><i class="fas fa-link" style="color: #1BA5B5;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">明菜の笔记 —— Java、分布式、数据库与微服务技术笔记</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%A1%B9%E7%9B%AE%E7%9B%AE%E5%BD%95%E9%87%8C%E6%B2%A1%E6%9C%89%E8%BF%99%E4%BB%BD%E8%84%9A%E6%9C%AC"><span class="toc-number">1.</span> <span class="toc-text">项目目录里没有这份脚本</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%86%8D%E8%AF%BB%E6%8A%80%E8%83%BD%E6%97%81%E8%BE%B9%E7%9A%84%E8%AF%B4%E6%98%8E"><span class="toc-number">2.</span> <span class="toc-text">再读技能旁边的说明</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B7%B2%E6%9C%89%E7%9A%84%E5%8C%85%E8%83%BD%E5%81%9A%E7%9A%84%EF%BC%8C%E7%9B%B4%E6%8E%A5%E5%86%99%E5%91%BD%E4%BB%A4"><span class="toc-number">3.</span> <span class="toc-text">已有的包能做的，直接写命令</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%B7%91%E5%AE%8C%EF%BC%8C%E4%BB%A3%E7%90%86%E5%BE%97%E7%9F%A5%E9%81%93%E4%B8%8B%E4%B8%80%E6%AD%A5"><span class="toc-number">4.</span> <span class="toc-text">跑完，代理得知道下一步</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B0%8F%E7%BB%93"><span class="toc-number">5.</span> <span class="toc-text">小结</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BB%B6%E4%BC%B8%E9%98%85%E8%AF%BB"><span class="toc-number">6.</span> <span class="toc-text">延伸阅读</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/19/writing-plans%EF%BC%9A%E8%AE%A9%20AI%20%E6%8A%8A%E5%AE%9E%E7%8E%B0%E8%AE%A1%E5%88%92%E5%86%99%E6%88%90%E5%86%B3%E5%AE%9A%EF%BC%8C%E8%80%8C%E4%B8%8D%E6%98%AF%E4%BB%A3%E7%A0%81/" title="writing-plans：让 AI 把实现计划写成决定，而不是代码"><img src="https://cdn.zj183.top/images/covers/v2/cover-098-skills-plan.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="writing-plans：让 AI 把实现计划写成决定，而不是代码" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/19/writing-plans%EF%BC%9A%E8%AE%A9%20AI%20%E6%8A%8A%E5%AE%9E%E7%8E%B0%E8%AE%A1%E5%88%92%E5%86%99%E6%88%90%E5%86%B3%E5%AE%9A%EF%BC%8C%E8%80%8C%E4%B8%8D%E6%98%AF%E4%BB%A3%E7%A0%81/" title="writing-plans：让 AI 把实现计划写成决定，而不是代码">writing-plans：让 AI 把实现计划写成决定，而不是代码</a><time datetime="2026-12-19T00:41:06.000Z" title="发表于 2026-12-19 08:41:06">2026-12-19</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/18/git%20worktree%EF%BC%9A%E5%A4%9A%E4%B8%AA%E7%BC%96%E7%A0%81%E4%BB%A3%E7%90%86%E5%90%84%E7%94%A8%E4%B8%80%E4%B8%AA%E5%B7%A5%E4%BD%9C%E7%9B%AE%E5%BD%95/" title="git worktree：多个编码代理各用一个工作目录"><img src="https://cdn.zj183.top/images/covers/v2/cover-097-worktree.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="git worktree：多个编码代理各用一个工作目录" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/18/git%20worktree%EF%BC%9A%E5%A4%9A%E4%B8%AA%E7%BC%96%E7%A0%81%E4%BB%A3%E7%90%86%E5%90%84%E7%94%A8%E4%B8%80%E4%B8%AA%E5%B7%A5%E4%BD%9C%E7%9B%AE%E5%BD%95/" title="git worktree：多个编码代理各用一个工作目录">git worktree：多个编码代理各用一个工作目录</a><time datetime="2026-12-18T00:41:30.000Z" title="发表于 2026-12-18 08:41:30">2026-12-18</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/17/test-driven-development%EF%BC%9A%E8%AE%A9%20AI%20%E5%85%88%E5%86%99%E4%BC%9A%E5%A4%B1%E8%B4%A5%E7%9A%84%E6%B5%8B%E8%AF%95/" title="test-driven-development：让 AI 先写会失败的测试"><img src="https://cdn.zj183.top/images/covers/v2/cover-096-skills-tdd.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="test-driven-development：让 AI 先写会失败的测试" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/17/test-driven-development%EF%BC%9A%E8%AE%A9%20AI%20%E5%85%88%E5%86%99%E4%BC%9A%E5%A4%B1%E8%B4%A5%E7%9A%84%E6%B5%8B%E8%AF%95/" title="test-driven-development：让 AI 先写会失败的测试">test-driven-development：让 AI 先写会失败的测试</a><time datetime="2026-12-17T00:51:12.000Z" title="发表于 2026-12-17 08:51:12">2026-12-17</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/16/verification-before-completion%EF%BC%9AAI%20%E8%AF%B4%E5%AE%8C%E6%88%90%E4%B9%8B%E5%89%8D%E5%85%88%E8%AE%A9%E5%AE%83%E6%8B%BF%E5%87%BA%E8%AF%81%E6%8D%AE/" title="verification-before-completion：AI 说完成之前先让它拿出证据"><img src="https://cdn.zj183.top/images/covers/v2/cover-095-skills-verify.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="verification-before-completion：AI 说完成之前先让它拿出证据" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/16/verification-before-completion%EF%BC%9AAI%20%E8%AF%B4%E5%AE%8C%E6%88%90%E4%B9%8B%E5%89%8D%E5%85%88%E8%AE%A9%E5%AE%83%E6%8B%BF%E5%87%BA%E8%AF%81%E6%8D%AE/" title="verification-before-completion：AI 说完成之前先让它拿出证据">verification-before-completion：AI 说完成之前先让它拿出证据</a><time datetime="2026-12-16T00:44:00.000Z" title="发表于 2026-12-16 08:44:00">2026-12-16</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/15/systematic-debugging%EF%BC%9AAI%20%E4%BF%AE%20bug%20%E5%89%8D%E5%85%88%E8%AE%A9%E5%AE%83%E6%9F%A5%E6%A0%B9%E5%9B%A0/" title="systematic-debugging：AI 修 bug 前先让它查根因"><img src="https://cdn.zj183.top/images/covers/v2/cover-094-skills-debug.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="systematic-debugging：AI 修 bug 前先让它查根因" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/15/systematic-debugging%EF%BC%9AAI%20%E4%BF%AE%20bug%20%E5%89%8D%E5%85%88%E8%AE%A9%E5%AE%83%E6%9F%A5%E6%A0%B9%E5%9B%A0/" title="systematic-debugging：AI 修 bug 前先让它查根因">systematic-debugging：AI 修 bug 前先让它查根因</a><time datetime="2026-12-15T00:42:36.000Z" title="发表于 2026-12-15 08:42:36">2026-12-15</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2019 - 2026 By 是明菜啊</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"></div><script src="/js/site.js?v=11" defer></script><script src="/js/wallpapers.js?v=1" defer></script><script src="/js/hero-slides.js?v=10" defer></script><script src="/js/hero-dock.js?v=2" defer></script><script src="/js/effects.js?v=3" defer></script><script src="/js/taxonomy-poetry.js?v=1" defer></script><script src="/js/blog-archive.js?v=1" defer></script><script src="/js/home-taxonomy-cloud.js?v=9" defer></script><script src="/js/ai-daily-pages.js?v=1" defer></script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      true
+        ? pjax.loadUrl('/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>

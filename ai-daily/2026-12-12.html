@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 大事件日报 · 2026-12-12</title>
+<meta name="description" content="OpenAI十一月多项营收目标落空，企业业务缺口42%仍冲刺2027年IPO">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI 大事件日报 · 2026-12-12">
+<meta property="og:description" content="OpenAI十一月多项营收目标落空，企业业务缺口42%仍冲刺2027年IPO">
+<meta property="og:image" content="https://www.zj183.top/ai-daily/assets/2026-12-12/share.jpg">
+<style>
+  :root{
+    --paper:#FAF9F5; --page:#EBE8E0; --ink:#1C2530; --muted:#626A73;
+    --rule:#D9D5CA; --red:#B23A2B; --blue:#2B4B63;
+    --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+    --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--page);color:var(--ink);font-family:var(--sans);line-height:1.7;padding:28px 16px 64px}
+  .sheet{max-width:1240px;margin:0 auto;background:var(--paper);border:1px solid #D4D0C4;box-shadow:9px 9px 0 #DFDBD0;padding:40px 52px 44px}
+  .topbar{max-width:1240px;margin:0 auto 12px;display:flex;justify-content:space-between;font-size:12px;color:#8C8578}
+  .topbar a{color:inherit;text-decoration:none;border-bottom:1px solid #CFC9BC}
+  a{color:var(--red);text-decoration:none;border-bottom:1px solid #D6A69E}
+  a:hover{border-bottom-color:var(--red)}
+  a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+  header{border-bottom:3px double var(--ink);padding-bottom:18px;margin-bottom:8px}
+  .mast-top{display:flex;justify-content:space-between;gap:16px;font-size:12px;color:var(--muted);letter-spacing:.08em;border-bottom:1px solid var(--ink);padding-bottom:9px}
+  .mast-title{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:18px 0 12px}
+  .mast-title h1{font-family:var(--serif);font-size:clamp(34px,5vw,60px);font-weight:700;letter-spacing:.06em;line-height:1.1;margin:0}
+  .mast-title h1::before{content:"";display:inline-block;width:11px;height:11px;background:var(--red);margin-right:14px;vertical-align:.22em}
+  .mast-stamp{font-family:var(--serif);font-size:13px;color:var(--blue);border:1px solid var(--blue);padding:5px 10px;white-space:nowrap;transform:rotate(-2deg)}
+  .mast-sub{font-size:13px;color:var(--muted)}
+
+  .digest{display:flex;align-items:baseline;gap:18px;padding:16px 0;border-bottom:1px solid var(--rule)}
+  .digest-label{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--blue);white-space:nowrap}
+  .digest p{margin:0;font-size:14px;color:#3B444E}
+  .digest-meta{font-size:12px;color:var(--muted);white-space:nowrap;margin-left:auto}
+
+  .feed{padding:0 32px}
+  .story{
+    display:grid; grid-template-columns:minmax(0,2.2fr) minmax(0,3fr);
+    gap:38px; align-items:center;
+    padding:20px 0; border-bottom:1px solid var(--rule);
+    color:inherit; text-decoration:none; border-bottom-width:1px;
+    transition:background .2s ease;
+  }
+  .story:hover{background:#F4F2EB}
+  .story:hover h3{color:var(--red)}
+  .story:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+  .story--flip{grid-template-columns:minmax(0,3fr) minmax(0,2.2fr)}
+  .story--flip .story-cover{order:2}
+  .story--flip .story-copy{order:1}
+
+  .story-cover{margin:0;min-width:0}
+  .story-cover img{
+    width:100%; height:auto; display:block;
+    aspect-ratio:16/9; object-fit:cover;
+    border:1px solid var(--rule);
+    transition:transform .35s ease, box-shadow .35s ease;
+  }
+  .story-cover img:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(28,37,48,.14)}
+
+  .story-copy{min-width:0}
+  .cat{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:12px;color:var(--blue);font-weight:700;letter-spacing:.03em;margin-bottom:12px}
+  .folio{font-family:var(--serif);font-size:24px;color:#B9B2A4;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;margin-right:2px}
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.03em;padding:1px 8px;border:1px solid transparent;line-height:1.7}
+  .story h3{font-family:var(--serif);font-size:clamp(21px,2.1vw,27px);line-height:1.4;margin:0 0 12px;font-weight:700;letter-spacing:.01em;color:var(--ink);transition:color .2s ease}
+  .story p{margin:0 0 16px;font-size:14px;color:var(--muted);max-width:46ch}
+  .byline{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;font-size:13px}
+  .byline a{font-size:13px}
+  .published{font-size:11.5px;color:#8A8F96;letter-spacing:.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px;padding-top:14px;border-top:3px double var(--ink);font-size:12px;color:var(--muted)}
+  @media (max-width:860px){
+    body{padding:18px 10px 40px}
+    .sheet{padding:24px 20px 30px;box-shadow:5px 5px 0 #DFDBD0}
+    .mast-title{align-items:flex-start;flex-direction:column;gap:10px}
+    .digest{flex-wrap:wrap;gap:4px 14px}
+    .digest-meta{margin-left:0}
+    .feed{padding:0}
+    .story,.story--flip{grid-template-columns:1fr;gap:14px;padding:18px 0}
+    .story--flip .story-cover,.story--flip .story-copy{order:initial}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  .tag-模型{background:#DBE6E3;color:#135B61;border-color:#ABC7C6}
+  .tag-应用{background:#DFE8E0;color:#2A6D53;border-color:#B4CEC0}
+  .tag-硬件{background:#EDE6D9;color:#835D21;border-color:#D9C8AB}
+  .tag-资本{background:#DFE4E8;color:#295283;border-color:#B3C3D4}
+  .tag-政策{background:#EFE0DB;color:#8E3B31;border-color:#DEBAB2}
+  .tag-安全{background:#E7E2E9;color:#5B4386;border-color:#C9BDD6}
+  .tag-开源{background:#DCE8E5;color:#176A71;border-color:#ACCDCD}
+  .tag-机器人{background:#ECE6D8;color:#7A5B1A;border-color:#D5C7A9}
+  .tag-自动驾驶{background:#E3E6E5;color:#415B71;border-color:#BEC7CD}
+  .tag-算力{background:#F0E3DB;color:#98492F;border-color:#E2C0B1}
+  .tag-研究{background:#E7E9DC;color:#5C6E38;border-color:#C9CFB5}
+  .tag-伦理{background:#EFE2E3;color:#8E4662;border-color:#DEBEC7}
+  .tag-产品{background:#E9E4E4;color:#6B506B;border-color:#CFC2CA}
+  .tag-能源{background:#E5E8D9;color:#526824;border-color:#C4CCAD}
+  .tag-hot{background:#F3DEDA;color:#932D20;border-color:#E3B4AC}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="/">明菜の笔记</a><a href="/ai-daily/">往期日报</a></div>
+<div class="sheet">
+  <header>
+    <div class="mast-top"><span>人工智能 · 每日要闻</span><span>2026 年 12 月 12 日 · 星期六</span></div>
+    <div class="mast-title"><h1>AI 大事件日报</h1><div class="mast-stamp">昨日发生 · 今晨读懂</div></div>
+    <div class="mast-sub">全球人工智能每日要闻 · 编辑精选</div>
+  </header>
+
+  <section class="digest">
+    <div class="digest-label">今日脉络</div>
+    <p>AI监管在加州与联邦同步收紧，闲鱼封禁境外模型交易；OpenAI营收失速仍冲刺IPO，开源模型、材料生成与机器人伦理争议并起。</p>
+    <div class="digest-meta">12 条 · 12 个领域</div>
+  </section>
+
+  <section class="feed">
+    <a class="story" href="2026-12-12-01.html">
+      <figure class="story-cover"><img src="assets/2026-12-12/cover-01.jpg" alt="OpenAI十一月多项营收目标落空，企业业务缺口42%仍冲刺2027年IPO" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">01</span><span class="tag tag-资本">资本</span><span class="tag tag-产品">产品</span></div><h3>OpenAI十一月多项营收目标落空，企业业务缺口42%仍冲刺2027年IPO</h3><p>《华尔街日报》数据显示，OpenAI十一月几乎未达季度目标，企业业务收入比目标低42%，总收入环比仅增3%，主因GPT-6.2 Astra反响疲弱。公司仍计划2027上半年IPO。</p><div class="byline"><span class="src">The Decoder</span><time class="published" datetime="2026-12-12T09:00:00-08:00">旧金山 · 12月12日 09:00（UTC−8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-12-02.html">
+      <figure class="story-cover"><img src="assets/2026-12-12/cover-02.jpg" alt="闲鱼封禁境外大模型账号与API中转交易，六类AI商品列入治理" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">02</span><span class="tag tag-政策">政策</span><span class="tag tag-伦理">伦理</span></div><h3>闲鱼封禁境外大模型账号与API中转交易，六类AI商品列入治理</h3><p>闲鱼发布AI商品治理公告，禁止交易ChatGPT、Claude等境外大模型账号及API密钥、Token中转，并打击越狱工具、去水印与深度伪造，违规将删帖封号。公告12月11日发布。</p><div class="byline"><span class="src">每日经济新闻</span><time class="published" datetime="2026-12-12T10:00:00+08:00">杭州 · 12月12日 10:00（UTC+8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-12-03.html">
+      <figure class="story-cover"><img src="assets/2026-12-12/cover-03.jpg" alt="高通约7800万美元收购Ganzin，加码AI眼镜眼动追踪" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">03</span><span class="tag tag-硬件">硬件</span><span class="tag tag-资本">资本</span></div><h3>高通约7800万美元收购Ganzin，加码AI眼镜眼动追踪</h3><p>高通以约25.7亿新台币（约7800万美元）收购中国台湾眼动追踪厂商Ganzin全部股份，其Aurora软件已运行在骁龙XR平台，交易将补齐高通在AI眼镜与头显的核心感知能力。</p><div class="byline"><span class="src">Taiwan News</span><time class="published" datetime="2026-12-12T10:00:00+08:00">台北 · 12月12日 10:00（UTC+8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-12-04.html">
+      <figure class="story-cover"><img src="assets/2026-12-12/cover-04.jpg" alt="大晓机器人开源Kairos 3.2世界模型，称ChatGPT时刻一年内到来" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">04</span><span class="tag tag-机器人">机器人</span><span class="tag tag-开源">开源</span><span class="tag tag-模型">模型</span></div><h3>大晓机器人开源Kairos 3.2世界模型，称ChatGPT时刻一年内到来</h3><p>大晓机器人董事长王晓刚称人形机器人的ChatGPT时刻或一年内到来，较此前判断大幅提前。公司已开源世界模型Kairos 3.2，主张只做软硬一体机器人产品，不单独卖模型。</p><div class="byline"><span class="src">观察者网 / 新浪财经</span><time class="published" datetime="2026-12-12T08:47:00+08:00">深圳 · 12月12日 08:47（UTC+8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-12-05.html">
+      <figure class="story-cover"><img src="assets/2026-12-12/cover-05.jpg" alt="加州州长纽森签第五道AI行政令，设紧急关停与自我改进监控" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">05</span><span class="tag tag-政策">政策</span><span class="tag tag-安全">安全</span></div><h3>加州州长纽森签第五道AI行政令，设紧急关停与自我改进监控</h3><p>加州州长纽森签署任内第五道AI行政令，要求州机构为AI安全立法备好紧急关停机制、递归自我改进监控指标，并在72小时内淘汰不安全加密协议，为联邦立法停滞下的州级先行。</p><div class="byline"><span class="src">腾讯新闻</span><time class="published" datetime="2026-12-11T16:00:00-08:00">萨克拉门托 · 12月11日 16:00（UTC−8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-12-06.html">
+      <figure class="story-cover"><img src="assets/2026-12-12/cover-06.jpg" alt="日本资助AI陪伴机器人应对独居养老，情感依赖引发伦理争议" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">06</span><span class="tag tag-机器人">机器人</span><span class="tag tag-伦理">伦理</span></div><h3>日本资助AI陪伴机器人应对独居养老，情感依赖引发伦理争议</h3><p>彭博报道，日本在全国推行共情工程，资助Lovot、Paro等情感陪伴机器人缓解老人孤独。许多老人与机器人建立情感纽带，甚至安排身后收养，引发对情感依赖与养老伦理的争议。</p><div class="byline"><span class="src">彭博社 / 极客公园</span><time class="published" datetime="2026-12-12T09:00:00+09:00">东京 · 12月12日 09:00（UTC+9）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-12-07.html">
+      <figure class="story-cover"><img src="assets/2026-12-12/cover-07.jpg" alt="特朗普签网络安全备忘录，要求联邦机构用AI强化网络防御" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">07</span><span class="tag tag-政策">政策</span><span class="tag tag-安全">安全</span></div><h3>特朗普签网络安全备忘录，要求联邦机构用AI强化网络防御</h3><p>美国总统特朗普签署网络安全备忘录，要求联邦机构用AI扫描软件系统，并推动企业共享黑客攻击与补救信息，以缓解反垄断顾虑。此前多起借助AI的网络攻击动摇了数字系统信心。</p><div class="byline"><span class="src">新浪财经</span><time class="published" datetime="2026-12-11T17:38:00-05:00">华盛顿 · 12月11日 17:38（UTC−5）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-12-08.html">
+      <figure class="story-cover"><img src="assets/2026-12-12/cover-08.jpg" alt="Cloudflare上线Clef 2决策模型，单次可读取32张图片" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">08</span><span class="tag tag-模型">模型</span><span class="tag tag-开源">开源</span><span class="tag tag-算力">算力</span></div><h3>Cloudflare上线Clef 2决策模型，单次可读取32张图片</h3><p>Cloudflare在Workers AI上线Clef 2决策模型，单次可读32张图，响应100毫秒，输入每百万token 0.24美元、输出免费，权重按Apache 2.0开源。</p><div class="byline"><span class="src">Cloudflare 开发者文档</span><time class="published" datetime="2026-12-11T11:00:00-08:00">旧金山 · 12月11日 11:00（UTC−8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-12-09.html">
+      <figure class="story-cover"><img src="assets/2026-12-12/cover-09.jpg" alt="特斯拉Cybercab登陆迈阿密，无人驾驶出租车每程5美元" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">09</span><span class="tag tag-自动驾驶">自动驾驶</span><span class="tag tag-产品">产品</span></div><h3>特斯拉Cybercab登陆迈阿密，无人驾驶出租车每程5美元</h3><p>特斯拉Robotaxi官方宣布，Cybercab无人驾驶出租车在迈阿密上线，为继奥斯汀、达拉斯后第三座运营城市，也是得州以外首站，当前每程统一5美元，当地已有200多辆投入运营。</p><div class="byline"><span class="src">IT之家 / 新浪科技</span><time class="published" datetime="2026-12-11T12:00:00-05:00">迈阿密 · 12月11日 12:00（UTC−5）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-12-10.html">
+      <figure class="story-cover"><img src="assets/2026-12-12/cover-10.jpg" alt="央视曝光AI短剧课程骗局：零基础高收入话术，退款无门" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">10</span><span class="tag tag-伦理">伦理</span><span class="tag tag-安全">安全</span></div><h3>央视曝光AI短剧课程骗局：零基础高收入话术，退款无门</h3><p>央视曝光AI短剧课程骗局，以零基础、高收入招揽中老年与求职者，学员除报名费外还被索要工具费、授权费，退款无门。业内人士称新人月薪多在2000至3000元，行业要求其实更高。</p><div class="byline"><span class="src">央视 / 极客公园</span><time class="published" datetime="2026-12-11T18:00:00+08:00">北京 · 12月11日 18:00（UTC+8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-12-11.html">
+      <figure class="story-cover"><img src="assets/2026-12-12/cover-11.jpg" alt="B站治理AI智能体账号，处置约400万条评论禁言2万账号" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">11</span><span class="tag tag-政策">政策</span><span class="tag tag-伦理">伦理</span></div><h3>B站治理AI智能体账号，处置约400万条评论禁言2万账号</h3><p>B站公布AI智能体账号治理公告，已处置约400万条评论、禁言2万个账号，并为相关账号强制标识、对评论专属折叠与推荐。平台倡议文明使用AI智能体账号，避免干扰社区交流。</p><div class="byline"><span class="src">IT之家</span><time class="published" datetime="2026-12-11T15:00:00+08:00">上海 · 12月11日 15:00（UTC+8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-12-12.html">
+      <figure class="story-cover"><img src="assets/2026-12-12/cover-12.jpg" alt="微软发布MatterGen2材料模型，可生成百原子稳定晶体结构" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">12</span><span class="tag tag-研究">研究</span><span class="tag tag-模型">模型</span></div><h3>微软发布MatterGen2材料模型，可生成百原子稳定晶体结构</h3><p>微软研究院发布MatterGen2扩散模型，可生成最多100个原子的稳定对称晶体，参数量增十倍、采样快近70倍。定向筛选高介电材料时给出260个经验证的候选，为训练数据筛选的九倍。</p><div class="byline"><span class="src">arXiv / 微软研究院</span><time class="published" datetime="2026-12-10T10:06:46-08:00">雷德蒙德 · 12月10日 10:06（UTC−8）</time></div></div>
+    </a>
+  </section>
+
+  <footer><span>AI 大事件日报 · 2026-12-12</span><span>12 条 · 12 个领域</span></footer>
+</div>
+</body>
+</html>

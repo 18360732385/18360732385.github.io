@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 大事件日报 · 2026-12-17</title>
+<meta name="description" content="Meta发布Muse Video 2，生成30秒音画同步视频登顶榜单">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI 大事件日报 · 2026-12-17">
+<meta property="og:description" content="Meta发布Muse Video 2，生成30秒音画同步视频登顶榜单">
+<meta property="og:image" content="https://www.zj183.top/ai-daily/assets/2026-12-17/share.jpg">
+<style>
+  :root{
+    --paper:#FAF9F5; --page:#EBE8E0; --ink:#1C2530; --muted:#626A73;
+    --rule:#D9D5CA; --red:#B23A2B; --blue:#2B4B63;
+    --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+    --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--page);color:var(--ink);font-family:var(--sans);line-height:1.7;padding:28px 16px 64px}
+  .sheet{max-width:1240px;margin:0 auto;background:var(--paper);border:1px solid #D4D0C4;box-shadow:9px 9px 0 #DFDBD0;padding:40px 52px 44px}
+  .topbar{max-width:1240px;margin:0 auto 12px;display:flex;justify-content:space-between;font-size:12px;color:#8C8578}
+  .topbar a{color:inherit;text-decoration:none;border-bottom:1px solid #CFC9BC}
+  a{color:var(--red);text-decoration:none;border-bottom:1px solid #D6A69E}
+  a:hover{border-bottom-color:var(--red)}
+  a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+  header{border-bottom:3px double var(--ink);padding-bottom:18px;margin-bottom:8px}
+  .mast-top{display:flex;justify-content:space-between;gap:16px;font-size:12px;color:var(--muted);letter-spacing:.08em;border-bottom:1px solid var(--ink);padding-bottom:9px}
+  .mast-title{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:18px 0 12px}
+  .mast-title h1{font-family:var(--serif);font-size:clamp(34px,5vw,60px);font-weight:700;letter-spacing:.06em;line-height:1.1;margin:0}
+  .mast-title h1::before{content:"";display:inline-block;width:11px;height:11px;background:var(--red);margin-right:14px;vertical-align:.22em}
+  .mast-stamp{font-family:var(--serif);font-size:13px;color:var(--blue);border:1px solid var(--blue);padding:5px 10px;white-space:nowrap;transform:rotate(-2deg)}
+  .mast-sub{font-size:13px;color:var(--muted)}
+
+  .digest{display:flex;align-items:baseline;gap:18px;padding:16px 0;border-bottom:1px solid var(--rule)}
+  .digest-label{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--blue);white-space:nowrap}
+  .digest p{margin:0;font-size:14px;color:#3B444E}
+  .digest-meta{font-size:12px;color:var(--muted);white-space:nowrap;margin-left:auto}
+
+  .feed{padding:0 32px}
+  .story{
+    display:grid; grid-template-columns:minmax(0,2.2fr) minmax(0,3fr);
+    gap:38px; align-items:center;
+    padding:20px 0; border-bottom:1px solid var(--rule);
+    color:inherit; text-decoration:none; border-bottom-width:1px;
+    transition:background .2s ease;
+  }
+  .story:hover{background:#F4F2EB}
+  .story:hover h3{color:var(--red)}
+  .story:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+  .story--flip{grid-template-columns:minmax(0,3fr) minmax(0,2.2fr)}
+  .story--flip .story-cover{order:2}
+  .story--flip .story-copy{order:1}
+
+  .story-cover{margin:0;min-width:0}
+  .story-cover img{
+    width:100%; height:auto; display:block;
+    aspect-ratio:16/9; object-fit:cover;
+    border:1px solid var(--rule);
+    transition:transform .35s ease, box-shadow .35s ease;
+  }
+  .story-cover img:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(28,37,48,.14)}
+
+  .story-copy{min-width:0}
+  .cat{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:12px;color:var(--blue);font-weight:700;letter-spacing:.03em;margin-bottom:12px}
+  .folio{font-family:var(--serif);font-size:24px;color:#B9B2A4;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;margin-right:2px}
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.03em;padding:1px 8px;border:1px solid transparent;line-height:1.7}
+  .story h3{font-family:var(--serif);font-size:clamp(21px,2.1vw,27px);line-height:1.4;margin:0 0 12px;font-weight:700;letter-spacing:.01em;color:var(--ink);transition:color .2s ease}
+  .story p{margin:0 0 16px;font-size:14px;color:var(--muted);max-width:46ch}
+  .byline{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;font-size:13px}
+  .byline a{font-size:13px}
+  .published{font-size:11.5px;color:#8A8F96;letter-spacing:.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px;padding-top:14px;border-top:3px double var(--ink);font-size:12px;color:var(--muted)}
+  @media (max-width:860px){
+    body{padding:18px 10px 40px}
+    .sheet{padding:24px 20px 30px;box-shadow:5px 5px 0 #DFDBD0}
+    .mast-title{align-items:flex-start;flex-direction:column;gap:10px}
+    .digest{flex-wrap:wrap;gap:4px 14px}
+    .digest-meta{margin-left:0}
+    .feed{padding:0}
+    .story,.story--flip{grid-template-columns:1fr;gap:14px;padding:18px 0}
+    .story--flip .story-cover,.story--flip .story-copy{order:initial}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  .tag-模型{background:#DBE6E3;color:#135B61;border-color:#ABC7C6}
+  .tag-应用{background:#DFE8E0;color:#2A6D53;border-color:#B4CEC0}
+  .tag-硬件{background:#EDE6D9;color:#835D21;border-color:#D9C8AB}
+  .tag-资本{background:#DFE4E8;color:#295283;border-color:#B3C3D4}
+  .tag-政策{background:#EFE0DB;color:#8E3B31;border-color:#DEBAB2}
+  .tag-安全{background:#E7E2E9;color:#5B4386;border-color:#C9BDD6}
+  .tag-开源{background:#DCE8E5;color:#176A71;border-color:#ACCDCD}
+  .tag-机器人{background:#ECE6D8;color:#7A5B1A;border-color:#D5C7A9}
+  .tag-自动驾驶{background:#E3E6E5;color:#415B71;border-color:#BEC7CD}
+  .tag-算力{background:#F0E3DB;color:#98492F;border-color:#E2C0B1}
+  .tag-研究{background:#E7E9DC;color:#5C6E38;border-color:#C9CFB5}
+  .tag-伦理{background:#EFE2E3;color:#8E4662;border-color:#DEBEC7}
+  .tag-产品{background:#E9E4E4;color:#6B506B;border-color:#CFC2CA}
+  .tag-能源{background:#E5E8D9;color:#526824;border-color:#C4CCAD}
+  .tag-hot{background:#F3DEDA;color:#932D20;border-color:#E3B4AC}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="/">明菜の笔记</a><a href="/ai-daily/">往期日报</a></div>
+<div class="sheet">
+  <header>
+    <div class="mast-top"><span>人工智能 · 每日要闻</span><span>2026 年 12 月 17 日 · 星期四</span></div>
+    <div class="mast-title"><h1>AI 大事件日报</h1><div class="mast-stamp">昨日发生 · 今晨读懂</div></div>
+    <div class="mast-sub">全球人工智能每日要闻 · 编辑精选</div>
+  </header>
+
+  <section class="digest">
+    <div class="digest-label">今日脉络</div>
+    <p>12月17日AI主线是安全与博弈：谷歌连发模型并达成儿童隐私和解，Anthropic巨额融资采购芯片，机器人芯片提速。</p>
+    <div class="digest-meta">14 条 · 12 个领域</div>
+  </section>
+
+  <section class="feed">
+    <a class="story" href="2026-12-17-01.html">
+      <figure class="story-cover"><img src="assets/2026-12-17/cover-01.jpg" alt="Meta发布Muse Video 2，生成30秒音画同步视频登顶榜单" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">01</span><span class="tag tag-hot">热</span><span class="tag tag-模型">模型</span><span class="tag tag-应用">应用</span></div><h3>Meta发布Muse Video 2，生成30秒音画同步视频登顶榜单</h3><p>Meta推出迄今最强图像与视频模型Muse Video 2和Image 2，单次可生成30秒音画同步片段。Muse Video 2登顶Arena三大视频榜单，已接入旗下应用。</p><div class="byline"><span class="src">Meta AI 官方博客</span><time class="published" datetime="2026-12-16T14:08:00-08:00">门洛帕克 · 12月16日 14:08（UTC−8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-17-02.html">
+      <figure class="story-cover"><img src="assets/2026-12-17/cover-02.jpg" alt="谷歌推出全双工模型Gemini Live Duplex 1，可边听边看边说" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">02</span><span class="tag tag-hot">热</span><span class="tag tag-模型">模型</span><span class="tag tag-产品">产品</span></div><h3>谷歌推出全双工模型Gemini Live Duplex 1，可边听边看边说</h3><p>谷歌DeepMind发布两款实时对话模型，其中Duplex 1为首个全双工模型，可同时看、听、说并允许随时打断。两款模型已通过AI Studio和交互API开放。</p><div class="byline"><span class="src">Google DeepMind 官方博客</span><time class="published" datetime="2026-12-16T12:04:00-08:00">山景城 · 12月16日 12:04（UTC−8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-17-03.html">
+      <figure class="story-cover"><img src="assets/2026-12-17/cover-03.jpg" alt="Physical Intelligence发布π1机器人模型，融资超15亿美元" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">03</span><span class="tag tag-hot">热</span><span class="tag tag-机器人">机器人</span><span class="tag tag-模型">模型</span><span class="tag tag-资本">资本</span></div><h3>Physical Intelligence发布π1机器人模型，融资超15亿美元</h3><p>机器人公司Physical Intelligence发布新一代基础模型π1，任务时间跨度由上代的39秒提升到近7分钟。公司同期完成超15亿美元融资，估值达206亿美元。</p><div class="byline"><span class="src">路透社</span><time class="published" datetime="2026-12-16T10:00:00-08:00">旧金山 · 12月16日 10:00（UTC−8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-17-04.html">
+      <figure class="story-cover"><img src="assets/2026-12-17/cover-04.jpg" alt="数据平台Databricks融资40亿美元，估值升至2360亿美元" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">04</span><span class="tag tag-资本">资本</span><span class="tag tag-算力">算力</span></div><h3>数据平台Databricks融资40亿美元，估值升至2360亿美元</h3><p>数据分析与AI公司Databricks完成40亿美元融资，估值四个月内上涨24%至2360亿美元。公司称第三季度营收运行率超80亿美元，同比增长逾七成。</p><div class="byline"><span class="src">路透社</span><time class="published" datetime="2026-12-16T13:00:00-05:00">纽约 · 12月16日 13:00（UTC−5）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-17-05.html">
+      <figure class="story-cover"><img src="assets/2026-12-17/cover-05.jpg" alt="Replit收购开源编程智能体Cline，为迄今最大规模收购" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">05</span><span class="tag tag-资本">资本</span><span class="tag tag-开源">开源</span><span class="tag tag-应用">应用</span></div><h3>Replit收购开源编程智能体Cline，为迄今最大规模收购</h3><p>编程平台Replit宣布收购开源AI编程智能体Cline团队，为第四笔也是规模最大的收购。据报交易接近Cline约1.1亿美元估值，Cline将继续开源。</p><div class="byline"><span class="src">Replit 官方公告</span><time class="published" datetime="2026-12-16T08:15:00-08:00">旧金山 · 12月16日 08:15（UTC−8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-17-06.html">
+      <figure class="story-cover"><img src="assets/2026-12-17/cover-06.jpg" alt="谷歌发布网络防御模型Gemini Titanium，48小时发现百余零日漏洞" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">06</span><span class="tag tag-hot">热</span><span class="tag tag-安全">安全</span><span class="tag tag-模型">模型</span></div><h3>谷歌发布网络防御模型Gemini Titanium，48小时发现百余零日漏洞</h3><p>12月16日谷歌DeepMind推出网络安全专用模型Gemini Titanium，五组研究员在48小时内借它报告逾100个零日漏洞。模型仅向审核合作伙伴开放。</p><div class="byline"><span class="src">Google DeepMind 官方博客</span><time class="published" datetime="2026-12-16T08:02:00-08:00">山景城 · 12月16日 08:02（UTC−8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-17-07.html">
+      <figure class="story-cover"><img src="assets/2026-12-17/cover-07.jpg" alt="Anthropic洽谈170亿美元融资，用于采购英伟达AI芯片" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">07</span><span class="tag tag-hot">热</span><span class="tag tag-资本">资本</span><span class="tag tag-算力">算力</span></div><h3>Anthropic洽谈170亿美元融资，用于采购英伟达AI芯片</h3><p>路透社援引知情人士称，Anthropic正洽谈约170亿美元融资，用于向英伟达采购芯片，融资方包括高盛、阿波罗和黑石，属于英伟达5000亿美元基建平台的一部分。</p><div class="byline"><span class="src">路透社</span><time class="published" datetime="2026-12-16T11:00:00-05:00">纽约 · 12月16日 11:00（UTC−5）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-17-08.html">
+      <figure class="story-cover"><img src="assets/2026-12-17/cover-08.jpg" alt="俄招募网络用Claude等AI工具诱骗外国人赴乌克兰参战" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">08</span><span class="tag tag-安全">安全</span><span class="tag tag-伦理">伦理</span></div><h3>俄招募网络用Claude等AI工具诱骗外国人赴乌克兰参战</h3><p>Ars Technica报道，一个俄罗斯招募网络利用Claude、ChatGPT等AI工具诱骗外国人赴乌克兰参战。OpenAI称其用了约10种AI工具，Meta已移除相关网络。</p><div class="byline"><span class="src">Ars Technica</span><time class="published" datetime="2026-12-16T11:00:00-05:00">纽约 · 12月16日 11:00（UTC−5）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-17-09.html">
+      <figure class="story-cover"><img src="assets/2026-12-17/cover-09.jpg" alt="谷歌同意支付10亿美元和解儿童隐私诉讼，学校可关闭搜索AI" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">09</span><span class="tag tag-hot">热</span><span class="tag tag-政策">政策</span><span class="tag tag-伦理">伦理</span></div><h3>谷歌同意支付10亿美元和解儿童隐私诉讼，学校可关闭搜索AI</h3><p>美国联邦贸易委员会称谷歌同意支付10亿美元，了结未经家长同意默认向儿童开放Gemini的指控。和解仍需法院批准，学校与家长将获得关闭AI功能的选项。</p><div class="byline"><span class="src">TechCrunch</span><time class="published" datetime="2026-12-16T09:39:00-05:00">纽约 · 12月16日 09:39（UTC−5）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-17-10.html">
+      <figure class="story-cover"><img src="assets/2026-12-17/cover-10.jpg" alt="Cohere发布文档解析模型Parse 5.1，支持语言扩至80种" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">10</span><span class="tag tag-模型">模型</span><span class="tag tag-开源">开源</span></div><h3>Cohere发布文档解析模型Parse 5.1，支持语言扩至80种</h3><p>Cohere发布文档解析模型Parse 5.1，把合同、扫描件和手机照片转成Markdown，支持语言从9种扩至80种，12项基准平均得分78.5，API按千页1美元计费。</p><div class="byline"><span class="src">Cohere 官方博客</span><time class="published" datetime="2026-12-16T09:00:00-05:00">多伦多 · 12月16日 09:00（UTC−5）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-17-11.html">
+      <figure class="story-cover"><img src="assets/2026-12-17/cover-11.jpg" alt="Ramp融资30亿美元，估值半年翻倍至780亿美元创新高" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">11</span><span class="tag tag-资本">资本</span></div><h3>Ramp融资30亿美元，估值半年翻倍至780亿美元创新高</h3><p>费用管理公司Ramp完成30亿美元融资，估值升至780亿美元，较两个月前上涨三成。本轮由Coatue领投，在金融科技整体融资下滑的背景下逆势扩张。</p><div class="byline"><span class="src">TechCrunch</span><time class="published" datetime="2026-12-16T07:54:00-05:00">纽约 · 12月16日 07:54（UTC−5）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-17-12.html">
+      <figure class="story-cover"><img src="assets/2026-12-17/cover-12.jpg" alt="AI筛查标记500篇科研论文，疑将伪随机数冒充实测数据" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">12</span><span class="tag tag-研究">研究</span><span class="tag tag-伦理">伦理</span></div><h3>AI筛查标记500篇科研论文，疑将伪随机数冒充实测数据</h3><p>Blacklight Science用AI筛查逾100万项研究的原始数据，标记500篇疑似把伪随机数生成器输出当作真实测量值的论文，其中自然通讯168篇，结果无法区分造假与失误。</p><div class="byline"><span class="src">The Decoder</span><time class="published" datetime="2026-12-16T12:00:00+01:00">柏林 · 12月16日 12:00（UTC+1）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-17-13.html">
+      <figure class="story-cover"><img src="assets/2026-12-17/cover-13.jpg" alt="字节发布Seedance 2.6，大模型业务ARR突破500亿元" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">13</span><span class="tag tag-模型">模型</span><span class="tag tag-应用">应用</span><span class="tag tag-算力">算力</span></div><h3>字节发布Seedance 2.6，大模型业务ARR突破500亿元</h3><p>字节在火山引擎FORCE大会发布视频模型Seedance 2.6和世界模型Seed-World。公司披露大模型业务年化收入超500亿元，豆包日均Token调用量突破400万亿。</p><div class="byline"><span class="src">36氪</span><time class="published" datetime="2026-12-16T14:00:00+08:00">北京 · 12月16日 14:00（UTC+8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-17-14.html">
+      <figure class="story-cover"><img src="assets/2026-12-17/cover-14.jpg" alt="OpenAI自研芯片Jalapeño曝光，单位功耗吞吐量达英伟达17倍" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">14</span><span class="tag tag-硬件">硬件</span><span class="tag tag-算力">算力</span></div><h3>OpenAI自研芯片Jalapeño曝光，单位功耗吞吐量达英伟达17倍</h3><p>SemiAnalysis披露，OpenAI首款自研推理芯片Jalapeño在AgentX测试中，单位供电容量吞吐量最高达英伟达NVL72的17倍，芯片由GPT辅助设计。</p><div class="byline"><span class="src">量子位（援引 SemiAnalysis）</span><time class="published" datetime="2026-12-16T10:00:00+08:00">北京 · 12月16日 10:00（UTC+8）</time></div></div>
+    </a>
+  </section>
+
+  <footer><span>AI 大事件日报 · 2026-12-17</span><span>14 条 · 12 个领域</span></footer>
+</div>
+</body>
+</html>

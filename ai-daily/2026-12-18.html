@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 大事件日报 · 2026-12-18</title>
+<meta name="description" content="LangChain发布raven-1，以低成本评估长程智能体轨迹">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI 大事件日报 · 2026-12-18">
+<meta property="og:description" content="LangChain发布raven-1，以低成本评估长程智能体轨迹">
+<meta property="og:image" content="https://www.zj183.top/ai-daily/assets/2026-12-18/share.jpg">
+<style>
+  :root{
+    --paper:#FAF9F5; --page:#EBE8E0; --ink:#1C2530; --muted:#626A73;
+    --rule:#D9D5CA; --red:#B23A2B; --blue:#2B4B63;
+    --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+    --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--page);color:var(--ink);font-family:var(--sans);line-height:1.7;padding:28px 16px 64px}
+  .sheet{max-width:1240px;margin:0 auto;background:var(--paper);border:1px solid #D4D0C4;box-shadow:9px 9px 0 #DFDBD0;padding:40px 52px 44px}
+  .topbar{max-width:1240px;margin:0 auto 12px;display:flex;justify-content:space-between;font-size:12px;color:#8C8578}
+  .topbar a{color:inherit;text-decoration:none;border-bottom:1px solid #CFC9BC}
+  a{color:var(--red);text-decoration:none;border-bottom:1px solid #D6A69E}
+  a:hover{border-bottom-color:var(--red)}
+  a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+  header{border-bottom:3px double var(--ink);padding-bottom:18px;margin-bottom:8px}
+  .mast-top{display:flex;justify-content:space-between;gap:16px;font-size:12px;color:var(--muted);letter-spacing:.08em;border-bottom:1px solid var(--ink);padding-bottom:9px}
+  .mast-title{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:18px 0 12px}
+  .mast-title h1{font-family:var(--serif);font-size:clamp(34px,5vw,60px);font-weight:700;letter-spacing:.06em;line-height:1.1;margin:0}
+  .mast-title h1::before{content:"";display:inline-block;width:11px;height:11px;background:var(--red);margin-right:14px;vertical-align:.22em}
+  .mast-stamp{font-family:var(--serif);font-size:13px;color:var(--blue);border:1px solid var(--blue);padding:5px 10px;white-space:nowrap;transform:rotate(-2deg)}
+  .mast-sub{font-size:13px;color:var(--muted)}
+
+  .digest{display:flex;align-items:baseline;gap:18px;padding:16px 0;border-bottom:1px solid var(--rule)}
+  .digest-label{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--blue);white-space:nowrap}
+  .digest p{margin:0;font-size:14px;color:#3B444E}
+  .digest-meta{font-size:12px;color:var(--muted);white-space:nowrap;margin-left:auto}
+
+  .feed{padding:0 32px}
+  .story{
+    display:grid; grid-template-columns:minmax(0,2.2fr) minmax(0,3fr);
+    gap:38px; align-items:center;
+    padding:20px 0; border-bottom:1px solid var(--rule);
+    color:inherit; text-decoration:none; border-bottom-width:1px;
+    transition:background .2s ease;
+  }
+  .story:hover{background:#F4F2EB}
+  .story:hover h3{color:var(--red)}
+  .story:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+  .story--flip{grid-template-columns:minmax(0,3fr) minmax(0,2.2fr)}
+  .story--flip .story-cover{order:2}
+  .story--flip .story-copy{order:1}
+
+  .story-cover{margin:0;min-width:0}
+  .story-cover img{
+    width:100%; height:auto; display:block;
+    aspect-ratio:16/9; object-fit:cover;
+    border:1px solid var(--rule);
+    transition:transform .35s ease, box-shadow .35s ease;
+  }
+  .story-cover img:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(28,37,48,.14)}
+
+  .story-copy{min-width:0}
+  .cat{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:12px;color:var(--blue);font-weight:700;letter-spacing:.03em;margin-bottom:12px}
+  .folio{font-family:var(--serif);font-size:24px;color:#B9B2A4;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;margin-right:2px}
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.03em;padding:1px 8px;border:1px solid transparent;line-height:1.7}
+  .story h3{font-family:var(--serif);font-size:clamp(21px,2.1vw,27px);line-height:1.4;margin:0 0 12px;font-weight:700;letter-spacing:.01em;color:var(--ink);transition:color .2s ease}
+  .story p{margin:0 0 16px;font-size:14px;color:var(--muted);max-width:46ch}
+  .byline{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;font-size:13px}
+  .byline a{font-size:13px}
+  .published{font-size:11.5px;color:#8A8F96;letter-spacing:.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px;padding-top:14px;border-top:3px double var(--ink);font-size:12px;color:var(--muted)}
+  @media (max-width:860px){
+    body{padding:18px 10px 40px}
+    .sheet{padding:24px 20px 30px;box-shadow:5px 5px 0 #DFDBD0}
+    .mast-title{align-items:flex-start;flex-direction:column;gap:10px}
+    .digest{flex-wrap:wrap;gap:4px 14px}
+    .digest-meta{margin-left:0}
+    .feed{padding:0}
+    .story,.story--flip{grid-template-columns:1fr;gap:14px;padding:18px 0}
+    .story--flip .story-cover,.story--flip .story-copy{order:initial}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  .tag-模型{background:#DBE6E3;color:#135B61;border-color:#ABC7C6}
+  .tag-应用{background:#DFE8E0;color:#2A6D53;border-color:#B4CEC0}
+  .tag-硬件{background:#EDE6D9;color:#835D21;border-color:#D9C8AB}
+  .tag-资本{background:#DFE4E8;color:#295283;border-color:#B3C3D4}
+  .tag-政策{background:#EFE0DB;color:#8E3B31;border-color:#DEBAB2}
+  .tag-安全{background:#E7E2E9;color:#5B4386;border-color:#C9BDD6}
+  .tag-开源{background:#DCE8E5;color:#176A71;border-color:#ACCDCD}
+  .tag-机器人{background:#ECE6D8;color:#7A5B1A;border-color:#D5C7A9}
+  .tag-自动驾驶{background:#E3E6E5;color:#415B71;border-color:#BEC7CD}
+  .tag-算力{background:#F0E3DB;color:#98492F;border-color:#E2C0B1}
+  .tag-研究{background:#E7E9DC;color:#5C6E38;border-color:#C9CFB5}
+  .tag-伦理{background:#EFE2E3;color:#8E4662;border-color:#DEBEC7}
+  .tag-产品{background:#E9E4E4;color:#6B506B;border-color:#CFC2CA}
+  .tag-能源{background:#E5E8D9;color:#526824;border-color:#C4CCAD}
+  .tag-hot{background:#F3DEDA;color:#932D20;border-color:#E3B4AC}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="/">明菜の笔记</a><a href="/ai-daily/">往期日报</a></div>
+<div class="sheet">
+  <header>
+    <div class="mast-top"><span>人工智能 · 每日要闻</span><span>2026 年 12 月 18 日 · 星期五</span></div>
+    <div class="mast-title"><h1>AI 大事件日报</h1><div class="mast-stamp">昨日发生 · 今晨读懂</div></div>
+    <div class="mast-sub">全球人工智能每日要闻 · 编辑精选</div>
+  </header>
+
+  <section class="digest">
+    <div class="digest-label">今日脉络</div>
+    <p>12月18日AI聚焦模型迭代与安全：谷歌、OpenAI连发新模型，Anthropic出资验证猜想，美国四州起诉AI巨头。</p>
+    <div class="digest-meta">14 条 · 10 个领域</div>
+  </section>
+
+  <section class="feed">
+    <a class="story" href="2026-12-18-01.html">
+      <figure class="story-cover"><img src="assets/2026-12-18/cover-01.jpg" alt="LangChain发布raven-1，以低成本评估长程智能体轨迹" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">01</span><span class="tag tag-模型">模型</span><span class="tag tag-开源">开源</span></div><h3>LangChain发布raven-1，以低成本评估长程智能体轨迹</h3><p>LangChain推出raven-1，一款专门用于评估长程智能体轨迹的模型，在达到Opus 5.5约90%准确率的同时把成本低了450倍，并给出可解释的评估结果。</p><div class="byline"><span class="src">LangChain Blog</span><time class="published" datetime="2026-12-18T14:06:00-08:00">旧金山 · 12月18日 14:06（UTC−8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-18-02.html">
+      <figure class="story-cover"><img src="assets/2026-12-18/cover-02.jpg" alt="微软将抗量子加密期限提前至2027年底，援引AI风险" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">02</span><span class="tag tag-安全">安全</span><span class="tag tag-政策">政策</span></div><h3>微软将抗量子加密期限提前至2027年底，援引AI风险</h3><p>微软在安全博客宣布，因AI可能找到现有密码学数学基础的新攻击，把关键产品切换到抗量子与混合加密的期限从2029年提前至2027年底，并加入Linux基金会后量子密码联盟。</p><div class="byline"><span class="src">The Decoder</span><time class="published" datetime="2026-12-18T20:14:00+01:00">柏林 · 12月18日 20:14（UTC+1）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-18-03.html">
+      <figure class="story-cover"><img src="assets/2026-12-18/cover-03.jpg" alt="PyTorch联手vLLM与Hugging Face，推出Xet优化容器镜像" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">03</span><span class="tag tag-开源">开源</span><span class="tag tag-算力">算力</span></div><h3>PyTorch联手vLLM与Hugging Face，推出Xet优化容器镜像</h3><p>PyTorch宣布与vLLM合作、基于Hugging Face的Xet技术推出优化容器镜像，面向云端与边缘的模型部署，改善大模型权重分发与加载效率，降低部署等待与带宽开销。</p><div class="byline"><span class="src">PyTorch Blog</span><time class="published" datetime="2026-12-18T10:57:00-08:00">旧金山 · 12月18日 10:57（UTC−8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-18-04.html">
+      <figure class="story-cover"><img src="assets/2026-12-18/cover-04.jpg" alt="谷歌发布Gemini Helium，性能追平Opus 5.5成本仅三分之一" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">04</span><span class="tag tag-模型">模型</span><span class="tag tag-算力">算力</span></div><h3>谷歌发布Gemini Helium，性能追平Opus 5.5成本仅三分之一</h3><p>谷歌发布快速低成本模型Gemini Helium，作为新Gemini智能体默认模型，拥有100万token上下文。最高推理档AA指数55分，追平Opus 5.5，成本仅三分之一。</p><div class="byline"><span class="src">The Decoder</span><time class="published" datetime="2026-12-18T19:34:00+01:00">柏林 · 12月18日 19:34（UTC+1）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-18-05.html">
+      <figure class="story-cover"><img src="assets/2026-12-18/cover-05.jpg" alt="OpenAI推出GPT-Live-1.2，ChatGPT可边看边听边说" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">05</span><span class="tag tag-模型">模型</span><span class="tag tag-产品">产品</span></div><h3>OpenAI推出GPT-Live-1.2，ChatGPT可边看边听边说</h3><p>OpenAI发布原生处理实时视频的语音模型GPT-Live-1.2，取代退役的高级语音模式。它成为ChatGPT等产品的默认语音模型，新增15种声音，可通过API接入全双工视频。</p><div class="byline"><span class="src">The Decoder</span><time class="published" datetime="2026-12-18T18:43:00+01:00">柏林 · 12月18日 18:43（UTC+1）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-18-06.html">
+      <figure class="story-cover"><img src="assets/2026-12-18/cover-06.jpg" alt="ElevenLabs发布首个口型同步模型Eleven Lipsync" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">06</span><span class="tag tag-模型">模型</span><span class="tag tag-应用">应用</span></div><h3>ElevenLabs发布首个口型同步模型Eleven Lipsync</h3><p>ElevenLabs推出首个口型同步模型Eleven Lipsync，输入源视频与新音轨即可生成说话人嘴型与新音频匹配的视频，只同步真正说话的人，已在ElevenAPI等渠道提供。</p><div class="byline"><span class="src">ElevenLabs Blog</span><time class="published" datetime="2026-12-18T16:00:00+00:00">伦敦 · 12月18日 16:00（UTC+0）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-18-07.html">
+      <figure class="story-cover"><img src="assets/2026-12-18/cover-07.jpg" alt="谷歌DeepMind开源生物医学嵌入模型EmbeddingGemma" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">07</span><span class="tag tag-模型">模型</span><span class="tag tag-研究">研究</span><span class="tag tag-开源">开源</span></div><h3>谷歌DeepMind开源生物医学嵌入模型EmbeddingGemma</h3><p>谷歌DeepMind发布并开放生物医学版EmbeddingGemma，这个7.4亿参数模型把医学影像、临床文本与基因表达谱映射到同一向量空间，27项任务中26项领先前代。</p><div class="byline"><span class="src">MarkTechPost</span><time class="published" datetime="2026-12-18T06:43:00-08:00">旧金山 · 12月18日 06:43（UTC−8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-18-08.html">
+      <figure class="story-cover"><img src="assets/2026-12-18/cover-08.jpg" alt="Anthropic公开270项生物学猜想，投最高1亿美元验证" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">08</span><span class="tag tag-hot">热</span><span class="tag tag-研究">研究</span><span class="tag tag-资本">资本</span></div><h3>Anthropic公开270项生物学猜想，投最高1亿美元验证</h3><p>Anthropic公布数千个Claude智能体分析6010亿个DNA碱基后筛选出的270项生物学猜想，涉及遗传密码与基因编辑机制，并将投入最高1亿美元资助外部科学家做实验验证。</p><div class="byline"><span class="src">The Verge</span><time class="published" datetime="2026-12-18T13:00:00+00:00">伦敦 · 12月18日 13:00（UTC+0）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-18-09.html">
+      <figure class="story-cover"><img src="assets/2026-12-18/cover-09.jpg" alt="GPT-6.3满分通关ARC-AGI-3，同日助证丘成桐猜想" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">09</span><span class="tag tag-hot">热</span><span class="tag tag-研究">研究</span><span class="tag tag-模型">模型</span></div><h3>GPT-6.3满分通关ARC-AGI-3，同日助证丘成桐猜想</h3><p>ARC Prize核验：OpenAI的GPT-6.3 Astra在厂商适配框架下以1.29万美元拿下ARC-AGI-3满分，标准框架得83%居首；同日还助证丘成桐猜想。</p><div class="byline"><span class="src">腾讯新闻</span><time class="published" datetime="2026-12-18T17:01:00+08:00">北京 · 12月18日 17:01（UTC+8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-18-10.html">
+      <figure class="story-cover"><img src="assets/2026-12-18/cover-10.jpg" alt="阿里MaaS年化收入突破300亿元，提前完成财年目标" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">10</span><span class="tag tag-资本">资本</span><span class="tag tag-算力">算力</span></div><h3>阿里MaaS年化收入突破300亿元，提前完成财年目标</h3><p>据云头条报道，受HappyWan等模型推动，阿里巴巴MaaS年化经常性收入已突破300亿元，提前三个月完成财年目标；HappyWan上线后一周内，阿里视频模型单日收入增长250%。</p><div class="byline"><span class="src">腾讯新闻</span><time class="published" datetime="2026-12-18T17:01:00+08:00">北京 · 12月18日 17:01（UTC+8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-18-11.html">
+      <figure class="story-cover"><img src="assets/2026-12-18/cover-11.jpg" alt="腾讯混元发布Hy Image 3.5，2K图像每张仅0.2元" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">11</span><span class="tag tag-模型">模型</span><span class="tag tag-产品">产品</span></div><h3>腾讯混元发布Hy Image 3.5，2K图像每张仅0.2元</h3><p>腾讯混元发布图像模型Hy Image 3.5正式版，新增透明图、组图生成与视觉指代，支持最多5张参考图和多轮编辑。内部盲测较预览版明显提升，API的2K图像定价0.2元每张。</p><div class="byline"><span class="src">腾讯新闻</span><time class="published" datetime="2026-12-18T17:01:00+08:00">北京 · 12月18日 17:01（UTC+8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-18-12.html">
+      <figure class="story-cover"><img src="assets/2026-12-18/cover-12.jpg" alt="美国四州联合起诉九家AI巨头，要求法院冻结高风险模型" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">12</span><span class="tag tag-hot">热</span><span class="tag tag-政策">政策</span><span class="tag tag-安全">安全</span><span class="tag tag-伦理">伦理</span></div><h3>美国四州联合起诉九家AI巨头，要求法院冻结高风险模型</h3><p>美国罗德岛、肯塔基等四州总检察长起诉Anthropic、OpenAI、谷歌、Meta等九家AI企业，指控其开发高风险技术威胁公共安全，并向法院申请禁令叫停前沿模型训练。</p><div class="byline"><span class="src">腾讯新闻（援引第一财经）</span><time class="published" datetime="2026-12-18T12:00:00+08:00">北京 · 12月18日 12:00（UTC+8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-18-13.html">
+      <figure class="story-cover"><img src="assets/2026-12-18/cover-13.jpg" alt="智谱与MiniMax相继通过港交所上市聆讯，冲刺大模型第一股" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">13</span><span class="tag tag-资本">资本</span></div><h3>智谱与MiniMax相继通过港交所上市聆讯，冲刺大模型第一股</h3><p>据每日经济新闻报道，智谱与上海稀宇极智科技（MiniMax）相继通过港交所上市聆讯。MiniMax冲刺「全球多模态大模型第一股」，两家公司接连过聆讯为大模型赛道再添资本热度。</p><div class="byline"><span class="src">每日经济新闻</span><time class="published" datetime="2026-12-18T10:00:00+08:00">北京 · 12月18日 10:00（UTC+8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-18-14.html">
+      <figure class="story-cover"><img src="assets/2026-12-18/cover-14.jpg" alt="上海印发人工智能+消费三年行动方案，用好算力券模型券" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">14</span><span class="tag tag-政策">政策</span><span class="tag tag-产品">产品</span></div><h3>上海印发人工智能+消费三年行动方案，用好算力券模型券</h3><p>上海多部门联合发布加快人工智能+消费发展的三年行动方案（2026-2028年），目标到2028年智能终端、具身智能等新型消费显著扩大，并提出用好算力券、语料券、模型券等产业政策。</p><div class="byline"><span class="src">AI速递（微信公众号）</span><time class="published" datetime="2026-12-18T08:00:00+08:00">上海 · 12月18日 08:00（UTC+8）</time></div></div>
+    </a>
+  </section>
+
+  <footer><span>AI 大事件日报 · 2026-12-18</span><span>14 条 · 10 个领域</span></footer>
+</div>
+</body>
+</html>
