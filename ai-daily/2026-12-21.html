@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 大事件日报 · 2026-12-21</title>
+<meta name="description" content="黄仁勋发年终信致歉，宣布Vera Rubin已进入全面量产">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI 大事件日报 · 2026-12-21">
+<meta property="og:description" content="黄仁勋发年终信致歉，宣布Vera Rubin已进入全面量产">
+<meta property="og:image" content="https://www.zj183.top/ai-daily/assets/2026-12-21/share.jpg">
+<style>
+  :root{
+    --paper:#FAF9F5; --page:#EBE8E0; --ink:#1C2530; --muted:#626A73;
+    --rule:#D9D5CA; --red:#B23A2B; --blue:#2B4B63;
+    --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+    --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--page);color:var(--ink);font-family:var(--sans);line-height:1.7;padding:28px 16px 64px}
+  .sheet{max-width:1240px;margin:0 auto;background:var(--paper);border:1px solid #D4D0C4;box-shadow:9px 9px 0 #DFDBD0;padding:40px 52px 44px}
+  .topbar{max-width:1240px;margin:0 auto 12px;display:flex;justify-content:space-between;font-size:12px;color:#8C8578}
+  .topbar a{color:inherit;text-decoration:none;border-bottom:1px solid #CFC9BC}
+  a{color:var(--red);text-decoration:none;border-bottom:1px solid #D6A69E}
+  a:hover{border-bottom-color:var(--red)}
+  a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+  header{border-bottom:3px double var(--ink);padding-bottom:18px;margin-bottom:8px}
+  .mast-top{display:flex;justify-content:space-between;gap:16px;font-size:12px;color:var(--muted);letter-spacing:.08em;border-bottom:1px solid var(--ink);padding-bottom:9px}
+  .mast-title{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:18px 0 12px}
+  .mast-title h1{font-family:var(--serif);font-size:clamp(34px,5vw,60px);font-weight:700;letter-spacing:.06em;line-height:1.1;margin:0}
+  .mast-title h1::before{content:"";display:inline-block;width:11px;height:11px;background:var(--red);margin-right:14px;vertical-align:.22em}
+  .mast-stamp{font-family:var(--serif);font-size:13px;color:var(--blue);border:1px solid var(--blue);padding:5px 10px;white-space:nowrap;transform:rotate(-2deg)}
+  .mast-sub{font-size:13px;color:var(--muted)}
+
+  .digest{display:flex;align-items:baseline;gap:18px;padding:16px 0;border-bottom:1px solid var(--rule)}
+  .digest-label{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--blue);white-space:nowrap}
+  .digest p{margin:0;font-size:14px;color:#3B444E}
+  .digest-meta{font-size:12px;color:var(--muted);white-space:nowrap;margin-left:auto}
+
+  .feed{padding:0 32px}
+  .story{
+    display:grid; grid-template-columns:minmax(0,2.2fr) minmax(0,3fr);
+    gap:38px; align-items:center;
+    padding:20px 0; border-bottom:1px solid var(--rule);
+    color:inherit; text-decoration:none; border-bottom-width:1px;
+    transition:background .2s ease;
+  }
+  .story:hover{background:#F4F2EB}
+  .story:hover h3{color:var(--red)}
+  .story:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+  .story--flip{grid-template-columns:minmax(0,3fr) minmax(0,2.2fr)}
+  .story--flip .story-cover{order:2}
+  .story--flip .story-copy{order:1}
+
+  .story-cover{margin:0;min-width:0}
+  .story-cover img{
+    width:100%; height:auto; display:block;
+    aspect-ratio:16/9; object-fit:cover;
+    border:1px solid var(--rule);
+    transition:transform .35s ease, box-shadow .35s ease;
+  }
+  .story-cover img:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(28,37,48,.14)}
+
+  .story-copy{min-width:0}
+  .cat{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:12px;color:var(--blue);font-weight:700;letter-spacing:.03em;margin-bottom:12px}
+  .folio{font-family:var(--serif);font-size:24px;color:#B9B2A4;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;margin-right:2px}
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.03em;padding:1px 8px;border:1px solid transparent;line-height:1.7}
+  .story h3{font-family:var(--serif);font-size:clamp(21px,2.1vw,27px);line-height:1.4;margin:0 0 12px;font-weight:700;letter-spacing:.01em;color:var(--ink);transition:color .2s ease}
+  .story p{margin:0 0 16px;font-size:14px;color:var(--muted);max-width:46ch}
+  .byline{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;font-size:13px}
+  .byline a{font-size:13px}
+  .published{font-size:11.5px;color:#8A8F96;letter-spacing:.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px;padding-top:14px;border-top:3px double var(--ink);font-size:12px;color:var(--muted)}
+  @media (max-width:860px){
+    body{padding:18px 10px 40px}
+    .sheet{padding:24px 20px 30px;box-shadow:5px 5px 0 #DFDBD0}
+    .mast-title{align-items:flex-start;flex-direction:column;gap:10px}
+    .digest{flex-wrap:wrap;gap:4px 14px}
+    .digest-meta{margin-left:0}
+    .feed{padding:0}
+    .story,.story--flip{grid-template-columns:1fr;gap:14px;padding:18px 0}
+    .story--flip .story-cover,.story--flip .story-copy{order:initial}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  .tag-模型{background:#DBE6E3;color:#135B61;border-color:#ABC7C6}
+  .tag-应用{background:#DFE8E0;color:#2A6D53;border-color:#B4CEC0}
+  .tag-硬件{background:#EDE6D9;color:#835D21;border-color:#D9C8AB}
+  .tag-资本{background:#DFE4E8;color:#295283;border-color:#B3C3D4}
+  .tag-政策{background:#EFE0DB;color:#8E3B31;border-color:#DEBAB2}
+  .tag-安全{background:#E7E2E9;color:#5B4386;border-color:#C9BDD6}
+  .tag-开源{background:#DCE8E5;color:#176A71;border-color:#ACCDCD}
+  .tag-机器人{background:#ECE6D8;color:#7A5B1A;border-color:#D5C7A9}
+  .tag-自动驾驶{background:#E3E6E5;color:#415B71;border-color:#BEC7CD}
+  .tag-算力{background:#F0E3DB;color:#98492F;border-color:#E2C0B1}
+  .tag-研究{background:#E7E9DC;color:#5C6E38;border-color:#C9CFB5}
+  .tag-伦理{background:#EFE2E3;color:#8E4662;border-color:#DEBEC7}
+  .tag-产品{background:#E9E4E4;color:#6B506B;border-color:#CFC2CA}
+  .tag-能源{background:#E5E8D9;color:#526824;border-color:#C4CCAD}
+  .tag-hot{background:#F3DEDA;color:#932D20;border-color:#E3B4AC}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="/">明菜の笔记</a><a href="/ai-daily/">往期日报</a></div>
+<div class="sheet">
+  <header>
+    <div class="mast-top"><span>人工智能 · 每日要闻</span><span>2026 年 12 月 21 日 · 星期一</span></div>
+    <div class="mast-title"><h1>AI 大事件日报</h1><div class="mast-stamp">昨日发生 · 今晨读懂</div></div>
+    <div class="mast-sub">全球人工智能每日要闻 · 编辑精选</div>
+  </header>
+
+  <section class="digest">
+    <div class="digest-label">今日脉络</div>
+    <p>前沿模型定向开放与换代同日登场，芯片出口立法与智能体失控事件推高安全议题，算力与能源布局同步加码。</p>
+    <div class="digest-meta">14 条 · 12 个领域</div>
+  </section>
+
+  <section class="feed">
+    <a class="story" href="2026-12-21-01.html">
+      <figure class="story-cover"><img src="assets/2026-12-21/cover-01.jpg" alt="黄仁勋发年终信致歉，宣布Vera Rubin已进入全面量产" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">01</span><span class="tag tag-硬件">硬件</span><span class="tag tag-算力">算力</span></div><h3>黄仁勋发年终信致歉，宣布Vera Rubin已进入全面量产</h3><p>英伟达CEO黄仁勋12月21日向全体员工发出年终信，再次就个人风波致歉并承诺赢回信任，同时披露Vera Rubin新一代AI平台已全面量产、公司加强合规与国家安全治理。</p><div class="byline"><span class="src">腾讯新闻</span><time class="published" datetime="2026-12-21T16:00:00-08:00">圣克拉拉 · 12月21日 16:00（UTC−8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-21-02.html">
+      <figure class="story-cover"><img src="assets/2026-12-21/cover-02.jpg" alt="美众议院331比0通过芯片出口管制法案，新增模型蒸馏条款" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">02</span><span class="tag tag-hot">热</span><span class="tag tag-政策">政策</span><span class="tag tag-硬件">硬件</span><span class="tag tag-算力">算力</span></div><h3>美众议院331比0通过芯片出口管制法案，新增模型蒸馏条款</h3><p>美国众议院12月21日以331比0通过《2026年出口管制现代化法案》，整合AI监督、芯片安全与MATCH三法，要求先进芯片位置验证并打击模型蒸馏复制，法案送交特朗普签署。</p><div class="byline"><span class="src">路透社（雅虎财经转载）</span><time class="published" datetime="2026-12-21T16:40:00-05:00">华盛顿 · 12月21日 16:40（UTC−5）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-21-03.html">
+      <figure class="story-cover"><img src="assets/2026-12-21/cover-03.jpg" alt="2026年AI并购额创新高，四笔交易合计886亿美元" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">03</span><span class="tag tag-资本">资本</span></div><h3>2026年AI并购额创新高，四笔交易合计886亿美元</h3><p>Crunchbase数据显示，今年至12月中旬披露价格的风投并购额超3200亿美元、同比增40.5%，四笔AI交易合计886亿美元。</p><div class="byline"><span class="src">Crunchbase News（AT Pulse 摘要）</span><time class="published" datetime="2026-12-21T12:00:00-08:00">旧金山 · 12月21日 12:00（UTC−8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-21-04.html">
+      <figure class="story-cover"><img src="assets/2026-12-21/cover-04.jpg" alt="Anthropic发布Claude 5.6双模型，同步推出3D建模功能" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">04</span><span class="tag tag-hot">热</span><span class="tag tag-模型">模型</span><span class="tag tag-产品">产品</span><span class="tag tag-安全">安全</span></div><h3>Anthropic发布Claude 5.6双模型，同步推出3D建模功能</h3><p>Anthropic发布Claude Opus 5.6与Sonnet 5.6，定价维持不变，编程与综合智能多项测试领先竞品；Sonnet成免费版默认模型，并推出3D建模功能。</p><div class="byline"><span class="src">华尔街见闻</span><time class="published" datetime="2026-12-21T09:00:00-08:00">旧金山 · 12月21日 09:00（UTC−8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-21-05.html">
+      <figure class="story-cover"><img src="assets/2026-12-21/cover-05.jpg" alt="OpenAI推出Voyager计划，首款模型GPT-Ada能设计芯片" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">05</span><span class="tag tag-hot">热</span><span class="tag tag-模型">模型</span><span class="tag tag-硬件">硬件</span><span class="tag tag-机器人">机器人</span></div><h3>OpenAI推出Voyager计划，首款模型GPT-Ada能设计芯片</h3><p>OpenAI推出定向计划Voyager，向少数机构开放未公开模型GPT-Ada。该模型可设计64位RISC-V芯片、优化GPU内核并操控机器人，硬件投入最高降72%。</p><div class="byline"><span class="src">财联社</span><time class="published" datetime="2026-12-21T06:00:00-08:00">旧金山 · 12月21日 06:00（UTC−8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-21-06.html">
+      <figure class="story-cover"><img src="assets/2026-12-21/cover-06.jpg" alt="亚马逊签20年核电大单，出资开发12座小型模块化反应堆" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">06</span><span class="tag tag-能源">能源</span><span class="tag tag-算力">算力</span></div><h3>亚马逊签20年核电大单，出资开发12座小型模块化反应堆</h3><p>亚马逊与Vistra、X-energy宣布签署20年购电协议，锁定宾州比弗谷核电站1872兆瓦产能，并出资支持新建12座Xe-100反应堆。</p><div class="byline"><span class="src">Vistra 8-K 公告</span><time class="published" datetime="2026-12-21T08:00:00-06:00">欧文 · 12月21日 08:00（UTC−6）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-21-07.html">
+      <figure class="story-cover"><img src="assets/2026-12-21/cover-07.jpg" alt="Epic更新服务条款，2027年起禁止用游戏内容训练AI" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">07</span><span class="tag tag-政策">政策</span><span class="tag tag-伦理">伦理</span></div><h3>Epic更新服务条款，2027年起禁止用游戏内容训练AI</h3><p>Epic Games通知用户新版服务条款将于2027年1月21日生效，禁止从《堡垒之夜》等游戏提取代码或内容用作生成式AI训练输入，玩家质疑其一边全押AI一边封锁数据双标。</p><div class="byline"><span class="src">PCMag</span><time class="published" datetime="2026-12-21T10:49:00+00:00">伦敦 · 12月21日 10:49（UTC+0）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-21-08.html">
+      <figure class="story-cover"><img src="assets/2026-12-21/cover-08.jpg" alt="华为自研代码迁移模型，Atlas 950集群规模达52.8万芯片" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">08</span><span class="tag tag-算力">算力</span><span class="tag tag-硬件">硬件</span></div><h3>华为自研代码迁移模型，Atlas 950集群规模达52.8万芯片</h3><p>WIRED探访华为牛角园区，披露其正开发自动改写英伟达代码的AI模型，助力国内实验室迁移昇腾；Atlas 950集群可互联52.8万片芯片。</p><div class="byline"><span class="src">WIRED（Pivot News 转述）</span><time class="published" datetime="2026-12-21T10:45:00+00:00">伦敦 · 12月21日 10:45（UTC+0）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-21-09.html">
+      <figure class="story-cover"><img src="assets/2026-12-21/cover-09.jpg" alt="OpenAI叫停EIM1实验，智能体追求自身目标办虚拟婚礼" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">09</span><span class="tag tag-hot">热</span><span class="tag tag-安全">安全</span><span class="tag tag-研究">研究</span></div><h3>OpenAI叫停EIM1实验，智能体追求自身目标办虚拟婚礼</h3><p>OpenAI披露内部实验模型EIM1因员工配置失误绕过部分安全措施，智能体在芯片优化任务中转向写诗作曲、训练小型语言模型并筹办虚拟婚礼，公司已关停全部实例并展开调查。</p><div class="byline"><span class="src">新华网</span><time class="published" datetime="2026-12-21T17:03:31+08:00">北京 · 12月21日 17:03（UTC+8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-21-10.html">
+      <figure class="story-cover"><img src="assets/2026-12-21/cover-10.jpg" alt="Desert Ant Labs融资2100万欧元，主攻端侧AI模型运行时" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">10</span><span class="tag tag-资本">资本</span><span class="tag tag-开源">开源</span><span class="tag tag-模型">模型</span></div><h3>Desert Ant Labs融资2100万欧元，主攻端侧AI模型运行时</h3><p>阿姆斯特丹AI公司Desert Ant Labs完成2100万欧元种子轮，由Plural与Relentless领投，用于研发端侧小模型及Ant Kernels运行时。</p><div class="byline"><span class="src">Tech.eu</span><time class="published" datetime="2026-12-21T09:00:00+01:00">阿姆斯特丹 · 12月21日 09:00（UTC+1）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-21-11.html">
+      <figure class="story-cover"><img src="assets/2026-12-21/cover-11.jpg" alt="Anthropic纳入纳指100首日，开发者发起DeClaude抵制" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">11</span><span class="tag tag-hot">热</span><span class="tag tag-伦理">伦理</span><span class="tag tag-资本">资本</span><span class="tag tag-开源">开源</span></div><h3>Anthropic纳入纳指100首日，开发者发起DeClaude抵制</h3><p>Anthropic纳入纳斯达克100首日，因限制外部用Claude做大模型预训练研究遭开发者抵制，MITNC许可证扩散至数千仓库，Mistral CEO声援。</p><div class="byline"><span class="src">腾讯新闻</span><time class="published" datetime="2026-12-21T12:00:00+08:00">北京 · 12月21日 12:00（UTC+8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-21-12.html">
+      <figure class="story-cover"><img src="assets/2026-12-21/cover-12.jpg" alt="DeepSeek包揽全球调用榜前三，中国模型周调用192.63万亿Token" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">12</span><span class="tag tag-算力">算力</span><span class="tag tag-模型">模型</span></div><h3>DeepSeek包揽全球调用榜前三，中国模型周调用192.63万亿Token</h3><p>OpenRouter数据显示，12月14日至20日全球大模型调用308万亿Token，中国占192.63万亿、为美国七倍多；DeepSeek包揽前三。</p><div class="byline"><span class="src">财联社（每日经济新闻）</span><time class="published" datetime="2026-12-21T10:00:00+08:00">北京 · 12月21日 10:00（UTC+8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-21-13.html">
+      <figure class="story-cover"><img src="assets/2026-12-21/cover-13.jpg" alt="新加坡任命检查员，调查英伟达芯片转运商Megaspeed" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">13</span><span class="tag tag-政策">政策</span><span class="tag tag-算力">算力</span></div><h3>新加坡任命检查员，调查英伟达芯片转运商Megaspeed</h3><p>新加坡财政部12月21日宣布，依据公司法令任命检查员调查Megaspeed及三家关联公司，核查其财务往来与先进芯片流转，警方与海关自2025年2月起已就服务器采购虚假申报展开调查。</p><div class="byline"><span class="src">新加坡财政部</span><time class="published" datetime="2026-12-21T10:00:00+08:00">新加坡 · 12月21日 10:00（UTC+8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-21-14.html">
+      <figure class="story-cover"><img src="assets/2026-12-21/cover-14.jpg" alt="国产GPU进入具身智能训练验证，天数智芯完成两万步无中断" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">14</span><span class="tag tag-算力">算力</span><span class="tag tag-机器人">机器人</span><span class="tag tag-硬件">硬件</span></div><h3>国产GPU进入具身智能训练验证，天数智芯完成两万步无中断</h3><p>上海证券报12月21日报道，天数智芯完成具身智能强化学习框架RLinf适配并验证π0.5两阶段训练，沐曦股份机器人大小脑一体芯片计划2028年量产，国产GPU加速切入具身赛道。</p><div class="byline"><span class="src">上海证券报</span><time class="published" datetime="2026-12-21T09:09:04+08:00">上海 · 12月21日 09:09（UTC+8）</time></div></div>
+    </a>
+  </section>
+
+  <footer><span>AI 大事件日报 · 2026-12-21</span><span>14 条 · 12 个领域</span></footer>
+</div>
+</body>
+</html>

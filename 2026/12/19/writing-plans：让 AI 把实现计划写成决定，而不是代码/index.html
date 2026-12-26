@@ -1,0 +1,463 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>writing-plans：让 AI 把实现计划写成决定，而不是代码 | 明菜の笔记</title><meta name="author" content="是明菜啊"><meta name="copyright" content="是明菜啊"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="writing-plans 在动代码前把规格拆成带测试和提交步骤的任务；6.4.2 起计划只写签名、断言和规格里的值，不再把实现代码整段写进去">
+<meta property="og:type" content="article">
+<meta property="og:title" content="writing-plans：让 AI 把实现计划写成决定，而不是代码">
+<meta property="og:url" content="https://www.zj183.top/2026/12/19/writing-plans%EF%BC%9A%E8%AE%A9%20AI%20%E6%8A%8A%E5%AE%9E%E7%8E%B0%E8%AE%A1%E5%88%92%E5%86%99%E6%88%90%E5%86%B3%E5%AE%9A%EF%BC%8C%E8%80%8C%E4%B8%8D%E6%98%AF%E4%BB%A3%E7%A0%81/index.html">
+<meta property="og:site_name" content="明菜の笔记">
+<meta property="og:description" content="writing-plans 在动代码前把规格拆成带测试和提交步骤的任务；6.4.2 起计划只写签名、断言和规格里的值，不再把实现代码整段写进去">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://cdn.zj183.top/images/covers/v2/cover-098-skills-plan.jpg">
+<meta property="article:published_time" content="2026-12-19T00:41:06.000Z">
+<meta property="article:modified_time" content="2026-12-19T00:41:06.000Z">
+<meta property="article:author" content="是明菜啊">
+<meta property="article:tag" content="Skills">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://cdn.zj183.top/images/covers/v2/cover-098-skills-plan.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "writing-plans：让 AI 把实现计划写成决定，而不是代码",
+  "url": "https://www.zj183.top/2026/12/19/writing-plans%EF%BC%9A%E8%AE%A9%20AI%20%E6%8A%8A%E5%AE%9E%E7%8E%B0%E8%AE%A1%E5%88%92%E5%86%99%E6%88%90%E5%86%B3%E5%AE%9A%EF%BC%8C%E8%80%8C%E4%B8%8D%E6%98%AF%E4%BB%A3%E7%A0%81/",
+  "image": "https://cdn.zj183.top/images/covers/v2/cover-098-skills-plan.jpg",
+  "datePublished": "2026-12-19T00:41:06.000Z",
+  "dateModified": "2026-12-19T00:41:06.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "是明菜啊",
+      "url": "https://www.zj183.top"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.ico?v=2"><link rel="canonical" href="https://www.zj183.top/2026/12/19/writing-plans%EF%BC%9A%E8%AE%A9%20AI%20%E6%8A%8A%E5%AE%9E%E7%8E%B0%E8%AE%A1%E5%88%92%E5%86%99%E6%88%90%E5%86%B3%E5%AE%9A%EF%BC%8C%E8%80%8C%E4%B8%8D%E6%98%AF%E4%BB%A3%E7%A0%81/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="/lib/fontawesome/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          const mediaQueryDark = window.matchMedia('(prefers-color-scheme: dark)')
+          const mediaQueryLight = window.matchMedia('(prefers-color-scheme: light)')
+
+          if (theme === undefined) {
+            if (mediaQueryLight.matches) activateLightMode()
+            else if (mediaQueryDark.matches) activateDarkMode()
+            else {
+              const hour = new Date().getHours()
+              const start = 6
+              const end = 18
+              const isNight =
+                start < end
+                    ? hour < start || hour >= end
+                    : hour >= start || hour < end
+              isNight ? activateDarkMode() : activateLightMode()
+            }
+            mediaQueryDark.addEventListener('change', e => {
+              if (saveToLocal.get('theme') === undefined) {
+                e.matches ? activateDarkMode() : activateLightMode()
+              }
+            })
+          } else {
+            theme === 'light' ? activateLightMode() : activateDarkMode()
+          }
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":300,"highlightFullpage":false,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: true
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'writing-plans：让 AI 把实现计划写成决定，而不是代码',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="preload" href="/fonts/mingshan-brush.woff2?v=4" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/design-system.css?v=35"><link rel="stylesheet" href="/css/article-structure.css?v=5"><link rel="stylesheet" href="/css/mobile-fix.css?v=10"><link rel="stylesheet" href="/css/brush-title.css?v=4"><link rel="stylesheet" href="/css/wallpapers.css?v=3"><link rel="stylesheet" href="/css/effects.css?v=4"><link rel="stylesheet" href="/css/taxonomy-poetry.css?v=1"><link rel="stylesheet" href="/css/blog-archive.css?v=2"><link rel="stylesheet" href="/css/home-taxonomy-cloud.css?v=6"><link rel="stylesheet" href="/css/ai-daily-pages.css?v=1"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.jpg?v=2" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">103</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">31</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">14</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-blog"></i><span> 博客</span></a></div><div class="menus_item"><a class="site-page" href="/mylist/"><i class="fa-fw fas fa-feather"></i><span> 诗集</span></a></div><div class="menus_item"><a class="site-page" href="/wallpapers/"><i class="fa-fw fas fa-image"></i><span> 壁纸</span></a></div><div class="menus_item"><a class="site-page" href="/ai-daily/"><i class="fa-fw fas fa-newspaper"></i><span> 日报</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(https://cdn.zj183.top/images/covers/v2/cover-098-skills-plan.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><img class="site-icon" src="/img/avatar.jpg?v=2" alt="Logo" loading='lazy'><span class="site-name">明菜の笔记</span></a><a class="nav-page-title" href="/"><span class="site-name">writing-plans：让 AI 把实现计划写成决定，而不是代码</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-blog"></i><span> 博客</span></a></div><div class="menus_item"><a class="site-page" href="/mylist/"><i class="fa-fw fas fa-feather"></i><span> 诗集</span></a></div><div class="menus_item"><a class="site-page" href="/wallpapers/"><i class="fa-fw fas fa-image"></i><span> 壁纸</span></a></div><div class="menus_item"><a class="site-page" href="/ai-daily/"><i class="fa-fw fas fa-newspaper"></i><span> 日报</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">writing-plans：让 AI 把实现计划写成决定，而不是代码</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="fa-fw post-meta-icon far fa-calendar-alt"></i><span class="post-meta-label">发表于</span><time datetime="2026-12-19T00:41:06.000Z" title="发表于 2026-12-19 08:41:06">2026-12-19</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Skills/">Skills</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">4350</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>17 分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><figure class="post-cover">
+  <img src="https://cdn.zj183.top/images/covers/v2/cover-098-skills-plan.jpg" alt="《writing-plans：让 AI 把实现计划写成决定，而不是代码》封面" loading="eager">
+</figure>
+
+<p>设计确认之后，编码代理会先写一份实现计划。按 Superpowers 从前的规则，计划里每个代码步骤都要附上完整的函数体，分支怎么写都替实现者写好了。这样的计划读起来和代码差不多，审计划接近于提前审一遍代码。</p>
+<p>writing-plans 是 Superpowers 里负责写实现计划的 skill，位置在 brainstorming 之后、动手写代码之前。2026-09-25 的 v6.4.2 改了它对计划的要求：计划记录实现者自己定不了的决定，比如改哪个文件、函数叫什么、参数和返回值是什么、规格里定死的值、用哪些测试证明，函数体交给实现者去写。发布说明给的原因是，一些前沿模型在写计划时会过于积极，某些提示下甚至会在设计计划的过程中把整个项目实现出来。</p>
+<p>网上不少中文介绍写的还是改之前的要求：「每一步都要有完整的代码」「代码步骤必须给完整代码」。按那些文章去检查代理交出来的计划，会把一份符合新规则的计划当成写漏了。下面按 v7.1.0 的 <code>SKILL.md</code> 来写。</p>
+<span id="more"></span>
+
+<h2 id="跟着-Superpowers-装"><a href="#跟着-Superpowers-装" class="headerlink" title="跟着 Superpowers 装"></a>跟着 Superpowers 装</h2><p>writing-plans 的 description 只有一句：手上有规格或需求、任务要分好几步、还没碰代码时使用。装 Superpowers 就会带上它：</p>
+<table>
+<thead>
+<tr>
+<th>客户端</th>
+<th>安装方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Claude Code</td>
+<td><code>/plugin install superpowers@claude-plugins-official</code></td>
+</tr>
+<tr>
+<td>Cursor</td>
+<td>在 Agent 对话里输入 <code>/add-plugin superpowers</code>，或在插件市场搜 superpowers</td>
+</tr>
+</tbody></table>
+<p>平时不用手动调用。brainstorming 的规则里有一道硬闸门：设计文档经你确认之后，下一步是调用 writing-plans，而且只能调用它。设计文档默认存在 <code>docs/superpowers/specs/YYYY-MM-DD-&lt;topic&gt;-design.md</code>。手上已经有一份写好的需求，也可以直接说：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">按 docs/superpowers/specs/2026-12-19-coupon-design.md 用 writing-plans 写实现计划，先别改代码。</span><br></pre></td></tr></table></figure>
+
+<p>计划默认存到 <code>docs/superpowers/plans/YYYY-MM-DD-&lt;feature-name&gt;.md</code>，你在项目说明里指定了别的位置就按你的来。</p>
+<h2 id="计划写给一个没看过代码的工程师"><a href="#计划写给一个没看过代码的工程师" class="headerlink" title="计划写给一个没看过代码的工程师"></a>计划写给一个没看过代码的工程师</h2><p>规则开头交代了计划的读者：一个没见过这个代码库、也没见过这份规格的工程师。只要知道确切的接口和确切的测试，他能用项目的语言写出惯用的代码；计划没定的地方，他会做出合理的选择。他不知道的，是之前定下来的事：哪些文件、哪些名字和签名、规格里的哪些值、每个任务靠哪些测试证明。计划要写的就是这些。</p>
+<p>v6.4.2 之前，同一段话是另一个意思：假设这位工程师对我们的代码库零了解，品味也靠不住，所以要把他需要知道的一切都写下来，包括代码。掘金上 2026 年 6 月那篇「Brainstorming → Plan → Execute」引用的正是这句旧原文。两种假设写出来的计划差别很大，差别主要在代码步骤，后面会对比。</p>
+<h2 id="拿一份优惠券规格走一遍"><a href="#拿一份优惠券规格走一遍" class="headerlink" title="拿一份优惠券规格走一遍"></a>拿一份优惠券规格走一遍</h2><p>规格是这样一份小设计，二十来行：</p>
+<figure class="highlight markdown"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line"><span class="section"># 优惠券计算设计</span></span><br><span class="line"></span><br><span class="line"><span class="section">## 接口</span></span><br><span class="line"></span><br><span class="line"><span class="code">`apply_coupon(amount: Decimal, code: str) -&gt; Decimal`</span>，放在 <span class="code">`coupon.py`</span>。</span><br><span class="line"></span><br><span class="line"><span class="section">## 规则</span></span><br><span class="line"></span><br><span class="line"><span class="bullet">-</span> 金额一律用 <span class="code">`decimal.Decimal`</span>，单位是元，返回值保留两位小数。</span><br><span class="line"><span class="bullet">-</span> 满减券：<span class="code">`MJ100-20`</span> 表示满 100 减 20。订单金额大于等于门槛时减，否则不减。</span><br><span class="line"><span class="bullet">-</span> 折扣券：<span class="code">`ZK85`</span> 表示打 85 折。折后金额四舍五入到分。</span><br><span class="line"><span class="bullet">-</span> 券码不区分大小写。</span><br><span class="line"><span class="bullet">-</span> 券码为空字符串时，不打折，原样返回订单金额。</span><br><span class="line"><span class="bullet">-</span> 优惠后金额不能小于 0。</span><br><span class="line"><span class="bullet">-</span> 无法识别的券码抛出 <span class="code">`ValueError`</span>。</span><br><span class="line"></span><br><span class="line"><span class="section">## 约束</span></span><br><span class="line"></span><br><span class="line"><span class="bullet">-</span> Python 3.11 及以上，只用标准库。</span><br><span class="line"><span class="bullet">-</span> 测试用 <span class="code">`unittest`</span>，文件放在 <span class="code">`tests/`</span> 下。</span><br></pre></td></tr></table></figure>
+
+<p>按 writing-plans 的模板写出的计划，开头是固定的头部：</p>
+<figure class="highlight markdown"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><span class="line"><span class="section"># 优惠券计算 Implementation Plan</span></span><br><span class="line"></span><br><span class="line"><span class="quote">&gt; <span class="strong">**For agentic workers:**</span> REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.</span></span><br><span class="line"></span><br><span class="line"><span class="strong">**Goal:**</span> 实现 <span class="code">`apply_coupon(amount, code)`</span>，按满减券或折扣券算出订单应付金额。</span><br><span class="line"></span><br><span class="line"><span class="strong">**Architecture:**</span> <span class="code">`parse_coupon`</span> 把券码解析成一个 <span class="code">`Coupon`</span>，<span class="code">`apply_coupon`</span> 按券的类型计算金额。解析和计算分开，券码格式的判断集中在一处。</span><br><span class="line"></span><br><span class="line"><span class="strong">**Tech Stack:**</span> Python 3.11+，标准库 <span class="code">`decimal`</span>、<span class="code">`dataclasses`</span>、<span class="code">`unittest`</span></span><br><span class="line"></span><br><span class="line"><span class="strong">**Spec:**</span> docs/superpowers/specs/2026-12-19-coupon-design.md</span><br><span class="line"></span><br><span class="line"><span class="section">## Global Constraints</span></span><br><span class="line"></span><br><span class="line"><span class="bullet">-</span> Python 3.11 及以上，只用标准库。</span><br><span class="line"><span class="bullet">-</span> 金额一律用 <span class="code">`decimal.Decimal`</span>，单位是元，返回值保留两位小数。</span><br><span class="line"><span class="bullet">-</span> 测试用 <span class="code">`unittest`</span>，文件放在 <span class="code">`tests/`</span> 下。</span><br><span class="line"></span><br><span class="line"><span class="section">## Review Focus</span></span><br><span class="line"></span><br><span class="line"><span class="bullet">-</span> 券码前后带空格，例如 <span class="code">`&quot; MJ100-20 &quot;`</span>：规格只说了空字符串，没说空格。合理的行为是去掉首尾空格再识别。对应测试加在 Task 1。</span><br><span class="line"><span class="bullet">-</span> 门槛或减免不是数字，例如 <span class="code">`&quot;MJAB-20&quot;`</span>：应和无法识别的券码一样抛 <span class="code">`ValueError`</span>，不能漏出 <span class="code">`decimal.InvalidOperation`</span>。对应测试加在 Task 1。</span><br><span class="line"><span class="bullet">-</span> 订单金额是负数：规格没写。合理的行为是抛 <span class="code">`ValueError`</span>，而不是算出一个负的应付金额。对应测试加在 Task 2。</span><br><span class="line"><span class="bullet">-</span> 折扣券的折数超出 1 到 99，例如 <span class="code">`&quot;ZK0&quot;`</span>、<span class="code">`&quot;ZK150&quot;`</span>：应视为无法识别。对应测试加在 Task 1。</span><br><span class="line"><span class="bullet">-</span> 传入 <span class="code">`float`</span> 金额：二进制浮点会带进误差，合理的行为是抛 <span class="code">`TypeError`</span>。对应测试加在 Task 2。</span><br></pre></td></tr></table></figure>
+
+<p>头部里有两块是规格的延伸。Global Constraints 把项目级的要求从规格里原样抄过来，每个任务都默认受它约束。Review Focus 放的是规格暗示了、但没有哪个任务的测试覆盖到的输入或失败情形，最多五条，按最可能出问题的顺序排。模板里的说法是：规格是一份愿景文档，它没提到某种输入，不等于这种输入可以把程序弄坏。</p>
+<p>这份计划拆成两个任务：先解析券码，再计算金额。Task 1 长这样：</p>
+<figure class="highlight markdown"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="section">### Task 1: 解析券码</span></span><br><span class="line"></span><br><span class="line"><span class="strong">**Files:**</span></span><br><span class="line"><span class="bullet">-</span> Create: <span class="code">`coupon.py`</span></span><br><span class="line"><span class="bullet">-</span> Test: <span class="code">`tests/test_coupon.py`</span></span><br><span class="line"></span><br><span class="line"><span class="strong">**Interfaces:**</span></span><br><span class="line"><span class="bullet">-</span> Consumes: 无</span><br><span class="line"><span class="bullet">-</span> Produces:</span><br><span class="line"><span class="bullet">  -</span> <span class="code">`@dataclass(frozen=True) class Coupon`</span>，字段 <span class="code">`kind: str`</span>（<span class="code">`&quot;none&quot;`</span>、<span class="code">`&quot;mj&quot;`</span>、<span class="code">`&quot;zk&quot;`</span>）、<span class="code">`threshold: Decimal`</span>、<span class="code">`value: Decimal`</span></span><br><span class="line"><span class="bullet">  -</span> <span class="code">`parse_coupon(code: str) -&gt; Coupon`</span>：空字符串返回 <span class="code">`kind=&quot;none&quot;`</span>；无法识别时抛 <span class="code">`ValueError`</span></span><br><span class="line"></span><br><span class="line"><span class="bullet">-</span> [ ] <span class="strong">**Step 1: Write the failing test**</span></span><br></pre></td></tr></table></figure>
+
+<p>Step 1 里的测试：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> unittest</span><br><span class="line"><span class="keyword">from</span> decimal <span class="keyword">import</span> Decimal</span><br><span class="line"></span><br><span class="line"><span class="keyword">from</span> coupon <span class="keyword">import</span> parse_coupon</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">ParseCouponTest</span>(unittest.TestCase):</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">test_full_reduction</span>(<span class="params">self</span>):</span><br><span class="line">        c = parse_coupon(<span class="string">&quot;MJ100-20&quot;</span>)</span><br><span class="line">        <span class="variable language_">self</span>.assertEqual((c.kind, c.threshold, c.value), (<span class="string">&quot;mj&quot;</span>, Decimal(<span class="string">&quot;100&quot;</span>), Decimal(<span class="string">&quot;20&quot;</span>)))</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">test_discount_and_lowercase</span>(<span class="params">self</span>):</span><br><span class="line">        c = parse_coupon(<span class="string">&quot;zk85&quot;</span>)</span><br><span class="line">        <span class="variable language_">self</span>.assertEqual((c.kind, c.value), (<span class="string">&quot;zk&quot;</span>, Decimal(<span class="string">&quot;85&quot;</span>)))</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">test_empty_code_means_no_coupon</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="variable language_">self</span>.assertEqual(parse_coupon(<span class="string">&quot;&quot;</span>).kind, <span class="string">&quot;none&quot;</span>)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">test_spaces_around_code</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="variable language_">self</span>.assertEqual(parse_coupon(<span class="string">&quot; MJ100-20 &quot;</span>).kind, <span class="string">&quot;mj&quot;</span>)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">test_unknown_code_raises</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="keyword">for</span> code <span class="keyword">in</span> [<span class="string">&quot;ABC&quot;</span>, <span class="string">&quot;MJAB-20&quot;</span>, <span class="string">&quot;ZK0&quot;</span>, <span class="string">&quot;ZK150&quot;</span>]:</span><br><span class="line">            <span class="keyword">with</span> <span class="variable language_">self</span>.subTest(code=code), <span class="variable language_">self</span>.assertRaises(ValueError):</span><br><span class="line">                parse_coupon(code)</span><br></pre></td></tr></table></figure>
+
+<p>Step 2 到 Step 5：</p>
+<figure class="highlight markdown"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="bullet">-</span> [ ] <span class="strong">**Step 2: Run test to verify it fails**</span></span><br><span class="line"></span><br><span class="line">Run: <span class="code">`python3 -m unittest -v tests/test_coupon.py`</span></span><br><span class="line">Expected: ERROR，<span class="code">`ModuleNotFoundError: No module named &#x27;coupon&#x27;`</span></span><br><span class="line"></span><br><span class="line"><span class="bullet">-</span> [ ] <span class="strong">**Step 3: Implement `parse<span class="emphasis">_coupon(code: str) -&gt; Coupon` and `Coupon` in `coupon.py`**</span></span></span><br><span class="line"><span class="emphasis"><span class="strong"></span></span></span><br><span class="line"><span class="emphasis"><span class="strong">先 `strip()` 再转大写。用两个正则分别匹配 `MJ&lt;数字&gt;-&lt;数字&gt;` 和 `ZK&lt;数字&gt;`，数字允许小数点。ZK 的折数不在 1 到 99 之间时抛 `ValueError`。都不匹配时抛 `ValueError`。</span></span></span><br><span class="line"><span class="emphasis"><span class="strong"></span></span></span><br><span class="line"><span class="emphasis"><span class="strong">- [ ] **Step 4: Run test to verify it passes**</span></span></span><br><span class="line"><span class="emphasis"><span class="strong"></span></span></span><br><span class="line"><span class="emphasis"><span class="strong">Run: `python3 -m unittest -v tests/test_</span>coupon.py`</span></span><br><span class="line"><span class="strong">Expected: `OK`</span></span><br><span class="line"><span class="strong"></span></span><br><span class="line"><span class="strong">- [ ] **</span>Step 5: Commit<span class="strong">**</span></span><br></pre></td></tr></table></figure>
+
+<p>Step 3 没有代码块，只有一段话：签名、文件、几条处理规则。这就是新规则下代码步骤的样子。</p>
+<p>按这份计划实际做了一遍。Task 1 写完测试、<code>coupon.py</code> 还不存在时：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">ImportError: Failed to import test module: test_coupon</span><br><span class="line">ModuleNotFoundError: No module named &#x27;coupon&#x27;</span><br><span class="line">FAILED (errors=1)</span><br></pre></td></tr></table></figure>
+
+<p>照 Step 3 那段话写出实现，再跑：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">Ran 5 tests in 0.000s</span><br><span class="line"></span><br><span class="line">OK</span><br></pre></td></tr></table></figure>
+
+<p>Task 2 依赖 Task 1 的 <code>parse_coupon</code> 和 <code>Coupon</code> 的三个字段，这些写在它的 Interfaces 里。加上 <code>apply_coupon</code> 的测试后，第一次运行是：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">ImportError: cannot import name &#x27;apply_coupon&#x27; from &#x27;coupon&#x27;</span><br><span class="line">FAILED (errors=1)</span><br></pre></td></tr></table></figure>
+
+<p>实现之后 11 个测试全部通过。计划里 <code>test_discount_rounds_half_up</code> 的期望值是 <code>19.90</code> 打 85 折得 <code>16.92</code>，实际乘出来是 <code>16.915</code>，按四舍五入确实是 <code>16.92</code>。测试步骤要求用规格里的原值写断言，这种能从规格推出来的期望值，写计划时就要算好。</p>
+<h2 id="一步里该写多少"><a href="#一步里该写多少" class="headerlink" title="一步里该写多少"></a>一步里该写多少</h2><p>规则给步骤定的标准是：实现者照着这一步，只能写出一种合理的东西。原文用了两个词，unambiguous, not complete，不含糊，但不要求完整。各类步骤要带的东西不一样：</p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>要写的</th>
+<th>不用写的</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>测试步骤</td>
+<td>测试名和断言，写成代码，用规格里的原值</td>
+<td>无</td>
+</tr>
+<tr>
+<td>代码步骤</td>
+<td>确切的签名、所在文件、规格定死的值；签名和测试定不下来的算法，或规格固定的文案，才附代码块</td>
+<td>签名和测试已经决定了的函数体</td>
+</tr>
+<tr>
+<td>验证步骤</td>
+<td>要跑的命令，以及什么样的输出算通过</td>
+<td>无</td>
+</tr>
+<tr>
+<td>引用别的任务</td>
+<td>指向那个任务的 Interfaces</td>
+<td>重复那个任务的代码</td>
+</tr>
+</tbody></table>
+<p>和 v6.4.2 之前对比，差别集中在代码步骤。旧模板的 Step 3 是「Write minimal implementation」，下面跟着一个完整的函数体；旧的「No Placeholders」一节还写着，代码步骤必须附代码块。现在这一节换成了「What a Step Contains」，函数体只在两种情况下出现。</p>
+<p>两个方向都算不合格。一头是把代码写进计划，规则的说法是：一份比它描述的代码还长的计划，已经是在写代码了。另一头是什么都没定的句子，<code>TBD</code>、「处理边界情况」、「加上适当的校验」、「为上面的代码写测试」，这些仍然算计划失败。</p>
+<p>任务怎么切，规则也给了标准：一个任务是能自带一轮测试、又值得让一个新来的审查者单独把关的最小单位。准备工作、配置、脚手架、文档，都并进需要它们的那个任务；只有当审查者可能否掉其中一个、同时认可相邻的另一个时，才拆开。每个任务结束时都要有一个能独立测试的交付物。</p>
+<p>还有一条范围检查：规格如果覆盖了多个互相独立的子系统，本该在 brainstorming 阶段就拆成几份子项目规格。没拆的话，writing-plans 应当建议拆成几份计划，每份各自产出能跑、能测的东西。</p>
+<h2 id="子代理拿到的是任务简报"><a href="#子代理拿到的是任务简报" class="headerlink" title="子代理拿到的是任务简报"></a>子代理拿到的是任务简报</h2><p>Interfaces 这一块，要放到子代理执行的方式里看才明白用途。<code>subagent-driven-development</code> 给每个任务派一个新的实现子代理，模板里写明，一个任务的实现者只看得到自己的任务。它靠 Interfaces 知道相邻任务用的名字和类型。</p>
+<p>派发之前，控制器会运行 <code>task-brief</code> 脚本，把计划头部和这一个任务的全文抽成一份简报。上面那份计划抽出 Task 2 的简报，开头是这样：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">&gt; **From the plan header.** Its Global Constraints bind this task. The</span><br><span class="line">&gt; rest is context for the whole plan, not work for this task: your</span><br><span class="line">&gt; requirements are the Task 2 section after the line of dashes.</span><br></pre></td></tr></table></figure>
+
+<p>后面依次是头部（Goal、Spec、Global Constraints、Review Focus）和 Task 2 全文，Task 1 不在里面。所以 Task 2 的 Consumes 一行要把 <code>parse_coupon</code> 的签名和 <code>Coupon</code> 的字段写清楚，否则实现子代理只能自己猜 Task 1 做成了什么样。</p>
+<p>脚本还有一个容易忽略的约定：任务标题里的 <code>Task</code> 必须是英文原词，哪怕计划其余部分是中文。脚本找不到任务标题时，会提示标题可能被翻译了。让代理用中文写计划没问题，但别把 <code>### Task 1</code> 改成「### 任务 1」。</p>
+<p>Review Focus 的另一处用场在最后的整体审查。<code>executing-plans</code> 在全部任务做完后派审查者时，要求把计划的 Review Focus 一节原样交给它，由审查者逐条专门检查。按 writing-plans 的模板，这一节的每一条都要在对应任务里补上测试；整体审查时再逐条过一遍，算是第二道检查。</p>
+<h2 id="写完之后的自检和交接"><a href="#写完之后的自检和交接" class="headerlink" title="写完之后的自检和交接"></a>写完之后的自检和交接</h2><p>计划写完，规则要求换个角度对照规格自检一遍，而且写明这是自己跑的清单，不派子代理。五项检查：</p>
+<table>
+<thead>
+<tr>
+<th>检查</th>
+<th>看什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>规格覆盖</td>
+<td>规格每一节、每条需求，能不能指出实现它的任务</td>
+</tr>
+<tr>
+<td>步骤扫描</td>
+<td>每一步是否只能写出一种合理的东西，也没有多写：什么都没定的句子是缺口，签名和测试已经决定的函数体是照抄</td>
+</tr>
+<tr>
+<td>类型一致</td>
+<td>后面任务用的类型、签名、属性名，和前面任务定义的是否一致，比如 Task 3 叫 <code>clearLayers()</code>，Task 7 写成 <code>clearFullLayers()</code></td>
+</tr>
+<tr>
+<td>Review Focus</td>
+<td>规格暗示的输入和失败情形，是否都有任务的测试覆盖；这一节为空，表示查过没发现，不是没查</td>
+</tr>
+<tr>
+<td>篇幅比例</td>
+<td>计划长度和规格比，长出好几倍就是在誊写程序；代码块占了文档大部分时，把函数体换成签名和测试断言</td>
+</tr>
+</tbody></table>
+<p>自检完，代理要把计划链接给你审。你之前没指定执行方式的话，它会问你选哪一种，并附上推荐和理由：</p>
+<table>
+<thead>
+<tr>
+<th>方式</th>
+<th>怎么做</th>
+<th>规则里写的取舍</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Subagent-driven</td>
+<td>每个任务派一个新子代理实现，再由一个新的审查者检查，通过后才开始下一个；最后做一次整体审查</td>
+<td>最彻底；每个任务和每次审查都要一份新的上下文</td>
+</tr>
+<tr>
+<td>Native</td>
+<td>当前会话里自己逐个任务实现，最后由最强的模型做一次整体审查</td>
+<td>最省、最快；结束前没有独立审查。计划本身带着设计，会话用中档模型也能跑好</td>
+</tr>
+</tbody></table>
+<p>如果你之前已经指定了执行方式，它只请你确认计划是否符合你的意思。不管哪种，它都要等你审完再开始实现。这一步是人看计划的机会，Review Focus 里那几条「合理的行为」，其实就是代理替你做的决定，不同意就在这里改。</p>
+<h2 id="用的时候容易出的问题"><a href="#用的时候容易出的问题" class="headerlink" title="用的时候容易出的问题"></a>用的时候容易出的问题</h2><p><strong>拿旧文章的标准检查计划。</strong> 2026 年 2 月到 6 月的几篇中文介绍，包括去去的博客、掘金上的两篇解析和博客园 FunkyGod 的逐个解读，都写着计划要包含完整代码、每步 2 到 5 分钟。这些在当时是对的。现在步骤按「一个有可检查结果的动作」来算，代码步骤多数没有函数体。看到代码步骤只有签名和一段说明，不用让它补代码。</p>
+<p><strong>计划太长。</strong> 发布说明说，换成新规则后，写计划的时间降到原来的四分之一，token 用量约为原来的三分之一；用新规则写出的计划在预埋缺陷的测试里 9 次全部执行正确，和写满代码的计划结果相同。如果代理交出来的计划里大段是实现代码，可以让它按自检第 5 项重新看一遍篇幅。</p>
+<p><strong>小改动也写计划。</strong> 博客园 FunkyGod 那篇对 brainstorming 的评价里提到，改错别字、重命名变量这类机械修改，流程可能太重。writing-plans 的 description 限定的也是多步骤任务。</p>
+<p><strong>Review Focus 里的决定没人看。</strong> 规格没写的输入，代理会替你选一个「合理的行为」。上面例子里负数金额抛错、<code>float</code> 抛 <code>TypeError</code>，都是这种情况。这些决定不一定符合你的业务，审计划时值得先看这一节。</p>
+<h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><ul>
+<li>writing-plans 随 Superpowers 安装，在设计确认之后、写代码之前使用，把规格拆成带测试、验证和提交步骤的任务，默认存到 <code>docs/superpowers/plans/</code>。</li>
+<li>v6.4.2 起，计划记录实现者自己定不了的决定：文件、签名、规格里的值、测试断言。代码步骤一般只写签名和说明，函数体交给实现者。</li>
+<li>测试步骤仍然要写出测试名和断言。什么都没定的句子，比如 <code>TBD</code>、「处理边界情况」，仍然算计划失败。</li>
+<li>子代理执行时每个实现者只拿到计划头部和自己那个任务，相邻任务的签名靠 Interfaces 传递；任务标题里的 <code>Task</code> 要保留英文。</li>
+<li>审计划时先看 Review Focus，那里是代理替你对规格空白处做的决定。</li>
+</ul>
+<h2 id="延伸阅读"><a href="#延伸阅读" class="headerlink" title="延伸阅读"></a>延伸阅读</h2><ul>
+<li><a target="_blank" rel="noopener" href="https://github.com/obra/superpowers/blob/main/skills/writing-plans/SKILL.md">skills&#x2F;writing-plans&#x2F;SKILL.md · obra&#x2F;superpowers</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/obra/superpowers/blob/main/RELEASE-NOTES.md">RELEASE-NOTES v6.4.2 · obra&#x2F;superpowers</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md">skills&#x2F;subagent-driven-development&#x2F;SKILL.md · obra&#x2F;superpowers</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/obra/superpowers/blob/main/skills/brainstorming/SKILL.md">skills&#x2F;brainstorming&#x2F;SKILL.md · obra&#x2F;superpowers</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/obra/superpowers#installation">README 安装说明 · obra&#x2F;superpowers</a></li>
+<li><a target="_blank" rel="noopener" href="https://juejin.cn/post/7626391049497591823">Superpowers：writing-plans技能详解 · 掘金</a></li>
+<li><a target="_blank" rel="noopener" href="https://juejin.cn/post/7647342745594380314">Superpowers Skills 解析 - writing-plans · 掘金</a></li>
+<li><a target="_blank" rel="noopener" href="https://juejin.cn/post/7654045327083716627">Brainstorming → Plan → Execute：让 Agent 先想再做 · 掘金</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.ququ123.top/2026/02/superpowers-writing-plans-skill/">Superpowers 教程 3：writing-plans（可执行任务拆解与计划） · 去去的博客</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.cnblogs.com/funkygod/p/20063337">superpowers 目前 skills&#x2F; 目录下 14 个 skills 的逐个解读 · 博客园</a></li>
+</ul>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://www.zj183.top">是明菜啊</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://www.zj183.top/2026/12/19/writing-plans%EF%BC%9A%E8%AE%A9%20AI%20%E6%8A%8A%E5%AE%9E%E7%8E%B0%E8%AE%A1%E5%88%92%E5%86%99%E6%88%90%E5%86%B3%E5%AE%9A%EF%BC%8C%E8%80%8C%E4%B8%8D%E6%98%AF%E4%BB%A3%E7%A0%81/">https://www.zj183.top/2026/12/19/writing-plans：让 AI 把实现计划写成决定，而不是代码/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://www.zj183.top" target="_blank">明菜の笔记</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Skills/">Skills</a></div><div class="post-share"><div class="social-share" data-image="https://cdn.zj183.top/images/covers/v2/cover-098-skills-plan.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2026/12/20/brainstorming%EF%BC%9A%E8%AE%A9%20AI%20%E5%85%88%E5%BC%84%E6%B8%85%E6%A5%9A%E4%BD%A0%E8%A6%81%E4%BB%80%E4%B9%88%EF%BC%8C%E5%86%8D%E5%8A%A8%E6%89%8B/" title="brainstorming：让 AI 先弄清楚你要什么，再动手"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-099-skills-brainstorm.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post" loading='lazy'><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">brainstorming：让 AI 先弄清楚你要什么，再动手</div></div><div class="info-2"><div class="info-item-1">      让编码代理加一个功能，它常常几百行代码很快就写出来了，跑起来大体能用，细看却有几处是它替你定的：谁能用、出错怎么提示、要不要兼容旧数据。这些地方你没说过，它也没问。 brainstorming 是 Superpowers 里排在最前面的 skill，负责在动手之前弄清楚你到底要什么、为什么要。2026-10-09 的 v7.0.0 把它从头重写了一遍，之后 v7.0.1、v7.0.2、v7.1.0 又连续调了三次提问方式。网上的中文介绍大多写于 2026 年 4 月到 6 月，讲的是重写前的版本：一张 9 步清单，一次问一个问题，设计按节展示、每节确认一次。按那些文章去对照现...</div></div></div></a><a class="pagination-related" href="/2026/12/18/git%20worktree%EF%BC%9A%E5%A4%9A%E4%B8%AA%E7%BC%96%E7%A0%81%E4%BB%A3%E7%90%86%E5%90%84%E7%94%A8%E4%B8%80%E4%B8%AA%E5%B7%A5%E4%BD%9C%E7%9B%AE%E5%BD%95/" title="git worktree：多个编码代理各用一个工作目录"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-097-worktree.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post" loading='lazy'><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">git worktree：多个编码代理各用一个工作目录</div></div><div class="info-2"><div class="info-item-1">      手头的功能改到一半，好几个文件没提交，这时线上报了个 bug 要马上修。交给编码代理去修，它得先切到别的分支。一切换，这些改动会被带到另一个分支，碰上冲突还会切不过去。换个做法，在同一个目录里再开一个代理会话修 bug，两个会话写的是同一批文件，谁后保存谁说了算。 git worktree 处理的就是这种局面：同一个仓库再开一个工作目录，检出另一个分支，原来那个目录不动。多个代理并行干活时，一个任务配一个目录，靠的也是它。   多出来的目录，共用同一份 .git平时 clone 下来的仓库只有一个工作目录，同一时间只能停在一个分支上。worktree 让一个仓库挂上多个工作目...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2026/12/25/dispatching-parallel-agents%EF%BC%9A%E5%87%A0%E4%B8%AA%E4%BA%92%E4%B8%8D%E7%9B%B8%E5%85%B3%E7%9A%84%E5%A4%B1%E8%B4%A5%EF%BC%8C%E5%90%8C%E6%97%B6%E6%B4%BE%E5%87%BA%E5%8E%BB%E6%9F%A5/" title="dispatching-parallel-agents：几个互不相关的失败，同时派出去查"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-104-skills-parallel.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-25</div><div class="info-item-2">dispatching-parallel-agents：几个互不相关的失败，同时派出去查</div></div><div class="info-2"><div class="info-item-1">      一次大重构之后，测试挂了 6 个，分散在 3 个文件里。如果让当前会话一个文件一个文件地查，三件事会排成一队。dispatching-parallel-agents 处理的是另一种情况：这三处失败彼此无关，查其中一个不需要先知道另外两个的结果。 它的做法是按问题域拆开，一个域派一个子代理，并且在同一轮回复里把它们都派出去。子代理不带上当前会话的历史，只拿到这一域需要的说明。回来之后，主会话读摘要、看有没有改到同一处，再跑完整测试。 下面按 Superpowers v7.1.0 来写。这个版本是 2026-12-11 发布的。   它接手的是互不相关的问题，不是计划里的任务su...</div></div></div></a><a class="pagination-related" href="/2026/12/22/requesting-code-review%EF%BC%9A%E6%B4%BE%E4%B8%80%E4%B8%AA%E6%B2%A1%E5%8F%82%E4%B8%8E%E5%AE%9E%E7%8E%B0%E7%9A%84%E5%AD%90%E4%BB%A3%E7%90%86%E6%9D%A5%E5%AE%A1%E6%9F%A5%E6%94%B9%E5%8A%A8/" title="requesting-code-review：派一个没参与实现的子代理来审查改动"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-101-skills-review.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-22</div><div class="info-item-2">requesting-code-review：派一个没参与实现的子代理来审查改动</div></div><div class="info-2"><div class="info-item-1">      功能写完，让同一个会话里的代理「review 一下刚才的代码」。它会看，但它还记得写代码时的理由：哪里是有意的取舍，哪里是当时没顾上的。带着这些理由去看，审查容易变成替现有代码找解释。 requesting-code-review 是 Superpowers 里负责发起代码审查的 skill。它的做法是另派一个子代理当审查者，只交给它几样东西：做了什么、本来应该做什么、要看哪两个提交之间的改动。当前会话的对话历史不给它。 我找到的几篇中文介绍，多写于 2026 年上半年，都把「subagent-driven-development 的每个任务之后」列为必须审查的时机。2026...</div></div></div></a><a class="pagination-related" href="/2026/12/24/subagent-driven-development%EF%BC%9A%E8%AE%A1%E5%88%92%E5%86%99%E5%A5%BD%E5%90%8E%EF%BC%8C%E6%AF%8F%E4%B8%AA%E4%BB%BB%E5%8A%A1%E6%B4%BE%E4%B8%80%E4%B8%AA%E6%96%B0%E5%AD%90%E4%BB%A3%E7%90%86%E6%9D%A5%E5%81%9A/" title="subagent-driven-development：计划写好后，每个任务派一个新子代理来做"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-103-skills-subagent.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-24</div><div class="info-item-2">subagent-driven-development：计划写好后，每个任务派一个新子代理来做</div></div><div class="info-2"><div class="info-item-1">      subagent-driven-development 的中文介绍，大多写的是「两阶段审查」：每个任务做完，先派一个规格审查子代理，确认做的是要求的东西；通过后再派一个代码质量审查子代理。我这次读到的掘金、博客园、古法编程上的几篇都这么写，其中一篇掘金文章发布于 2026 年 6 月 23 日。 这个说法在 2026 年 6 月之前没错。6 月 16 日发布的 v6.0.0 把两个按任务审查的提示词合成了一个 task-reviewer-prompt.md，发布说明里写明旧的 spec-reviewer-prompt.md 和 code-quality-reviewer-pr...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.jpg?v=2" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="author-info-name">是明菜啊</div><div class="author-info-description">一只鱼被闷死在自己的梦里</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">103</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">31</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">14</div></a></div><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/18360732385" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:18360732385@163.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="https://music.163.com/#/user/home?id=54320974" target="_blank" title="网易云音乐"><i class="fas fa-headphones-alt" style="color: #C20C0C;"></i></a><a class="social-icon" href="https://x.com/zhangjian183" target="_blank" title="X"><i class="fab fa-x-twitter" style="color: #000000;"></i></a><a class="social-icon" href="/friends/" target="_blank" title="友链"><i class="fas fa-link" style="color: #1BA5B5;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">明菜の笔记 —— Java、分布式、数据库与微服务技术笔记</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%B7%9F%E7%9D%80-Superpowers-%E8%A3%85"><span class="toc-number">1.</span> <span class="toc-text">跟着 Superpowers 装</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%AE%A1%E5%88%92%E5%86%99%E7%BB%99%E4%B8%80%E4%B8%AA%E6%B2%A1%E7%9C%8B%E8%BF%87%E4%BB%A3%E7%A0%81%E7%9A%84%E5%B7%A5%E7%A8%8B%E5%B8%88"><span class="toc-number">2.</span> <span class="toc-text">计划写给一个没看过代码的工程师</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8B%BF%E4%B8%80%E4%BB%BD%E4%BC%98%E6%83%A0%E5%88%B8%E8%A7%84%E6%A0%BC%E8%B5%B0%E4%B8%80%E9%81%8D"><span class="toc-number">3.</span> <span class="toc-text">拿一份优惠券规格走一遍</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E6%AD%A5%E9%87%8C%E8%AF%A5%E5%86%99%E5%A4%9A%E5%B0%91"><span class="toc-number">4.</span> <span class="toc-text">一步里该写多少</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AD%90%E4%BB%A3%E7%90%86%E6%8B%BF%E5%88%B0%E7%9A%84%E6%98%AF%E4%BB%BB%E5%8A%A1%E7%AE%80%E6%8A%A5"><span class="toc-number">5.</span> <span class="toc-text">子代理拿到的是任务简报</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%86%99%E5%AE%8C%E4%B9%8B%E5%90%8E%E7%9A%84%E8%87%AA%E6%A3%80%E5%92%8C%E4%BA%A4%E6%8E%A5"><span class="toc-number">6.</span> <span class="toc-text">写完之后的自检和交接</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%94%A8%E7%9A%84%E6%97%B6%E5%80%99%E5%AE%B9%E6%98%93%E5%87%BA%E7%9A%84%E9%97%AE%E9%A2%98"><span class="toc-number">7.</span> <span class="toc-text">用的时候容易出的问题</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B0%8F%E7%BB%93"><span class="toc-number">8.</span> <span class="toc-text">小结</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BB%B6%E4%BC%B8%E9%98%85%E8%AF%BB"><span class="toc-number">9.</span> <span class="toc-text">延伸阅读</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/26/AGENTS.md%EF%BC%9A%E6%8A%8A%E4%BB%93%E5%BA%93%E7%BA%A6%E5%AE%9A%E5%86%99%E6%88%90%E7%BC%96%E7%A0%81%E4%BB%A3%E7%90%86%E4%BC%9A%E8%AF%BB%E7%9A%84%E8%AF%B4%E6%98%8E/" title="AGENTS.md：把仓库约定写成编码代理会读的说明"><img src="https://cdn.zj183.top/images/covers/v2/cover-105-agents-md.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="AGENTS.md：把仓库约定写成编码代理会读的说明" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/26/AGENTS.md%EF%BC%9A%E6%8A%8A%E4%BB%93%E5%BA%93%E7%BA%A6%E5%AE%9A%E5%86%99%E6%88%90%E7%BC%96%E7%A0%81%E4%BB%A3%E7%90%86%E4%BC%9A%E8%AF%BB%E7%9A%84%E8%AF%B4%E6%98%8E/" title="AGENTS.md：把仓库约定写成编码代理会读的说明">AGENTS.md：把仓库约定写成编码代理会读的说明</a><time datetime="2026-12-26T00:39:00.000Z" title="发表于 2026-12-26 08:39:00">2026-12-26</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/25/dispatching-parallel-agents%EF%BC%9A%E5%87%A0%E4%B8%AA%E4%BA%92%E4%B8%8D%E7%9B%B8%E5%85%B3%E7%9A%84%E5%A4%B1%E8%B4%A5%EF%BC%8C%E5%90%8C%E6%97%B6%E6%B4%BE%E5%87%BA%E5%8E%BB%E6%9F%A5/" title="dispatching-parallel-agents：几个互不相关的失败，同时派出去查"><img src="https://cdn.zj183.top/images/covers/v2/cover-104-skills-parallel.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="dispatching-parallel-agents：几个互不相关的失败，同时派出去查" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/25/dispatching-parallel-agents%EF%BC%9A%E5%87%A0%E4%B8%AA%E4%BA%92%E4%B8%8D%E7%9B%B8%E5%85%B3%E7%9A%84%E5%A4%B1%E8%B4%A5%EF%BC%8C%E5%90%8C%E6%97%B6%E6%B4%BE%E5%87%BA%E5%8E%BB%E6%9F%A5/" title="dispatching-parallel-agents：几个互不相关的失败，同时派出去查">dispatching-parallel-agents：几个互不相关的失败，同时派出去查</a><time datetime="2026-12-25T00:40:05.000Z" title="发表于 2026-12-25 08:40:05">2026-12-25</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/24/subagent-driven-development%EF%BC%9A%E8%AE%A1%E5%88%92%E5%86%99%E5%A5%BD%E5%90%8E%EF%BC%8C%E6%AF%8F%E4%B8%AA%E4%BB%BB%E5%8A%A1%E6%B4%BE%E4%B8%80%E4%B8%AA%E6%96%B0%E5%AD%90%E4%BB%A3%E7%90%86%E6%9D%A5%E5%81%9A/" title="subagent-driven-development：计划写好后，每个任务派一个新子代理来做"><img src="https://cdn.zj183.top/images/covers/v2/cover-103-skills-subagent.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="subagent-driven-development：计划写好后，每个任务派一个新子代理来做" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/24/subagent-driven-development%EF%BC%9A%E8%AE%A1%E5%88%92%E5%86%99%E5%A5%BD%E5%90%8E%EF%BC%8C%E6%AF%8F%E4%B8%AA%E4%BB%BB%E5%8A%A1%E6%B4%BE%E4%B8%80%E4%B8%AA%E6%96%B0%E5%AD%90%E4%BB%A3%E7%90%86%E6%9D%A5%E5%81%9A/" title="subagent-driven-development：计划写好后，每个任务派一个新子代理来做">subagent-driven-development：计划写好后，每个任务派一个新子代理来做</a><time datetime="2026-12-24T00:46:00.000Z" title="发表于 2026-12-24 08:46:00">2026-12-24</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/23/receiving-code-review%EF%BC%9A%E6%94%B6%E5%88%B0%E5%AE%A1%E6%9F%A5%E6%84%8F%E8%A7%81%EF%BC%8C%E5%85%88%E6%A0%B8%E5%AE%9E%E5%86%8D%E5%8A%A8%E6%89%8B%E6%94%B9/" title="receiving-code-review：收到审查意见，先核实再动手改"><img src="https://cdn.zj183.top/images/covers/v2/cover-102-skills-receive.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="receiving-code-review：收到审查意见，先核实再动手改" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/23/receiving-code-review%EF%BC%9A%E6%94%B6%E5%88%B0%E5%AE%A1%E6%9F%A5%E6%84%8F%E8%A7%81%EF%BC%8C%E5%85%88%E6%A0%B8%E5%AE%9E%E5%86%8D%E5%8A%A8%E6%89%8B%E6%94%B9/" title="receiving-code-review：收到审查意见，先核实再动手改">receiving-code-review：收到审查意见，先核实再动手改</a><time datetime="2026-12-23T00:40:00.000Z" title="发表于 2026-12-23 08:40:00">2026-12-23</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/22/requesting-code-review%EF%BC%9A%E6%B4%BE%E4%B8%80%E4%B8%AA%E6%B2%A1%E5%8F%82%E4%B8%8E%E5%AE%9E%E7%8E%B0%E7%9A%84%E5%AD%90%E4%BB%A3%E7%90%86%E6%9D%A5%E5%AE%A1%E6%9F%A5%E6%94%B9%E5%8A%A8/" title="requesting-code-review：派一个没参与实现的子代理来审查改动"><img src="https://cdn.zj183.top/images/covers/v2/cover-101-skills-review.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="requesting-code-review：派一个没参与实现的子代理来审查改动" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/22/requesting-code-review%EF%BC%9A%E6%B4%BE%E4%B8%80%E4%B8%AA%E6%B2%A1%E5%8F%82%E4%B8%8E%E5%AE%9E%E7%8E%B0%E7%9A%84%E5%AD%90%E4%BB%A3%E7%90%86%E6%9D%A5%E5%AE%A1%E6%9F%A5%E6%94%B9%E5%8A%A8/" title="requesting-code-review：派一个没参与实现的子代理来审查改动">requesting-code-review：派一个没参与实现的子代理来审查改动</a><time datetime="2026-12-22T00:47:00.000Z" title="发表于 2026-12-22 08:47:00">2026-12-22</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2019 - 2026 By 是明菜啊</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"></div><script src="/js/site.js?v=11" defer></script><script src="/js/wallpapers.js?v=1" defer></script><script src="/js/hero-slides.js?v=10" defer></script><script src="/js/hero-dock.js?v=2" defer></script><script src="/js/effects.js?v=3" defer></script><script src="/js/taxonomy-poetry.js?v=1" defer></script><script src="/js/blog-archive.js?v=1" defer></script><script src="/js/home-taxonomy-cloud.js?v=9" defer></script><script src="/js/ai-daily-pages.js?v=1" defer></script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      true
+        ? pjax.loadUrl('/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>

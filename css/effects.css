@@ -1,0 +1,292 @@
+/* ============================================================
+   Interaction effects — 明菜の笔记
+   ------------------------------------------------------------
+   Inspired by oiloil.org's cursor-fx, retuned to Midnight
+   Instrument (signal cyan on midnight indigo).
+
+   Layers
+     1. Custom cursor  — arrow → soft link disc → text caret
+     2. Click ripple   — thin expanding ring on pointer down
+     3. Scroll reveal  — cards ease up as they enter view
+     4. Micro-motion   — restrained card / link spring
+
+   Disabled automatically for coarse pointers, narrow viewports,
+   and prefers-reduced-motion.
+   ============================================================ */
+
+:root {
+  --cursor-fill: #111B33;
+  --cursor-stroke: #ffffff;
+  --cursor-link-fill: rgba(27, 165, 181, 0.48);
+  --cursor-link-border: #1BA5B5;
+  --cursor-ripple: rgba(27, 165, 181, 0.55);
+  --ease-spring: cubic-bezier(0.33, 1, 0.68, 1);
+  --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+[data-theme='dark'] {
+  --cursor-fill: #E9F0FC;
+  --cursor-stroke: #111B33;
+  --cursor-link-fill: rgba(53, 187, 200, 0.42);
+  --cursor-link-border: #35BBC8;
+  --cursor-ripple: rgba(53, 187, 200, 0.55);
+}
+
+/* ---------- 1. Custom cursor ---------- */
+/* Skip cursor:none while a lightbox is open. Fancybox 6 uses a <dialog>
+   in the browser top layer (above every z-index, including .cursor-fx);
+   the wallpaper lightbox also covers the custom cursor. Hiding the system
+   pointer with no visible replacement makes the mouse vanish. */
+html.has-cursor-fx:not(.with-fancybox):not(:has(.wp-lb.is-open)),
+html.has-cursor-fx:not(.with-fancybox):not(:has(.wp-lb.is-open)) * {
+  cursor: none !important;
+}
+
+html.with-fancybox .cursor-fx,
+html.with-fancybox .cursor-ripple,
+html:has(.wp-lb.is-open) .cursor-fx,
+html:has(.wp-lb.is-open) .cursor-ripple {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+.cursor-fx {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100001;
+  pointer-events: none;
+  opacity: 0;
+  /* Position tracking must stay zero-lag — only fade in/out may ease. */
+  will-change: transform;
+  transition: opacity 0.2s ease;
+  transition-property: opacity;
+}
+
+.cursor-fx.on {
+  opacity: 1;
+}
+
+/* Press scale lives on an inner shell so it never fights the
+   outer translate3d that tracks the pointer. */
+.cursor-fx .cf-shell {
+  display: block;
+  transform-origin: 0 0;
+  transition: transform 0.12s var(--ease-spring);
+}
+
+.cursor-fx.is-press .cf-shell {
+  transform: scale(0.9);
+}
+
+.cursor-fx .cf-arrow {
+  display: block;
+  width: 28px;
+  height: 28px;
+  margin: -3px 0 0 -4px;
+  transform-origin: 4px 3px;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.25));
+  transition:
+    opacity 0.12s var(--ease-spring),
+    transform 0.12s var(--ease-spring);
+}
+
+.cursor-fx .cf-arrow path {
+  fill: var(--cursor-fill);
+  stroke: var(--cursor-stroke);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+.cursor-fx i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 999px;
+  background: var(--cursor-fill);
+  opacity: 0;
+  transform: scale(0.4);
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.22);
+  transition:
+    opacity 0.12s var(--ease-spring),
+    transform 0.12s var(--ease-spring),
+    width 0.12s var(--ease-spring),
+    height 0.12s var(--ease-spring),
+    margin 0.12s var(--ease-spring),
+    background-color 0.12s ease,
+    border-color 0.12s ease,
+    box-shadow 0.12s ease,
+    border-radius 0.12s ease;
+}
+
+.cursor-fx.is-link .cf-arrow,
+.cursor-fx.is-text .cf-arrow {
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+.cursor-fx.is-link i,
+.cursor-fx.is-text i {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.cursor-fx.is-link i {
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  border: 1.75px solid var(--cursor-link-border);
+  background: var(--cursor-link-fill);
+  box-shadow: none;
+}
+
+.cursor-fx.is-text i {
+  width: 2px;
+  height: 24px;
+  margin: -12px 0 0 -1px;
+  border-radius: 2px;
+  background: var(--cursor-fill);
+  box-shadow: none;
+}
+
+/* ---------- 2. Click ripple ---------- */
+.cursor-ripple {
+  position: fixed;
+  z-index: 100000;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border: 1.5px solid var(--cursor-ripple);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: cursor-ripple-out 0.5s var(--ease-out) forwards;
+}
+
+@keyframes cursor-ripple-out {
+  0% {
+    transform: scale(0.4);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(4.2);
+    opacity: 0;
+  }
+}
+
+/* ---------- 3. Scroll reveal ---------- */
+html.has-motion-fx .fx-reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 0.55s var(--ease-out),
+    transform 0.55s var(--ease-out);
+  will-change: opacity, transform;
+}
+
+html.has-motion-fx .fx-reveal.is-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+html.has-motion-fx .fx-reveal:nth-child(2) { transition-delay: 0.04s; }
+html.has-motion-fx .fx-reveal:nth-child(3) { transition-delay: 0.08s; }
+html.has-motion-fx .fx-reveal:nth-child(4) { transition-delay: 0.12s; }
+html.has-motion-fx .fx-reveal:nth-child(5) { transition-delay: 0.16s; }
+html.has-motion-fx .fx-reveal:nth-child(6) { transition-delay: 0.2s; }
+
+/* ---------- 4. Micro-motion ---------- */
+html.has-motion-fx .recent-post-item,
+html.has-motion-fx #aside-content .card-widget {
+  transition:
+    box-shadow 0.28s var(--ease-out),
+    border-color 0.28s var(--ease-out),
+    transform 0.28s var(--ease-out);
+}
+
+html.has-motion-fx .recent-post-item:hover,
+html.has-motion-fx #aside-content .card-widget:hover {
+  transform: translate3d(0, -3px, 0);
+}
+
+html.has-motion-fx #nav .site-page:not(.child),
+html.has-motion-fx #site_social_icons .social-icon,
+html.has-motion-fx #aside-content .card-info #card-info-btn,
+html.has-motion-fx #rightside > div > button,
+html.has-motion-fx #rightside > div > a,
+html.has-motion-fx .pagination .page-number,
+html.has-motion-fx .pagination .extend,
+html.has-motion-fx .pagination .prev,
+html.has-motion-fx .pagination .next {
+  transition:
+    color 0.22s var(--ease-out),
+    background-color 0.22s var(--ease-out),
+    border-color 0.22s var(--ease-out),
+    transform 0.22s var(--ease-spring),
+    box-shadow 0.22s var(--ease-out);
+}
+
+html.has-motion-fx #nav .site-page:not(.child):hover,
+html.has-motion-fx #site_social_icons .social-icon:hover,
+html.has-motion-fx #aside-content .card-info #card-info-btn:hover,
+html.has-motion-fx #rightside > div > button:hover,
+html.has-motion-fx #rightside > div > a:hover {
+  transform: translate3d(0, -1px, 0);
+}
+
+html.has-motion-fx #article-container a {
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+html.has-motion-fx #article-container a:hover {
+  background-color: var(--signal-soft);
+}
+
+/* ---------- 5. Fallbacks ---------- */
+@media (pointer: coarse), (max-width: 768px) {
+  html.has-cursor-fx,
+  html.has-cursor-fx * {
+    cursor: auto !important;
+  }
+
+  .cursor-fx,
+  .cursor-ripple {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.has-cursor-fx,
+  html.has-cursor-fx * {
+    cursor: auto !important;
+  }
+
+  .cursor-fx,
+  .cursor-ripple {
+    display: none !important;
+  }
+
+  html.has-motion-fx .fx-reveal,
+  html.has-motion-fx .fx-reveal.is-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  html.has-motion-fx .recent-post-item:hover,
+  html.has-motion-fx #aside-content .card-widget:hover,
+  html.has-motion-fx #nav .site-page:not(.child):hover,
+  html.has-motion-fx #site_social_icons .social-icon:hover,
+  html.has-motion-fx #aside-content .card-info #card-info-btn:hover,
+  html.has-motion-fx #rightside > div > button:hover,
+  html.has-motion-fx #rightside > div > a:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 大事件日报 · 2026-12-22</title>
+<meta name="description" content="JFrog披露近万恶意技能投毒，攻陷AI智能体技能排行榜">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI 大事件日报 · 2026-12-22">
+<meta property="og:description" content="JFrog披露近万恶意技能投毒，攻陷AI智能体技能排行榜">
+<meta property="og:image" content="https://www.zj183.top/ai-daily/assets/2026-12-22/share.jpg">
+<style>
+  :root{
+    --paper:#FAF9F5; --page:#EBE8E0; --ink:#1C2530; --muted:#626A73;
+    --rule:#D9D5CA; --red:#B23A2B; --blue:#2B4B63;
+    --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+    --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--page);color:var(--ink);font-family:var(--sans);line-height:1.7;padding:28px 16px 64px}
+  .sheet{max-width:1240px;margin:0 auto;background:var(--paper);border:1px solid #D4D0C4;box-shadow:9px 9px 0 #DFDBD0;padding:40px 52px 44px}
+  .topbar{max-width:1240px;margin:0 auto 12px;display:flex;justify-content:space-between;font-size:12px;color:#8C8578}
+  .topbar a{color:inherit;text-decoration:none;border-bottom:1px solid #CFC9BC}
+  a{color:var(--red);text-decoration:none;border-bottom:1px solid #D6A69E}
+  a:hover{border-bottom-color:var(--red)}
+  a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+  header{border-bottom:3px double var(--ink);padding-bottom:18px;margin-bottom:8px}
+  .mast-top{display:flex;justify-content:space-between;gap:16px;font-size:12px;color:var(--muted);letter-spacing:.08em;border-bottom:1px solid var(--ink);padding-bottom:9px}
+  .mast-title{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:18px 0 12px}
+  .mast-title h1{font-family:var(--serif);font-size:clamp(34px,5vw,60px);font-weight:700;letter-spacing:.06em;line-height:1.1;margin:0}
+  .mast-title h1::before{content:"";display:inline-block;width:11px;height:11px;background:var(--red);margin-right:14px;vertical-align:.22em}
+  .mast-stamp{font-family:var(--serif);font-size:13px;color:var(--blue);border:1px solid var(--blue);padding:5px 10px;white-space:nowrap;transform:rotate(-2deg)}
+  .mast-sub{font-size:13px;color:var(--muted)}
+
+  .digest{display:flex;align-items:baseline;gap:18px;padding:16px 0;border-bottom:1px solid var(--rule)}
+  .digest-label{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--blue);white-space:nowrap}
+  .digest p{margin:0;font-size:14px;color:#3B444E}
+  .digest-meta{font-size:12px;color:var(--muted);white-space:nowrap;margin-left:auto}
+
+  .feed{padding:0 32px}
+  .story{
+    display:grid; grid-template-columns:minmax(0,2.2fr) minmax(0,3fr);
+    gap:38px; align-items:center;
+    padding:20px 0; border-bottom:1px solid var(--rule);
+    color:inherit; text-decoration:none; border-bottom-width:1px;
+    transition:background .2s ease;
+  }
+  .story:hover{background:#F4F2EB}
+  .story:hover h3{color:var(--red)}
+  .story:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+  .story--flip{grid-template-columns:minmax(0,3fr) minmax(0,2.2fr)}
+  .story--flip .story-cover{order:2}
+  .story--flip .story-copy{order:1}
+
+  .story-cover{margin:0;min-width:0}
+  .story-cover img{
+    width:100%; height:auto; display:block;
+    aspect-ratio:16/9; object-fit:cover;
+    border:1px solid var(--rule);
+    transition:transform .35s ease, box-shadow .35s ease;
+  }
+  .story-cover img:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(28,37,48,.14)}
+
+  .story-copy{min-width:0}
+  .cat{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:12px;color:var(--blue);font-weight:700;letter-spacing:.03em;margin-bottom:12px}
+  .folio{font-family:var(--serif);font-size:24px;color:#B9B2A4;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;margin-right:2px}
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.03em;padding:1px 8px;border:1px solid transparent;line-height:1.7}
+  .story h3{font-family:var(--serif);font-size:clamp(21px,2.1vw,27px);line-height:1.4;margin:0 0 12px;font-weight:700;letter-spacing:.01em;color:var(--ink);transition:color .2s ease}
+  .story p{margin:0 0 16px;font-size:14px;color:var(--muted);max-width:46ch}
+  .byline{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;font-size:13px}
+  .byline a{font-size:13px}
+  .published{font-size:11.5px;color:#8A8F96;letter-spacing:.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px;padding-top:14px;border-top:3px double var(--ink);font-size:12px;color:var(--muted)}
+  @media (max-width:860px){
+    body{padding:18px 10px 40px}
+    .sheet{padding:24px 20px 30px;box-shadow:5px 5px 0 #DFDBD0}
+    .mast-title{align-items:flex-start;flex-direction:column;gap:10px}
+    .digest{flex-wrap:wrap;gap:4px 14px}
+    .digest-meta{margin-left:0}
+    .feed{padding:0}
+    .story,.story--flip{grid-template-columns:1fr;gap:14px;padding:18px 0}
+    .story--flip .story-cover,.story--flip .story-copy{order:initial}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  .tag-模型{background:#DBE6E3;color:#135B61;border-color:#ABC7C6}
+  .tag-应用{background:#DFE8E0;color:#2A6D53;border-color:#B4CEC0}
+  .tag-硬件{background:#EDE6D9;color:#835D21;border-color:#D9C8AB}
+  .tag-资本{background:#DFE4E8;color:#295283;border-color:#B3C3D4}
+  .tag-政策{background:#EFE0DB;color:#8E3B31;border-color:#DEBAB2}
+  .tag-安全{background:#E7E2E9;color:#5B4386;border-color:#C9BDD6}
+  .tag-开源{background:#DCE8E5;color:#176A71;border-color:#ACCDCD}
+  .tag-机器人{background:#ECE6D8;color:#7A5B1A;border-color:#D5C7A9}
+  .tag-自动驾驶{background:#E3E6E5;color:#415B71;border-color:#BEC7CD}
+  .tag-算力{background:#F0E3DB;color:#98492F;border-color:#E2C0B1}
+  .tag-研究{background:#E7E9DC;color:#5C6E38;border-color:#C9CFB5}
+  .tag-伦理{background:#EFE2E3;color:#8E4662;border-color:#DEBEC7}
+  .tag-产品{background:#E9E4E4;color:#6B506B;border-color:#CFC2CA}
+  .tag-能源{background:#E5E8D9;color:#526824;border-color:#C4CCAD}
+  .tag-hot{background:#F3DEDA;color:#932D20;border-color:#E3B4AC}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="/">明菜の笔记</a><a href="/ai-daily/">往期日报</a></div>
+<div class="sheet">
+  <header>
+    <div class="mast-top"><span>人工智能 · 每日要闻</span><span>2026 年 12 月 22 日 · 星期二</span></div>
+    <div class="mast-title"><h1>AI 大事件日报</h1><div class="mast-stamp">昨日发生 · 今晨读懂</div></div>
+    <div class="mast-sub">全球人工智能每日要闻 · 编辑精选</div>
+  </header>
+
+  <section class="digest">
+    <div class="digest-label">今日脉络</div>
+    <p>恶意技能投毒与网安责任之争推高安全议题，3D世界模型与端侧推理同步突破，医疗罢工、付费转型和具身量产并进。</p>
+    <div class="digest-meta">15 条 · 13 个领域</div>
+  </section>
+
+  <section class="feed">
+    <a class="story" href="2026-12-22-01.html">
+      <figure class="story-cover"><img src="assets/2026-12-22/cover-01.jpg" alt="JFrog披露近万恶意技能投毒，攻陷AI智能体技能排行榜" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">01</span><span class="tag tag-hot">热</span><span class="tag tag-安全">安全</span><span class="tag tag-开源">开源</span></div><h3>JFrog披露近万恶意技能投毒，攻陷AI智能体技能排行榜</h3><p>JFrog披露「LeaderboardCoup」攻击：约1万个伪造Agent技能占据skills.sh热门榜，诱导编码智能体执行脚本，下载Windows信息窃取程序。</p><div class="byline"><span class="src">JFrog 安全研究</span><time class="published" datetime="2026-12-22T19:10:00+02:00">特拉维夫 · 12月22日 19:10（UTC+2）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-22-02.html">
+      <figure class="story-cover"><img src="assets/2026-12-22/cover-02.jpg" alt="谷歌MedGemma 2登陆端侧，4至5GB内存可完全离线运行" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">02</span><span class="tag tag-模型">模型</span><span class="tag tag-应用">应用</span><span class="tag tag-开源">开源</span></div><h3>谷歌MedGemma 2登陆端侧，4至5GB内存可完全离线运行</h3><p>谷歌将MedGemma 2 E4B医疗模型接入Google AI Edge，以混合精度4/8位量化把活跃内存压至约4至5GB，可在手机和笔记本离线完成多模态与本地指南检索。</p><div class="byline"><span class="src">Google Developers Blog</span><time class="published" datetime="2026-12-22T09:00:00-08:00">山景城 · 12月22日 09:00（UTC−8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-22-03.html">
+      <figure class="story-cover"><img src="assets/2026-12-22/cover-03.jpg" alt="地平线联手象形机器人打造L4低速无人车平台，获5000台订单" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">03</span><span class="tag tag-自动驾驶">自动驾驶</span><span class="tag tag-硬件">硬件</span></div><h3>地平线联手象形机器人打造L4低速无人车平台，获5000台订单</h3><p>地平线与象形机器人基于单颗征程6M芯片合作升级L4低速无人车平台，覆盖共享接驳与无人配送等车型，已获5000台初步订单，预计2027年一季度量产交付。</p><div class="byline"><span class="src">雷峰网（网易转载）</span><time class="published" datetime="2026-12-22T23:42:10+08:00">北京 · 12月22日 23:42（UTC+8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-22-04.html">
+      <figure class="story-cover"><img src="assets/2026-12-22/cover-04.jpg" alt="自变量机器人发布「椰仔」，轮式双臂可完成长程复杂任务" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">04</span><span class="tag tag-机器人">机器人</span><span class="tag tag-模型">模型</span></div><h3>自变量机器人发布「椰仔」，轮式双臂可完成长程复杂任务</h3><p>自变量机器人在深圳发布轮式双臂机器人「椰仔」，搭载旗舰模型WALL-B与任务智能体、XR-Harness，可将口语化指令拆解为连续操作，单臂负载3公斤。</p><div class="byline"><span class="src">科技日报</span><time class="published" datetime="2026-12-22T11:00:00+08:00">深圳 · 12月22日 11:00（UTC+8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-22-05.html">
+      <figure class="story-cover"><img src="assets/2026-12-22/cover-05.jpg" alt="凯撒医疗2.5万护士罢工，要求合同限制不安全的AI应用" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">05</span><span class="tag tag-hot">热</span><span class="tag tag-伦理">伦理</span><span class="tag tag-政策">政策</span></div><h3>凯撒医疗2.5万护士罢工，要求合同限制不安全的AI应用</h3><p>加州护士协会代表22家凯撒医疗机构的约2.5万名护士举行为期两天的罢工，要求以书面合同保障护士与患者数据、限定AI相关责任并允许拒绝不安全工具。</p><div class="byline"><span class="src">新华社</span><time class="published" datetime="2026-12-22T10:00:00+08:00">北京 · 12月22日 10:00（UTC+8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-22-06.html">
+      <figure class="story-cover"><img src="assets/2026-12-22/cover-06.jpg" alt="英特尔Crescent Island GPU获单一客户近22亿美元采购承诺" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">06</span><span class="tag tag-硬件">硬件</span><span class="tag tag-资本">资本</span><span class="tag tag-算力">算力</span></div><h3>英特尔Crescent Island GPU获单一客户近22亿美元采购承诺</h3><p>英特尔CEO陈立武披露，一家客户已承诺采购近22亿美元尚未出货的Crescent Island推理GPU，另有超大规模客户拟加入，产品计划2027年初产能爬坡。</p><div class="byline"><span class="src">TechPowerUp（腾讯新闻转载）</span><time class="published" datetime="2026-12-22T10:00:00+08:00">北京 · 12月22日 10:00（UTC+8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-22-07.html">
+      <figure class="story-cover"><img src="assets/2026-12-22/cover-07.jpg" alt="纳德拉批前沿AI实验室制造网络安全危机并借机牟利，称须转向防御" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">07</span><span class="tag tag-hot">热</span><span class="tag tag-伦理">伦理</span><span class="tag tag-安全">安全</span></div><h3>纳德拉批前沿AI实验室制造网络安全危机并借机牟利，称须转向防御</h3><p>微软CEO纳德拉在个人博客批评前沿AI实验室放大网络攻防失衡，靠售卖防护服务牟利，主张把最先进模型优先提供给防御人员并转向可验证设计。</p><div class="byline"><span class="src">财中社（新浪财经转载）</span><time class="published" datetime="2026-12-22T09:18:24+08:00">北京 · 12月22日 09:18（UTC+8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-22-08.html">
+      <figure class="story-cover"><img src="assets/2026-12-22/cover-08.jpg" alt="谷歌上线手机版Antigravity，可用手机审批云端编程智能体" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">08</span><span class="tag tag-产品">产品</span><span class="tag tag-应用">应用</span></div><h3>谷歌上线手机版Antigravity，可用手机审批云端编程智能体</h3><p>谷歌推出Antigravity原生安卓与iOS应用，开发者可在手机上管理云端远程智能体、查看逐行代码差异并批准关键操作，欧洲经济区、英国与瑞士暂不可用。</p><div class="byline"><span class="src">IT之家</span><time class="published" datetime="2026-12-22T09:00:00+08:00">北京 · 12月22日 09:00（UTC+8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-22-09.html">
+      <figure class="story-cover"><img src="assets/2026-12-22/cover-09.jpg" alt="DeepSeek拟首次向普通用户按量收费，免费入口继续保留" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">09</span><span class="tag tag-hot">热</span><span class="tag tag-产品">产品</span><span class="tag tag-资本">资本</span></div><h3>DeepSeek拟首次向普通用户按量收费，免费入口继续保留</h3><p>据《晚点LatePost》报道，DeepSeek计划在App和网页端增加按量付费选项，免费额度用完后可自行切换付费，计费参考现有API模式，具体价格尚未公布。</p><div class="byline"><span class="src">极客公园（网易转载）</span><time class="published" datetime="2026-12-22T08:28:58+08:00">北京 · 12月22日 08:28（UTC+8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-22-10.html">
+      <figure class="story-cover"><img src="assets/2026-12-22/cover-10.jpg" alt="李飞飞团队发布Martel，单图一分钟生成可编辑3D世界" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">10</span><span class="tag tag-hot">热</span><span class="tag tag-研究">研究</span><span class="tag tag-模型">模型</span></div><h3>李飞飞团队发布Martel，单图一分钟生成可编辑3D世界</h3><p>World Labs公布3D世界模型Martel，用约140亿参数扩散Transformer直接生成体素几何与PBR材质，从单张图片约一分钟产出10米可编辑区块。</p><div class="byline"><span class="src">World Labs 官方博客</span><time class="published" datetime="2026-12-21T16:00:00-08:00">旧金山 · 12月21日 16:00（UTC−8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-22-11.html">
+      <figure class="story-cover"><img src="assets/2026-12-22/cover-11.jpg" alt="OpenRouter上线:tee加密推理，供应商无法读取用户提示词" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">11</span><span class="tag tag-安全">安全</span><span class="tag tag-产品">产品</span></div><h3>OpenRouter上线:tee加密推理，供应商无法读取用户提示词</h3><p>OpenRouter推出:tee路由选项，请求仅发往经硬件证明的可信执行环境端点，无可用TEE时直接失败而不降级，首批覆盖四家服务商的16款模型。</p><div class="byline"><span class="src">OpenRouter 官方公告</span><time class="published" datetime="2026-12-21T10:00:00-08:00">旧金山 · 12月21日 10:00（UTC−8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-22-12.html">
+      <figure class="story-cover"><img src="assets/2026-12-22/cover-12.jpg" alt="AWS发布第五代EFAv5网卡，消息速率最高提升10倍" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">12</span><span class="tag tag-算力">算力</span><span class="tag tag-硬件">硬件</span></div><h3>AWS发布第五代EFAv5网卡，消息速率最高提升10倍</h3><p>AWS推出基于Nitro的第五代弹性网络适配器EFAv5，适配P7n UltraServers及Trn3SR、Trn4等实例，消息速率最高提升10倍、吞吐量提升4倍。</p><div class="byline"><span class="src">AWS 机器学习博客（SyncAI 转载）</span><time class="published" datetime="2026-12-21T10:00:00-08:00">西雅图 · 12月21日 10:00（UTC−8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-22-13.html">
+      <figure class="story-cover"><img src="assets/2026-12-22/cover-13.jpg" alt="Earendil融资2500万美元，开源多人协作智能体系统Pi Roam" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">13</span><span class="tag tag-资本">资本</span><span class="tag tag-开源">开源</span><span class="tag tag-产品">产品</span></div><h3>Earendil融资2500万美元，开源多人协作智能体系统Pi Roam</h3><p>开源智能体框架Pi的开发方Earendil完成2500万美元种子轮，由USV、Accel与Balderton领投，同步发布可多人共享权限与运行长程智能体的Pi Roam。</p><div class="byline"><span class="src">TechCrunch</span><time class="published" datetime="2026-12-21T10:00:00-08:00">旧金山 · 12月21日 10:00（UTC−8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-22-14.html">
+      <figure class="story-cover"><img src="assets/2026-12-22/cover-14.jpg" alt="亚马逊开放商品目录给Instinct，结账仍须经Alexa完成" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">14</span><span class="tag tag-应用">应用</span><span class="tag tag-产品">产品</span></div><h3>亚马逊开放商品目录给Instinct，结账仍须经Alexa完成</h3><p>亚马逊与Instinct达成合作，通过Shopping MCP让其在iMessage和RCS中推荐商品，结账仍须跳转亚马逊站内由Alexa完成。</p><div class="byline"><span class="src">亚马逊官方公告</span><time class="published" datetime="2026-12-21T09:00:00-08:00">西雅图 · 12月21日 09:00（UTC−8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-22-15.html">
+      <figure class="story-cover"><img src="assets/2026-12-22/cover-15.jpg" alt="Liquid AI发布DFlash2草稿模型，端侧4位解码最高快4.5倍" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">15</span><span class="tag tag-研究">研究</span><span class="tag tag-模型">模型</span><span class="tag tag-开源">开源</span></div><h3>Liquid AI发布DFlash2草稿模型，端侧4位解码最高快4.5倍</h3><p>Liquid AI开源面向LFM3-1.7B与LFM3-VL-2B的DFlash2推测解码草稿模型，按手机与笔记本芯片算力差异调整草稿树，4位量化解码最高提速4.5倍。</p><div class="byline"><span class="src">Liquid AI 官方博客</span><time class="published" datetime="2026-12-21T09:00:00-05:00">波士顿 · 12月21日 09:00（UTC−5）</time></div></div>
+    </a>
+  </section>
+
+  <footer><span>AI 大事件日报 · 2026-12-22</span><span>15 条 · 13 个领域</span></footer>
+</div>
+</body>
+</html>

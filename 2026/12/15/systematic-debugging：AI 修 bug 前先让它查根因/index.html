@@ -1,0 +1,422 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>systematic-debugging：AI 修 bug 前先让它查根因 | 明菜の笔记</title><meta name="author" content="是明菜啊"><meta name="copyright" content="是明菜啊"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="systematic-debugging 规定没查到根因不许提修复，按四个阶段排查，三次修不好就停下来看架构">
+<meta property="og:type" content="article">
+<meta property="og:title" content="systematic-debugging：AI 修 bug 前先让它查根因">
+<meta property="og:url" content="https://www.zj183.top/2026/12/15/systematic-debugging%EF%BC%9AAI%20%E4%BF%AE%20bug%20%E5%89%8D%E5%85%88%E8%AE%A9%E5%AE%83%E6%9F%A5%E6%A0%B9%E5%9B%A0/index.html">
+<meta property="og:site_name" content="明菜の笔记">
+<meta property="og:description" content="systematic-debugging 规定没查到根因不许提修复，按四个阶段排查，三次修不好就停下来看架构">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://cdn.zj183.top/images/covers/v2/cover-094-skills-debug.jpg">
+<meta property="article:published_time" content="2026-12-15T00:42:36.000Z">
+<meta property="article:modified_time" content="2026-12-15T00:42:36.000Z">
+<meta property="article:author" content="是明菜啊">
+<meta property="article:tag" content="Skills">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://cdn.zj183.top/images/covers/v2/cover-094-skills-debug.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "systematic-debugging：AI 修 bug 前先让它查根因",
+  "url": "https://www.zj183.top/2026/12/15/systematic-debugging%EF%BC%9AAI%20%E4%BF%AE%20bug%20%E5%89%8D%E5%85%88%E8%AE%A9%E5%AE%83%E6%9F%A5%E6%A0%B9%E5%9B%A0/",
+  "image": "https://cdn.zj183.top/images/covers/v2/cover-094-skills-debug.jpg",
+  "datePublished": "2026-12-15T00:42:36.000Z",
+  "dateModified": "2026-12-15T00:42:36.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "是明菜啊",
+      "url": "https://www.zj183.top"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.ico?v=2"><link rel="canonical" href="https://www.zj183.top/2026/12/15/systematic-debugging%EF%BC%9AAI%20%E4%BF%AE%20bug%20%E5%89%8D%E5%85%88%E8%AE%A9%E5%AE%83%E6%9F%A5%E6%A0%B9%E5%9B%A0/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="/lib/fontawesome/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          const mediaQueryDark = window.matchMedia('(prefers-color-scheme: dark)')
+          const mediaQueryLight = window.matchMedia('(prefers-color-scheme: light)')
+
+          if (theme === undefined) {
+            if (mediaQueryLight.matches) activateLightMode()
+            else if (mediaQueryDark.matches) activateDarkMode()
+            else {
+              const hour = new Date().getHours()
+              const start = 6
+              const end = 18
+              const isNight =
+                start < end
+                    ? hour < start || hour >= end
+                    : hour >= start || hour < end
+              isNight ? activateDarkMode() : activateLightMode()
+            }
+            mediaQueryDark.addEventListener('change', e => {
+              if (saveToLocal.get('theme') === undefined) {
+                e.matches ? activateDarkMode() : activateLightMode()
+              }
+            })
+          } else {
+            theme === 'light' ? activateLightMode() : activateDarkMode()
+          }
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":300,"highlightFullpage":false,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: true
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'systematic-debugging：AI 修 bug 前先让它查根因',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="preload" href="/fonts/mingshan-brush.woff2?v=4" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/design-system.css?v=35"><link rel="stylesheet" href="/css/article-structure.css?v=5"><link rel="stylesheet" href="/css/mobile-fix.css?v=10"><link rel="stylesheet" href="/css/brush-title.css?v=4"><link rel="stylesheet" href="/css/wallpapers.css?v=3"><link rel="stylesheet" href="/css/effects.css?v=4"><link rel="stylesheet" href="/css/taxonomy-poetry.css?v=1"><link rel="stylesheet" href="/css/blog-archive.css?v=2"><link rel="stylesheet" href="/css/home-taxonomy-cloud.css?v=6"><link rel="stylesheet" href="/css/ai-daily-pages.css?v=1"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.jpg?v=2" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">103</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">31</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">14</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-blog"></i><span> 博客</span></a></div><div class="menus_item"><a class="site-page" href="/mylist/"><i class="fa-fw fas fa-feather"></i><span> 诗集</span></a></div><div class="menus_item"><a class="site-page" href="/wallpapers/"><i class="fa-fw fas fa-image"></i><span> 壁纸</span></a></div><div class="menus_item"><a class="site-page" href="/ai-daily/"><i class="fa-fw fas fa-newspaper"></i><span> 日报</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(https://cdn.zj183.top/images/covers/v2/cover-094-skills-debug.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><img class="site-icon" src="/img/avatar.jpg?v=2" alt="Logo" loading='lazy'><span class="site-name">明菜の笔记</span></a><a class="nav-page-title" href="/"><span class="site-name">systematic-debugging：AI 修 bug 前先让它查根因</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-blog"></i><span> 博客</span></a></div><div class="menus_item"><a class="site-page" href="/mylist/"><i class="fa-fw fas fa-feather"></i><span> 诗集</span></a></div><div class="menus_item"><a class="site-page" href="/wallpapers/"><i class="fa-fw fas fa-image"></i><span> 壁纸</span></a></div><div class="menus_item"><a class="site-page" href="/ai-daily/"><i class="fa-fw fas fa-newspaper"></i><span> 日报</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">systematic-debugging：AI 修 bug 前先让它查根因</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="fa-fw post-meta-icon far fa-calendar-alt"></i><span class="post-meta-label">发表于</span><time datetime="2026-12-15T00:42:36.000Z" title="发表于 2026-12-15 08:42:36">2026-12-15</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Skills/">Skills</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">2704</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>11 分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><figure class="post-cover">
+  <img src="https://cdn.zj183.top/images/covers/v2/cover-094-skills-debug.jpg" alt="《systematic-debugging：AI 修 bug 前先让它查根因》封面" loading="eager">
+</figure>
+
+<p>把一段报错贴给编码代理，说「修一下」，它经常看一眼就动手改。改完测试还是红的，再改一处，再跑一次。几轮下来代码里多了好几个判断，原来为什么出错反而没人说得清。</p>
+<p>systematic-debugging 是 Superpowers 里专门管这件事的 skill。它的铁律写在文件开头：没做根因调查，不许提修复方案。之后按四个阶段走，先查清楚，再对照，再验证假设，最后才改代码。</p>
+<p>它和 <a href="/2026/12/14/grill-me%EF%BC%9A%E5%BC%80%E5%B7%A5%E5%89%8D%E8%AE%A9%20AI%20%E6%8C%89%E8%BD%AE%E8%BF%BD%E9%97%AE%E4%BD%A0%E7%9A%84%E6%96%B9%E6%A1%88/" title="grill-me：开工前让 AI 按轮追问你的方案">grill-me：开工前让 AI 按轮追问你的方案</a> 管的是不同阶段。grill-me 用在动手写功能之前，把需求问清楚；systematic-debugging 用在已经出了问题之后。<a href="/2026/12/02/Spec%20Coding%20%E6%8A%80%E6%9C%AF%E6%80%BB%E7%BB%93/" title="Spec Coding 技术总结：规格驱动的 AI 编码全流程">Spec Coding 技术总结：规格驱动的 AI 编码全流程</a> 里 Superpowers 只作为「把规格转成实现计划」的执行层出现过，调试这块没有展开。</p>
+<span id="more"></span>
+
+<h2 id="装-Superpowers-就带上了它"><a href="#装-Superpowers-就带上了它" class="headerlink" title="装 Superpowers 就带上了它"></a>装 Superpowers 就带上了它</h2><p>systematic-debugging 不是单独发布的 skill，跟着 Superpowers 插件一起装。仓库 README（2026-12-15 查，版本 7.1.0）给的装法按客户端不同：</p>
+<table>
+<thead>
+<tr>
+<th>客户端</th>
+<th>安装方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Claude Code</td>
+<td><code>/plugin install superpowers@claude-plugins-official</code></td>
+</tr>
+<tr>
+<td>Cursor</td>
+<td>在 Agent 对话里输入 <code>/add-plugin superpowers</code>，或在插件市场搜 superpowers</td>
+</tr>
+</tbody></table>
+<p>装好之后通常不用手动点名。<code>using-superpowers</code> 里列了技能优先级，举例就是「Fix this bug」先用 systematic-debugging，再考虑领域相关的技能。systematic-debugging 自己的 description 是「遇到任何 bug、测试失败或异常行为时，在提出修复之前使用」，代理看到测试挂了、构建失败、行为不对，就该先加载它。</p>
+<p>想确保它被用上，也可以直接说：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">这个测试失败了。先别改，用 systematic-debugging 查清楚根因再说。</span><br></pre></td></tr></table></figure>
+
+<h2 id="四个阶段各自做什么"><a href="#四个阶段各自做什么" class="headerlink" title="四个阶段各自做什么"></a>四个阶段各自做什么</h2><p>规则要求每个阶段做完才能进下一个。</p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>要做的事</th>
+<th>做完的标志</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1. 根因调查</td>
+<td>读完整报错和堆栈，稳定复现，看最近的改动，多组件时在边界上加日志，沿调用链往回追</td>
+<td>说得清出了什么问题、为什么出</td>
+</tr>
+<tr>
+<td>2. 模式分析</td>
+<td>在同一个代码库里找相似但正常的代码，要照着参考实现写的就整篇读完，列出正常和出错之间的每一处差异</td>
+<td>差异列出来了</td>
+</tr>
+<tr>
+<td>3. 假设与验证</td>
+<td>写下「我认为根因是 X，因为 Y」，用最小的改动验证，一次只动一个变量</td>
+<td>假设成立，或者换一个新假设</td>
+</tr>
+<tr>
+<td>4. 实施</td>
+<td>先写一个能复现问题的失败测试，只修根因那一处，再验证</td>
+<td>问题消失，其他测试没坏</td>
+</tr>
+</tbody></table>
+<p>第二阶段容易被跳过。代理找到一个可疑的地方，容易直接猜原因，不去看旁边正常工作的同类代码。规则要求把差异全列出来，哪怕看起来没关系，理由是「这个不可能有影响」的判断经常是错的。</p>
+<p>第三阶段的关键是不叠加。假设没验证通过，就换一个新假设，不要在刚才的改动上再加一处。几处改动混在一起，就算问题消失了，也不知道是哪一处起的作用。</p>
+<h2 id="顺着官方的例子看一遍"><a href="#顺着官方的例子看一遍" class="headerlink" title="顺着官方的例子看一遍"></a>顺着官方的例子看一遍</h2><p><code>root-cause-tracing.md</code> 里有个例子：跑测试时，源码目录 <code>packages/core/</code> 下多出了一个 <code>.git</code>。</p>
+<p>直接原因是一处 <code>git init</code>，它的 <code>cwd</code> 传进来的是空字符串。文件里解释，空字符串的 <code>cwd</code> 会落到 <code>process.cwd()</code>，也就是源码目录。要是在这一行加个路径检查，症状能消失，源头还在。</p>
+<p>按文件里的追法，要继续往上问是谁传的空字符串：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">git init（cwd 为空）</span><br><span class="line">  ← WorktreeManager.createSessionWorktree(projectDir)</span><br><span class="line">  ← Session.initializeWorkspace()</span><br><span class="line">  ← Session.create()</span><br><span class="line">  ← 测试里调用 Project.create()</span><br></pre></td></tr></table></figure>
+
+<p>追到最后，源头是测试在 <code>beforeEach</code> 执行之前就读了 <code>context.tempDir</code>，那时它还是初始值空字符串。修法是把 <code>tempDir</code> 改成 getter，在 <code>beforeEach</code> 之前访问就直接抛错。</p>
+<p>手动追不上去的时候，文件建议在出问题的操作之前加一段临时日志，打出参数、当前目录，再用 <code>new Error().stack</code> 把调用链打出来。它特别写了一句：测试里用 <code>console.error()</code>，不要用 logger，logger 的输出可能被吞掉。</p>
+<p>如果只知道某个测试留下了多余的文件，却不知道是哪一个，目录里还有个 <code>find-polluter.sh</code>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">bash ./find-polluter.sh <span class="string">&#x27;.git&#x27;</span> <span class="string">&#x27;src/**/*.test.ts&#x27;</span></span><br></pre></td></tr></table></figure>
+
+<p>脚本注释里写的是二分，实际做法是按文件名顺序逐个运行测试文件，发现目标文件出现就停下报出是哪个测试。2026 年 7 月修过一个 bug：以前按文档写 <code>src/**/*.test.ts</code> 可能一个文件都匹配不到，却报「Found 1」。</p>
+<h2 id="修完以后：补校验，换掉写死的等待"><a href="#修完以后：补校验，换掉写死的等待" class="headerlink" title="修完以后：补校验，换掉写死的等待"></a>修完以后：补校验，换掉写死的等待</h2><p>找到根因、改完源头，事情还没结束。<code>defense-in-depth.md</code> 的观点是，只在一处加校验，换条代码路径、重构一次或者碰上 mock 都可能绕过去。它把校验分成四层：</p>
+<table>
+<thead>
+<tr>
+<th>层</th>
+<th>作用</th>
+<th>例子里的做法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>入口</td>
+<td>在 API 边界拒绝明显无效的输入</td>
+<td><code>Project.create()</code> 检查目录非空、存在、是目录</td>
+</tr>
+<tr>
+<td>业务逻辑</td>
+<td>确认数据对这次操作说得通</td>
+<td><code>WorkspaceManager</code> 检查 <code>projectDir</code> 非空</td>
+</tr>
+<tr>
+<td>环境守卫</td>
+<td>拦住特定环境下的危险操作</td>
+<td>测试环境下拒绝在临时目录以外执行 <code>git init</code></td>
+</tr>
+<tr>
+<td>调试日志</td>
+<td>其他层都没拦住时留下线索</td>
+<td><code>git init</code> 之前记录目录和调用栈</td>
+</tr>
+</tbody></table>
+<p>另一份 <code>condition-based-waiting.md</code> 针对偶发失败的测试。测试里写死等 50 毫秒，在快的机器上能过，到了 CI 或者负载高的时候就挂。它的做法是改成轮询真正关心的条件：</p>
+<figure class="highlight typescript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 改之前：猜一个等待时间</span></span><br><span class="line"><span class="keyword">await</span> <span class="keyword">new</span> <span class="title class_">Promise</span>(<span class="function"><span class="params">r</span> =&gt;</span> <span class="built_in">setTimeout</span>(r, <span class="number">50</span>));</span><br><span class="line"><span class="keyword">const</span> result = <span class="title function_">getResult</span>();</span><br><span class="line"></span><br><span class="line"><span class="comment">// 改之后：等到结果出现</span></span><br><span class="line"><span class="keyword">await</span> <span class="title function_">waitFor</span>(<span class="function">() =&gt;</span> <span class="title function_">getResult</span>() !== <span class="literal">undefined</span>);</span><br><span class="line"><span class="keyword">const</span> result = <span class="title function_">getResult</span>();</span><br></pre></td></tr></table></figure>
+
+<p>文件里给的 <code>waitFor</code> 默认超时 5000 毫秒，每 10 毫秒查一次。固定等待也有合理的时候，比如测的就是 debounce、throttle 这类和时间有关的行为，这时要先等触发条件成立，再用已知的时间间隔去等，并写注释说明为什么。</p>
+<h2 id="修了三次还没好，就停下来"><a href="#修了三次还没好，就停下来" class="headerlink" title="修了三次还没好，就停下来"></a>修了三次还没好，就停下来</h2><p>第四阶段有一条计数规则。修完没好，先数一数已经试了几次：不到三次，回到第一阶段，带着新得到的信息重新查；到了三次，不许直接试第四次，要先和人讨论架构。</p>
+<p>规则列了几种指向架构问题的迹象：每修一处，另一个地方又冒出新的共享状态或耦合；修复本身需要大规模重构；每修一次都在别处制造新症状。SegmentFault 上码哥字节的文章提醒过，这不等于从此不许再改，而是第四次动手之前必须先讨论。讨论后确认不是架构问题，可以继续查别的方向。</p>
+<p>还有一种情况是查完觉得「没有根因」，问题出在环境、时序或者外部依赖。文件允许这时记录查过什么，加上重试、超时或错误提示，再补上日志。但它紧接着说，95% 的「找不到根因」其实是没查完。</p>
+<h2 id="用的时候容易出的问题"><a href="#用的时候容易出的问题" class="headerlink" title="用的时候容易出的问题"></a>用的时候容易出的问题</h2><p><strong>留意代理的措辞。</strong> 文件列了一批说明流程已经偏了的念头，比如「先临时修一下，以后再查」「试试改 X 看看」「一次改几处再跑测试」「跳过测试，我手动验证」。看到这类话出现在它的回复里，就说明流程已经偏了，可以直接让它回到第一阶段。</p>
+<p><strong>你自己的话也算信号。</strong> 文件把使用者的几句追问也列成了信号：「不是那样吗？」「能不能让它显示……」「别猜了」「我们卡住了？」它认为这些话意味着代理在没验证的情况下做了假设，或者在没弄懂之前就提修复。</p>
+<p><strong>小问题嫌流程重。</strong> 常见借口表的第一条就是「问题很简单，不用走流程」，回答是简单问题也有根因，流程对简单 bug 走得很快。</p>
+<p><strong>旧文章里的效果数字。</strong> 3 月到 6 月的几篇中文介绍，比如掘金 helloCat 和飞龙的两篇，都引用了「系统化方法 15 到 30 分钟修好，瞎改要折腾 2 到 3 小时」「一次修好率 95% 对 40%」。这段 Real-World Impact 在 2026 年 7 月的 v6.2.0 里被删掉了，现在的 <code>SKILL.md</code> 里没有。去去的博客给出的又是另一组数字，和官方旧版也对不上。这些数字当初怎么统计的，文件里没写，引用时别当成实测结论。</p>
+<p><strong>阶段说法不一致。</strong> 去去的博客把四个阶段写成「复现、定位、修复、验证」，和官方的「根因调查、模式分析、假设与验证、实施」不是一回事。以仓库里的 <code>SKILL.md</code> 为准。</p>
+<h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><ul>
+<li>systematic-debugging 随 Superpowers 插件安装，遇到 bug、测试失败或异常行为时，应当在提出修复前加载。</li>
+<li>铁律是没查到根因不许提修复。四个阶段依次是根因调查、模式分析、假设与验证、实施，每个阶段做完才能进下一个。</li>
+<li>报错出现在调用链深处时，沿调用链往回追到源头再改；修完可以按入口、业务、环境、日志四层补校验。</li>
+<li>修复失败不到三次就回到第一阶段重查，到了三次要先和人讨论是不是架构问题。</li>
+<li>旧版里的 15 到 30 分钟、95% 对 40% 等效果数字已在 v6.2.0 删除，部分中文文章仍在引用。</li>
+</ul>
+<h2 id="延伸阅读"><a href="#延伸阅读" class="headerlink" title="延伸阅读"></a>延伸阅读</h2><ul>
+<li><a target="_blank" rel="noopener" href="https://github.com/obra/superpowers/blob/main/skills/systematic-debugging/SKILL.md">skills&#x2F;systematic-debugging&#x2F;SKILL.md · obra&#x2F;superpowers</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/obra/superpowers/blob/main/skills/systematic-debugging/root-cause-tracing.md">root-cause-tracing.md · obra&#x2F;superpowers</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/obra/superpowers/blob/main/skills/systematic-debugging/defense-in-depth.md">defense-in-depth.md · obra&#x2F;superpowers</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/obra/superpowers/blob/main/skills/systematic-debugging/condition-based-waiting.md">condition-based-waiting.md · obra&#x2F;superpowers</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/obra/superpowers/blob/main/RELEASE-NOTES.md">Superpowers Release Notes · obra&#x2F;superpowers</a></li>
+<li><a target="_blank" rel="noopener" href="https://juejin.cn/post/7619172260797546505">Superpower 的 systematic-debugging 技能 · 掘金</a></li>
+<li><a target="_blank" rel="noopener" href="https://segmentfault.com/a/1190000047810565">为什么 Superpowers 的 brainstorming skill 坚决不写代码？ · SegmentFault</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.cnblogs.com/znlgis/p/19972719">第五章：TDD、系统化调试与完成前验证 · 博客园</a></li>
+</ul>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://www.zj183.top">是明菜啊</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://www.zj183.top/2026/12/15/systematic-debugging%EF%BC%9AAI%20%E4%BF%AE%20bug%20%E5%89%8D%E5%85%88%E8%AE%A9%E5%AE%83%E6%9F%A5%E6%A0%B9%E5%9B%A0/">https://www.zj183.top/2026/12/15/systematic-debugging：AI 修 bug 前先让它查根因/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://www.zj183.top" target="_blank">明菜の笔记</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Skills/">Skills</a></div><div class="post-share"><div class="social-share" data-image="https://cdn.zj183.top/images/covers/v2/cover-094-skills-debug.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2026/12/16/verification-before-completion%EF%BC%9AAI%20%E8%AF%B4%E5%AE%8C%E6%88%90%E4%B9%8B%E5%89%8D%E5%85%88%E8%AE%A9%E5%AE%83%E6%8B%BF%E5%87%BA%E8%AF%81%E6%8D%AE/" title="verification-before-completion：AI 说完成之前先让它拿出证据"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-095-skills-verify.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post" loading='lazy'><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">verification-before-completion：AI 说完成之前先让它拿出证据</div></div><div class="info-2"><div class="info-item-1">      让编码代理修一个 bug，过一会儿它回一句「已修复，测试应该都能通过」。自己把测试跑一遍，还是红的。再问它，它说改动很小，逻辑上看没问题。 verification-before-completion 是 Superpowers 里专门管这一刻的 skill。它的铁律写在开头：没有新鲜的验证证据，不许宣称完成。紧接着一句更具体：这条消息里没跑过验证命令，就不能说它通过了。 它和昨天写的 systematic-debugging：AI 修 bug 前先让它查根因 接在同一条链上。systematic-debugging 管修之前，要求先查到根因；这个管说「修好了」之前，要求先拿...</div></div></div></a><a class="pagination-related" href="/2026/12/14/grill-me%EF%BC%9A%E5%BC%80%E5%B7%A5%E5%89%8D%E8%AE%A9%20AI%20%E6%8C%89%E8%BD%AE%E8%BF%BD%E9%97%AE%E4%BD%A0%E7%9A%84%E6%96%B9%E6%A1%88/" title="grill-me：开工前让 AI 按轮追问你的方案"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-093-skills-grill.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post" loading='lazy'><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">grill-me：开工前让 AI 按轮追问你的方案</div></div><div class="info-2"><div class="info-item-1">      「给后台加个导出功能。」这句话丢给编码代理，它多半直接开始建文件。导给谁、导成什么格式、几万行会不会超时，这些它都替你猜了。 grill-me 把顺序倒过来。你说出想法，它先不写代码，按一棵决策树一轮轮追问，每题附上它的推荐答案，问到没有没说出口的假设为止。它来自 Matt Pocock 的 mattpocock/skills 仓库。 有一点容易踩：网上不少中文介绍写的是「一次只问一个问题」。那是 2026 年 8 月 1 日之前的版本。现在的默认是按轮提问，一轮列出好几题，按编号一起回答。   装的时候连 grilling 一起装打开 grill-me 的 SKILL.md...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2026/12/19/writing-plans%EF%BC%9A%E8%AE%A9%20AI%20%E6%8A%8A%E5%AE%9E%E7%8E%B0%E8%AE%A1%E5%88%92%E5%86%99%E6%88%90%E5%86%B3%E5%AE%9A%EF%BC%8C%E8%80%8C%E4%B8%8D%E6%98%AF%E4%BB%A3%E7%A0%81/" title="writing-plans：让 AI 把实现计划写成决定，而不是代码"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-098-skills-plan.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-19</div><div class="info-item-2">writing-plans：让 AI 把实现计划写成决定，而不是代码</div></div><div class="info-2"><div class="info-item-1">      设计确认之后，编码代理会先写一份实现计划。按 Superpowers 从前的规则，计划里每个代码步骤都要附上完整的函数体，分支怎么写都替实现者写好了。这样的计划读起来和代码差不多，审计划接近于提前审一遍代码。 writing-plans 是 Superpowers 里负责写实现计划的 skill，位置在 brainstorming 之后、动手写代码之前。2026-09-25 的 v6.4.2 改了它对计划的要求：计划记录实现者自己定不了的决定，比如改哪个文件、函数叫什么、参数和返回值是什么、规格里定死的值、用哪些测试证明，函数体交给实现者去写。发布说明给的原因是，一些前沿模型...</div></div></div></a><a class="pagination-related" href="/2026/12/20/brainstorming%EF%BC%9A%E8%AE%A9%20AI%20%E5%85%88%E5%BC%84%E6%B8%85%E6%A5%9A%E4%BD%A0%E8%A6%81%E4%BB%80%E4%B9%88%EF%BC%8C%E5%86%8D%E5%8A%A8%E6%89%8B/" title="brainstorming：让 AI 先弄清楚你要什么，再动手"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-099-skills-brainstorm.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-20</div><div class="info-item-2">brainstorming：让 AI 先弄清楚你要什么，再动手</div></div><div class="info-2"><div class="info-item-1">      让编码代理加一个功能，它常常几百行代码很快就写出来了，跑起来大体能用，细看却有几处是它替你定的：谁能用、出错怎么提示、要不要兼容旧数据。这些地方你没说过，它也没问。 brainstorming 是 Superpowers 里排在最前面的 skill，负责在动手之前弄清楚你到底要什么、为什么要。2026-10-09 的 v7.0.0 把它从头重写了一遍，之后 v7.0.1、v7.0.2、v7.1.0 又连续调了三次提问方式。网上的中文介绍大多写于 2026 年 4 月到 6 月，讲的是重写前的版本：一张 9 步清单，一次问一个问题，设计按节展示、每节确认一次。按那些文章去对照现...</div></div></div></a><a class="pagination-related" href="/2026/12/16/verification-before-completion%EF%BC%9AAI%20%E8%AF%B4%E5%AE%8C%E6%88%90%E4%B9%8B%E5%89%8D%E5%85%88%E8%AE%A9%E5%AE%83%E6%8B%BF%E5%87%BA%E8%AF%81%E6%8D%AE/" title="verification-before-completion：AI 说完成之前先让它拿出证据"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-095-skills-verify.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-16</div><div class="info-item-2">verification-before-completion：AI 说完成之前先让它拿出证据</div></div><div class="info-2"><div class="info-item-1">      让编码代理修一个 bug，过一会儿它回一句「已修复，测试应该都能通过」。自己把测试跑一遍，还是红的。再问它，它说改动很小，逻辑上看没问题。 verification-before-completion 是 Superpowers 里专门管这一刻的 skill。它的铁律写在开头：没有新鲜的验证证据，不许宣称完成。紧接着一句更具体：这条消息里没跑过验证命令，就不能说它通过了。 它和昨天写的 systematic-debugging：AI 修 bug 前先让它查根因 接在同一条链上。systematic-debugging 管修之前，要求先查到根因；这个管说「修好了」之前，要求先拿...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.jpg?v=2" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="author-info-name">是明菜啊</div><div class="author-info-description">一只鱼被闷死在自己的梦里</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">103</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">31</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">14</div></a></div><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/18360732385" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:18360732385@163.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="https://music.163.com/#/user/home?id=54320974" target="_blank" title="网易云音乐"><i class="fas fa-headphones-alt" style="color: #C20C0C;"></i></a><a class="social-icon" href="https://x.com/zhangjian183" target="_blank" title="X"><i class="fab fa-x-twitter" style="color: #000000;"></i></a><a class="social-icon" href="/friends/" target="_blank" title="友链"><i class="fas fa-link" style="color: #1BA5B5;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">明菜の笔记 —— Java、分布式、数据库与微服务技术笔记</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%A3%85-Superpowers-%E5%B0%B1%E5%B8%A6%E4%B8%8A%E4%BA%86%E5%AE%83"><span class="toc-number">1.</span> <span class="toc-text">装 Superpowers 就带上了它</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E4%B8%AA%E9%98%B6%E6%AE%B5%E5%90%84%E8%87%AA%E5%81%9A%E4%BB%80%E4%B9%88"><span class="toc-number">2.</span> <span class="toc-text">四个阶段各自做什么</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%A1%BA%E7%9D%80%E5%AE%98%E6%96%B9%E7%9A%84%E4%BE%8B%E5%AD%90%E7%9C%8B%E4%B8%80%E9%81%8D"><span class="toc-number">3.</span> <span class="toc-text">顺着官方的例子看一遍</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BF%AE%E5%AE%8C%E4%BB%A5%E5%90%8E%EF%BC%9A%E8%A1%A5%E6%A0%A1%E9%AA%8C%EF%BC%8C%E6%8D%A2%E6%8E%89%E5%86%99%E6%AD%BB%E7%9A%84%E7%AD%89%E5%BE%85"><span class="toc-number">4.</span> <span class="toc-text">修完以后：补校验，换掉写死的等待</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BF%AE%E4%BA%86%E4%B8%89%E6%AC%A1%E8%BF%98%E6%B2%A1%E5%A5%BD%EF%BC%8C%E5%B0%B1%E5%81%9C%E4%B8%8B%E6%9D%A5"><span class="toc-number">5.</span> <span class="toc-text">修了三次还没好，就停下来</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%94%A8%E7%9A%84%E6%97%B6%E5%80%99%E5%AE%B9%E6%98%93%E5%87%BA%E7%9A%84%E9%97%AE%E9%A2%98"><span class="toc-number">6.</span> <span class="toc-text">用的时候容易出的问题</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B0%8F%E7%BB%93"><span class="toc-number">7.</span> <span class="toc-text">小结</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BB%B6%E4%BC%B8%E9%98%85%E8%AF%BB"><span class="toc-number">8.</span> <span class="toc-text">延伸阅读</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/26/AGENTS.md%EF%BC%9A%E6%8A%8A%E4%BB%93%E5%BA%93%E7%BA%A6%E5%AE%9A%E5%86%99%E6%88%90%E7%BC%96%E7%A0%81%E4%BB%A3%E7%90%86%E4%BC%9A%E8%AF%BB%E7%9A%84%E8%AF%B4%E6%98%8E/" title="AGENTS.md：把仓库约定写成编码代理会读的说明"><img src="https://cdn.zj183.top/images/covers/v2/cover-105-agents-md.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="AGENTS.md：把仓库约定写成编码代理会读的说明" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/26/AGENTS.md%EF%BC%9A%E6%8A%8A%E4%BB%93%E5%BA%93%E7%BA%A6%E5%AE%9A%E5%86%99%E6%88%90%E7%BC%96%E7%A0%81%E4%BB%A3%E7%90%86%E4%BC%9A%E8%AF%BB%E7%9A%84%E8%AF%B4%E6%98%8E/" title="AGENTS.md：把仓库约定写成编码代理会读的说明">AGENTS.md：把仓库约定写成编码代理会读的说明</a><time datetime="2026-12-26T00:39:00.000Z" title="发表于 2026-12-26 08:39:00">2026-12-26</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/25/dispatching-parallel-agents%EF%BC%9A%E5%87%A0%E4%B8%AA%E4%BA%92%E4%B8%8D%E7%9B%B8%E5%85%B3%E7%9A%84%E5%A4%B1%E8%B4%A5%EF%BC%8C%E5%90%8C%E6%97%B6%E6%B4%BE%E5%87%BA%E5%8E%BB%E6%9F%A5/" title="dispatching-parallel-agents：几个互不相关的失败，同时派出去查"><img src="https://cdn.zj183.top/images/covers/v2/cover-104-skills-parallel.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="dispatching-parallel-agents：几个互不相关的失败，同时派出去查" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/25/dispatching-parallel-agents%EF%BC%9A%E5%87%A0%E4%B8%AA%E4%BA%92%E4%B8%8D%E7%9B%B8%E5%85%B3%E7%9A%84%E5%A4%B1%E8%B4%A5%EF%BC%8C%E5%90%8C%E6%97%B6%E6%B4%BE%E5%87%BA%E5%8E%BB%E6%9F%A5/" title="dispatching-parallel-agents：几个互不相关的失败，同时派出去查">dispatching-parallel-agents：几个互不相关的失败，同时派出去查</a><time datetime="2026-12-25T00:40:05.000Z" title="发表于 2026-12-25 08:40:05">2026-12-25</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/24/subagent-driven-development%EF%BC%9A%E8%AE%A1%E5%88%92%E5%86%99%E5%A5%BD%E5%90%8E%EF%BC%8C%E6%AF%8F%E4%B8%AA%E4%BB%BB%E5%8A%A1%E6%B4%BE%E4%B8%80%E4%B8%AA%E6%96%B0%E5%AD%90%E4%BB%A3%E7%90%86%E6%9D%A5%E5%81%9A/" title="subagent-driven-development：计划写好后，每个任务派一个新子代理来做"><img src="https://cdn.zj183.top/images/covers/v2/cover-103-skills-subagent.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="subagent-driven-development：计划写好后，每个任务派一个新子代理来做" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/24/subagent-driven-development%EF%BC%9A%E8%AE%A1%E5%88%92%E5%86%99%E5%A5%BD%E5%90%8E%EF%BC%8C%E6%AF%8F%E4%B8%AA%E4%BB%BB%E5%8A%A1%E6%B4%BE%E4%B8%80%E4%B8%AA%E6%96%B0%E5%AD%90%E4%BB%A3%E7%90%86%E6%9D%A5%E5%81%9A/" title="subagent-driven-development：计划写好后，每个任务派一个新子代理来做">subagent-driven-development：计划写好后，每个任务派一个新子代理来做</a><time datetime="2026-12-24T00:46:00.000Z" title="发表于 2026-12-24 08:46:00">2026-12-24</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/23/receiving-code-review%EF%BC%9A%E6%94%B6%E5%88%B0%E5%AE%A1%E6%9F%A5%E6%84%8F%E8%A7%81%EF%BC%8C%E5%85%88%E6%A0%B8%E5%AE%9E%E5%86%8D%E5%8A%A8%E6%89%8B%E6%94%B9/" title="receiving-code-review：收到审查意见，先核实再动手改"><img src="https://cdn.zj183.top/images/covers/v2/cover-102-skills-receive.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="receiving-code-review：收到审查意见，先核实再动手改" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/23/receiving-code-review%EF%BC%9A%E6%94%B6%E5%88%B0%E5%AE%A1%E6%9F%A5%E6%84%8F%E8%A7%81%EF%BC%8C%E5%85%88%E6%A0%B8%E5%AE%9E%E5%86%8D%E5%8A%A8%E6%89%8B%E6%94%B9/" title="receiving-code-review：收到审查意见，先核实再动手改">receiving-code-review：收到审查意见，先核实再动手改</a><time datetime="2026-12-23T00:40:00.000Z" title="发表于 2026-12-23 08:40:00">2026-12-23</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/22/requesting-code-review%EF%BC%9A%E6%B4%BE%E4%B8%80%E4%B8%AA%E6%B2%A1%E5%8F%82%E4%B8%8E%E5%AE%9E%E7%8E%B0%E7%9A%84%E5%AD%90%E4%BB%A3%E7%90%86%E6%9D%A5%E5%AE%A1%E6%9F%A5%E6%94%B9%E5%8A%A8/" title="requesting-code-review：派一个没参与实现的子代理来审查改动"><img src="https://cdn.zj183.top/images/covers/v2/cover-101-skills-review.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="requesting-code-review：派一个没参与实现的子代理来审查改动" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/22/requesting-code-review%EF%BC%9A%E6%B4%BE%E4%B8%80%E4%B8%AA%E6%B2%A1%E5%8F%82%E4%B8%8E%E5%AE%9E%E7%8E%B0%E7%9A%84%E5%AD%90%E4%BB%A3%E7%90%86%E6%9D%A5%E5%AE%A1%E6%9F%A5%E6%94%B9%E5%8A%A8/" title="requesting-code-review：派一个没参与实现的子代理来审查改动">requesting-code-review：派一个没参与实现的子代理来审查改动</a><time datetime="2026-12-22T00:47:00.000Z" title="发表于 2026-12-22 08:47:00">2026-12-22</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2019 - 2026 By 是明菜啊</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"></div><script src="/js/site.js?v=11" defer></script><script src="/js/wallpapers.js?v=1" defer></script><script src="/js/hero-slides.js?v=10" defer></script><script src="/js/hero-dock.js?v=2" defer></script><script src="/js/effects.js?v=3" defer></script><script src="/js/taxonomy-poetry.js?v=1" defer></script><script src="/js/blog-archive.js?v=1" defer></script><script src="/js/home-taxonomy-cloud.js?v=9" defer></script><script src="/js/ai-daily-pages.js?v=1" defer></script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      true
+        ? pjax.loadUrl('/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>

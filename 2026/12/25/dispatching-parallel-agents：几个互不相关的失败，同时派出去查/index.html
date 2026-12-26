@@ -1,0 +1,455 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>dispatching-parallel-agents：几个互不相关的失败，同时派出去查 | 明菜の笔记</title><meta name="author" content="是明菜啊"><meta name="copyright" content="是明菜啊"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="几处失败互不相关、也不会改到同一批文件时，dispatching-parallel-agents 在同一轮回复里各派一个子代理去查；相关失败、还没定位的问题不要拆开并行，回来后仍要查冲突并跑完整测试">
+<meta property="og:type" content="article">
+<meta property="og:title" content="dispatching-parallel-agents：几个互不相关的失败，同时派出去查">
+<meta property="og:url" content="https://www.zj183.top/2026/12/25/dispatching-parallel-agents%EF%BC%9A%E5%87%A0%E4%B8%AA%E4%BA%92%E4%B8%8D%E7%9B%B8%E5%85%B3%E7%9A%84%E5%A4%B1%E8%B4%A5%EF%BC%8C%E5%90%8C%E6%97%B6%E6%B4%BE%E5%87%BA%E5%8E%BB%E6%9F%A5/index.html">
+<meta property="og:site_name" content="明菜の笔记">
+<meta property="og:description" content="几处失败互不相关、也不会改到同一批文件时，dispatching-parallel-agents 在同一轮回复里各派一个子代理去查；相关失败、还没定位的问题不要拆开并行，回来后仍要查冲突并跑完整测试">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://cdn.zj183.top/images/covers/v2/cover-104-skills-parallel.jpg">
+<meta property="article:published_time" content="2026-12-25T00:40:05.000Z">
+<meta property="article:modified_time" content="2026-12-25T00:40:05.000Z">
+<meta property="article:author" content="是明菜啊">
+<meta property="article:tag" content="Skills">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://cdn.zj183.top/images/covers/v2/cover-104-skills-parallel.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "dispatching-parallel-agents：几个互不相关的失败，同时派出去查",
+  "url": "https://www.zj183.top/2026/12/25/dispatching-parallel-agents%EF%BC%9A%E5%87%A0%E4%B8%AA%E4%BA%92%E4%B8%8D%E7%9B%B8%E5%85%B3%E7%9A%84%E5%A4%B1%E8%B4%A5%EF%BC%8C%E5%90%8C%E6%97%B6%E6%B4%BE%E5%87%BA%E5%8E%BB%E6%9F%A5/",
+  "image": "https://cdn.zj183.top/images/covers/v2/cover-104-skills-parallel.jpg",
+  "datePublished": "2026-12-25T00:40:05.000Z",
+  "dateModified": "2026-12-25T00:40:05.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "是明菜啊",
+      "url": "https://www.zj183.top"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.ico?v=2"><link rel="canonical" href="https://www.zj183.top/2026/12/25/dispatching-parallel-agents%EF%BC%9A%E5%87%A0%E4%B8%AA%E4%BA%92%E4%B8%8D%E7%9B%B8%E5%85%B3%E7%9A%84%E5%A4%B1%E8%B4%A5%EF%BC%8C%E5%90%8C%E6%97%B6%E6%B4%BE%E5%87%BA%E5%8E%BB%E6%9F%A5/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="/lib/fontawesome/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          const mediaQueryDark = window.matchMedia('(prefers-color-scheme: dark)')
+          const mediaQueryLight = window.matchMedia('(prefers-color-scheme: light)')
+
+          if (theme === undefined) {
+            if (mediaQueryLight.matches) activateLightMode()
+            else if (mediaQueryDark.matches) activateDarkMode()
+            else {
+              const hour = new Date().getHours()
+              const start = 6
+              const end = 18
+              const isNight =
+                start < end
+                    ? hour < start || hour >= end
+                    : hour >= start || hour < end
+              isNight ? activateDarkMode() : activateLightMode()
+            }
+            mediaQueryDark.addEventListener('change', e => {
+              if (saveToLocal.get('theme') === undefined) {
+                e.matches ? activateDarkMode() : activateLightMode()
+              }
+            })
+          } else {
+            theme === 'light' ? activateLightMode() : activateDarkMode()
+          }
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":300,"highlightFullpage":false,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: true
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'dispatching-parallel-agents：几个互不相关的失败，同时派出去查',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="preload" href="/fonts/mingshan-brush.woff2?v=4" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/design-system.css?v=35"><link rel="stylesheet" href="/css/article-structure.css?v=5"><link rel="stylesheet" href="/css/mobile-fix.css?v=10"><link rel="stylesheet" href="/css/brush-title.css?v=4"><link rel="stylesheet" href="/css/wallpapers.css?v=3"><link rel="stylesheet" href="/css/effects.css?v=4"><link rel="stylesheet" href="/css/taxonomy-poetry.css?v=1"><link rel="stylesheet" href="/css/blog-archive.css?v=2"><link rel="stylesheet" href="/css/home-taxonomy-cloud.css?v=6"><link rel="stylesheet" href="/css/ai-daily-pages.css?v=1"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.jpg?v=2" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">103</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">31</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">14</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-blog"></i><span> 博客</span></a></div><div class="menus_item"><a class="site-page" href="/mylist/"><i class="fa-fw fas fa-feather"></i><span> 诗集</span></a></div><div class="menus_item"><a class="site-page" href="/wallpapers/"><i class="fa-fw fas fa-image"></i><span> 壁纸</span></a></div><div class="menus_item"><a class="site-page" href="/ai-daily/"><i class="fa-fw fas fa-newspaper"></i><span> 日报</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(https://cdn.zj183.top/images/covers/v2/cover-104-skills-parallel.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><img class="site-icon" src="/img/avatar.jpg?v=2" alt="Logo" loading='lazy'><span class="site-name">明菜の笔记</span></a><a class="nav-page-title" href="/"><span class="site-name">dispatching-parallel-agents：几个互不相关的失败，同时派出去查</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-blog"></i><span> 博客</span></a></div><div class="menus_item"><a class="site-page" href="/mylist/"><i class="fa-fw fas fa-feather"></i><span> 诗集</span></a></div><div class="menus_item"><a class="site-page" href="/wallpapers/"><i class="fa-fw fas fa-image"></i><span> 壁纸</span></a></div><div class="menus_item"><a class="site-page" href="/ai-daily/"><i class="fa-fw fas fa-newspaper"></i><span> 日报</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">dispatching-parallel-agents：几个互不相关的失败，同时派出去查</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="fa-fw post-meta-icon far fa-calendar-alt"></i><span class="post-meta-label">发表于</span><time datetime="2026-12-25T00:40:05.000Z" title="发表于 2026-12-25 08:40:05">2026-12-25</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Skills/">Skills</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">3440</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>13 分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><figure class="post-cover">
+  <img src="https://cdn.zj183.top/images/covers/v2/cover-104-skills-parallel.jpg" alt="《dispatching-parallel-agents：几个互不相关的失败，同时派出去查》封面" loading="eager">
+</figure>
+
+<p>一次大重构之后，测试挂了 6 个，分散在 3 个文件里。如果让当前会话一个文件一个文件地查，三件事会排成一队。dispatching-parallel-agents 处理的是另一种情况：这三处失败彼此无关，查其中一个不需要先知道另外两个的结果。</p>
+<p>它的做法是按问题域拆开，一个域派一个子代理，并且在同一轮回复里把它们都派出去。子代理不带上当前会话的历史，只拿到这一域需要的说明。回来之后，主会话读摘要、看有没有改到同一处，再跑完整测试。</p>
+<p>下面按 Superpowers v7.1.0 来写。这个版本是 2026-12-11 发布的。</p>
+<span id="more"></span>
+
+<h2 id="它接手的是互不相关的问题，不是计划里的任务"><a href="#它接手的是互不相关的问题，不是计划里的任务" class="headerlink" title="它接手的是互不相关的问题，不是计划里的任务"></a>它接手的是互不相关的问题，不是计划里的任务</h2><a href="/2026/12/24/subagent-driven-development%EF%BC%9A%E8%AE%A1%E5%88%92%E5%86%99%E5%A5%BD%E5%90%8E%EF%BC%8C%E6%AF%8F%E4%B8%AA%E4%BB%BB%E5%8A%A1%E6%B4%BE%E4%B8%80%E4%B8%AA%E6%96%B0%E5%AD%90%E4%BB%A3%E7%90%86%E6%9D%A5%E5%81%9A/" title="subagent-driven-development：计划写好后，每个任务派一个新子代理来做">subagent-driven-development</a> 按一份已经写好的计划往下做。每个任务派一个新的实现子代理，这个任务审查完，才进入下一个。它的 SKILL.md 写明：不要并行派出多个实现子代理，因为会冲突。
+
+<p>dispatching-parallel-agents 不读实现计划，也不按 Task 编号往下走。README 给它的说明是 Concurrent subagent workflows。SKILL.md 开头举的场景是多个互不相关的失败：不同的测试文件、不同的子系统、不同的 bug。核心原则只有一句，一个独立的问题域派一个代理，让它们同时工作。</p>
+<p>所以看到“子代理”三个字，先分清是哪一种。计划里的任务常常前后有依赖，或者会碰到同一批文件，那种情况继续一个一个做。几处失败只是碰巧同时出现，才轮到并行排查。</p>
+<p>description 现在写的触发条件是：面对 2 个以上独立任务，它们没有共享状态，也没有先后依赖。2025 年 12 月之前，description 写的是 3 个以上独立失败。正文的“适合使用”仍举的是 3 个以上测试文件因不同根因失败。两个独立问题也可以并行，不必等到第三个才拆。</p>
+<h2 id="先判断这些失败是不是真的独立"><a href="#先判断这些失败是不是真的独立" class="headerlink" title="先判断这些失败是不是真的独立"></a>先判断这些失败是不是真的独立</h2><p>SKILL.md 里的判断顺序是：先看是不是多处失败，再看它们是否独立。不独立，就让一个代理把它们放在一起查。独立之后还要看能不能并行；如果会碰到共享状态，就改成一个代理做完再做下一个，而不是同时开工。</p>
+<p>适合拆开的情况：</p>
+<ul>
+<li>多个测试文件失败，根因看起来不是同一个</li>
+<li>几个子系统各自坏了</li>
+<li>每个问题不借助其他问题的上下文也能看懂</li>
+<li>几次调查之间没有共享状态</li>
+</ul>
+<p>不要拆开的情况：</p>
+<ul>
+<li>失败是相关的，修好一个，其他的可能跟着好</li>
+<li>要先看清整个系统的状态，才能判断某一处</li>
+<li>还不知道坏在哪里，仍在摸范围</li>
+<li>代理会改同一批文件，或者用同一份资源</li>
+</ul>
+<p>举个反例。三个测试文件都失败，但堆栈都指向同一个刚改过的工具函数。这时并行派出三个代理，很可能三个代理都去改那个函数，或者各自绕开它做局部修补。先让一个代理查这个共同原因。</p>
+<p>另一个反例是范围还没出来。测试输出很长，你只知道“有失败”，还没按文件或模块分开。SKILL.md 把 exploratory debugging 列在不要使用的情况里。先把失败归到具体文件，再决定拆不拆。</p>
+<h2 id="一个问题域写一份任务说明"><a href="#一个问题域写一份任务说明" class="headerlink" title="一个问题域写一份任务说明"></a>一个问题域写一份任务说明</h2><p>拆开之后，每个子代理拿到四样东西：具体范围，比如一个测试文件或一个子系统；明确目标，让这些测试通过；约束，不要改其他代码；以及期望的返回，说明发现了什么、改了什么。</p>
+<p>子代理不应继承当前会话的上下文和历史。派出去的说明要自己把问题讲全。这样它不会被会话里别的讨论带偏，当前会话也能把上下文留着做协调。</p>
+<p>SKILL.md 给了一份针对 <code>src/agents/agent-tool-abort.test.ts</code> 的说明，原文如下：</p>
+<figure class="highlight markdown"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line">Fix the 3 failing tests in src/agents/agent-tool-abort.test.ts:</span><br><span class="line"></span><br><span class="line"><span class="bullet">1.</span> &quot;should abort tool with partial output capture&quot; - expects &#x27;interrupted at&#x27; in message</span><br><span class="line"><span class="bullet">2.</span> &quot;should handle mixed completed and aborted tools&quot; - fast tool aborted instead of completed</span><br><span class="line"><span class="bullet">3.</span> &quot;should properly track pendingToolCount&quot; - expects 3 results but gets 0</span><br><span class="line"></span><br><span class="line">These are timing/race condition issues. Your task:</span><br><span class="line"></span><br><span class="line"><span class="bullet">1.</span> Read the test file and understand what each test verifies</span><br><span class="line"><span class="bullet">2.</span> Identify root cause - timing issues or actual bugs?</span><br><span class="line"><span class="bullet">3.</span> Fix by:</span><br><span class="line"><span class="bullet">   -</span> Replacing arbitrary timeouts with event-based waiting</span><br><span class="line"><span class="bullet">   -</span> Fixing bugs in abort implementation if found</span><br><span class="line"><span class="bullet">   -</span> Adjusting test expectations if testing changed behavior</span><br><span class="line"></span><br><span class="line">Do NOT just increase timeouts - find the real issue.</span><br><span class="line"></span><br><span class="line">Return: Summary of what you found and what you fixed.</span><br></pre></td></tr></table></figure>
+
+<p>这份说明把失败的测试名和期望写进去了，也限定了不要只把超时加大。返回内容被规定成“发现了什么、改了什么”，主会话收回来时才有东西可核对。</p>
+<p>同一节还列了几种写坏的说明：</p>
+<table>
+<thead>
+<tr>
+<th>写法</th>
+<th>问题</th>
+<th>改成</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Fix all the tests</td>
+<td>范围太大，代理容易散掉</td>
+<td>指定一个测试文件</td>
+</tr>
+<tr>
+<td>Fix the race condition</td>
+<td>没说是哪一处，也没给失败信息</td>
+<td>贴上错误信息和测试名</td>
+</tr>
+<tr>
+<td>不写约束</td>
+<td>代理可能顺手重构一片</td>
+<td>写明不要改其他代码，或只修测试</td>
+</tr>
+<tr>
+<td>Fix it</td>
+<td>回来时不知道它改了什么</td>
+<td>要求返回根因和修改摘要</td>
+</tr>
+</tbody></table>
+<p>约束那一行要按问题来写。例子里的 “Do NOT change production code” 和 “Fix tests only” 是 SKILL.md 给的两种写法，不是每次都只许改测试。如果失败来自实现 bug，任务本身就包含修实现。abort 那份说明也写了：实现里有 bug 就修，测试预期已经不符合现在的行为时可以改测试。</p>
+<h2 id="同一轮回复里一起派出去"><a href="#同一轮回复里一起派出去" class="headerlink" title="同一轮回复里一起派出去"></a>同一轮回复里一起派出去</h2><p>并行不取决于你说了“同时”，而取决于这些分派是不是出现在同一轮回复里。SKILL.md 的原话是：Multiple dispatch calls in one response &#x3D; parallel execution. One per response &#x3D; sequential.</p>
+<p>v7.1.0 用的是代理中立的写法：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">Subagent (general-purpose): &quot;Fix agent-tool-abort.test.ts failures&quot;</span><br><span class="line">Subagent (general-purpose): &quot;Fix batch-completion-behavior.test.ts failures&quot;</span><br><span class="line">Subagent (general-purpose): &quot;Fix tool-approval-race-conditions.test.ts failures&quot;</span><br><span class="line"># All three run concurrently.</span><br></pre></td></tr></table></figure>
+
+<p>2026 年 5 月之前，这里写的是 Claude Code 的 <code>Task(...)</code>。意思没变，只是不再绑在某一个客户端的工具名上。</p>
+<p>能不能真的并行，还看当前客户端有没有子代理工具。移植说明写着，dispatching-parallel-agents 假定存在子代理工具；有的客户端把这项能力放在配置开关后面，例如 Codex 需要启用 multi-agent。Pi 的工具说明写得更直接：Pi 本身不带标准子代理工具，没有可用工具时，不要编造 <code>Task</code> 调用，改为在当前会话里顺序做，或者说明这项能力没有安装。Gemini CLI 的说明则确认，同一轮回复里多次 <code>invoke_agent</code> 可以并行派出子代理。</p>
+<p>如果你看到代理回复“已经并行派出”，但过程里只有一轮一个分派，或者根本没有子代理工具，那就还是顺序排查。</p>
+<h2 id="回来之后，先看有没有改到同一处"><a href="#回来之后，先看有没有改到同一处" class="headerlink" title="回来之后，先看有没有改到同一处"></a>回来之后，先看有没有改到同一处</h2><p>子代理都返回以后，主会话做四件事：读每一份摘要，弄清改了什么；检查它们有没有改到同一处代码；跑完整测试套件，看这些修改放在一起是否还能通过；再抽查一下，因为代理可能犯同一类错误。</p>
+<p>SKILL.md 里的例子是重构后 6 个失败、3 个文件：</p>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>失败数</th>
+<th>当时归到的问题</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>agent-tool-abort.test.ts</td>
+<td>3</td>
+<td>时序问题</td>
+</tr>
+<tr>
+<td>batch-completion-behavior.test.ts</td>
+<td>2</td>
+<td>工具没有执行</td>
+</tr>
+<tr>
+<td>tool-approval-race-conditions.test.ts</td>
+<td>1</td>
+<td>执行次数是 0</td>
+</tr>
+</tbody></table>
+<p>三个代理分开处理。例子里的结果是：第一个用基于事件的等待替换了超时；第二个修了事件结构，<code>threadId</code> 放错了位置；第三个补上了等待异步工具执行完成。整合时这些修改互不冲突，完整测试通过。</p>
+<p>这个例子没有给出花了多少分钟。2026 年 7 月的一次修改删掉了“3 个问题用 1 个问题的时间”这类句子。有的中文介绍仍写具体耗时，那些数字不在当前的 SKILL.md 里。</p>
+<p>只跑各自负责的那个测试文件不够。一个代理改的实现，可能让另一个文件里的测试失败，而它自己的文件是绿的。完整套件就是为了把这种交叉影响跑出来。</p>
+<h2 id="和按计划执行的子代理不是一回事"><a href="#和按计划执行的子代理不是一回事" class="headerlink" title="和按计划执行的子代理不是一回事"></a>和按计划执行的子代理不是一回事</h2><table>
+<thead>
+<tr>
+<th></th>
+<th>dispatching-parallel-agents</th>
+<th>subagent-driven-development</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>面对的东西</td>
+<td>几处互不相关的失败或任务</td>
+<td>一份已经写好的实现计划</td>
+</tr>
+<tr>
+<td>怎么派</td>
+<td>一个问题域一个子代理，同一轮一起派</td>
+<td>一个任务一个新的实现子代理，做完并审查后再派下一个</td>
+</tr>
+<tr>
+<td>能不能同时做多个实现</td>
+<td>仅当问题独立、不会改到同一处</td>
+<td>明确禁止并行派出多个实现子代理</td>
+</tr>
+<tr>
+<td>回来之后</td>
+<td>读摘要、查冲突、跑完整测试</td>
+<td>每个任务后做任务审查，全部任务后再做整体审查</td>
+</tr>
+<tr>
+<td>工作区</td>
+<td>SKILL.md 没有要求另建 worktree</td>
+<td>开工前确认分支和工作区，进度记在 ledger</td>
+</tr>
+</tbody></table>
+<p>还有一种容易混的说法：dispatching-parallel-agents 会调用 using-git-worktrees，给每个子代理开一个隔离目录。包文威的《Superpowers 中文操作手册》就是这样写的，还写了它会先做依赖分析。v7.1.0 的这份 SKILL.md 里没有 worktree，也没有单独的依赖分析步骤。它判断能不能并行，靠的是失败是否独立、会不会共享状态。目录隔离是 using-git-worktrees 自己的事，这个 skill 没有把它接进来。</p>
+<p>如果几个并行任务确实会改到相邻代码，SKILL.md 给的处理是不要并行：共享状态时改用顺序代理，或者先由一个代理一起查。</p>
+<h2 id="用的时候容易出的问题"><a href="#用的时候容易出的问题" class="headerlink" title="用的时候容易出的问题"></a>用的时候容易出的问题</h2><p><strong>把计划里的任务并行拆出去。</strong> 计划里的任务经常有先后。subagent-driven-development 写明不要并行派出多个实现子代理，因为会冲突。并行排查适合的是已经能分开的失败，不是把一份计划按任务数切开。</p>
+<p><strong>一轮只派一个。</strong> 三个子代理如果分三轮回复派出，SKILL.md 把这算作顺序执行。要并行，分派要写在同一轮回复里。</p>
+<p><strong>说明只写“去修一下”。</strong> 子代理没有会话历史，缺了文件名、测试名和失败现象，它只能自己猜范围。范围一大，就可能改到别人正在查的文件。</p>
+<p><strong>相关失败被当成独立失败。</strong> 同一个函数改坏了，三个文件一起红。拆成三个代理之后，冲突会在整合时才出现。先看失败是不是指向同一处。</p>
+<p><strong>子代理说修好了就收工。</strong> 摘要只说明它认为自己做了什么。还要看改动有没有重叠，并跑完整测试。抽查是 SKILL.md 单独列出的一步，理由是代理可能犯同一类错误。提示例子里专门写了不要只加大超时，这种改法就属于要抽查的情况。</p>
+<p><strong>客户端没有子代理工具。</strong> 这时不要把“我分了三部分”当成已经并行。Pi 的说明是：没有子代理工具时，在当前会话里顺序做，或者说明这项能力没有安装。</p>
+<h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><ul>
+<li>dispatching-parallel-agents 用于 2 个以上互不相关、没有共享状态和先后依赖的任务。正文常见例子是多个测试文件因不同根因失败。</li>
+<li>失败相关、还没定位范围、需要看全局，或者代理会改同一批文件时，不要并行。相关失败交给一个代理一起查。</li>
+<li>每个子代理只负责一个问题域。说明里写清范围、失败信息、不要改哪里，以及要返回的根因和修改摘要。子代理不继承当前会话的历史。</li>
+<li>同一轮回复里发出多个分派才是并行，一轮一个就是顺序。客户端没有子代理工具时，不要编造分派。</li>
+<li>全部返回后要读摘要、检查是否改到同一处、跑完整测试并抽查。这个 skill 不会自动为每个子代理创建 worktree。</li>
+</ul>
+<h2 id="参考链接"><a href="#参考链接" class="headerlink" title="参考链接"></a>参考链接</h2><ul>
+<li><a target="_blank" rel="noopener" href="https://github.com/obra/superpowers/blob/v7.1.0/skills/dispatching-parallel-agents/SKILL.md">skills&#x2F;dispatching-parallel-agents&#x2F;SKILL.md · obra&#x2F;superpowers</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/obra/superpowers/blob/v7.1.0/skills/subagent-driven-development/SKILL.md">skills&#x2F;subagent-driven-development&#x2F;SKILL.md · obra&#x2F;superpowers</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/obra/superpowers/blob/v7.1.0/docs/porting-to-a-new-harness.md">docs&#x2F;porting-to-a-new-harness.md · obra&#x2F;superpowers</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/obra/superpowers/blob/v7.1.0/skills/using-superpowers/references/pi-tools.md">skills&#x2F;using-superpowers&#x2F;references&#x2F;pi-tools.md · obra&#x2F;superpowers</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/obra/superpowers/blob/v7.1.0/skills/using-superpowers/references/gemini-tools.md">skills&#x2F;using-superpowers&#x2F;references&#x2F;gemini-tools.md · obra&#x2F;superpowers</a></li>
+<li><a target="_blank" rel="noopener" href="https://juejin.cn/post/7647437715006455817">Superpowers Skills 解析 - dispatching-parallel-agents · 掘金</a></li>
+<li><a target="_blank" rel="noopener" href="https://juejin.cn/post/7629316466542985270">解密「并行派发特工」dispatching-parallel-agents · 掘金</a></li>
+<li><a target="_blank" rel="noopener" href="https://juejin.cn/post/7624018983559659520">Superpowers 深度剖析：从架构到 14 个 Skill 逐个拆解 · 掘金</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.cnblogs.com/funkygod/p/20063337">superpowers 目前 skills&#x2F; 目录下 14 个 skills 的逐个解读 · 博客园</a></li>
+<li><a target="_blank" rel="noopener" href="https://baowenwei.com/superpowers-manual.html">Superpowers 中文操作手册 · 包文威</a></li>
+</ul>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://www.zj183.top">是明菜啊</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://www.zj183.top/2026/12/25/dispatching-parallel-agents%EF%BC%9A%E5%87%A0%E4%B8%AA%E4%BA%92%E4%B8%8D%E7%9B%B8%E5%85%B3%E7%9A%84%E5%A4%B1%E8%B4%A5%EF%BC%8C%E5%90%8C%E6%97%B6%E6%B4%BE%E5%87%BA%E5%8E%BB%E6%9F%A5/">https://www.zj183.top/2026/12/25/dispatching-parallel-agents：几个互不相关的失败，同时派出去查/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://www.zj183.top" target="_blank">明菜の笔记</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Skills/">Skills</a></div><div class="post-share"><div class="social-share" data-image="https://cdn.zj183.top/images/covers/v2/cover-104-skills-parallel.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2026/12/26/AGENTS.md%EF%BC%9A%E6%8A%8A%E4%BB%93%E5%BA%93%E7%BA%A6%E5%AE%9A%E5%86%99%E6%88%90%E7%BC%96%E7%A0%81%E4%BB%A3%E7%90%86%E4%BC%9A%E8%AF%BB%E7%9A%84%E8%AF%B4%E6%98%8E/" title="AGENTS.md：把仓库约定写成编码代理会读的说明"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-105-agents-md.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post" loading='lazy'><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">AGENTS.md：把仓库约定写成编码代理会读的说明</div></div><div class="info-2"><div class="info-item-1">      换一个新会话，编码代理不记得你上次说过的话。这个仓库用 pnpm 还是 npm，测试跑哪条命令，src/generated/ 里的文件能不能手改，都得重新讲一遍。讲漏一条，它就按自己的猜测来。 AGENTS.md 把这些话写成仓库里的一个 Markdown 文件。官网的说法是「给代理看的 README」：README 写给来看项目的人，AGENTS.md 写给要在这个仓库里改代码的代理。Codex、Cursor 这类工具会在开工前读它，同一份文件可以给多个工具用。   每次都要重新交代的那几句话先看它和另外两种文件的分工。掘金上有一篇文章把 Codex 里的 AGENTS.m...</div></div></div></a><a class="pagination-related" href="/2026/12/24/subagent-driven-development%EF%BC%9A%E8%AE%A1%E5%88%92%E5%86%99%E5%A5%BD%E5%90%8E%EF%BC%8C%E6%AF%8F%E4%B8%AA%E4%BB%BB%E5%8A%A1%E6%B4%BE%E4%B8%80%E4%B8%AA%E6%96%B0%E5%AD%90%E4%BB%A3%E7%90%86%E6%9D%A5%E5%81%9A/" title="subagent-driven-development：计划写好后，每个任务派一个新子代理来做"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-103-skills-subagent.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post" loading='lazy'><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">subagent-driven-development：计划写好后，每个任务派一个新子代理来做</div></div><div class="info-2"><div class="info-item-1">      subagent-driven-development 的中文介绍，大多写的是「两阶段审查」：每个任务做完，先派一个规格审查子代理，确认做的是要求的东西；通过后再派一个代码质量审查子代理。我这次读到的掘金、博客园、古法编程上的几篇都这么写，其中一篇掘金文章发布于 2026 年 6 月 23 日。 这个说法在 2026 年 6 月之前没错。6 月 16 日发布的 v6.0.0 把两个按任务审查的提示词合成了一个 task-reviewer-prompt.md，发布说明里写明旧的 spec-reviewer-prompt.md 和 code-quality-reviewer-pr...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2026/12/16/verification-before-completion%EF%BC%9AAI%20%E8%AF%B4%E5%AE%8C%E6%88%90%E4%B9%8B%E5%89%8D%E5%85%88%E8%AE%A9%E5%AE%83%E6%8B%BF%E5%87%BA%E8%AF%81%E6%8D%AE/" title="verification-before-completion：AI 说完成之前先让它拿出证据"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-095-skills-verify.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-16</div><div class="info-item-2">verification-before-completion：AI 说完成之前先让它拿出证据</div></div><div class="info-2"><div class="info-item-1">      让编码代理修一个 bug，过一会儿它回一句「已修复，测试应该都能通过」。自己把测试跑一遍，还是红的。再问它，它说改动很小，逻辑上看没问题。 verification-before-completion 是 Superpowers 里专门管这一刻的 skill。它的铁律写在开头：没有新鲜的验证证据，不许宣称完成。紧接着一句更具体：这条消息里没跑过验证命令，就不能说它通过了。 它和昨天写的 systematic-debugging：AI 修 bug 前先让它查根因 接在同一条链上。systematic-debugging 管修之前，要求先查到根因；这个管说「修好了」之前，要求先拿...</div></div></div></a><a class="pagination-related" href="/2026/12/17/test-driven-development%EF%BC%9A%E8%AE%A9%20AI%20%E5%85%88%E5%86%99%E4%BC%9A%E5%A4%B1%E8%B4%A5%E7%9A%84%E6%B5%8B%E8%AF%95/" title="test-driven-development：让 AI 先写会失败的测试"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-096-skills-tdd.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-17</div><div class="info-item-2">test-driven-development：让 AI 先写会失败的测试</div></div><div class="info-2"><div class="info-item-1">      让编码代理「用 TDD 实现一个函数」，它很快交回一个实现文件和一个测试文件，跑一遍全绿，报告里写着「已按 TDD 完成」。这时值得翻一下它的操作记录：测试和实现可能是同一轮写出来的，中间没有一次失败的运行。 test-driven-development 是 Superpowers 里管实现阶段的 skill。它开头的核心原则是：没看着测试失败过，就不知道它测的是不是对的东西。所以它把「运行测试，确认它失败」单独列成一步，标着必须执行，绝不跳过。 systematic-debugging：AI 修 bug 前先让它查根因 的第四阶段，动手修之前要求用这个 skill 写一个...</div></div></div></a><a class="pagination-related" href="/2026/12/14/grill-me%EF%BC%9A%E5%BC%80%E5%B7%A5%E5%89%8D%E8%AE%A9%20AI%20%E6%8C%89%E8%BD%AE%E8%BF%BD%E9%97%AE%E4%BD%A0%E7%9A%84%E6%96%B9%E6%A1%88/" title="grill-me：开工前让 AI 按轮追问你的方案"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-093-skills-grill.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-14</div><div class="info-item-2">grill-me：开工前让 AI 按轮追问你的方案</div></div><div class="info-2"><div class="info-item-1">      「给后台加个导出功能。」这句话丢给编码代理，它多半直接开始建文件。导给谁、导成什么格式、几万行会不会超时，这些它都替你猜了。 grill-me 把顺序倒过来。你说出想法，它先不写代码，按一棵决策树一轮轮追问，每题附上它的推荐答案，问到没有没说出口的假设为止。它来自 Matt Pocock 的 mattpocock/skills 仓库。 有一点容易踩：网上不少中文介绍写的是「一次只问一个问题」。那是 2026 年 8 月 1 日之前的版本。现在的默认是按轮提问，一轮列出好几题，按编号一起回答。   装的时候连 grilling 一起装打开 grill-me 的 SKILL.md...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.jpg?v=2" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="author-info-name">是明菜啊</div><div class="author-info-description">一只鱼被闷死在自己的梦里</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">103</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">31</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">14</div></a></div><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/18360732385" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:18360732385@163.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="https://music.163.com/#/user/home?id=54320974" target="_blank" title="网易云音乐"><i class="fas fa-headphones-alt" style="color: #C20C0C;"></i></a><a class="social-icon" href="https://x.com/zhangjian183" target="_blank" title="X"><i class="fab fa-x-twitter" style="color: #000000;"></i></a><a class="social-icon" href="/friends/" target="_blank" title="友链"><i class="fas fa-link" style="color: #1BA5B5;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">明菜の笔记 —— Java、分布式、数据库与微服务技术笔记</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%83%E6%8E%A5%E6%89%8B%E7%9A%84%E6%98%AF%E4%BA%92%E4%B8%8D%E7%9B%B8%E5%85%B3%E7%9A%84%E9%97%AE%E9%A2%98%EF%BC%8C%E4%B8%8D%E6%98%AF%E8%AE%A1%E5%88%92%E9%87%8C%E7%9A%84%E4%BB%BB%E5%8A%A1"><span class="toc-number">1.</span> <span class="toc-text">它接手的是互不相关的问题，不是计划里的任务</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%88%E5%88%A4%E6%96%AD%E8%BF%99%E4%BA%9B%E5%A4%B1%E8%B4%A5%E6%98%AF%E4%B8%8D%E6%98%AF%E7%9C%9F%E7%9A%84%E7%8B%AC%E7%AB%8B"><span class="toc-number">2.</span> <span class="toc-text">先判断这些失败是不是真的独立</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E4%B8%AA%E9%97%AE%E9%A2%98%E5%9F%9F%E5%86%99%E4%B8%80%E4%BB%BD%E4%BB%BB%E5%8A%A1%E8%AF%B4%E6%98%8E"><span class="toc-number">3.</span> <span class="toc-text">一个问题域写一份任务说明</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%90%8C%E4%B8%80%E8%BD%AE%E5%9B%9E%E5%A4%8D%E9%87%8C%E4%B8%80%E8%B5%B7%E6%B4%BE%E5%87%BA%E5%8E%BB"><span class="toc-number">4.</span> <span class="toc-text">同一轮回复里一起派出去</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9E%E6%9D%A5%E4%B9%8B%E5%90%8E%EF%BC%8C%E5%85%88%E7%9C%8B%E6%9C%89%E6%B2%A1%E6%9C%89%E6%94%B9%E5%88%B0%E5%90%8C%E4%B8%80%E5%A4%84"><span class="toc-number">5.</span> <span class="toc-text">回来之后，先看有没有改到同一处</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%92%8C%E6%8C%89%E8%AE%A1%E5%88%92%E6%89%A7%E8%A1%8C%E7%9A%84%E5%AD%90%E4%BB%A3%E7%90%86%E4%B8%8D%E6%98%AF%E4%B8%80%E5%9B%9E%E4%BA%8B"><span class="toc-number">6.</span> <span class="toc-text">和按计划执行的子代理不是一回事</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%94%A8%E7%9A%84%E6%97%B6%E5%80%99%E5%AE%B9%E6%98%93%E5%87%BA%E7%9A%84%E9%97%AE%E9%A2%98"><span class="toc-number">7.</span> <span class="toc-text">用的时候容易出的问题</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B0%8F%E7%BB%93"><span class="toc-number">8.</span> <span class="toc-text">小结</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%82%E8%80%83%E9%93%BE%E6%8E%A5"><span class="toc-number">9.</span> <span class="toc-text">参考链接</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/26/AGENTS.md%EF%BC%9A%E6%8A%8A%E4%BB%93%E5%BA%93%E7%BA%A6%E5%AE%9A%E5%86%99%E6%88%90%E7%BC%96%E7%A0%81%E4%BB%A3%E7%90%86%E4%BC%9A%E8%AF%BB%E7%9A%84%E8%AF%B4%E6%98%8E/" title="AGENTS.md：把仓库约定写成编码代理会读的说明"><img src="https://cdn.zj183.top/images/covers/v2/cover-105-agents-md.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="AGENTS.md：把仓库约定写成编码代理会读的说明" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/26/AGENTS.md%EF%BC%9A%E6%8A%8A%E4%BB%93%E5%BA%93%E7%BA%A6%E5%AE%9A%E5%86%99%E6%88%90%E7%BC%96%E7%A0%81%E4%BB%A3%E7%90%86%E4%BC%9A%E8%AF%BB%E7%9A%84%E8%AF%B4%E6%98%8E/" title="AGENTS.md：把仓库约定写成编码代理会读的说明">AGENTS.md：把仓库约定写成编码代理会读的说明</a><time datetime="2026-12-26T00:39:00.000Z" title="发表于 2026-12-26 08:39:00">2026-12-26</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/25/dispatching-parallel-agents%EF%BC%9A%E5%87%A0%E4%B8%AA%E4%BA%92%E4%B8%8D%E7%9B%B8%E5%85%B3%E7%9A%84%E5%A4%B1%E8%B4%A5%EF%BC%8C%E5%90%8C%E6%97%B6%E6%B4%BE%E5%87%BA%E5%8E%BB%E6%9F%A5/" title="dispatching-parallel-agents：几个互不相关的失败，同时派出去查"><img src="https://cdn.zj183.top/images/covers/v2/cover-104-skills-parallel.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="dispatching-parallel-agents：几个互不相关的失败，同时派出去查" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/25/dispatching-parallel-agents%EF%BC%9A%E5%87%A0%E4%B8%AA%E4%BA%92%E4%B8%8D%E7%9B%B8%E5%85%B3%E7%9A%84%E5%A4%B1%E8%B4%A5%EF%BC%8C%E5%90%8C%E6%97%B6%E6%B4%BE%E5%87%BA%E5%8E%BB%E6%9F%A5/" title="dispatching-parallel-agents：几个互不相关的失败，同时派出去查">dispatching-parallel-agents：几个互不相关的失败，同时派出去查</a><time datetime="2026-12-25T00:40:05.000Z" title="发表于 2026-12-25 08:40:05">2026-12-25</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/24/subagent-driven-development%EF%BC%9A%E8%AE%A1%E5%88%92%E5%86%99%E5%A5%BD%E5%90%8E%EF%BC%8C%E6%AF%8F%E4%B8%AA%E4%BB%BB%E5%8A%A1%E6%B4%BE%E4%B8%80%E4%B8%AA%E6%96%B0%E5%AD%90%E4%BB%A3%E7%90%86%E6%9D%A5%E5%81%9A/" title="subagent-driven-development：计划写好后，每个任务派一个新子代理来做"><img src="https://cdn.zj183.top/images/covers/v2/cover-103-skills-subagent.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="subagent-driven-development：计划写好后，每个任务派一个新子代理来做" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/24/subagent-driven-development%EF%BC%9A%E8%AE%A1%E5%88%92%E5%86%99%E5%A5%BD%E5%90%8E%EF%BC%8C%E6%AF%8F%E4%B8%AA%E4%BB%BB%E5%8A%A1%E6%B4%BE%E4%B8%80%E4%B8%AA%E6%96%B0%E5%AD%90%E4%BB%A3%E7%90%86%E6%9D%A5%E5%81%9A/" title="subagent-driven-development：计划写好后，每个任务派一个新子代理来做">subagent-driven-development：计划写好后，每个任务派一个新子代理来做</a><time datetime="2026-12-24T00:46:00.000Z" title="发表于 2026-12-24 08:46:00">2026-12-24</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/23/receiving-code-review%EF%BC%9A%E6%94%B6%E5%88%B0%E5%AE%A1%E6%9F%A5%E6%84%8F%E8%A7%81%EF%BC%8C%E5%85%88%E6%A0%B8%E5%AE%9E%E5%86%8D%E5%8A%A8%E6%89%8B%E6%94%B9/" title="receiving-code-review：收到审查意见，先核实再动手改"><img src="https://cdn.zj183.top/images/covers/v2/cover-102-skills-receive.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="receiving-code-review：收到审查意见，先核实再动手改" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/23/receiving-code-review%EF%BC%9A%E6%94%B6%E5%88%B0%E5%AE%A1%E6%9F%A5%E6%84%8F%E8%A7%81%EF%BC%8C%E5%85%88%E6%A0%B8%E5%AE%9E%E5%86%8D%E5%8A%A8%E6%89%8B%E6%94%B9/" title="receiving-code-review：收到审查意见，先核实再动手改">receiving-code-review：收到审查意见，先核实再动手改</a><time datetime="2026-12-23T00:40:00.000Z" title="发表于 2026-12-23 08:40:00">2026-12-23</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/22/requesting-code-review%EF%BC%9A%E6%B4%BE%E4%B8%80%E4%B8%AA%E6%B2%A1%E5%8F%82%E4%B8%8E%E5%AE%9E%E7%8E%B0%E7%9A%84%E5%AD%90%E4%BB%A3%E7%90%86%E6%9D%A5%E5%AE%A1%E6%9F%A5%E6%94%B9%E5%8A%A8/" title="requesting-code-review：派一个没参与实现的子代理来审查改动"><img src="https://cdn.zj183.top/images/covers/v2/cover-101-skills-review.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="requesting-code-review：派一个没参与实现的子代理来审查改动" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/22/requesting-code-review%EF%BC%9A%E6%B4%BE%E4%B8%80%E4%B8%AA%E6%B2%A1%E5%8F%82%E4%B8%8E%E5%AE%9E%E7%8E%B0%E7%9A%84%E5%AD%90%E4%BB%A3%E7%90%86%E6%9D%A5%E5%AE%A1%E6%9F%A5%E6%94%B9%E5%8A%A8/" title="requesting-code-review：派一个没参与实现的子代理来审查改动">requesting-code-review：派一个没参与实现的子代理来审查改动</a><time datetime="2026-12-22T00:47:00.000Z" title="发表于 2026-12-22 08:47:00">2026-12-22</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2019 - 2026 By 是明菜啊</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"></div><script src="/js/site.js?v=11" defer></script><script src="/js/wallpapers.js?v=1" defer></script><script src="/js/hero-slides.js?v=10" defer></script><script src="/js/hero-dock.js?v=2" defer></script><script src="/js/effects.js?v=3" defer></script><script src="/js/taxonomy-poetry.js?v=1" defer></script><script src="/js/blog-archive.js?v=1" defer></script><script src="/js/home-taxonomy-cloud.js?v=9" defer></script><script src="/js/ai-daily-pages.js?v=1" defer></script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      true
+        ? pjax.loadUrl('/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>

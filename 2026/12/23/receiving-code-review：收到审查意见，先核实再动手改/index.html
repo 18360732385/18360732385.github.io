@@ -1,0 +1,421 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>receiving-code-review：收到审查意见，先核实再动手改 | 明菜の笔记</title><meta name="author" content="是明菜啊"><meta name="copyright" content="是明菜啊"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="receiving-code-review 要求代理收到审查意见后先读完、复述、对照代码核实，再决定改、问还是反驳；有一条没看懂就全部先停，外部审查者的建议要多核对几项">
+<meta property="og:type" content="article">
+<meta property="og:title" content="receiving-code-review：收到审查意见，先核实再动手改">
+<meta property="og:url" content="https://www.zj183.top/2026/12/23/receiving-code-review%EF%BC%9A%E6%94%B6%E5%88%B0%E5%AE%A1%E6%9F%A5%E6%84%8F%E8%A7%81%EF%BC%8C%E5%85%88%E6%A0%B8%E5%AE%9E%E5%86%8D%E5%8A%A8%E6%89%8B%E6%94%B9/index.html">
+<meta property="og:site_name" content="明菜の笔记">
+<meta property="og:description" content="receiving-code-review 要求代理收到审查意见后先读完、复述、对照代码核实，再决定改、问还是反驳；有一条没看懂就全部先停，外部审查者的建议要多核对几项">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://cdn.zj183.top/images/covers/v2/cover-102-skills-receive.jpg">
+<meta property="article:published_time" content="2026-12-23T00:40:00.000Z">
+<meta property="article:modified_time" content="2026-12-23T00:40:00.000Z">
+<meta property="article:author" content="是明菜啊">
+<meta property="article:tag" content="Skills">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://cdn.zj183.top/images/covers/v2/cover-102-skills-receive.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "receiving-code-review：收到审查意见，先核实再动手改",
+  "url": "https://www.zj183.top/2026/12/23/receiving-code-review%EF%BC%9A%E6%94%B6%E5%88%B0%E5%AE%A1%E6%9F%A5%E6%84%8F%E8%A7%81%EF%BC%8C%E5%85%88%E6%A0%B8%E5%AE%9E%E5%86%8D%E5%8A%A8%E6%89%8B%E6%94%B9/",
+  "image": "https://cdn.zj183.top/images/covers/v2/cover-102-skills-receive.jpg",
+  "datePublished": "2026-12-23T00:40:00.000Z",
+  "dateModified": "2026-12-23T00:40:00.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "是明菜啊",
+      "url": "https://www.zj183.top"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.ico?v=2"><link rel="canonical" href="https://www.zj183.top/2026/12/23/receiving-code-review%EF%BC%9A%E6%94%B6%E5%88%B0%E5%AE%A1%E6%9F%A5%E6%84%8F%E8%A7%81%EF%BC%8C%E5%85%88%E6%A0%B8%E5%AE%9E%E5%86%8D%E5%8A%A8%E6%89%8B%E6%94%B9/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="/lib/fontawesome/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          const mediaQueryDark = window.matchMedia('(prefers-color-scheme: dark)')
+          const mediaQueryLight = window.matchMedia('(prefers-color-scheme: light)')
+
+          if (theme === undefined) {
+            if (mediaQueryLight.matches) activateLightMode()
+            else if (mediaQueryDark.matches) activateDarkMode()
+            else {
+              const hour = new Date().getHours()
+              const start = 6
+              const end = 18
+              const isNight =
+                start < end
+                    ? hour < start || hour >= end
+                    : hour >= start || hour < end
+              isNight ? activateDarkMode() : activateLightMode()
+            }
+            mediaQueryDark.addEventListener('change', e => {
+              if (saveToLocal.get('theme') === undefined) {
+                e.matches ? activateDarkMode() : activateLightMode()
+              }
+            })
+          } else {
+            theme === 'light' ? activateLightMode() : activateDarkMode()
+          }
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":300,"highlightFullpage":false,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: true
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'receiving-code-review：收到审查意见，先核实再动手改',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="preload" href="/fonts/mingshan-brush.woff2?v=4" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/design-system.css?v=35"><link rel="stylesheet" href="/css/article-structure.css?v=5"><link rel="stylesheet" href="/css/mobile-fix.css?v=10"><link rel="stylesheet" href="/css/brush-title.css?v=4"><link rel="stylesheet" href="/css/wallpapers.css?v=3"><link rel="stylesheet" href="/css/effects.css?v=4"><link rel="stylesheet" href="/css/taxonomy-poetry.css?v=1"><link rel="stylesheet" href="/css/blog-archive.css?v=2"><link rel="stylesheet" href="/css/home-taxonomy-cloud.css?v=6"><link rel="stylesheet" href="/css/ai-daily-pages.css?v=1"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.jpg?v=2" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">103</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">31</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">14</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-blog"></i><span> 博客</span></a></div><div class="menus_item"><a class="site-page" href="/mylist/"><i class="fa-fw fas fa-feather"></i><span> 诗集</span></a></div><div class="menus_item"><a class="site-page" href="/wallpapers/"><i class="fa-fw fas fa-image"></i><span> 壁纸</span></a></div><div class="menus_item"><a class="site-page" href="/ai-daily/"><i class="fa-fw fas fa-newspaper"></i><span> 日报</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(https://cdn.zj183.top/images/covers/v2/cover-102-skills-receive.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><img class="site-icon" src="/img/avatar.jpg?v=2" alt="Logo" loading='lazy'><span class="site-name">明菜の笔记</span></a><a class="nav-page-title" href="/"><span class="site-name">receiving-code-review：收到审查意见，先核实再动手改</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-blog"></i><span> 博客</span></a></div><div class="menus_item"><a class="site-page" href="/mylist/"><i class="fa-fw fas fa-feather"></i><span> 诗集</span></a></div><div class="menus_item"><a class="site-page" href="/wallpapers/"><i class="fa-fw fas fa-image"></i><span> 壁纸</span></a></div><div class="menus_item"><a class="site-page" href="/ai-daily/"><i class="fa-fw fas fa-newspaper"></i><span> 日报</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">receiving-code-review：收到审查意见，先核实再动手改</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="fa-fw post-meta-icon far fa-calendar-alt"></i><span class="post-meta-label">发表于</span><time datetime="2026-12-23T00:40:00.000Z" title="发表于 2026-12-23 08:40:00">2026-12-23</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Skills/">Skills</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">2867</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>11 分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><figure class="post-cover">
+  <img src="https://cdn.zj183.top/images/covers/v2/cover-102-skills-receive.jpg" alt="《receiving-code-review：收到审查意见，先核实再动手改》封面" loading="eager">
+</figure>
+
+<p>让 AI 改一段代码，再给它几条 review 意见，常见的回复是「你说得对，我这就改」，然后意见里写了什么就改什么。意见本身有问题时，比如审查的人不知道某段旧代码是为了兼容旧版本留下的，照着删就可能把兼容性删掉。</p>
+<p>receiving-code-review 是 Superpowers 里管这一段的 skill：收到审查意见之后、动手改之前。它的原则写在开头：先核实再实现，不确定就问，技术上对不对优先于场面好不好看。前一天写的 requesting-code-review 管另一头，是怎么派审查者去看改动；这篇只管意见回来以后怎么处理。</p>
+<p>下面按 v7.1.0 的 <code>SKILL.md</code> 来写。这个文件最近几次改动都不大：2026 年 5 月把「不方便当面反驳时用的暗号」换成了直接说明，7 月删掉了结尾的总结段，规则本身没变。</p>
+<span id="more"></span>
+
+<h2 id="六步，核实排在回应前面"><a href="#六步，核实排在回应前面" class="headerlink" title="六步，核实排在回应前面"></a>六步，核实排在回应前面</h2><p><code>SKILL.md</code> 把收到意见后的处理写成六步：</p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>做什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>READ</td>
+<td>把意见全部读完，中途不回应</td>
+</tr>
+<tr>
+<td>UNDERSTAND</td>
+<td>用自己的话复述要求，复述不出来就问</td>
+</tr>
+<tr>
+<td>VERIFY</td>
+<td>对照代码库的实际情况，看意见说的问题是否存在</td>
+</tr>
+<tr>
+<td>EVALUATE</td>
+<td>这个建议放到这个代码库里，技术上是否成立</td>
+</tr>
+<tr>
+<td>RESPOND</td>
+<td>技术性确认，或者给出有理由的反驳</td>
+</tr>
+<tr>
+<td>IMPLEMENT</td>
+<td>一次改一项，每项改完都测</td>
+</tr>
+</tbody></table>
+<p>VERIFY 排在 RESPOND 前面：先核对代码，再说同意或不同意。禁止列表里的「Let me implement that now」跳过的就是这一步，核实之前先答应了下来。</p>
+<h2 id="不说「你说得对」，也不说谢谢"><a href="#不说「你说得对」，也不说谢谢" class="headerlink" title="不说「你说得对」，也不说谢谢"></a>不说「你说得对」，也不说谢谢</h2><p>禁止的回复有三类：</p>
+<ul>
+<li>「You’re absolutely right!」。括号里注明这违反指令文件的规定。早期版本写的是「违反 CLAUDE.md」，2026 年 5 月的一次平台中立化改动把它换成了泛指的 instruction file。</li>
+<li>「Great point!」「Excellent feedback!」，归为表演性回应。</li>
+<li>核实之前说「Let me implement that now」。</li>
+</ul>
+<p>替代做法是复述技术要求、问清楚、认为对方错了就带技术理由反驳，或者直接开始改。</p>
+<p>意见确实正确时，规则给的写法是「Fixed.」加一句改了什么，或者「Good catch -」加具体问题和修改位置，也可以什么都不说，直接改好，让代码本身说明问题。所有表达感谢的话都在禁止之列，连「Thanks for catching that!」也算。给出的理由是行动本身就说明收到了意见。规则还专门写了一句：发现自己要写 Thanks，就删掉，改成说修了什么。</p>
+<p>这条限制针对的是只有态度、没有技术内容的回复。像「Fixed.」后面接上具体改了哪里，对方能直接看到处理结果。</p>
+<h2 id="有一条没看懂，就先别改"><a href="#有一条没看懂，就先别改" class="headerlink" title="有一条没看懂，就先别改"></a>有一条没看懂，就先别改</h2><p>意见里只要有一条不清楚，规则要求停下，什么都先不改，先把不清楚的那几条问清楚。理由是各条意见之间可能有关联，只理解一部分就动手，容易改错。</p>
+<p><code>SKILL.md</code> 的例子：你说「Fix 1-6」，代理看懂了 1、2、3、6，第 4、5 条没看懂。错误做法是先把 1、2、3、6 改掉，回头再问 4、5。正确做法是回复「我理解了 1、2、3、6，动手之前需要澄清第 4 和第 5 条」。</p>
+<p>多条意见的处理顺序里，第一条同样是先澄清不清楚的。</p>
+<h2 id="谁提的意见，决定核实到什么程度"><a href="#谁提的意见，决定核实到什么程度" class="headerlink" title="谁提的意见，决定核实到什么程度"></a>谁提的意见，决定核实到什么程度</h2><p>意见来自谁，规则给的处理不一样。</p>
+<table>
+<thead>
+<tr>
+<th>来源</th>
+<th>怎么对待</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>你本人（human partner）</td>
+<td>视为可信，理解之后实施；范围不清楚仍然要问；不表演性同意，直接动手或做技术性确认</td>
+</tr>
+<tr>
+<td>外部审查者</td>
+<td>实施前先逐项核对，保持怀疑，但要认真检查</td>
+</tr>
+</tbody></table>
+<p>外部审查者指你本人以外的审查者，比如同事，或 PR 上的其他评论者。对这类意见，实施前要核对五件事：</p>
+<ol>
+<li>放到这个代码库里，技术上是否正确？</li>
+<li>会不会破坏现有功能？</li>
+<li>现在的实现为什么是这样写的？</li>
+<li>在所有要支持的平台和版本上都能用吗？</li>
+<li>审查者了解完整的上下文吗？</li>
+</ol>
+<p>核对后觉得建议不对，就带技术理由反驳。没法轻易验证时，规则要求把这个情况说出来，比如「没有 [X] 我无法验证这一点。要我去 [调查 &#x2F; 询问 &#x2F; 继续] 吗？」，而不是先照着改。建议和你之前做过的决定冲突时，先停下来和你讨论。</p>
+<p>这一节引用了作者的一句话：「External feedback - be skeptical, but check carefully」。怀疑不等于不看，每一项都要检查过。</p>
+<h2 id="「实现得更专业一点」"><a href="#「实现得更专业一点」" class="headerlink" title="「实现得更专业一点」"></a>「实现得更专业一点」</h2><p>审查意见里常有一类建议：某个功能应该做得更完整，比如补上数据库存储、日期筛选、CSV 导出。规则对这种建议单独给了一步 YAGNI 检查：先在代码库里搜这个功能有没有被用到。</p>
+<ul>
+<li>搜不到调用方：「这个端点没有被调用。删掉它（YAGNI）？」</li>
+<li>确实有地方在用：再按建议认真实现。</li>
+</ul>
+<p>这里引用的作者原话是：「You and reviewer both report to me. If we don’t need this feature, don’t add it.」代理和审查者都向使用者负责，功能需不需要，由使用者决定，审查者的建议本身不扩大需求范围。</p>
+<h2 id="多条意见按什么顺序改"><a href="#多条意见按什么顺序改" class="headerlink" title="多条意见按什么顺序改"></a>多条意见按什么顺序改</h2><p>不清楚的条目先问完，然后按这个顺序改：</p>
+<ol>
+<li>阻塞性问题：会让程序出错的、安全问题</li>
+<li>简单修改：错别字、import</li>
+<li>复杂修改：重构、逻辑调整</li>
+</ol>
+<p>每改一项单独测一次，全部改完再确认没有引入回归。常见错误表里也单列了「一次改完一批再测」。</p>
+<h2 id="什么时候该反驳，怎么反驳"><a href="#什么时候该反驳，怎么反驳" class="headerlink" title="什么时候该反驳，怎么反驳"></a>什么时候该反驳，怎么反驳</h2><p>规则列出了六种应该反驳的情况：</p>
+<ul>
+<li>建议会破坏现有功能</li>
+<li>审查者缺少完整上下文</li>
+<li>建议违反 YAGNI，要加没人用的功能</li>
+<li>对当前技术栈来说技术上不正确</li>
+<li>有遗留或兼容方面的原因</li>
+<li>和你之前的架构决定冲突</li>
+</ul>
+<p>反驳要用技术理由，不要写成辩解；可以问具体问题，引用能跑通的测试或现有代码；涉及架构时把你拉进来。</p>
+<p>还有一种情况：代理不方便当面反驳。2026 年 5 月之前，这里写的是一个暗号「Strange things are afoot at the Circle K」，让代理用它暗示自己有不同意见。现在改成了直接说：把这种顾虑讲出来，再把看到的问题告诉你。</p>
+<p><code>SKILL.md</code> 里有一个完整的例子。审查者说「Remove legacy code」，表演性的回复是「You’re absolutely right! Let me remove that…」。按规则核实后的回复是：构建目标是 10.15 及以上，这个 API 需要 13+，旧代码是为了向后兼容留下的；另外当前实现的 bundle ID 写错了。然后问审查者，是修正 bundle ID，还是放弃 13 之前的支持。意见里对的部分（bundle ID 错了）被指出来，不对的部分（直接删旧代码）给出了原因。</p>
+<p>反驳之后也可能发现是自己错了。这时的写法是陈述核实结果，比如「You were right - I checked [X] and it does [Y]. Implementing now.」，或者说清楚一开始理解错在哪里，然后去改。不要长篇道歉，不要解释当初为什么反驳，也不要过度展开。</p>
+<h2 id="在-GitHub-上回-PR-评论"><a href="#在-GitHub-上回-PR-评论" class="headerlink" title="在 GitHub 上回 PR 评论"></a>在 GitHub 上回 PR 评论</h2><p><code>SKILL.md</code> 最后一节讲回复位置：回复 GitHub 上的行内审查评论时，要在那条评论的线程里回复，不要发一条顶层的 PR 评论。给出的接口是 <code>gh api repos/{owner}/{repo}/pulls/{pr}/comments/{id}/replies</code>。这一节是 2025 年 12 月加上的。</p>
+<p>按 GitHub 的 REST 文档，这个接口用 POST，<code>comment_id</code> 必须是线程里第一条审查评论的 ID，不能是对它的某条回复。线程里回复，讨论留在对应的代码行旁边；发成顶层评论，别人要自己对上它说的是哪一条。</p>
+<h2 id="用的时候容易出的问题"><a href="#用的时候容易出的问题" class="headerlink" title="用的时候容易出的问题"></a>用的时候容易出的问题</h2><p><strong>代理没主动用这个 skill。</strong> 它的触发条件是收到审查意见。如果你把 PR 评论贴给代理，它直接开始改，可以点名让它按 receiving-code-review 处理，有的中文教程也建议在刚收到 PR 评论时手动调用。</p>
+<p><strong>只看回复态度。</strong> 代理回复得很客气，不代表它核对过。看回复里有没有说核对了什么、改了什么；只剩「好的，马上改」的，就让它先说核实结果。</p>
+<p><strong>把审查子代理的报告当成命令。</strong> requesting-code-review 的审查者给出的问题也是审查意见，同样要核实。它按严重程度分了级，但按计划执行时，executing-plans 写明级别只是建议。觉得某条不对，可以带理由反驳。</p>
+<p><strong>为审查意见加功能。</strong> 「做得更专业」的建议，先搜有没有调用方。没有的话，删掉或者不做，比补全一套没人用的功能更合适，要不要做由你决定。</p>
+<h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><ul>
+<li>receiving-code-review 管收到审查意见之后、动手改之前的处理，顺序是读完、复述、核实、评估、回应、逐项修改，核实在回应之前。</li>
+<li>「You’re absolutely right!」「Great point!」和各种感谢都不说；意见正确时回复改了什么，或者直接改好。</li>
+<li>意见里有一条不清楚，就全部先停下来问，不先改看得懂的那几条。</li>
+<li>你本人的意见理解后实施；外部审查者的意见先核对是否适合这个代码库、是否破坏现有功能、是否兼容各平台版本、审查者是否了解上下文。「做得更专业」的建议先搜有没有调用方。</li>
+<li>多条意见先修阻塞问题，再修简单问题，最后处理复杂修改，每项单独测；该反驳时用技术理由反驳，反驳错了就陈述核实结果然后去改。</li>
+</ul>
+<h2 id="参考链接"><a href="#参考链接" class="headerlink" title="参考链接"></a>参考链接</h2><ul>
+<li><a target="_blank" rel="noopener" href="https://github.com/obra/superpowers/blob/main/skills/receiving-code-review/SKILL.md">skills&#x2F;receiving-code-review&#x2F;SKILL.md · obra&#x2F;superpowers</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/obra/superpowers/blob/main/skills/requesting-code-review/SKILL.md">skills&#x2F;requesting-code-review&#x2F;SKILL.md · obra&#x2F;superpowers</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/obra/superpowers/blob/main/RELEASE-NOTES.md">RELEASE-NOTES · obra&#x2F;superpowers</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.github.com/en/rest/pulls/comments#create-a-reply-for-a-review-comment">Create a reply for a review comment · GitHub REST API</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.studynil.com/ai/ai-tools/superpowers/skills/code-review.html">SuperPowers 代码审查工作流：requesting-code-review 与 receiving-code-review · 古法编程</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.nicesgo.cn/ai-engineering/collaboration/sp-review-counterforce.html">Superpowers 系列（七）：审查反力 · 尚拙</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.cnblogs.com/funkygod/p/20063337">superpowers 目前 skills&#x2F; 目录下 14 个 skills 的逐个解读 · 博客园</a></li>
+<li><a target="_blank" rel="noopener" href="https://juejin.cn/post/7647445670953893915">Superpowers Skills 解析 - receiving-code-review · 掘金</a></li>
+</ul>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://www.zj183.top">是明菜啊</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://www.zj183.top/2026/12/23/receiving-code-review%EF%BC%9A%E6%94%B6%E5%88%B0%E5%AE%A1%E6%9F%A5%E6%84%8F%E8%A7%81%EF%BC%8C%E5%85%88%E6%A0%B8%E5%AE%9E%E5%86%8D%E5%8A%A8%E6%89%8B%E6%94%B9/">https://www.zj183.top/2026/12/23/receiving-code-review：收到审查意见，先核实再动手改/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://www.zj183.top" target="_blank">明菜の笔记</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Skills/">Skills</a></div><div class="post-share"><div class="social-share" data-image="https://cdn.zj183.top/images/covers/v2/cover-102-skills-receive.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2026/12/24/subagent-driven-development%EF%BC%9A%E8%AE%A1%E5%88%92%E5%86%99%E5%A5%BD%E5%90%8E%EF%BC%8C%E6%AF%8F%E4%B8%AA%E4%BB%BB%E5%8A%A1%E6%B4%BE%E4%B8%80%E4%B8%AA%E6%96%B0%E5%AD%90%E4%BB%A3%E7%90%86%E6%9D%A5%E5%81%9A/" title="subagent-driven-development：计划写好后，每个任务派一个新子代理来做"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-103-skills-subagent.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post" loading='lazy'><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">subagent-driven-development：计划写好后，每个任务派一个新子代理来做</div></div><div class="info-2"><div class="info-item-1">      subagent-driven-development 的中文介绍，大多写的是「两阶段审查」：每个任务做完，先派一个规格审查子代理，确认做的是要求的东西；通过后再派一个代码质量审查子代理。我这次读到的掘金、博客园、古法编程上的几篇都这么写，其中一篇掘金文章发布于 2026 年 6 月 23 日。 这个说法在 2026 年 6 月之前没错。6 月 16 日发布的 v6.0.0 把两个按任务审查的提示词合成了一个 task-reviewer-prompt.md，发布说明里写明旧的 spec-reviewer-prompt.md 和 code-quality-reviewer-pr...</div></div></div></a><a class="pagination-related" href="/2026/12/22/requesting-code-review%EF%BC%9A%E6%B4%BE%E4%B8%80%E4%B8%AA%E6%B2%A1%E5%8F%82%E4%B8%8E%E5%AE%9E%E7%8E%B0%E7%9A%84%E5%AD%90%E4%BB%A3%E7%90%86%E6%9D%A5%E5%AE%A1%E6%9F%A5%E6%94%B9%E5%8A%A8/" title="requesting-code-review：派一个没参与实现的子代理来审查改动"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-101-skills-review.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post" loading='lazy'><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">requesting-code-review：派一个没参与实现的子代理来审查改动</div></div><div class="info-2"><div class="info-item-1">      功能写完，让同一个会话里的代理「review 一下刚才的代码」。它会看，但它还记得写代码时的理由：哪里是有意的取舍，哪里是当时没顾上的。带着这些理由去看，审查容易变成替现有代码找解释。 requesting-code-review 是 Superpowers 里负责发起代码审查的 skill。它的做法是另派一个子代理当审查者，只交给它几样东西：做了什么、本来应该做什么、要看哪两个提交之间的改动。当前会话的对话历史不给它。 我找到的几篇中文介绍，多写于 2026 年上半年，都把「subagent-driven-development 的每个任务之后」列为必须审查的时机。2026...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2026/12/19/writing-plans%EF%BC%9A%E8%AE%A9%20AI%20%E6%8A%8A%E5%AE%9E%E7%8E%B0%E8%AE%A1%E5%88%92%E5%86%99%E6%88%90%E5%86%B3%E5%AE%9A%EF%BC%8C%E8%80%8C%E4%B8%8D%E6%98%AF%E4%BB%A3%E7%A0%81/" title="writing-plans：让 AI 把实现计划写成决定，而不是代码"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-098-skills-plan.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-19</div><div class="info-item-2">writing-plans：让 AI 把实现计划写成决定，而不是代码</div></div><div class="info-2"><div class="info-item-1">      设计确认之后，编码代理会先写一份实现计划。按 Superpowers 从前的规则，计划里每个代码步骤都要附上完整的函数体，分支怎么写都替实现者写好了。这样的计划读起来和代码差不多，审计划接近于提前审一遍代码。 writing-plans 是 Superpowers 里负责写实现计划的 skill，位置在 brainstorming 之后、动手写代码之前。2026-09-25 的 v6.4.2 改了它对计划的要求：计划记录实现者自己定不了的决定，比如改哪个文件、函数叫什么、参数和返回值是什么、规格里定死的值、用哪些测试证明，函数体交给实现者去写。发布说明给的原因是，一些前沿模型...</div></div></div></a><a class="pagination-related" href="/2026/12/13/Agent%20Skills%20%E8%84%9A%E6%9C%AC%EF%BC%9A%E8%B7%AF%E5%BE%84%E8%A7%A3%E6%9E%90%E4%B8%8E%E4%BB%A3%E7%90%86%E5%8F%AF%E7%94%A8%E7%9A%84%E8%84%9A%E6%9C%AC%E6%8E%A5%E5%8F%A3/" title="Agent Skills 脚本：路径解析与代理可用的脚本接口"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-092-skills-en2.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-13</div><div class="info-item-2">Agent Skills 脚本：路径解析与代理可用的脚本接口</div></div><div class="info-2"><div class="info-item-1">      技能里的脚本，代理照着路径去跑，可能报找不到文件。 发版前要核对变更日志有没有写上当前版本。技能放在项目的 .claude/skills/changelog-check/，SKILL.md 里是一行 python3 scripts/check_changelog.py。文件就在技能目录的 scripts/ 下面。代理执行的时候，shell 的当前目录是项目根，或者它刚 cd 进了 src/。相对路径从那儿算，scripts/check_changelog.py 不在，命令失败。 官方脚本指南按技能根目录写这条路径，默认代理也从技能目录启动命令。Claude Code 不是这个...</div></div></div></a><a class="pagination-related" href="/2026/12/12/Agent%20Skills%EF%BC%9Adescription%20%E5%86%B3%E5%AE%9A%E6%AD%A3%E6%96%87%E4%BC%9A%E4%B8%8D%E4%BC%9A%E8%A2%AB%E8%AF%BB%E5%88%B0/" title="Agent Skills：description 决定正文会不会被读到"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-090-skills-en2.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-12</div><div class="info-item-2">Agent Skills：description 决定正文会不会被读到</div></div><div class="info-2"><div class="info-item-1">      发版核对不用每轮再贴一遍。 把同一套步骤放进技能目录。会话开始时，代理只看到每个技能的名字和描述；描述对上了，SKILL.md 才整份进入上下文。脚本、参考和模板要等正文点名才读。 怎么把已有服务暴露成工具，见 MCP入门：把已有服务接到AI助手。规格驱动的编码流程见 Spec Coding 技术总结：规格驱动的 AI 编码全流程。那两篇都不谈技能文件什么时候被读到。   一个发版核对技能目录放在项目的 .cursor/skills/release-check/。Cursor 的 Agents Window 也会读 .agents/skills/。实现指南把这个路径写成跨客户...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.jpg?v=2" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="author-info-name">是明菜啊</div><div class="author-info-description">一只鱼被闷死在自己的梦里</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">103</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">31</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">14</div></a></div><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/18360732385" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:18360732385@163.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="https://music.163.com/#/user/home?id=54320974" target="_blank" title="网易云音乐"><i class="fas fa-headphones-alt" style="color: #C20C0C;"></i></a><a class="social-icon" href="https://x.com/zhangjian183" target="_blank" title="X"><i class="fab fa-x-twitter" style="color: #000000;"></i></a><a class="social-icon" href="/friends/" target="_blank" title="友链"><i class="fas fa-link" style="color: #1BA5B5;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">明菜の笔记 —— Java、分布式、数据库与微服务技术笔记</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E6%AD%A5%EF%BC%8C%E6%A0%B8%E5%AE%9E%E6%8E%92%E5%9C%A8%E5%9B%9E%E5%BA%94%E5%89%8D%E9%9D%A2"><span class="toc-number">1.</span> <span class="toc-text">六步，核实排在回应前面</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%8D%E8%AF%B4%E3%80%8C%E4%BD%A0%E8%AF%B4%E5%BE%97%E5%AF%B9%E3%80%8D%EF%BC%8C%E4%B9%9F%E4%B8%8D%E8%AF%B4%E8%B0%A2%E8%B0%A2"><span class="toc-number">2.</span> <span class="toc-text">不说「你说得对」，也不说谢谢</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9C%89%E4%B8%80%E6%9D%A1%E6%B2%A1%E7%9C%8B%E6%87%82%EF%BC%8C%E5%B0%B1%E5%85%88%E5%88%AB%E6%94%B9"><span class="toc-number">3.</span> <span class="toc-text">有一条没看懂，就先别改</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%B0%81%E6%8F%90%E7%9A%84%E6%84%8F%E8%A7%81%EF%BC%8C%E5%86%B3%E5%AE%9A%E6%A0%B8%E5%AE%9E%E5%88%B0%E4%BB%80%E4%B9%88%E7%A8%8B%E5%BA%A6"><span class="toc-number">4.</span> <span class="toc-text">谁提的意见，决定核实到什么程度</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E3%80%8C%E5%AE%9E%E7%8E%B0%E5%BE%97%E6%9B%B4%E4%B8%93%E4%B8%9A%E4%B8%80%E7%82%B9%E3%80%8D"><span class="toc-number">5.</span> <span class="toc-text">「实现得更专业一点」</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A4%9A%E6%9D%A1%E6%84%8F%E8%A7%81%E6%8C%89%E4%BB%80%E4%B9%88%E9%A1%BA%E5%BA%8F%E6%94%B9"><span class="toc-number">6.</span> <span class="toc-text">多条意见按什么顺序改</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E8%AF%A5%E5%8F%8D%E9%A9%B3%EF%BC%8C%E6%80%8E%E4%B9%88%E5%8F%8D%E9%A9%B3"><span class="toc-number">7.</span> <span class="toc-text">什么时候该反驳，怎么反驳</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9C%A8-GitHub-%E4%B8%8A%E5%9B%9E-PR-%E8%AF%84%E8%AE%BA"><span class="toc-number">8.</span> <span class="toc-text">在 GitHub 上回 PR 评论</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%94%A8%E7%9A%84%E6%97%B6%E5%80%99%E5%AE%B9%E6%98%93%E5%87%BA%E7%9A%84%E9%97%AE%E9%A2%98"><span class="toc-number">9.</span> <span class="toc-text">用的时候容易出的问题</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B0%8F%E7%BB%93"><span class="toc-number">10.</span> <span class="toc-text">小结</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%82%E8%80%83%E9%93%BE%E6%8E%A5"><span class="toc-number">11.</span> <span class="toc-text">参考链接</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/26/AGENTS.md%EF%BC%9A%E6%8A%8A%E4%BB%93%E5%BA%93%E7%BA%A6%E5%AE%9A%E5%86%99%E6%88%90%E7%BC%96%E7%A0%81%E4%BB%A3%E7%90%86%E4%BC%9A%E8%AF%BB%E7%9A%84%E8%AF%B4%E6%98%8E/" title="AGENTS.md：把仓库约定写成编码代理会读的说明"><img src="https://cdn.zj183.top/images/covers/v2/cover-105-agents-md.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="AGENTS.md：把仓库约定写成编码代理会读的说明" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/26/AGENTS.md%EF%BC%9A%E6%8A%8A%E4%BB%93%E5%BA%93%E7%BA%A6%E5%AE%9A%E5%86%99%E6%88%90%E7%BC%96%E7%A0%81%E4%BB%A3%E7%90%86%E4%BC%9A%E8%AF%BB%E7%9A%84%E8%AF%B4%E6%98%8E/" title="AGENTS.md：把仓库约定写成编码代理会读的说明">AGENTS.md：把仓库约定写成编码代理会读的说明</a><time datetime="2026-12-26T00:39:00.000Z" title="发表于 2026-12-26 08:39:00">2026-12-26</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/25/dispatching-parallel-agents%EF%BC%9A%E5%87%A0%E4%B8%AA%E4%BA%92%E4%B8%8D%E7%9B%B8%E5%85%B3%E7%9A%84%E5%A4%B1%E8%B4%A5%EF%BC%8C%E5%90%8C%E6%97%B6%E6%B4%BE%E5%87%BA%E5%8E%BB%E6%9F%A5/" title="dispatching-parallel-agents：几个互不相关的失败，同时派出去查"><img src="https://cdn.zj183.top/images/covers/v2/cover-104-skills-parallel.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="dispatching-parallel-agents：几个互不相关的失败，同时派出去查" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/25/dispatching-parallel-agents%EF%BC%9A%E5%87%A0%E4%B8%AA%E4%BA%92%E4%B8%8D%E7%9B%B8%E5%85%B3%E7%9A%84%E5%A4%B1%E8%B4%A5%EF%BC%8C%E5%90%8C%E6%97%B6%E6%B4%BE%E5%87%BA%E5%8E%BB%E6%9F%A5/" title="dispatching-parallel-agents：几个互不相关的失败，同时派出去查">dispatching-parallel-agents：几个互不相关的失败，同时派出去查</a><time datetime="2026-12-25T00:40:05.000Z" title="发表于 2026-12-25 08:40:05">2026-12-25</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/24/subagent-driven-development%EF%BC%9A%E8%AE%A1%E5%88%92%E5%86%99%E5%A5%BD%E5%90%8E%EF%BC%8C%E6%AF%8F%E4%B8%AA%E4%BB%BB%E5%8A%A1%E6%B4%BE%E4%B8%80%E4%B8%AA%E6%96%B0%E5%AD%90%E4%BB%A3%E7%90%86%E6%9D%A5%E5%81%9A/" title="subagent-driven-development：计划写好后，每个任务派一个新子代理来做"><img src="https://cdn.zj183.top/images/covers/v2/cover-103-skills-subagent.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="subagent-driven-development：计划写好后，每个任务派一个新子代理来做" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/24/subagent-driven-development%EF%BC%9A%E8%AE%A1%E5%88%92%E5%86%99%E5%A5%BD%E5%90%8E%EF%BC%8C%E6%AF%8F%E4%B8%AA%E4%BB%BB%E5%8A%A1%E6%B4%BE%E4%B8%80%E4%B8%AA%E6%96%B0%E5%AD%90%E4%BB%A3%E7%90%86%E6%9D%A5%E5%81%9A/" title="subagent-driven-development：计划写好后，每个任务派一个新子代理来做">subagent-driven-development：计划写好后，每个任务派一个新子代理来做</a><time datetime="2026-12-24T00:46:00.000Z" title="发表于 2026-12-24 08:46:00">2026-12-24</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/23/receiving-code-review%EF%BC%9A%E6%94%B6%E5%88%B0%E5%AE%A1%E6%9F%A5%E6%84%8F%E8%A7%81%EF%BC%8C%E5%85%88%E6%A0%B8%E5%AE%9E%E5%86%8D%E5%8A%A8%E6%89%8B%E6%94%B9/" title="receiving-code-review：收到审查意见，先核实再动手改"><img src="https://cdn.zj183.top/images/covers/v2/cover-102-skills-receive.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="receiving-code-review：收到审查意见，先核实再动手改" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/23/receiving-code-review%EF%BC%9A%E6%94%B6%E5%88%B0%E5%AE%A1%E6%9F%A5%E6%84%8F%E8%A7%81%EF%BC%8C%E5%85%88%E6%A0%B8%E5%AE%9E%E5%86%8D%E5%8A%A8%E6%89%8B%E6%94%B9/" title="receiving-code-review：收到审查意见，先核实再动手改">receiving-code-review：收到审查意见，先核实再动手改</a><time datetime="2026-12-23T00:40:00.000Z" title="发表于 2026-12-23 08:40:00">2026-12-23</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/22/requesting-code-review%EF%BC%9A%E6%B4%BE%E4%B8%80%E4%B8%AA%E6%B2%A1%E5%8F%82%E4%B8%8E%E5%AE%9E%E7%8E%B0%E7%9A%84%E5%AD%90%E4%BB%A3%E7%90%86%E6%9D%A5%E5%AE%A1%E6%9F%A5%E6%94%B9%E5%8A%A8/" title="requesting-code-review：派一个没参与实现的子代理来审查改动"><img src="https://cdn.zj183.top/images/covers/v2/cover-101-skills-review.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="requesting-code-review：派一个没参与实现的子代理来审查改动" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/22/requesting-code-review%EF%BC%9A%E6%B4%BE%E4%B8%80%E4%B8%AA%E6%B2%A1%E5%8F%82%E4%B8%8E%E5%AE%9E%E7%8E%B0%E7%9A%84%E5%AD%90%E4%BB%A3%E7%90%86%E6%9D%A5%E5%AE%A1%E6%9F%A5%E6%94%B9%E5%8A%A8/" title="requesting-code-review：派一个没参与实现的子代理来审查改动">requesting-code-review：派一个没参与实现的子代理来审查改动</a><time datetime="2026-12-22T00:47:00.000Z" title="发表于 2026-12-22 08:47:00">2026-12-22</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2019 - 2026 By 是明菜啊</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"></div><script src="/js/site.js?v=11" defer></script><script src="/js/wallpapers.js?v=1" defer></script><script src="/js/hero-slides.js?v=10" defer></script><script src="/js/hero-dock.js?v=2" defer></script><script src="/js/effects.js?v=3" defer></script><script src="/js/taxonomy-poetry.js?v=1" defer></script><script src="/js/blog-archive.js?v=1" defer></script><script src="/js/home-taxonomy-cloud.js?v=9" defer></script><script src="/js/ai-daily-pages.js?v=1" defer></script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      true
+        ? pjax.loadUrl('/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>

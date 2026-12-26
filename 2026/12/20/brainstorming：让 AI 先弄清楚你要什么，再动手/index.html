@@ -1,0 +1,498 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>brainstorming：让 AI 先弄清楚你要什么，再动手 | 明菜の笔记</title><meta name="author" content="是明菜啊"><meta name="copyright" content="是明菜啊"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="brainstorming 在写代码前先和你把需求谈清楚，设计经你确认后才交给 writing-plans；v7.1.0 按请求缺了多少决定流程长短，小改动可以不写设计文档">
+<meta property="og:type" content="article">
+<meta property="og:title" content="brainstorming：让 AI 先弄清楚你要什么，再动手">
+<meta property="og:url" content="https://www.zj183.top/2026/12/20/brainstorming%EF%BC%9A%E8%AE%A9%20AI%20%E5%85%88%E5%BC%84%E6%B8%85%E6%A5%9A%E4%BD%A0%E8%A6%81%E4%BB%80%E4%B9%88%EF%BC%8C%E5%86%8D%E5%8A%A8%E6%89%8B/index.html">
+<meta property="og:site_name" content="明菜の笔记">
+<meta property="og:description" content="brainstorming 在写代码前先和你把需求谈清楚，设计经你确认后才交给 writing-plans；v7.1.0 按请求缺了多少决定流程长短，小改动可以不写设计文档">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://cdn.zj183.top/images/covers/v2/cover-099-skills-brainstorm.jpg">
+<meta property="article:published_time" content="2026-12-20T00:45:00.000Z">
+<meta property="article:modified_time" content="2026-12-20T00:45:00.000Z">
+<meta property="article:author" content="是明菜啊">
+<meta property="article:tag" content="Skills">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://cdn.zj183.top/images/covers/v2/cover-099-skills-brainstorm.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "brainstorming：让 AI 先弄清楚你要什么，再动手",
+  "url": "https://www.zj183.top/2026/12/20/brainstorming%EF%BC%9A%E8%AE%A9%20AI%20%E5%85%88%E5%BC%84%E6%B8%85%E6%A5%9A%E4%BD%A0%E8%A6%81%E4%BB%80%E4%B9%88%EF%BC%8C%E5%86%8D%E5%8A%A8%E6%89%8B/",
+  "image": "https://cdn.zj183.top/images/covers/v2/cover-099-skills-brainstorm.jpg",
+  "datePublished": "2026-12-20T00:45:00.000Z",
+  "dateModified": "2026-12-20T00:45:00.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "是明菜啊",
+      "url": "https://www.zj183.top"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.ico?v=2"><link rel="canonical" href="https://www.zj183.top/2026/12/20/brainstorming%EF%BC%9A%E8%AE%A9%20AI%20%E5%85%88%E5%BC%84%E6%B8%85%E6%A5%9A%E4%BD%A0%E8%A6%81%E4%BB%80%E4%B9%88%EF%BC%8C%E5%86%8D%E5%8A%A8%E6%89%8B/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="/lib/fontawesome/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          const mediaQueryDark = window.matchMedia('(prefers-color-scheme: dark)')
+          const mediaQueryLight = window.matchMedia('(prefers-color-scheme: light)')
+
+          if (theme === undefined) {
+            if (mediaQueryLight.matches) activateLightMode()
+            else if (mediaQueryDark.matches) activateDarkMode()
+            else {
+              const hour = new Date().getHours()
+              const start = 6
+              const end = 18
+              const isNight =
+                start < end
+                    ? hour < start || hour >= end
+                    : hour >= start || hour < end
+              isNight ? activateDarkMode() : activateLightMode()
+            }
+            mediaQueryDark.addEventListener('change', e => {
+              if (saveToLocal.get('theme') === undefined) {
+                e.matches ? activateDarkMode() : activateLightMode()
+              }
+            })
+          } else {
+            theme === 'light' ? activateLightMode() : activateDarkMode()
+          }
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":300,"highlightFullpage":false,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: true
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'brainstorming：让 AI 先弄清楚你要什么，再动手',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="preload" href="/fonts/mingshan-brush.woff2?v=4" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/design-system.css?v=35"><link rel="stylesheet" href="/css/article-structure.css?v=5"><link rel="stylesheet" href="/css/mobile-fix.css?v=10"><link rel="stylesheet" href="/css/brush-title.css?v=4"><link rel="stylesheet" href="/css/wallpapers.css?v=3"><link rel="stylesheet" href="/css/effects.css?v=4"><link rel="stylesheet" href="/css/taxonomy-poetry.css?v=1"><link rel="stylesheet" href="/css/blog-archive.css?v=2"><link rel="stylesheet" href="/css/home-taxonomy-cloud.css?v=6"><link rel="stylesheet" href="/css/ai-daily-pages.css?v=1"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.jpg?v=2" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">103</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">31</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">14</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-blog"></i><span> 博客</span></a></div><div class="menus_item"><a class="site-page" href="/mylist/"><i class="fa-fw fas fa-feather"></i><span> 诗集</span></a></div><div class="menus_item"><a class="site-page" href="/wallpapers/"><i class="fa-fw fas fa-image"></i><span> 壁纸</span></a></div><div class="menus_item"><a class="site-page" href="/ai-daily/"><i class="fa-fw fas fa-newspaper"></i><span> 日报</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(https://cdn.zj183.top/images/covers/v2/cover-099-skills-brainstorm.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><img class="site-icon" src="/img/avatar.jpg?v=2" alt="Logo" loading='lazy'><span class="site-name">明菜の笔记</span></a><a class="nav-page-title" href="/"><span class="site-name">brainstorming：让 AI 先弄清楚你要什么，再动手</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-blog"></i><span> 博客</span></a></div><div class="menus_item"><a class="site-page" href="/mylist/"><i class="fa-fw fas fa-feather"></i><span> 诗集</span></a></div><div class="menus_item"><a class="site-page" href="/wallpapers/"><i class="fa-fw fas fa-image"></i><span> 壁纸</span></a></div><div class="menus_item"><a class="site-page" href="/ai-daily/"><i class="fa-fw fas fa-newspaper"></i><span> 日报</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">brainstorming：让 AI 先弄清楚你要什么，再动手</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="fa-fw post-meta-icon far fa-calendar-alt"></i><span class="post-meta-label">发表于</span><time datetime="2026-12-20T00:45:00.000Z" title="发表于 2026-12-20 08:45:00">2026-12-20</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Skills/">Skills</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">5366</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>20 分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><figure class="post-cover">
+  <img src="https://cdn.zj183.top/images/covers/v2/cover-099-skills-brainstorm.jpg" alt="《brainstorming：让 AI 先弄清楚你要什么，再动手》封面" loading="eager">
+</figure>
+
+<p>让编码代理加一个功能，它常常几百行代码很快就写出来了，跑起来大体能用，细看却有几处是它替你定的：谁能用、出错怎么提示、要不要兼容旧数据。这些地方你没说过，它也没问。</p>
+<p>brainstorming 是 Superpowers 里排在最前面的 skill，负责在动手之前弄清楚你到底要什么、为什么要。2026-10-09 的 v7.0.0 把它从头重写了一遍，之后 v7.0.1、v7.0.2、v7.1.0 又连续调了三次提问方式。网上的中文介绍大多写于 2026 年 4 月到 6 月，讲的是重写前的版本：一张 9 步清单，一次问一个问题，设计按节展示、每节确认一次。按那些文章去对照现在的代理，会看到它有时第一条回复就给出设计请你批准，看起来像跳过了流程。下面按 v7.1.0 的 <code>SKILL.md</code> 来写。</p>
+<span id="more"></span>
+
+<h2 id="跟着-Superpowers-装，通常不用手动调用"><a href="#跟着-Superpowers-装，通常不用手动调用" class="headerlink" title="跟着 Superpowers 装，通常不用手动调用"></a>跟着 Superpowers 装，通常不用手动调用</h2><p>brainstorming 的 description 写的是：任何创造性工作之前都必须使用，包括做功能、加组件、改行为，也包括软件以外的事，比如准备一场演讲、开一家店、装修。装 Superpowers 就会带上它：</p>
+<table>
+<thead>
+<tr>
+<th>客户端</th>
+<th>安装方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Claude Code</td>
+<td><code>/plugin install superpowers@claude-plugins-official</code></td>
+</tr>
+<tr>
+<td>Cursor</td>
+<td>在 Agent 对话里输入 <code>/add-plugin superpowers</code>，或在插件市场搜 superpowers</td>
+</tr>
+</tbody></table>
+<p>README 给的验证方法是开一个新会话，发一句 <code>Let&#39;s make a react todo list</code>。装好了的话，代理会在写任何代码之前先进入 brainstorming。也可以直接点名，比如 <code>/brainstorming</code>，这会影响它第一条回复怎么收尾，后面会讲到。</p>
+<h2 id="先判断：你的请求里缺了多少"><a href="#先判断：你的请求里缺了多少" class="headerlink" title="先判断：你的请求里缺了多少"></a>先判断：你的请求里缺了多少</h2><p>v7.1.0 的规则开头让代理先自问一句：关于你要什么、为什么要，我现在知道多少？按答案分三种情况：</p>
+<table>
+<thead>
+<tr>
+<th>情况</th>
+<th>代理怎么做</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>要紧的信息都在请求里，比如「把图标改成天蓝色」</td>
+<td>直接做，做完告诉你做了什么</td>
+</tr>
+<tr>
+<td>独立的新东西，一个文件装得下，比如一个脚本、一次性工具，没说的地方有明显的默认做法</td>
+<td>直接做，告诉你做了什么、选了哪些默认值，由你来提要改哪里</td>
+</tr>
+<tr>
+<td>缺了不能随便定的东西</td>
+<td>开始对话</td>
+</tr>
+</tbody></table>
+<p>这是和旧版差别最大的地方之一。v6.0.0 的规则里有一节「这个太简单了，不需要设计」，说待办清单、单函数工具、改配置都要走完整流程，设计可以短到几句话，但必须给你看并得到批准。v7.1.0 给前两种情况放了行。第二种情况下，代理要把自己选的默认值说出来，规则里的理由是：你没听说过的默认值，你没法反对。</p>
+<h2 id="提问之前，先把项目看一遍"><a href="#提问之前，先把项目看一遍" class="headerlink" title="提问之前，先把项目看一遍"></a>提问之前，先把项目看一遍</h2><p>在已有项目里，或者你给了上下文（一份规格、一个计划、交接说明、你指到的文件、前面的对话），代理要先读，读到能讲清楚相关部分现在怎么工作、这次改动会碰到哪里，再发第一条消息。项目或上下文已经回答了的事不要问，你已经定下的事不要重新讨论。这条是 v7.0.1 加的。发布说明的背景是，v7.0.0 重写后很多人反馈默认问题很快就让人烦，而且像套模板。</p>
+<h2 id="第一条消息怎么写"><a href="#第一条消息怎么写" class="headerlink" title="第一条消息怎么写"></a>第一条消息怎么写</h2><p>你已经说了要什么时，规则建议第一条消息整体控制在 200 词左右，内容按顺序是：</p>
+<ol>
+<li>用它自己的话复述你的请求：要什么、给谁用、为什么，以你说过的为限。</li>
+<li>它在项目里查到的、和请求有关的情况，每条都说明对你的请求意味着什么。你的消息里用了代码里的名字（文件、函数、命令），出处放在括号里；你没用，它就按你看到的样子称呼，比如「登录页」「书单」，不出现文件名。</li>
+<li>如果发现了你可能没考虑到、又会改变要做什么或怎么做的东西，比如一个限制、一处冲突、一条更省事的路，直接说。它会让你的请求达不到目的时，这就是它要问的问题；只是范围上的限制或还能多做一点时，写成一行备注，范围仍按你说的算。</li>
+<li>一行，请你纠正。</li>
+<li>你没说为什么要，但请求和项目能看出来的话，用一句以「I think」开头的话给出它的理解，供你纠正。看不出来就问一个问题。</li>
+<li>为什么已经弄清楚之后，如果还有没定、而且答案会改变做出来的东西的问题，问其中影响最大的那个。能列出选项时，把每个选项具体描出来，写清各自的取舍和它会选哪个。什么都没开着的话，就在这条消息里给出简短设计，请你批准。</li>
+</ol>
+<p>第 5 条是 v7.1.0 的调整。发布说明给的数据是，在他们的 Claude Code 测试里，Sonnet 5.5 在 35 条开场回复中有 6 条问了你为什么要改，之前是 15 条。</p>
+<p>你只说了一句很松的话、项目里也读不出答案时，它会问一两个只有你知道的事实，并说明答案会怎样改变它要做的东西。规则举的例子是「给我的面包店做个网站」：如果主要是给考虑要不要过来的人看，就先放营业时间和今天柜子里有什么；要接单的话，那是另一个网站。</p>
+<h3 id="你有没有主动要求-brainstorming"><a href="#你有没有主动要求-brainstorming" class="headerlink" title="你有没有主动要求 brainstorming"></a>你有没有主动要求 brainstorming</h3><p>第一条消息怎么结束，取决于你是不是主动要求了 brainstorming：</p>
+<table>
+<thead>
+<tr>
+<th>你的说法</th>
+<th>第一条消息的结尾</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>点了名，或者要求讨论设计</td>
+<td>停在问题上，等你回答。你要的就是这场对话</td>
+</tr>
+<tr>
+<td>没提</td>
+<td>问题后面附上「如果由我来设计，我会……」，给出一份它自己会做的设计，最多再加 200 到 300 词；你回一句同意，就算批准了这个方案和设计</td>
+</tr>
+</tbody></table>
+<p>所以代理没等你回答就开始描述设计，不一定是抢跑。你没要求讨论设计时，它是在给你一个可以整份接受的提议。</p>
+<h2 id="对话中：能提议就不问"><a href="#对话中：能提议就不问" class="headerlink" title="对话中：能提议就不问"></a>对话中：能提议就不问</h2><p>规则给提问定的门槛是：只有答案会改变做出来的东西、而且请求和项目都没回答时，才问；否则说出自己的判断和理由，作为你可以纠正的提议，把事情往前推。写不写文档、文件放哪、要不要再查、怎么展示给你看，这类流程上的事一律由它自己定，定了告诉你一声。一次只问一个问题。</p>
+<p>还有一条顺序：还不知道你为什么要的时候，问开放式问题，不附选项，因为你自己的话里带着选项装不下的意图。知道了为什么之后，遇到能列出选项的决定，再把选项具体描出来。你说「你看着办」时，它要提出一个具体的方案。</p>
+<p>规则列了一片「要覆盖的范围」，并注明这是范围，不是脚本，不要当成问题一条条念：这是个什么东西、特别在哪；为什么是现在，成功对你来说是什么样；目标、非目标，以及哪些结果即使做出来了也算失败；你在别处见过、喜欢或讨厌的做法；现在有什么、试过什么；你在意的细节。</p>
+<p>问得好不好，看问题是不是接在你上一个回答或它查到的东西上。规则里的例子是：「投票在开会前就截止了，这个月又有两位新成员加入。中途加入的人有投票权吗？」</p>
+<h3 id="先摆方案，再写文档"><a href="#先摆方案，再写文档" class="headerlink" title="先摆方案，再写文档"></a>先摆方案，再写文档</h3><p>弄清楚你要什么之后、写任何东西之前，代理要单独用一条消息摆出几种做法。它先想出几个真正不同的方案，去掉弱的，包括和你的目的相悖的、被现有代码排除的，留下两三个，结合项目实际具体描出来，写清取舍，推荐一个并说明理由，再问你选哪个。如果你把怎么做交给了它，它就说会按自己推荐的来。只有一种合理做法时，它在这条消息里说明其他方案为什么不合适，设计放到下一条消息。</p>
+<h2 id="按大小决定写多少"><a href="#按大小决定写多少" class="headerlink" title="按大小决定写多少"></a>按大小决定写多少</h2><p>你选定方案后，代理用平常的话说这次工作有多大，你可以改它的判断：</p>
+<table>
+<thead>
+<tr>
+<th>大小</th>
+<th>设计文档</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>一条消息能展示完整的改动</td>
+<td>不写。展示出来的改动本身就是设计</td>
+</tr>
+<tr>
+<td>小改动</td>
+<td>短文档：把你们已经谈妥的内容记下来</td>
+</tr>
+<tr>
+<td>一个项目</td>
+<td>完整设计文档</td>
+</tr>
+</tbody></table>
+<p>第一行是 v7.1.0 加的。整个改动一条消息装得下时，比如一个修复或小调整，代理把要加、要改的那几行给你看，说明为什么这样做，请你同意。你同意后它就去做，有行为要测的地方先写测试。这种改动没有设计文档，也没有实现计划。</p>
+<p>不管长短，设计文档都要有一节 Approaches：考虑过的两三种做法、各自的取舍、你选了哪个、为什么。做到一半发现工作变大了，它要停下来告诉你，并升一级。</p>
+<h2 id="一个例子：给博客加站内搜索"><a href="#一个例子：给博客加站内搜索" class="headerlink" title="一个例子：给博客加站内搜索"></a>一个例子：给博客加站内搜索</h2><p>下面按 v7.1.0 的规则，把一次对话的样子写出来，看各条规则落在消息的哪个位置。请求是：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">给博客加个站内搜索。</span><br></pre></td></tr></table></figure>
+
+<p>假设代理先看了项目，发现文章是静态生成的，主题自带一个本地搜索的配置项，目前关着。你没有主动要求 brainstorming，它的第一条消息大致是这样：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">你想让读者在博客里直接搜文章。现在博客是静态生成的，没有后端；主题自带本地搜索，构建时生成一份索引，搜索在浏览器里完成，这个开关目前是关的。</span><br><span class="line"></span><br><span class="line">我理解你是想让老读者不用翻归档就能找到以前的文章，不对的话告诉我。</span><br><span class="line"></span><br><span class="line">搜索结果要不要包含正文？只搜标题和标签，索引小，结果也短；搜正文能找到只在某一段里出现的词，索引会大不少。我会选搜正文，因为技术文章里很多关键词只出现在正文。</span><br><span class="line"></span><br><span class="line">如果由我来设计，我会打开主题自带的本地搜索，索引包含标题、标签和正文，搜索框放在顶部导航，结果按匹配程度列出标题和一小段上下文……</span><br><span class="line">如果这样可以，说一声，我就按这个做。</span><br></pre></td></tr></table></figure>
+
+<p>这里能看到几条规则：先报告查到的情况；目的用一句理解给出，供你纠正；只问一个会影响结果的问题，并列出选项和自己的选择；因为你没要求讨论设计，末尾附上了它的提议。你回一句「可以」，就算批准了方案和设计，它把这份短设计写成文档。按规则，下一步是调用 writing-plans。你回「我想再讨论一下」，对话就继续。</p>
+<p>如果你接着说「搜索结果的样式也重新设计一下」，这就涉及页面长什么样。按规则，代理会在这时单独发一条消息，问要不要打开浏览器标签页看效果图。</p>
+<h2 id="设计文档写什么，谁先看"><a href="#设计文档写什么，谁先看" class="headerlink" title="设计文档写什么，谁先看"></a>设计文档写什么，谁先看</h2><p>完整设计文档的读者是这个领域里一个能干的实现者，他不用再回来问你就能据此做计划。要写的内容有：意图和原因；目标、非目标、失败的样子；约束；方案比较；你对做法做过的决定，按你的决定写；留给实现者自己定的部分。小改动的短文档覆盖同样几点，每点一两行，直接交给你，不经过下面的检查。</p>
+<p>在软件仓库里，文档默认存在 <code>docs/superpowers/specs/YYYY-MM-DD-&lt;topic&gt;-design.md</code>，并且按路径提交：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">git add -- <span class="string">&quot;&lt;path&gt;&quot;</span> &amp;&amp; git commit -m <span class="string">&quot;&lt;message&gt;&quot;</span> -- <span class="string">&quot;&lt;path&gt;&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p>指定路径提交是 v7.1.0 的修复。之前提交设计文档时，已经暂存的其他改动会一起被提交进去。</p>
+<p>项目级的文档交给你之前，要先过一道 builder check。代理派一个新的子代理，按 <code>builder-check-prompt.md</code> 去读文档，扮演那个要据此做计划、又没法问作者的实现者，只列出还需要回答、而且答错了会有影响的问题，按重要性排序。没有子代理工具时，代理自己按这个角色读一遍。子代理的问题分成三堆：</p>
+<table>
+<thead>
+<tr>
+<th>问题属于</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>对话或项目已经回答过</td>
+<td>把答案补进文档</td>
+</tr>
+<tr>
+<td>次要，实现者能自己定，不影响做出来的东西</td>
+<td>代理自己定，并在文档里标明是它的决定</td>
+</tr>
+<tr>
+<td>只有你能回答，而且答案会改变做出来的东西</td>
+<td>集中在一条消息里问你，最重要的在前</td>
+</tr>
+</tbody></table>
+<p>这一轮提问只有一次。你回答后它更新文档，交给你时附上一小列它自己做的决定，方便你边读边核对。</p>
+<h2 id="确认之前不写代码"><a href="#确认之前不写代码" class="headerlink" title="确认之前不写代码"></a>确认之前不写代码</h2><p>规则里的硬闸门：在你批准设计之前，什么都不构建。构建包括写产品代码、搭脚手架、装依赖、创建项目、调用实现类 skill。读代码、做调研可以。</p>
+<p>两个例外。你明确说不要问了、直接做，这个 skill 就结束了，闸门也一起取消；不过动手前它要用一行平常的话说明做法上的重要选择，比如平台、语言。你同意做的 spike（一次性的试做）可以构建，但它始终标为用完就扔，要保留它的产物是一个新请求，得重新过闸门。</p>
+<p>你批准设计文档之后，下一步是调用 writing-plans，而且只能调用它。</p>
+<h2 id="需要看的时候，用浏览器展示"><a href="#需要看的时候，用浏览器展示" class="headerlink" title="需要看的时候，用浏览器展示"></a>需要看的时候，用浏览器展示</h2><p>视觉伴侣是一个浏览器标签页，用来展示效果图、图表和原型。规则强调它是工具，不是模式：你接受了它，也不代表之后每个问题都放到浏览器里。</p>
+<p>它只在需要的时候提出，第一次出现适合看的内容时才提，而且这条提议单独成一条消息，不夹别的内容：</p>
+<blockquote>
+<p>This might be easier if I show you. Want me to open a browser tab with some mockups?</p>
+</blockquote>
+<p>你拒绝了，它就继续用文字，除非你再提起，否则不再提。每个问题单独判断：要看的东西，比如页面、布局、流程、外观不同的选项、结构图，放浏览器；需求、范围、取舍、概念上的选择留在文字里。关于界面的问题不一定是视觉问题。</p>
+<p>你同意后，代理启动本地服务，把画面写成 HTML 放进会话目录，你在浏览器里点选，点击记录写到 <code>state_dir/events</code>，它下一轮读取。配套说明里写明，终端里的回复是主要反馈，点击记录只是补充。v7.1.0 修了这个服务在 Cursor 上容易退出的问题，现在也可以用 Tab 键移到选项上，按 Enter 或空格选中。</p>
+<h2 id="和旧版比，变了什么"><a href="#和旧版比，变了什么" class="headerlink" title="和旧版比，变了什么"></a>和旧版比，变了什么</h2><table>
+<thead>
+<tr>
+<th></th>
+<th>v6.x（2026 年 6 月前后）</th>
+<th>v7.1.0</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>小任务</td>
+<td>待办清单、单函数工具、改配置都要走流程并得到批准</td>
+<td>请求清楚就直接做；一个文件的独立工具可以先做，再说出选了哪些默认值</td>
+</tr>
+<tr>
+<td>流程</td>
+<td>9 步清单：看项目、按需提视觉伴侣、逐个提问、给 2 到 3 个方案、分节展示设计并逐节确认、写文档并提交、自检、你复查文档、转 writing-plans</td>
+<td>按缺了多少决定长短；方案单独一条消息；按大小决定写不写文档</td>
+</tr>
+<tr>
+<td>设计确认</td>
+<td>设计在对话里分节确认，写完文档后再请你复查文件</td>
+<td>对话里确认的是方案和方向；文档写完交给你批准，批准的只是给你看过的东西</td>
+</tr>
+<tr>
+<td>文档检查</td>
+<td>作者自己对照清单自检：占位符、矛盾、歧义、范围</td>
+<td>项目级文档由新子代理以 builder 身份挑出还要问的问题</td>
+</tr>
+<tr>
+<td>第一条消息</td>
+<td>先看项目，再一次问一个问题</td>
+<td>先复述、报发现，目的清楚时说出它的理解，必要时附一份提议的设计</td>
+</tr>
+</tbody></table>
+<p>「对一个想法说了『可以』」不等于批准了还没写出来的设计文档。v7.1.0 的注意事项表里专门列了这一条。</p>
+<h2 id="用的时候容易出的问题"><a href="#用的时候容易出的问题" class="headerlink" title="用的时候容易出的问题"></a>用的时候容易出的问题</h2><p><strong>拿旧文章的流程对照。</strong> 掘金 2026 年 4 月的「brainstorming技能详解」讲的是 9 步清单和「一次只问一个问题」；6 月的两篇解析也写着设计分段展示、逐段确认，以及 <code>spec-document-reviewer-prompt.md</code>。这些在当时是对的。现在设计文档不一定存在，小改动可能第一条消息就结束。</p>
+<p><strong>嫌它问题多，或者嫌它不问。</strong> 发布说明记录了两头的反馈：v7.0.0 的默认问题让人觉得烦、像套模板；也有人发现它跳过了文档直接开始写。维护者在 issue #2530 收集这类对话记录。遇到它问了规格已经回答的事，或者跳过了你想自己定的决定，可以去那里留言。</p>
+<p><strong>把附带的提议设计当成已经开始实现。</strong> 你没主动要求 brainstorming 时，它会在问题后面附上自己的设计。这是提议，它仍然在等你的回复。</p>
+<p><strong>小改动被要求写设计文档。</strong> 一条消息能展示完整的修复时，规则是展示改动、等你同意，不写文档也不写计划。如果你想要留档，可以让它写一份短文档。</p>
+<h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><ul>
+<li>brainstorming 随 Superpowers 安装，在任何创造性工作之前自动触发，也可以用 <code>/brainstorming</code> 点名。</li>
+<li>v7.1.0 先判断请求缺了多少：清楚的小改动直接做，一个文件的独立工具可以先做再说默认值，缺了不能随便定的东西才开始对话。</li>
+<li>对话前先读项目；第一条消息复述请求、报告发现，目的清楚时给出它的理解；能提议就不问，一次只问一个。</li>
+<li>弄清楚要什么之后，单独一条消息摆出两三个方案；然后按大小决定不写文档、写短文档还是写完整文档。</li>
+<li>项目级设计文档先经过 builder check，只有你能回答的问题集中问你一次。你批准文档之前不写代码，批准之后只交给 writing-plans。</li>
+</ul>
+<h2 id="延伸阅读"><a href="#延伸阅读" class="headerlink" title="延伸阅读"></a>延伸阅读</h2><ul>
+<li><a target="_blank" rel="noopener" href="https://github.com/obra/superpowers/blob/main/skills/brainstorming/SKILL.md">skills&#x2F;brainstorming&#x2F;SKILL.md · obra&#x2F;superpowers</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/obra/superpowers/blob/main/skills/brainstorming/visual-companion.md">skills&#x2F;brainstorming&#x2F;visual-companion.md · obra&#x2F;superpowers</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/obra/superpowers/blob/main/skills/brainstorming/builder-check-prompt.md">skills&#x2F;brainstorming&#x2F;builder-check-prompt.md · obra&#x2F;superpowers</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/obra/superpowers/blob/main/RELEASE-NOTES.md">RELEASE-NOTES v7.0.0 至 v7.1.0 · obra&#x2F;superpowers</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/obra/superpowers#installation">README 安装说明 · obra&#x2F;superpowers</a></li>
+<li><a target="_blank" rel="noopener" href="https://juejin.cn/post/7626208064598933556">Superpowers：brainstorming技能详解 · 掘金</a></li>
+<li><a target="_blank" rel="noopener" href="https://juejin.cn/post/7647437715006439433">Superpowers Skills 解析 - brainstorming · 掘金</a></li>
+<li><a target="_blank" rel="noopener" href="https://juejin.cn/post/7646393127138492467">为什么 Superpowers 的 brainstorming skill 坚决不写代码？我翻了它的源文件 · 掘金</a></li>
+<li><a target="_blank" rel="noopener" href="https://claudeskill.me/articles/superpowers-brainstorming/">brainstorming 怎么用？用 Superpowers 把模糊想法变成可签字的设计文档 · Claude Skills 中文市集</a></li>
+</ul>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://www.zj183.top">是明菜啊</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://www.zj183.top/2026/12/20/brainstorming%EF%BC%9A%E8%AE%A9%20AI%20%E5%85%88%E5%BC%84%E6%B8%85%E6%A5%9A%E4%BD%A0%E8%A6%81%E4%BB%80%E4%B9%88%EF%BC%8C%E5%86%8D%E5%8A%A8%E6%89%8B/">https://www.zj183.top/2026/12/20/brainstorming：让 AI 先弄清楚你要什么，再动手/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://www.zj183.top" target="_blank">明菜の笔记</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Skills/">Skills</a></div><div class="post-share"><div class="social-share" data-image="https://cdn.zj183.top/images/covers/v2/cover-099-skills-brainstorm.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2026/12/21/finishing-a-development-branch%EF%BC%9A%E4%BB%A3%E7%A0%81%E5%86%99%E5%AE%8C%E5%90%8E%EF%BC%8C%E5%90%88%E5%B9%B6%E8%BF%98%E6%98%AF%E6%8F%90%20PR%20%E7%94%B1%E4%BD%A0%E6%9D%A5%E5%AE%9A/" title="finishing-a-development-branch：代码写完后，合并还是提 PR 由你来定"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-100-skills-finish-2.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post" loading='lazy'><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">finishing-a-development-branch：代码写完后，合并还是提 PR 由你来定</div></div><div class="info-2"><div class="info-item-1">      代理在 worktree 里做完一个功能，测试通过，接下来要把改动并回去、把目录收拾掉。这一步容易出事的地方不在合并本身。v7.1.0 的发布说明记录了一次测试：在 Cursor CLI 里，v7.0.2 的代理收尾时删掉了 worktree 里没提交的笔记和一个草稿脚本，24 次运行 24 次都删了。这些文件从没进过 git，删了就找不回来。 finishing-a-development-branch 是 Superpowers 流程的最后一步，管的就是这一段：实现完成、测试通过之后，这些改动怎么并回去，用过的 worktree 怎么处理。2026-12-11 发布的 v...</div></div></div></a><a class="pagination-related" href="/2026/12/19/writing-plans%EF%BC%9A%E8%AE%A9%20AI%20%E6%8A%8A%E5%AE%9E%E7%8E%B0%E8%AE%A1%E5%88%92%E5%86%99%E6%88%90%E5%86%B3%E5%AE%9A%EF%BC%8C%E8%80%8C%E4%B8%8D%E6%98%AF%E4%BB%A3%E7%A0%81/" title="writing-plans：让 AI 把实现计划写成决定，而不是代码"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-098-skills-plan.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post" loading='lazy'><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">writing-plans：让 AI 把实现计划写成决定，而不是代码</div></div><div class="info-2"><div class="info-item-1">      设计确认之后，编码代理会先写一份实现计划。按 Superpowers 从前的规则，计划里每个代码步骤都要附上完整的函数体，分支怎么写都替实现者写好了。这样的计划读起来和代码差不多，审计划接近于提前审一遍代码。 writing-plans 是 Superpowers 里负责写实现计划的 skill，位置在 brainstorming 之后、动手写代码之前。2026-09-25 的 v6.4.2 改了它对计划的要求：计划记录实现者自己定不了的决定，比如改哪个文件、函数叫什么、参数和返回值是什么、规格里定死的值、用哪些测试证明，函数体交给实现者去写。发布说明给的原因是，一些前沿模型...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2026/12/21/finishing-a-development-branch%EF%BC%9A%E4%BB%A3%E7%A0%81%E5%86%99%E5%AE%8C%E5%90%8E%EF%BC%8C%E5%90%88%E5%B9%B6%E8%BF%98%E6%98%AF%E6%8F%90%20PR%20%E7%94%B1%E4%BD%A0%E6%9D%A5%E5%AE%9A/" title="finishing-a-development-branch：代码写完后，合并还是提 PR 由你来定"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-100-skills-finish-2.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-21</div><div class="info-item-2">finishing-a-development-branch：代码写完后，合并还是提 PR 由你来定</div></div><div class="info-2"><div class="info-item-1">      代理在 worktree 里做完一个功能，测试通过，接下来要把改动并回去、把目录收拾掉。这一步容易出事的地方不在合并本身。v7.1.0 的发布说明记录了一次测试：在 Cursor CLI 里，v7.0.2 的代理收尾时删掉了 worktree 里没提交的笔记和一个草稿脚本，24 次运行 24 次都删了。这些文件从没进过 git，删了就找不回来。 finishing-a-development-branch 是 Superpowers 流程的最后一步，管的就是这一段：实现完成、测试通过之后，这些改动怎么并回去，用过的 worktree 怎么处理。2026-12-11 发布的 v...</div></div></div></a><a class="pagination-related" href="/2026/12/16/verification-before-completion%EF%BC%9AAI%20%E8%AF%B4%E5%AE%8C%E6%88%90%E4%B9%8B%E5%89%8D%E5%85%88%E8%AE%A9%E5%AE%83%E6%8B%BF%E5%87%BA%E8%AF%81%E6%8D%AE/" title="verification-before-completion：AI 说完成之前先让它拿出证据"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-095-skills-verify.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-16</div><div class="info-item-2">verification-before-completion：AI 说完成之前先让它拿出证据</div></div><div class="info-2"><div class="info-item-1">      让编码代理修一个 bug，过一会儿它回一句「已修复，测试应该都能通过」。自己把测试跑一遍，还是红的。再问它，它说改动很小，逻辑上看没问题。 verification-before-completion 是 Superpowers 里专门管这一刻的 skill。它的铁律写在开头：没有新鲜的验证证据，不许宣称完成。紧接着一句更具体：这条消息里没跑过验证命令，就不能说它通过了。 它和昨天写的 systematic-debugging：AI 修 bug 前先让它查根因 接在同一条链上。systematic-debugging 管修之前，要求先查到根因；这个管说「修好了」之前，要求先拿...</div></div></div></a><a class="pagination-related" href="/2026/12/17/test-driven-development%EF%BC%9A%E8%AE%A9%20AI%20%E5%85%88%E5%86%99%E4%BC%9A%E5%A4%B1%E8%B4%A5%E7%9A%84%E6%B5%8B%E8%AF%95/" title="test-driven-development：让 AI 先写会失败的测试"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-096-skills-tdd.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-17</div><div class="info-item-2">test-driven-development：让 AI 先写会失败的测试</div></div><div class="info-2"><div class="info-item-1">      让编码代理「用 TDD 实现一个函数」，它很快交回一个实现文件和一个测试文件，跑一遍全绿，报告里写着「已按 TDD 完成」。这时值得翻一下它的操作记录：测试和实现可能是同一轮写出来的，中间没有一次失败的运行。 test-driven-development 是 Superpowers 里管实现阶段的 skill。它开头的核心原则是：没看着测试失败过，就不知道它测的是不是对的东西。所以它把「运行测试，确认它失败」单独列成一步，标着必须执行，绝不跳过。 systematic-debugging：AI 修 bug 前先让它查根因 的第四阶段，动手修之前要求用这个 skill 写一个...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.jpg?v=2" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="author-info-name">是明菜啊</div><div class="author-info-description">一只鱼被闷死在自己的梦里</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">103</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">31</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">14</div></a></div><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/18360732385" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:18360732385@163.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="https://music.163.com/#/user/home?id=54320974" target="_blank" title="网易云音乐"><i class="fas fa-headphones-alt" style="color: #C20C0C;"></i></a><a class="social-icon" href="https://x.com/zhangjian183" target="_blank" title="X"><i class="fab fa-x-twitter" style="color: #000000;"></i></a><a class="social-icon" href="/friends/" target="_blank" title="友链"><i class="fas fa-link" style="color: #1BA5B5;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">明菜の笔记 —— Java、分布式、数据库与微服务技术笔记</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%B7%9F%E7%9D%80-Superpowers-%E8%A3%85%EF%BC%8C%E9%80%9A%E5%B8%B8%E4%B8%8D%E7%94%A8%E6%89%8B%E5%8A%A8%E8%B0%83%E7%94%A8"><span class="toc-number">1.</span> <span class="toc-text">跟着 Superpowers 装，通常不用手动调用</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%88%E5%88%A4%E6%96%AD%EF%BC%9A%E4%BD%A0%E7%9A%84%E8%AF%B7%E6%B1%82%E9%87%8C%E7%BC%BA%E4%BA%86%E5%A4%9A%E5%B0%91"><span class="toc-number">2.</span> <span class="toc-text">先判断：你的请求里缺了多少</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8F%90%E9%97%AE%E4%B9%8B%E5%89%8D%EF%BC%8C%E5%85%88%E6%8A%8A%E9%A1%B9%E7%9B%AE%E7%9C%8B%E4%B8%80%E9%81%8D"><span class="toc-number">3.</span> <span class="toc-text">提问之前，先把项目看一遍</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%AC%AC%E4%B8%80%E6%9D%A1%E6%B6%88%E6%81%AF%E6%80%8E%E4%B9%88%E5%86%99"><span class="toc-number">4.</span> <span class="toc-text">第一条消息怎么写</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BD%A0%E6%9C%89%E6%B2%A1%E6%9C%89%E4%B8%BB%E5%8A%A8%E8%A6%81%E6%B1%82-brainstorming"><span class="toc-number">4.1.</span> <span class="toc-text">你有没有主动要求 brainstorming</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AF%B9%E8%AF%9D%E4%B8%AD%EF%BC%9A%E8%83%BD%E6%8F%90%E8%AE%AE%E5%B0%B1%E4%B8%8D%E9%97%AE"><span class="toc-number">5.</span> <span class="toc-text">对话中：能提议就不问</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%85%88%E6%91%86%E6%96%B9%E6%A1%88%EF%BC%8C%E5%86%8D%E5%86%99%E6%96%87%E6%A1%A3"><span class="toc-number">5.1.</span> <span class="toc-text">先摆方案，再写文档</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8C%89%E5%A4%A7%E5%B0%8F%E5%86%B3%E5%AE%9A%E5%86%99%E5%A4%9A%E5%B0%91"><span class="toc-number">6.</span> <span class="toc-text">按大小决定写多少</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E4%B8%AA%E4%BE%8B%E5%AD%90%EF%BC%9A%E7%BB%99%E5%8D%9A%E5%AE%A2%E5%8A%A0%E7%AB%99%E5%86%85%E6%90%9C%E7%B4%A2"><span class="toc-number">7.</span> <span class="toc-text">一个例子：给博客加站内搜索</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3%E5%86%99%E4%BB%80%E4%B9%88%EF%BC%8C%E8%B0%81%E5%85%88%E7%9C%8B"><span class="toc-number">8.</span> <span class="toc-text">设计文档写什么，谁先看</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%A1%AE%E8%AE%A4%E4%B9%8B%E5%89%8D%E4%B8%8D%E5%86%99%E4%BB%A3%E7%A0%81"><span class="toc-number">9.</span> <span class="toc-text">确认之前不写代码</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%9C%80%E8%A6%81%E7%9C%8B%E7%9A%84%E6%97%B6%E5%80%99%EF%BC%8C%E7%94%A8%E6%B5%8F%E8%A7%88%E5%99%A8%E5%B1%95%E7%A4%BA"><span class="toc-number">10.</span> <span class="toc-text">需要看的时候，用浏览器展示</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%92%8C%E6%97%A7%E7%89%88%E6%AF%94%EF%BC%8C%E5%8F%98%E4%BA%86%E4%BB%80%E4%B9%88"><span class="toc-number">11.</span> <span class="toc-text">和旧版比，变了什么</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%94%A8%E7%9A%84%E6%97%B6%E5%80%99%E5%AE%B9%E6%98%93%E5%87%BA%E7%9A%84%E9%97%AE%E9%A2%98"><span class="toc-number">12.</span> <span class="toc-text">用的时候容易出的问题</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B0%8F%E7%BB%93"><span class="toc-number">13.</span> <span class="toc-text">小结</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BB%B6%E4%BC%B8%E9%98%85%E8%AF%BB"><span class="toc-number">14.</span> <span class="toc-text">延伸阅读</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/26/AGENTS.md%EF%BC%9A%E6%8A%8A%E4%BB%93%E5%BA%93%E7%BA%A6%E5%AE%9A%E5%86%99%E6%88%90%E7%BC%96%E7%A0%81%E4%BB%A3%E7%90%86%E4%BC%9A%E8%AF%BB%E7%9A%84%E8%AF%B4%E6%98%8E/" title="AGENTS.md：把仓库约定写成编码代理会读的说明"><img src="https://cdn.zj183.top/images/covers/v2/cover-105-agents-md.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="AGENTS.md：把仓库约定写成编码代理会读的说明" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/26/AGENTS.md%EF%BC%9A%E6%8A%8A%E4%BB%93%E5%BA%93%E7%BA%A6%E5%AE%9A%E5%86%99%E6%88%90%E7%BC%96%E7%A0%81%E4%BB%A3%E7%90%86%E4%BC%9A%E8%AF%BB%E7%9A%84%E8%AF%B4%E6%98%8E/" title="AGENTS.md：把仓库约定写成编码代理会读的说明">AGENTS.md：把仓库约定写成编码代理会读的说明</a><time datetime="2026-12-26T00:39:00.000Z" title="发表于 2026-12-26 08:39:00">2026-12-26</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/25/dispatching-parallel-agents%EF%BC%9A%E5%87%A0%E4%B8%AA%E4%BA%92%E4%B8%8D%E7%9B%B8%E5%85%B3%E7%9A%84%E5%A4%B1%E8%B4%A5%EF%BC%8C%E5%90%8C%E6%97%B6%E6%B4%BE%E5%87%BA%E5%8E%BB%E6%9F%A5/" title="dispatching-parallel-agents：几个互不相关的失败，同时派出去查"><img src="https://cdn.zj183.top/images/covers/v2/cover-104-skills-parallel.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="dispatching-parallel-agents：几个互不相关的失败，同时派出去查" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/25/dispatching-parallel-agents%EF%BC%9A%E5%87%A0%E4%B8%AA%E4%BA%92%E4%B8%8D%E7%9B%B8%E5%85%B3%E7%9A%84%E5%A4%B1%E8%B4%A5%EF%BC%8C%E5%90%8C%E6%97%B6%E6%B4%BE%E5%87%BA%E5%8E%BB%E6%9F%A5/" title="dispatching-parallel-agents：几个互不相关的失败，同时派出去查">dispatching-parallel-agents：几个互不相关的失败，同时派出去查</a><time datetime="2026-12-25T00:40:05.000Z" title="发表于 2026-12-25 08:40:05">2026-12-25</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/24/subagent-driven-development%EF%BC%9A%E8%AE%A1%E5%88%92%E5%86%99%E5%A5%BD%E5%90%8E%EF%BC%8C%E6%AF%8F%E4%B8%AA%E4%BB%BB%E5%8A%A1%E6%B4%BE%E4%B8%80%E4%B8%AA%E6%96%B0%E5%AD%90%E4%BB%A3%E7%90%86%E6%9D%A5%E5%81%9A/" title="subagent-driven-development：计划写好后，每个任务派一个新子代理来做"><img src="https://cdn.zj183.top/images/covers/v2/cover-103-skills-subagent.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="subagent-driven-development：计划写好后，每个任务派一个新子代理来做" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/24/subagent-driven-development%EF%BC%9A%E8%AE%A1%E5%88%92%E5%86%99%E5%A5%BD%E5%90%8E%EF%BC%8C%E6%AF%8F%E4%B8%AA%E4%BB%BB%E5%8A%A1%E6%B4%BE%E4%B8%80%E4%B8%AA%E6%96%B0%E5%AD%90%E4%BB%A3%E7%90%86%E6%9D%A5%E5%81%9A/" title="subagent-driven-development：计划写好后，每个任务派一个新子代理来做">subagent-driven-development：计划写好后，每个任务派一个新子代理来做</a><time datetime="2026-12-24T00:46:00.000Z" title="发表于 2026-12-24 08:46:00">2026-12-24</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/23/receiving-code-review%EF%BC%9A%E6%94%B6%E5%88%B0%E5%AE%A1%E6%9F%A5%E6%84%8F%E8%A7%81%EF%BC%8C%E5%85%88%E6%A0%B8%E5%AE%9E%E5%86%8D%E5%8A%A8%E6%89%8B%E6%94%B9/" title="receiving-code-review：收到审查意见，先核实再动手改"><img src="https://cdn.zj183.top/images/covers/v2/cover-102-skills-receive.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="receiving-code-review：收到审查意见，先核实再动手改" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/23/receiving-code-review%EF%BC%9A%E6%94%B6%E5%88%B0%E5%AE%A1%E6%9F%A5%E6%84%8F%E8%A7%81%EF%BC%8C%E5%85%88%E6%A0%B8%E5%AE%9E%E5%86%8D%E5%8A%A8%E6%89%8B%E6%94%B9/" title="receiving-code-review：收到审查意见，先核实再动手改">receiving-code-review：收到审查意见，先核实再动手改</a><time datetime="2026-12-23T00:40:00.000Z" title="发表于 2026-12-23 08:40:00">2026-12-23</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/22/requesting-code-review%EF%BC%9A%E6%B4%BE%E4%B8%80%E4%B8%AA%E6%B2%A1%E5%8F%82%E4%B8%8E%E5%AE%9E%E7%8E%B0%E7%9A%84%E5%AD%90%E4%BB%A3%E7%90%86%E6%9D%A5%E5%AE%A1%E6%9F%A5%E6%94%B9%E5%8A%A8/" title="requesting-code-review：派一个没参与实现的子代理来审查改动"><img src="https://cdn.zj183.top/images/covers/v2/cover-101-skills-review.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="requesting-code-review：派一个没参与实现的子代理来审查改动" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/22/requesting-code-review%EF%BC%9A%E6%B4%BE%E4%B8%80%E4%B8%AA%E6%B2%A1%E5%8F%82%E4%B8%8E%E5%AE%9E%E7%8E%B0%E7%9A%84%E5%AD%90%E4%BB%A3%E7%90%86%E6%9D%A5%E5%AE%A1%E6%9F%A5%E6%94%B9%E5%8A%A8/" title="requesting-code-review：派一个没参与实现的子代理来审查改动">requesting-code-review：派一个没参与实现的子代理来审查改动</a><time datetime="2026-12-22T00:47:00.000Z" title="发表于 2026-12-22 08:47:00">2026-12-22</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2019 - 2026 By 是明菜啊</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"></div><script src="/js/site.js?v=11" defer></script><script src="/js/wallpapers.js?v=1" defer></script><script src="/js/hero-slides.js?v=10" defer></script><script src="/js/hero-dock.js?v=2" defer></script><script src="/js/effects.js?v=3" defer></script><script src="/js/taxonomy-poetry.js?v=1" defer></script><script src="/js/blog-archive.js?v=1" defer></script><script src="/js/home-taxonomy-cloud.js?v=9" defer></script><script src="/js/ai-daily-pages.js?v=1" defer></script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      true
+        ? pjax.loadUrl('/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>
