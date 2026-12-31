@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 大事件日报 · 2026-12-27</title>
+<meta name="description" content="谷歌DeepMind给Gemini加密码分析防护，禁止辅助破解广泛使用的加密">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI 大事件日报 · 2026-12-27">
+<meta property="og:description" content="谷歌DeepMind给Gemini加密码分析防护，禁止辅助破解广泛使用的加密">
+<meta property="og:image" content="https://www.zj183.top/ai-daily/assets/2026-12-27/share.jpg">
+<style>
+  :root{
+    --paper:#FAF9F5; --page:#EBE8E0; --ink:#1C2530; --muted:#626A73;
+    --rule:#D9D5CA; --red:#B23A2B; --blue:#2B4B63;
+    --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+    --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--page);color:var(--ink);font-family:var(--sans);line-height:1.7;padding:28px 16px 64px}
+  .sheet{max-width:1240px;margin:0 auto;background:var(--paper);border:1px solid #D4D0C4;box-shadow:9px 9px 0 #DFDBD0;padding:40px 52px 44px}
+  .topbar{max-width:1240px;margin:0 auto 12px;display:flex;justify-content:space-between;font-size:12px;color:#8C8578}
+  .topbar a{color:inherit;text-decoration:none;border-bottom:1px solid #CFC9BC}
+  a{color:var(--red);text-decoration:none;border-bottom:1px solid #D6A69E}
+  a:hover{border-bottom-color:var(--red)}
+  a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+  header{border-bottom:3px double var(--ink);padding-bottom:18px;margin-bottom:8px}
+  .mast-top{display:flex;justify-content:space-between;gap:16px;font-size:12px;color:var(--muted);letter-spacing:.08em;border-bottom:1px solid var(--ink);padding-bottom:9px}
+  .mast-title{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:18px 0 12px}
+  .mast-title h1{font-family:var(--serif);font-size:clamp(34px,5vw,60px);font-weight:700;letter-spacing:.06em;line-height:1.1;margin:0}
+  .mast-title h1::before{content:"";display:inline-block;width:11px;height:11px;background:var(--red);margin-right:14px;vertical-align:.22em}
+  .mast-stamp{font-family:var(--serif);font-size:13px;color:var(--blue);border:1px solid var(--blue);padding:5px 10px;white-space:nowrap;transform:rotate(-2deg)}
+  .mast-sub{font-size:13px;color:var(--muted)}
+
+  .digest{display:flex;align-items:baseline;gap:18px;padding:16px 0;border-bottom:1px solid var(--rule)}
+  .digest-label{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--blue);white-space:nowrap}
+  .digest p{margin:0;font-size:14px;color:#3B444E}
+  .digest-meta{font-size:12px;color:var(--muted);white-space:nowrap;margin-left:auto}
+
+  .feed{padding:0 32px}
+  .story{
+    display:grid; grid-template-columns:minmax(0,2.2fr) minmax(0,3fr);
+    gap:38px; align-items:center;
+    padding:20px 0; border-bottom:1px solid var(--rule);
+    color:inherit; text-decoration:none; border-bottom-width:1px;
+    transition:background .2s ease;
+  }
+  .story:hover{background:#F4F2EB}
+  .story:hover h3{color:var(--red)}
+  .story:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+  .story--flip{grid-template-columns:minmax(0,3fr) minmax(0,2.2fr)}
+  .story--flip .story-cover{order:2}
+  .story--flip .story-copy{order:1}
+
+  .story-cover{margin:0;min-width:0}
+  .story-cover img{
+    width:100%; height:auto; display:block;
+    aspect-ratio:16/9; object-fit:cover;
+    border:1px solid var(--rule);
+    transition:transform .35s ease, box-shadow .35s ease;
+  }
+  .story-cover img:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(28,37,48,.14)}
+
+  .story-copy{min-width:0}
+  .cat{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:12px;color:var(--blue);font-weight:700;letter-spacing:.03em;margin-bottom:12px}
+  .folio{font-family:var(--serif);font-size:24px;color:#B9B2A4;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;margin-right:2px}
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.03em;padding:1px 8px;border:1px solid transparent;line-height:1.7}
+  .story h3{font-family:var(--serif);font-size:clamp(21px,2.1vw,27px);line-height:1.4;margin:0 0 12px;font-weight:700;letter-spacing:.01em;color:var(--ink);transition:color .2s ease}
+  .story p{margin:0 0 16px;font-size:14px;color:var(--muted);max-width:46ch}
+  .byline{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;font-size:13px}
+  .byline a{font-size:13px}
+  .published{font-size:11.5px;color:#8A8F96;letter-spacing:.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px;padding-top:14px;border-top:3px double var(--ink);font-size:12px;color:var(--muted)}
+  @media (max-width:860px){
+    body{padding:18px 10px 40px}
+    .sheet{padding:24px 20px 30px;box-shadow:5px 5px 0 #DFDBD0}
+    .mast-title{align-items:flex-start;flex-direction:column;gap:10px}
+    .digest{flex-wrap:wrap;gap:4px 14px}
+    .digest-meta{margin-left:0}
+    .feed{padding:0}
+    .story,.story--flip{grid-template-columns:1fr;gap:14px;padding:18px 0}
+    .story--flip .story-cover,.story--flip .story-copy{order:initial}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  .tag-模型{background:#DBE6E3;color:#135B61;border-color:#ABC7C6}
+  .tag-应用{background:#DFE8E0;color:#2A6D53;border-color:#B4CEC0}
+  .tag-硬件{background:#EDE6D9;color:#835D21;border-color:#D9C8AB}
+  .tag-资本{background:#DFE4E8;color:#295283;border-color:#B3C3D4}
+  .tag-政策{background:#EFE0DB;color:#8E3B31;border-color:#DEBAB2}
+  .tag-安全{background:#E7E2E9;color:#5B4386;border-color:#C9BDD6}
+  .tag-开源{background:#DCE8E5;color:#176A71;border-color:#ACCDCD}
+  .tag-机器人{background:#ECE6D8;color:#7A5B1A;border-color:#D5C7A9}
+  .tag-自动驾驶{background:#E3E6E5;color:#415B71;border-color:#BEC7CD}
+  .tag-算力{background:#F0E3DB;color:#98492F;border-color:#E2C0B1}
+  .tag-研究{background:#E7E9DC;color:#5C6E38;border-color:#C9CFB5}
+  .tag-伦理{background:#EFE2E3;color:#8E4662;border-color:#DEBEC7}
+  .tag-产品{background:#E9E4E4;color:#6B506B;border-color:#CFC2CA}
+  .tag-能源{background:#E5E8D9;color:#526824;border-color:#C4CCAD}
+  .tag-hot{background:#F3DEDA;color:#932D20;border-color:#E3B4AC}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="/">明菜の笔记</a><a href="/ai-daily/">往期日报</a></div>
+<div class="sheet">
+  <header>
+    <div class="mast-top"><span>人工智能 · 每日要闻</span><span>2026 年 12 月 27 日 · 星期日</span></div>
+    <div class="mast-title"><h1>AI 大事件日报</h1><div class="mast-stamp">昨日发生 · 今晨读懂</div></div>
+    <div class="mast-sub">全球人工智能每日要闻 · 编辑精选</div>
+  </header>
+
+  <section class="digest">
+    <div class="digest-label">今日脉络</div>
+    <p>SK海力士提前量产HBM4E，谷歌给Gemini加密码防护，国产芯片与开源模型竞速，AI辅助网络攻击在全球金融医疗领域密集出现。</p>
+    <div class="digest-meta">14 条 · 12 个领域</div>
+  </section>
+
+  <section class="feed">
+    <a class="story" href="2026-12-27-01.html">
+      <figure class="story-cover"><img src="assets/2026-12-27/cover-01.jpg" alt="谷歌DeepMind给Gemini加密码分析防护，禁止辅助破解广泛使用的加密" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">01</span><span class="tag tag-政策">政策</span><span class="tag tag-安全">安全</span><span class="tag tag-模型">模型</span></div><h3>谷歌DeepMind给Gemini加密码分析防护，禁止辅助破解广泛使用的加密</h3><p>Google DeepMind 27日在Gemini 4 Carbon与Neon上推出密码分析防护，禁止助力破解广泛使用的加密或削弱其数学假设，同时保留后量子迁移等防御用途。</p><div class="byline"><span class="src">AI Affairs</span><time class="published" datetime="2026-12-27T15:00:00+00:00">伦敦 · 12月27日 15:00（UTC+0）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-27-02.html">
+      <figure class="story-cover"><img src="assets/2026-12-27/cover-02.jpg" alt="《自然》研究估算2025年超12.8万条幻觉引用进入科学文献" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">02</span><span class="tag tag-伦理">伦理</span><span class="tag tag-研究">研究</span></div><h3>《自然》研究估算2025年超12.8万条幻觉引用进入科学文献</h3><p>康奈尔等团队发表于《自然》的研究估算，2025年arXiv等四大平台论文中出现128193条指向不存在文章的引用，约46%从预印本转入期刊，同行评审未能拦住。</p><div class="byline"><span class="src">参考消息</span><time class="published" datetime="2026-12-27T20:30:00+08:00">北京 · 12月27日 20:30（UTC+8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-27-03.html">
+      <figure class="story-cover"><img src="assets/2026-12-27/cover-03.jpg" alt="DeepSeek与月之暗面加速转向华为芯片，减少对英伟达依赖" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">03</span><span class="tag tag-硬件">硬件</span><span class="tag tag-模型">模型</span><span class="tag tag-算力">算力</span></div><h3>DeepSeek与月之暗面加速转向华为芯片，减少对英伟达依赖</h3><p>日经亚洲26日报道，DeepSeek将华为昇腾芯片用于V4.1 Flash训练环节，月之暗面Kimi K3.2 Flash适配华为等国产芯片推理，中国AI厂商正加速转向国产算力。</p><div class="byline"><span class="src">参考消息（转引日经）</span><time class="published" datetime="2026-12-27T20:15:00+08:00">北京 · 12月27日 20:15（UTC+8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-27-04.html">
+      <figure class="story-cover"><img src="assets/2026-12-27/cover-04.jpg" alt="零次方机器人完成数亿元A轮融资，清华团队发力具身智能" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">04</span><span class="tag tag-机器人">机器人</span><span class="tag tag-资本">资本</span></div><h3>零次方机器人完成数亿元A轮融资，清华团队发力具身智能</h3><p>具身智能企业合肥零次方机器人完成数亿元A轮融资，由清科产投、国联集团、卓源亚洲等联合投资；公司2025年1月由清华智能机器人实验室团队发起创立，已推出ZERITH Z1。</p><div class="byline"><span class="src">科创板日报</span><time class="published" datetime="2026-12-27T20:07:00+08:00">合肥 · 12月27日 20:07（UTC+8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-27-05.html">
+      <figure class="story-cover"><img src="assets/2026-12-27/cover-05.jpg" alt="曦望发布推理GPU芯片启望S3，单位Token推理成本下降约九成" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">05</span><span class="tag tag-硬件">硬件</span><span class="tag tag-算力">算力</span></div><h3>曦望发布推理GPU芯片启望S3，单位Token推理成本下降约九成</h3><p>12月27日，曦望发布新一代推理GPU芯片启望S3及寰望SC3-256超节点方案，称单位Token推理成本下降约90%，并联合商汤、第四范式发起“百万Token一分钱”计划。</p><div class="byline"><span class="src">科创板日报</span><time class="published" datetime="2026-12-27T19:35:00+08:00">杭州 · 12月27日 19:35（UTC+8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-27-06.html">
+      <figure class="story-cover"><img src="assets/2026-12-27/cover-06.jpg" alt="OpenAI宣称AI证明完整版BSD猜想，8篇手稿覆盖任意数域阿贝尔簇" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">06</span><span class="tag tag-hot">热</span><span class="tag tag-研究">研究</span></div><h3>OpenAI宣称AI证明完整版BSD猜想，8篇手稿覆盖任意数域阿贝尔簇</h3><p>OpenAI科学家Dan Roberts 27日宣布，数学仓库新增8篇手稿，宣称证出数域上每个阿贝尔簇的完整BSD猜想，距上轮秩猜想仅六天，尚待同行验证。</p><div class="byline"><span class="src">腾讯新闻（律动）</span><time class="published" datetime="2026-12-27T18:30:00+08:00">北京 · 12月27日 18:30（UTC+8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-27-07.html">
+      <figure class="story-cover"><img src="assets/2026-12-27/cover-07.jpg" alt="新加坡将近期数据泄露归因AI黑客框架ARTEX，锁定部分嫌疑人" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">07</span><span class="tag tag-hot">热</span><span class="tag tag-安全">安全</span><span class="tag tag-政策">政策</span></div><h3>新加坡将近期数据泄露归因AI黑客框架ARTEX，锁定部分嫌疑人</h3><p>新加坡警方与网络安全局27日联合声明，境外犯罪者利用ARTEX等智能体攻击框架实施近期多起数据泄露，包括NHG Health约110万人信息被访问事件，并已锁定部分涉案人员身份。</p><div class="byline"><span class="src">AsiaOne</span><time class="published" datetime="2026-12-27T18:20:00+08:00">新加坡 · 12月27日 18:20（UTC+8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-27-08.html">
+      <figure class="story-cover"><img src="assets/2026-12-27/cover-08.jpg" alt="新加坡NHG Health客户系统被入侵，约110万人个人信息遭访问" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">08</span><span class="tag tag-安全">安全</span><span class="tag tag-政策">政策</span></div><h3>新加坡NHG Health客户系统被入侵，约110万人个人信息遭访问</h3><p>NHG Health与Synapxe 24日公告，未经授权者通过客户关系管理系统访问约110万人个人信息，含姓名、证件号与慢性病行政管理代码，医疗记录与银行信息未受影响。</p><div class="byline"><span class="src">TMC Insight</span><time class="published" datetime="2026-12-27T10:00:00+00:00">伦敦 · 12月27日 10:00（UTC+0）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-27-09.html">
+      <figure class="story-cover"><img src="assets/2026-12-27/cover-09.jpg" alt="黄仁勋称英伟达将成为前沿AI模型公司，Nemotron 4明年年初推出" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">09</span><span class="tag tag-模型">模型</span><span class="tag tag-开源">开源</span><span class="tag tag-算力">算力</span></div><h3>黄仁勋称英伟达将成为前沿AI模型公司，Nemotron 4明年年初推出</h3><p>黄仁勋在《No Priors》播客称，英伟达将推Nemotron 4开放模型并成为前沿AI模型公司，首版预计2027年初面世，联手Mistral等挑战OpenAI。</p><div class="byline"><span class="src">36氪（网易转载）</span><time class="published" datetime="2026-12-27T14:00:00+08:00">北京 · 12月27日 14:00（UTC+8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-27-10.html">
+      <figure class="story-cover"><img src="assets/2026-12-27/cover-10.jpg" alt="SK海力士完成HBM4E开发并提前量产，8层32GB引脚速率超16Gbps" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">10</span><span class="tag tag-hot">热</span><span class="tag tag-硬件">硬件</span><span class="tag tag-算力">算力</span></div><h3>SK海力士完成HBM4E开发并提前量产，8层32GB引脚速率超16Gbps</h3><p>SK海力士12月27日宣布完成面向AI的下一代HBM4E开发并启动量产，首批为8层32GB产品，引脚速率超16Gbps、能效较HBM4提升20%以上，早于三星抢占AI存力供应。</p><div class="byline"><span class="src">SK海力士新闻室</span><time class="published" datetime="2026-12-27T09:00:00+09:00">首尔 · 12月27日 09:00（UTC+9）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-27-11.html">
+      <figure class="story-cover"><img src="assets/2026-12-27/cover-11.jpg" alt="超50家支付机构银企直连端口遭AI攻击，有企业被划走数百万元" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">11</span><span class="tag tag-hot">热</span><span class="tag tag-安全">安全</span><span class="tag tag-资本">资本</span></div><h3>超50家支付机构银企直连端口遭AI攻击，有企业被划走数百万元</h3><p>财新披露，50多家第三方支付机构银企直连端口结算账户遭利用AI工具入侵，个别企业账户资金被违规划转数百万元，金蝶、用友紧急提示风险，央行发出网络安全提示。</p><div class="byline"><span class="src">财新（转载）</span><time class="published" datetime="2026-12-26T18:56:00+08:00">北京 · 12月26日 18:56（UTC+8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-27-12.html">
+      <figure class="story-cover"><img src="assets/2026-12-27/cover-12.jpg" alt="韩媒称三星明年CES首发人形机器人，HR与HE两款并表演K-pop舞蹈" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">12</span><span class="tag tag-机器人">机器人</span><span class="tag tag-硬件">硬件</span></div><h3>韩媒称三星明年CES首发人形机器人，HR与HE两款并表演K-pop舞蹈</h3><p>韩媒每日经济报道，三星将在CES 2027首发自研Human Reference与Human Extreme两款人形机器人，并安排多台机器人同步表演K-pop舞蹈，已请编舞师监督。</p><div class="byline"><span class="src">IT之家</span><time class="published" datetime="2026-12-26T09:30:00+08:00">北京 · 12月26日 09:30（UTC+8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-27-13.html">
+      <figure class="story-cover"><img src="assets/2026-12-27/cover-13.jpg" alt="腾讯混元发布世界模型Hy World 3，可生成可探索、可编辑的3D场景" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">13</span><span class="tag tag-模型">模型</span><span class="tag tag-应用">应用</span></div><h3>腾讯混元发布世界模型Hy World 3，可生成可探索、可编辑的3D场景</h3><p>腾讯混元推出Hy World 3，输入文字或图片即可生成可自由探索的3D世界，并支持用编程智能体拆分与替换场景物体；官方对比称其整体评价领先Marble 1.1-Plus等竞品。</p><div class="byline"><span class="src">凤凰网科技（腾讯新闻）</span><time class="published" datetime="2026-12-22T17:44:00+08:00">北京 · 12月22日 17:44（UTC+8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-27-14.html">
+      <figure class="story-cover"><img src="assets/2026-12-27/cover-14.jpg" alt="美团发布新版小美个人助理，推出AI钱包支持授权内自动支付" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">14</span><span class="tag tag-产品">产品</span><span class="tag tag-应用">应用</span></div><h3>美团发布新版小美个人助理，推出AI钱包支持授权内自动支付</h3><p>美团12月21日推出基于Personal Agent架构的全新“小美”App，具备持续记忆、跨时间执行能力，并上线AI钱包，用户可设预算上限，超限操作需二次确认。</p><div class="byline"><span class="src">美团官方新闻</span><time class="published" datetime="2026-12-21T10:00:00+08:00">北京 · 12月21日 10:00（UTC+8）</time></div></div>
+    </a>
+  </section>
+
+  <footer><span>AI 大事件日报 · 2026-12-27</span><span>14 条 · 12 个领域</span></footer>
+</div>
+</body>
+</html>

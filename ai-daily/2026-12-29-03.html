@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>摩尔线程发布旗舰GPU MTT S6000与十万卡级智算集群方案 · AI 大事件日报</title>
+<meta name="description" content="摩尔线程12月29日在MDC 2026发布旗舰GPU MTT S6000与夸娥十万卡级集群方案，称AI算力较上一代S5000提升3倍。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="摩尔线程发布旗舰GPU MTT S6000与十万卡级智算集群方案 · AI 大事件日报">
+<meta property="og:description" content="摩尔线程12月29日在MDC 2026发布旗舰GPU MTT S6000与夸娥十万卡级集群方案，称AI算力较上一代S5000提升3倍。">
+<meta property="og:image" content="https://www.zj183.top/ai-daily/assets/2026-12-29/cover-03.jpg">
+<style>
+  :root{
+    --paper:#FAF9F5; --page:#EBE8E0; --ink:#1C2530; --muted:#626A73;
+    --rule:#D9D5CA; --red:#B23A2B; --blue:#2B4B63;
+    --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+    --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--page);color:var(--ink);font-family:var(--sans);line-height:1.75;padding:26px 16px 60px}
+  .sheet{max-width:1080px;margin:0 auto;background:var(--paper);border:1px solid #D4D0C4;box-shadow:9px 9px 0 #DFDBD0;padding:32px 50px 42px}
+  .topbar{max-width:1080px;margin:0 auto 12px;display:flex;justify-content:space-between;font-size:12px;color:#8C8578}
+  .topbar a{color:inherit;text-decoration:none;border-bottom:1px solid #CFC9BC}
+  a{color:var(--red);text-decoration:none;border-bottom:1px solid #D6A69E}
+  a:hover{border-bottom-color:var(--red)}
+  a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+  .crumb{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);padding-bottom:14px;border-bottom:1px solid var(--ink)}
+  .crumb a{color:var(--muted);border:0}
+  .crumb a:hover{color:var(--red)}
+  .crumb .sep{color:var(--rule)}
+
+  /* 标题：铺满整宽，不再限制字数 */
+  .head{padding:22px 0 20px}
+  .meta-top{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.03em;padding:2px 9px;border:1px solid transparent;line-height:1.7}
+  .stats{font-size:11.5px;color:#8A8F96}
+  h1{font-family:var(--serif);font-size:clamp(30px,3.5vw,44px);line-height:1.32;margin:0;font-weight:700;letter-spacing:.005em}
+
+  /* 封面占 2/3；右栏绝对定位锁死为封面高度，绝不撑高行高 */
+  .band{position:relative;padding:0 0 26px;border-bottom:1px solid var(--ink);
+    --aside-w:calc((100% - 34px) / 3.06);padding-right:calc(var(--aside-w) + 34px)}
+  .band-cover{display:block}
+  .band-cover img{width:100%;height:auto;display:block;border:1px solid var(--rule)}
+
+  .band-info{position:absolute;top:0;right:0;bottom:26px;width:var(--aside-w);
+    border-left:1px solid var(--rule);padding-left:30px;overflow:hidden;
+    display:flex;flex-direction:column;justify-content:flex-start;gap:18px;
+    font-size:12.5px;line-height:1.62}
+  .info-block{margin-bottom:0}
+  .info-label{font-size:10px;color:var(--muted);letter-spacing:.12em;margin-bottom:6px}
+  .info-sum{color:#3B444E;line-height:1.7;font-size:12.5px;overflow:hidden;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+  .toc-list{margin:0;padding-left:0;list-style:none;counter-reset:toc;color:#3B444E}
+  .toc-list li{position:relative;padding-left:24px;margin-bottom:5px;line-height:1.5;counter-increment:toc;font-size:12.5px}
+  .toc-list li:last-child{margin-bottom:0}
+  .toc-list li::before{content:counter(toc,decimal-leading-zero);position:absolute;left:0;top:.1em;font-size:10.5px;color:#A9A296;font-variant-numeric:tabular-nums}
+  .info-link{display:inline-block;max-width:100%;font-size:12px;line-height:1.55;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
+  .info-meta{font-size:11.5px;color:#8A8F96;font-variant-numeric:tabular-nums;line-height:1.6;margin-top:2px}
+
+  /* 正文：铺满整宽，左右留小间距，首行缩进 */
+  .article{padding:30px 4px 8px;font-size:16.5px;line-height:1.95;color:#28313B}
+  .article p{margin:0 0 18px;text-indent:2em}
+  .article p.lede{text-indent:2em}
+  .article h2{font-family:var(--serif);font-size:20px;margin:34px 0 14px;padding-left:12px;border-left:3px solid var(--red);line-height:1.5;text-indent:0}
+  .article blockquote{margin:26px 0;padding:18px 22px;border-left:3px solid var(--rule);background:#F4F2EB;font-family:var(--serif);font-size:17px;color:#3B444E;text-indent:0}
+  .article ul.fact-list{margin:0 0 22px;padding-left:20px}
+  .article ul.fact-list li{margin-bottom:8px;text-indent:0}
+  .article p:last-child{margin-bottom:0}
+  .article p.pending{font-size:13.5px;color:var(--muted);padding-top:4px;text-indent:0}
+
+  .source-box{margin-top:28px;padding-top:16px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted)}
+  .source-box a{font-size:13px}
+
+  .pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px;padding-top:24px;border-top:3px double var(--ink)}
+  .nav-card{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border:1px solid var(--rule);text-decoration:none;border-bottom-width:1px;transition:background .2s ease,border-color .2s ease}
+  .nav-card:hover{background:#F4F2EB;border-color:var(--ink)}
+  .nav-card.is-empty{opacity:.45;pointer-events:none}
+  .nav-dir{font-size:11.5px;color:var(--muted);letter-spacing:.04em}
+  .nav-title{font-family:var(--serif);font-size:14.5px;line-height:1.5;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .nav-next{text-align:right;align-items:flex-end}
+
+  footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--rule);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+  @media (max-width:900px){
+    .band{grid-template-columns:1fr;gap:20px}
+    .band-info{border-left:0;border-top:1px solid var(--rule);padding:18px 0 0}
+    .info-block{margin-bottom:14px}
+  }
+  @media (max-width:760px){
+    body{padding:16px 10px 40px}
+    .sheet{padding:24px 20px 30px;box-shadow:5px 5px 0 #DFDBD0}
+    .article{font-size:15.5px;line-height:1.9;padding:24px 0 6px}
+    .pager{grid-template-columns:1fr}
+    .nav-next{text-align:left;align-items:flex-start}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  .tag-模型{background:#DBE6E3;color:#135B61;border-color:#ABC7C6}
+  .tag-应用{background:#DFE8E0;color:#2A6D53;border-color:#B4CEC0}
+  .tag-硬件{background:#EDE6D9;color:#835D21;border-color:#D9C8AB}
+  .tag-资本{background:#DFE4E8;color:#295283;border-color:#B3C3D4}
+  .tag-政策{background:#EFE0DB;color:#8E3B31;border-color:#DEBAB2}
+  .tag-安全{background:#E7E2E9;color:#5B4386;border-color:#C9BDD6}
+  .tag-开源{background:#DCE8E5;color:#176A71;border-color:#ACCDCD}
+  .tag-机器人{background:#ECE6D8;color:#7A5B1A;border-color:#D5C7A9}
+  .tag-自动驾驶{background:#E3E6E5;color:#415B71;border-color:#BEC7CD}
+  .tag-算力{background:#F0E3DB;color:#98492F;border-color:#E2C0B1}
+  .tag-研究{background:#E7E9DC;color:#5C6E38;border-color:#C9CFB5}
+  .tag-伦理{background:#EFE2E3;color:#8E4662;border-color:#DEBEC7}
+  .tag-产品{background:#E9E4E4;color:#6B506B;border-color:#CFC2CA}
+  .tag-能源{background:#E5E8D9;color:#526824;border-color:#C4CCAD}
+  .tag-hot{background:#F3DEDA;color:#932D20;border-color:#E3B4AC}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="/">明菜の笔记</a><a href="/ai-daily/">往期日报</a></div>
+<div class="sheet">
+  <div class="crumb">
+    <a href="/ai-daily/">AI 大事件日报</a><span class="sep">/</span>
+    <a href="2026-12-29.html">2026 年 12 月 29 日</a><span class="sep">/</span>
+    <span>第 03 条</span>
+  </div>
+
+  <header class="head">
+    <div class="meta-top"><span class="tag tag-hot">热</span><span class="tag tag-硬件">硬件</span><span class="tag tag-算力">算力</span><span class="stats">629 字 · 约 2 分钟</span></div>
+    <h1>摩尔线程发布旗舰GPU MTT S6000与十万卡级智算集群方案</h1>
+  </header>
+
+  <section class="band">
+    <div class="band-cover">
+      <img src="assets/2026-12-29/cover-03.jpg" alt="摩尔线程发布旗舰GPU MTT S6000与十万卡级智算集群方案" loading="lazy">
+    </div>
+    <aside class="band-info">
+      <div class="info-block">
+        <div class="info-label">导读</div>
+        <div class="info-sum">摩尔线程12月29日在MDC 2026发布旗舰GPU MTT S6000与夸娥十万卡级集群方案，称AI算力较上一代S5000提升3倍。</div>
+      </div>
+      <div class="info-block"><div class="info-label">目录</div><ol class="toc-list"><li>从头牌芯片到集群的算力路线</li><li>国产算力训练国产模型的进展</li><li>性能对比与尚未兑现的订单</li></ol></div>
+      <div class="info-block">
+        <div class="info-label">原文·时区</div>
+        <a class="info-link" href="https://www.thepaper.cn/newsDetail_forward_34806615" target="_blank" rel="noopener">澎湃新闻</a>
+        <div class="info-meta">北京 · 12月29日 14:00（UTC+8）</div>
+      </div>
+    </aside>
+  </section>
+
+  <div class="article">
+<p>12月29日，摩尔线程在北京举行2026 MUSA开发者大会，发布新一代旗舰GPU MTT S6000，以及基于其打造的服务器MTT SGX6000H、超节点MTT C256，并同步发布夸娥（KUAE）十万卡级智算集群方案，面向十万亿参数级模型训练。</p>
+<h2>从头牌芯片到集群的算力路线</h2>
+<p>MTT S6000原生支持FP4至FP64全精度计算，AI算力达上一代S5000的3倍；SGX6000H单机集成16颗GPU，同配置下整机训练性能为上一代SGX5000的5倍。C256超节点单层全互联256颗GPU，采用液冷与整机柜交付，支持模块化扩展。夸娥集群AI总算力240 EFLOPS，系统内存25PB、存储350PB，集群稳定性预计95%以上，配套训练套件支持断点续训与异常回滚。</p>
+<h2>国产算力训练国产模型的进展</h2>
+<p>摩尔线程称已联合之江实验室在1.2万张卡集群上预训练1.188万亿参数MoE模型，并与国家级实验室完成2360亿参数科学基础模型训练。大会同时宣布全国产化“庐山”工程，覆盖芯片设计、晶圆制造、封装测试、模组、服务器、超节点到智算集群全链条，并发布推理GPU MTT T1000与全功能显卡MTT S180。</p>
+<h2>性能对比与尚未兑现的订单</h2>
+<p>现场对标的对手是GB300 NVL72等国际旗舰产品：C256运行Kimi K3.1 Pro的吞吐量可达对比对象106%，DeepSeek V4.1 Flash解码整机吞吐约为其1.42倍。不过公司公告此前也说明，S6000等新品仍处客户对接阶段，尚未形成销售收入。</p>
+  </div>
+
+  <nav class="pager">
+    <a class="nav-card nav-prev" href="2026-12-29-02.html"><span class="nav-dir">上一篇 · 02</span><span class="nav-title">Anthropic工程师就Claude“系统指纹检测”范围过宽致歉</span></a>
+    <a class="nav-card nav-next" href="2026-12-29-04.html"><span class="nav-dir">下一篇 · 04</span><span class="nav-title">Sand AI开源MAGI-2视频模型，4820亿参数支持原生音画同步</span></a>
+  </nav>
+
+  <footer><span>AI 大事件日报 · 2026-12-29</span><span>第 03 / 15 条</span></footer>
+</div>
+</body>
+</html>

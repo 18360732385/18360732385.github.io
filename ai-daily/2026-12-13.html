@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 大事件日报 · 2026-12-13</title>
+<meta name="description" content="类脑芯片公司时识科技完成数亿元C轮融资，视觉芯片已送样">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI 大事件日报 · 2026-12-13">
+<meta property="og:description" content="类脑芯片公司时识科技完成数亿元C轮融资，视觉芯片已送样">
+<meta property="og:image" content="https://www.zj183.top/ai-daily/assets/2026-12-13/share.jpg">
+<style>
+  :root{
+    --paper:#FAF9F5; --page:#EBE8E0; --ink:#1C2530; --muted:#626A73;
+    --rule:#D9D5CA; --red:#B23A2B; --blue:#2B4B63;
+    --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+    --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--page);color:var(--ink);font-family:var(--sans);line-height:1.7;padding:28px 16px 64px}
+  .sheet{max-width:1240px;margin:0 auto;background:var(--paper);border:1px solid #D4D0C4;box-shadow:9px 9px 0 #DFDBD0;padding:40px 52px 44px}
+  .topbar{max-width:1240px;margin:0 auto 12px;display:flex;justify-content:space-between;font-size:12px;color:#8C8578}
+  .topbar a{color:inherit;text-decoration:none;border-bottom:1px solid #CFC9BC}
+  a{color:var(--red);text-decoration:none;border-bottom:1px solid #D6A69E}
+  a:hover{border-bottom-color:var(--red)}
+  a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+  header{border-bottom:3px double var(--ink);padding-bottom:18px;margin-bottom:8px}
+  .mast-top{display:flex;justify-content:space-between;gap:16px;font-size:12px;color:var(--muted);letter-spacing:.08em;border-bottom:1px solid var(--ink);padding-bottom:9px}
+  .mast-title{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:18px 0 12px}
+  .mast-title h1{font-family:var(--serif);font-size:clamp(34px,5vw,60px);font-weight:700;letter-spacing:.06em;line-height:1.1;margin:0}
+  .mast-title h1::before{content:"";display:inline-block;width:11px;height:11px;background:var(--red);margin-right:14px;vertical-align:.22em}
+  .mast-stamp{font-family:var(--serif);font-size:13px;color:var(--blue);border:1px solid var(--blue);padding:5px 10px;white-space:nowrap;transform:rotate(-2deg)}
+  .mast-sub{font-size:13px;color:var(--muted)}
+
+  .digest{display:flex;align-items:baseline;gap:18px;padding:16px 0;border-bottom:1px solid var(--rule)}
+  .digest-label{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--blue);white-space:nowrap}
+  .digest p{margin:0;font-size:14px;color:#3B444E}
+  .digest-meta{font-size:12px;color:var(--muted);white-space:nowrap;margin-left:auto}
+
+  .feed{padding:0 32px}
+  .story{
+    display:grid; grid-template-columns:minmax(0,2.2fr) minmax(0,3fr);
+    gap:38px; align-items:center;
+    padding:20px 0; border-bottom:1px solid var(--rule);
+    color:inherit; text-decoration:none; border-bottom-width:1px;
+    transition:background .2s ease;
+  }
+  .story:hover{background:#F4F2EB}
+  .story:hover h3{color:var(--red)}
+  .story:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+  .story--flip{grid-template-columns:minmax(0,3fr) minmax(0,2.2fr)}
+  .story--flip .story-cover{order:2}
+  .story--flip .story-copy{order:1}
+
+  .story-cover{margin:0;min-width:0}
+  .story-cover img{
+    width:100%; height:auto; display:block;
+    aspect-ratio:16/9; object-fit:cover;
+    border:1px solid var(--rule);
+    transition:transform .35s ease, box-shadow .35s ease;
+  }
+  .story-cover img:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(28,37,48,.14)}
+
+  .story-copy{min-width:0}
+  .cat{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:12px;color:var(--blue);font-weight:700;letter-spacing:.03em;margin-bottom:12px}
+  .folio{font-family:var(--serif);font-size:24px;color:#B9B2A4;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;margin-right:2px}
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.03em;padding:1px 8px;border:1px solid transparent;line-height:1.7}
+  .story h3{font-family:var(--serif);font-size:clamp(21px,2.1vw,27px);line-height:1.4;margin:0 0 12px;font-weight:700;letter-spacing:.01em;color:var(--ink);transition:color .2s ease}
+  .story p{margin:0 0 16px;font-size:14px;color:var(--muted);max-width:46ch}
+  .byline{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;font-size:13px}
+  .byline a{font-size:13px}
+  .published{font-size:11.5px;color:#8A8F96;letter-spacing:.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px;padding-top:14px;border-top:3px double var(--ink);font-size:12px;color:var(--muted)}
+  @media (max-width:860px){
+    body{padding:18px 10px 40px}
+    .sheet{padding:24px 20px 30px;box-shadow:5px 5px 0 #DFDBD0}
+    .mast-title{align-items:flex-start;flex-direction:column;gap:10px}
+    .digest{flex-wrap:wrap;gap:4px 14px}
+    .digest-meta{margin-left:0}
+    .feed{padding:0}
+    .story,.story--flip{grid-template-columns:1fr;gap:14px;padding:18px 0}
+    .story--flip .story-cover,.story--flip .story-copy{order:initial}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  .tag-模型{background:#DBE6E3;color:#135B61;border-color:#ABC7C6}
+  .tag-应用{background:#DFE8E0;color:#2A6D53;border-color:#B4CEC0}
+  .tag-硬件{background:#EDE6D9;color:#835D21;border-color:#D9C8AB}
+  .tag-资本{background:#DFE4E8;color:#295283;border-color:#B3C3D4}
+  .tag-政策{background:#EFE0DB;color:#8E3B31;border-color:#DEBAB2}
+  .tag-安全{background:#E7E2E9;color:#5B4386;border-color:#C9BDD6}
+  .tag-开源{background:#DCE8E5;color:#176A71;border-color:#ACCDCD}
+  .tag-机器人{background:#ECE6D8;color:#7A5B1A;border-color:#D5C7A9}
+  .tag-自动驾驶{background:#E3E6E5;color:#415B71;border-color:#BEC7CD}
+  .tag-算力{background:#F0E3DB;color:#98492F;border-color:#E2C0B1}
+  .tag-研究{background:#E7E9DC;color:#5C6E38;border-color:#C9CFB5}
+  .tag-伦理{background:#EFE2E3;color:#8E4662;border-color:#DEBEC7}
+  .tag-产品{background:#E9E4E4;color:#6B506B;border-color:#CFC2CA}
+  .tag-能源{background:#E5E8D9;color:#526824;border-color:#C4CCAD}
+  .tag-hot{background:#F3DEDA;color:#932D20;border-color:#E3B4AC}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="/">明菜の笔记</a><a href="/ai-daily/">往期日报</a></div>
+<div class="sheet">
+  <header>
+    <div class="mast-top"><span>人工智能 · 每日要闻</span><span>2026 年 12 月 13 日 · 星期日</span></div>
+    <div class="mast-title"><h1>AI 大事件日报</h1><div class="mast-stamp">昨日发生 · 今晨读懂</div></div>
+    <div class="mast-sub">全球人工智能每日要闻 · 编辑精选</div>
+  </header>
+
+  <section class="digest">
+    <div class="digest-label">今日脉络</div>
+    <p>英国发布前沿AI安全指南，华为昇腾出货破百万；开源视觉、数学推理与智能体治理并进，AI基建热潮遭遇客户缺位的现实检验。</p>
+    <div class="digest-meta">12 条 · 13 个领域</div>
+  </section>
+
+  <section class="feed">
+    <a class="story" href="2026-12-13-01.html">
+      <figure class="story-cover"><img src="assets/2026-12-13/cover-01.jpg" alt="类脑芯片公司时识科技完成数亿元C轮融资，视觉芯片已送样" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">01</span><span class="tag tag-资本">资本</span><span class="tag tag-硬件">硬件</span></div><h3>类脑芯片公司时识科技完成数亿元C轮融资，视觉芯片已送样</h3><p>类脑芯片企业时识科技完成数亿元人民币C轮融资，资金将用于技术研发与产品化。其类脑视觉芯片Aeveon已向多家企业送样。在基础模型融资趋谨慎之际，低功耗类脑硬件仍获资本加注。</p><div class="byline"><span class="src">每日AIGC早报（腾讯新闻）</span><time class="published" datetime="2026-12-13T10:00:00+08:00">中国香港 · 12月13日 10:00（UTC+8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-13-02.html">
+      <figure class="story-cover"><img src="assets/2026-12-13/cover-02.jpg" alt="英国AISI发布首批前沿AI模型安全开发技术指南并征求意见" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">02</span><span class="tag tag-政策">政策</span><span class="tag tag-安全">安全</span></div><h3>英国AISI发布首批前沿AI模型安全开发技术指南并征求意见</h3><p>英国人工智能安全研究所发布首批前沿AI模型安全开发指南，覆盖高风险内部应用监控、自动化研发透明度、重大项目风险记录三大领域，要求开发者给出可验证安全声明并指定责任高管。</p><div class="byline"><span class="src">IT之家（搜狐转载）</span><time class="published" datetime="2026-12-13T08:42:00+08:00">北京 · 12月13日 08:42（UTC+8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-13-03.html">
+      <figure class="story-cover"><img src="assets/2026-12-13/cover-03.jpg" alt="月之暗面Kimi K3.1 Pro完成华为昇腾超节点训推适配" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">03</span><span class="tag tag-算力">算力</span><span class="tag tag-模型">模型</span></div><h3>月之暗面Kimi K3.1 Pro完成华为昇腾超节点训推适配</h3><p>月之暗面宣布Kimi K3.1 Pro完成华为昇腾超节点训推适配。该模型为K3.1首版，拥有2.8万亿参数，原生支持视觉理解与百万token上下文，标志国产大模型与算力协同。</p><div class="byline"><span class="src">IT之家（网易转载）</span><time class="published" datetime="2026-12-13T07:40:12+08:00">北京 · 12月13日 07:40（UTC+8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-13-04.html">
+      <figure class="story-cover"><img src="assets/2026-12-13/cover-04.jpg" alt="华为昇腾2026年AI产品出货超百万台，营收有望首破万亿元" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">04</span><span class="tag tag-硬件">硬件</span><span class="tag tag-算力">算力</span></div><h3>华为昇腾2026年AI产品出货超百万台，营收有望首破万亿元</h3><p>华为轮值董事长徐直军透露，2026年昇腾AI产品出货已超100万台，超出年初预期。他预计销售额五年增长十倍，全年营收有望突破1万亿元，超过2020年历史峰值。</p><div class="byline"><span class="src">The Next Web</span><time class="published" datetime="2026-12-12T10:27:00+00:00">伦敦 · 12月12日 10:27（UTC+0）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-13-05.html">
+      <figure class="story-cover"><img src="assets/2026-12-13/cover-05.jpg" alt="Zoox前CEO发布可变形配送机器人Roobot，单次成本约20美分" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">05</span><span class="tag tag-机器人">机器人</span><span class="tag tag-产品">产品</span></div><h3>Zoox前CEO发布可变形配送机器人Roobot，单次成本约20美分</h3><p>Zoox前CEO在旧金山发布配送机器人Roobot，研发四年，可在直立与车轮形态间切换，最高时速25英里、载重22磅。公司不收配送费，仅向餐厅收10%平台费，称单次成本约20美分。</p><div class="byline"><span class="src">TechCrunch</span><time class="published" datetime="2026-12-11T16:11:00-08:00">旧金山 · 12月11日 16:11（UTC−8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-13-06.html">
+      <figure class="story-cover"><img src="assets/2026-12-13/cover-06.jpg" alt="OpenAI放出748篇数学手稿预印本，宣称证明abc猜想等难题" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">06</span><span class="tag tag-研究">研究</span><span class="tag tag-模型">模型</span></div><h3>OpenAI放出748篇数学手稿预印本，宣称证明abc猜想等难题</h3><p>OpenAI在openai/math发布预印本，含748篇手稿、379个结果族，均由内部模型产出，约42%结论附Lean形式化证明，其中专文宣称证明abc猜想引发可靠性讨论。</p><div class="byline"><span class="src">OpenAI Math 仓库</span><time class="published" datetime="2026-12-11T10:00:00-08:00">旧金山 · 12月11日 10:00（UTC−8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-13-07.html">
+      <figure class="story-cover"><img src="assets/2026-12-13/cover-07.jpg" alt="艾伦研究所开源Molmo 3，3D空间理解评测超越大型商业模型" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">07</span><span class="tag tag-开源">开源</span><span class="tag tag-研究">研究</span></div><h3>艾伦研究所开源Molmo 3，3D空间理解评测超越大型商业模型</h3><p>艾伦研究所开源Molmo 3的4B与8B版本，权重、代码与训练数据全部公开。该模型主攻图像空间理解，可估算距离、判断表面朝向并跨视角匹配点，单点距离估计接近真值比例达83%。</p><div class="byline"><span class="src">The Decoder</span><time class="published" datetime="2026-12-11T10:00:00-08:00">西雅图 · 12月11日 10:00（UTC−8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-13-08.html">
+      <figure class="story-cover"><img src="assets/2026-12-13/cover-08.jpg" alt="得州电网称429个拟建数据中心中67%尚未落实客户，引发质疑" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">08</span><span class="tag tag-能源">能源</span><span class="tag tag-算力">算力</span></div><h3>得州电网称429个拟建数据中心中67%尚未落实客户，引发质疑</h3><p>得州电力可靠性委员会报告显示，申请接入电网的429个数据中心项目中286个尚未找到客户，占比约67%。18个项目因未达标被推迟，涉及约11吉瓦用电需求，暴露AI基建与现实的落差。</p><div class="byline"><span class="src">财联社（新浪财经转载）</span><time class="published" datetime="2026-12-12T01:50:03+08:00">北京 · 12月12日 01:50（UTC+8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-13-09.html">
+      <figure class="story-cover"><img src="assets/2026-12-13/cover-09.jpg" alt="商汤开源实时数字人模型SenseNova Realita，可连续直播24小时" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">09</span><span class="tag tag-开源">开源</span><span class="tag tag-应用">应用</span></div><h3>商汤开源实时数字人模型SenseNova Realita，可连续直播24小时</h3><p>商汤开源实时交互数字人模型SenseNova Realita并上线API，凭一张照片和语音即可边播边改生成24fps视频，动作指令最快0.7秒更新，长时测试可连续生成超24小时。</p><div class="byline"><span class="src">量子位</span><time class="published" datetime="2026-12-11T21:53:48+08:00">北京 · 12月11日 21:53（UTC+8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-13-10.html">
+      <figure class="story-cover"><img src="assets/2026-12-13/cover-10.jpg" alt="MiniMax分级开放内部模型MIM，密码分析解出55个公开难题" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">10</span><span class="tag tag-模型">模型</span><span class="tag tag-安全">安全</span></div><h3>MiniMax分级开放内部模型MIM，密码分析解出55个公开难题</h3><p>MiniMax开启内部模型MIM小范围内测，仅向受信任科研机构与企业分级开放。密码分析测试中累计解出94个挑战实例，其中55个此前无公开解，部分任务提速逾4万倍。</p><div class="byline"><span class="src">量子位</span><time class="published" datetime="2026-12-11T18:59:39+08:00">北京 · 12月11日 18:59（UTC+8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-13-11.html">
+      <figure class="story-cover"><img src="assets/2026-12-13/cover-11.jpg" alt="EY调查：99%企业AI智能体曾出错，仅6%能有效监控并恢复" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">11</span><span class="tag tag-伦理">伦理</span><span class="tag tag-安全">安全</span></div><h3>EY调查：99%企业AI智能体曾出错，仅6%能有效监控并恢复</h3><p>EY与牛津经济研究院调查1754名企业高管发现，99%的组织过去一年出现AI智能体失误或险情，41%允许智能体批准重大决策，但仅6%具备监控并回退错误的控制链。</p><div class="byline"><span class="src">Fortune</span><time class="published" datetime="2026-12-11T02:55:00-05:00">纽约 · 12月11日 02:55（UTC−5）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-13-12.html">
+      <figure class="story-cover"><img src="assets/2026-12-13/cover-12.jpg" alt="SpaceX500亿美元6吉瓦数据中心Colossus3获关键用地许可" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">12</span><span class="tag tag-能源">能源</span><span class="tag tag-算力">算力</span></div><h3>SpaceX500亿美元6吉瓦数据中心Colossus3获关键用地许可</h3><p>SpaceX拟投资500亿美元在亚利桑那州建6吉瓦AI数据中心Colossus 3，县规划委员会以7比2通过用地许可。项目分四期、最多九栋计算大楼，开工前仍需监事会等监管机构批准。</p><div class="byline"><span class="src">财联社·科创板日报</span><time class="published" datetime="2026-12-10T19:22:00+08:00">上海 · 12月10日 19:22（UTC+8）</time></div></div>
+    </a>
+  </section>
+
+  <footer><span>AI 大事件日报 · 2026-12-13</span><span>12 条 · 13 个领域</span></footer>
+</div>
+</body>
+</html>

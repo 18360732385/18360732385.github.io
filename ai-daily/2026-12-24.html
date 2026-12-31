@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 大事件日报 · 2026-12-24</title>
+<meta name="description" content="西湖大学联合阿里达摩院用AI研发帕金森新药获FDA临床许可">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI 大事件日报 · 2026-12-24">
+<meta property="og:description" content="西湖大学联合阿里达摩院用AI研发帕金森新药获FDA临床许可">
+<meta property="og:image" content="https://www.zj183.top/ai-daily/assets/2026-12-24/share.jpg">
+<style>
+  :root{
+    --paper:#FAF9F5; --page:#EBE8E0; --ink:#1C2530; --muted:#626A73;
+    --rule:#D9D5CA; --red:#B23A2B; --blue:#2B4B63;
+    --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+    --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--page);color:var(--ink);font-family:var(--sans);line-height:1.7;padding:28px 16px 64px}
+  .sheet{max-width:1240px;margin:0 auto;background:var(--paper);border:1px solid #D4D0C4;box-shadow:9px 9px 0 #DFDBD0;padding:40px 52px 44px}
+  .topbar{max-width:1240px;margin:0 auto 12px;display:flex;justify-content:space-between;font-size:12px;color:#8C8578}
+  .topbar a{color:inherit;text-decoration:none;border-bottom:1px solid #CFC9BC}
+  a{color:var(--red);text-decoration:none;border-bottom:1px solid #D6A69E}
+  a:hover{border-bottom-color:var(--red)}
+  a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+  header{border-bottom:3px double var(--ink);padding-bottom:18px;margin-bottom:8px}
+  .mast-top{display:flex;justify-content:space-between;gap:16px;font-size:12px;color:var(--muted);letter-spacing:.08em;border-bottom:1px solid var(--ink);padding-bottom:9px}
+  .mast-title{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:18px 0 12px}
+  .mast-title h1{font-family:var(--serif);font-size:clamp(34px,5vw,60px);font-weight:700;letter-spacing:.06em;line-height:1.1;margin:0}
+  .mast-title h1::before{content:"";display:inline-block;width:11px;height:11px;background:var(--red);margin-right:14px;vertical-align:.22em}
+  .mast-stamp{font-family:var(--serif);font-size:13px;color:var(--blue);border:1px solid var(--blue);padding:5px 10px;white-space:nowrap;transform:rotate(-2deg)}
+  .mast-sub{font-size:13px;color:var(--muted)}
+
+  .digest{display:flex;align-items:baseline;gap:18px;padding:16px 0;border-bottom:1px solid var(--rule)}
+  .digest-label{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--blue);white-space:nowrap}
+  .digest p{margin:0;font-size:14px;color:#3B444E}
+  .digest-meta{font-size:12px;color:var(--muted);white-space:nowrap;margin-left:auto}
+
+  .feed{padding:0 32px}
+  .story{
+    display:grid; grid-template-columns:minmax(0,2.2fr) minmax(0,3fr);
+    gap:38px; align-items:center;
+    padding:20px 0; border-bottom:1px solid var(--rule);
+    color:inherit; text-decoration:none; border-bottom-width:1px;
+    transition:background .2s ease;
+  }
+  .story:hover{background:#F4F2EB}
+  .story:hover h3{color:var(--red)}
+  .story:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+  .story--flip{grid-template-columns:minmax(0,3fr) minmax(0,2.2fr)}
+  .story--flip .story-cover{order:2}
+  .story--flip .story-copy{order:1}
+
+  .story-cover{margin:0;min-width:0}
+  .story-cover img{
+    width:100%; height:auto; display:block;
+    aspect-ratio:16/9; object-fit:cover;
+    border:1px solid var(--rule);
+    transition:transform .35s ease, box-shadow .35s ease;
+  }
+  .story-cover img:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(28,37,48,.14)}
+
+  .story-copy{min-width:0}
+  .cat{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:12px;color:var(--blue);font-weight:700;letter-spacing:.03em;margin-bottom:12px}
+  .folio{font-family:var(--serif);font-size:24px;color:#B9B2A4;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;margin-right:2px}
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.03em;padding:1px 8px;border:1px solid transparent;line-height:1.7}
+  .story h3{font-family:var(--serif);font-size:clamp(21px,2.1vw,27px);line-height:1.4;margin:0 0 12px;font-weight:700;letter-spacing:.01em;color:var(--ink);transition:color .2s ease}
+  .story p{margin:0 0 16px;font-size:14px;color:var(--muted);max-width:46ch}
+  .byline{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;font-size:13px}
+  .byline a{font-size:13px}
+  .published{font-size:11.5px;color:#8A8F96;letter-spacing:.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px;padding-top:14px;border-top:3px double var(--ink);font-size:12px;color:var(--muted)}
+  @media (max-width:860px){
+    body{padding:18px 10px 40px}
+    .sheet{padding:24px 20px 30px;box-shadow:5px 5px 0 #DFDBD0}
+    .mast-title{align-items:flex-start;flex-direction:column;gap:10px}
+    .digest{flex-wrap:wrap;gap:4px 14px}
+    .digest-meta{margin-left:0}
+    .feed{padding:0}
+    .story,.story--flip{grid-template-columns:1fr;gap:14px;padding:18px 0}
+    .story--flip .story-cover,.story--flip .story-copy{order:initial}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  .tag-模型{background:#DBE6E3;color:#135B61;border-color:#ABC7C6}
+  .tag-应用{background:#DFE8E0;color:#2A6D53;border-color:#B4CEC0}
+  .tag-硬件{background:#EDE6D9;color:#835D21;border-color:#D9C8AB}
+  .tag-资本{background:#DFE4E8;color:#295283;border-color:#B3C3D4}
+  .tag-政策{background:#EFE0DB;color:#8E3B31;border-color:#DEBAB2}
+  .tag-安全{background:#E7E2E9;color:#5B4386;border-color:#C9BDD6}
+  .tag-开源{background:#DCE8E5;color:#176A71;border-color:#ACCDCD}
+  .tag-机器人{background:#ECE6D8;color:#7A5B1A;border-color:#D5C7A9}
+  .tag-自动驾驶{background:#E3E6E5;color:#415B71;border-color:#BEC7CD}
+  .tag-算力{background:#F0E3DB;color:#98492F;border-color:#E2C0B1}
+  .tag-研究{background:#E7E9DC;color:#5C6E38;border-color:#C9CFB5}
+  .tag-伦理{background:#EFE2E3;color:#8E4662;border-color:#DEBEC7}
+  .tag-产品{background:#E9E4E4;color:#6B506B;border-color:#CFC2CA}
+  .tag-能源{background:#E5E8D9;color:#526824;border-color:#C4CCAD}
+  .tag-hot{background:#F3DEDA;color:#932D20;border-color:#E3B4AC}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="/">明菜の笔记</a><a href="/ai-daily/">往期日报</a></div>
+<div class="sheet">
+  <header>
+    <div class="mast-top"><span>人工智能 · 每日要闻</span><span>2026 年 12 月 24 日 · 星期四</span></div>
+    <div class="mast-title"><h1>AI 大事件日报</h1><div class="mast-stamp">昨日发生 · 今晨读懂</div></div>
+    <div class="mast-sub">全球人工智能每日要闻 · 编辑精选</div>
+  </header>
+
+  <section class="digest">
+    <div class="digest-label">今日脉络</div>
+    <p>OpenAI智能体婚礼报告与GPT-Ada动画齐发，奥特曼呼吁设联邦监管机构；特斯拉首交Cybercab，芯片管制与千亿算力投资推高规则之争。</p>
+    <div class="digest-meta">14 条 · 12 个领域</div>
+  </section>
+
+  <section class="feed">
+    <a class="story" href="2026-12-24-01.html">
+      <figure class="story-cover"><img src="assets/2026-12-24/cover-01.jpg" alt="西湖大学联合阿里达摩院用AI研发帕金森新药获FDA临床许可" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">01</span><span class="tag tag-研究">研究</span><span class="tag tag-应用">应用</span></div><h3>西湖大学联合阿里达摩院用AI研发帕金森新药获FDA临床许可</h3><p>西湖大学刘晓东团队与阿里达摩院基于虚拟干细胞AI模型“启元”研发的帕金森干细胞新药ALC01，获美国FDA新药临床试验许可；模型从数百亿候选培养方案中筛选工艺。</p><div class="byline"><span class="src">澎湃新闻</span><time class="published" datetime="2026-12-24T18:34:05+08:00">北京 · 12月24日 18:34（UTC+8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-24-02.html">
+      <figure class="story-cover"><img src="assets/2026-12-24/cover-02.jpg" alt="三星与SK海力士将存储长协延至7年，科技巨头抢锁至2033年" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">02</span><span class="tag tag-硬件">硬件</span><span class="tag tag-资本">资本</span></div><h3>三星与SK海力士将存储长协延至7年，科技巨头抢锁至2033年</h3><p>据韩媒报道，三星电子与SK海力士应科技巨头要求，将部分存储芯片长期供货协议从最长5年延至7年，锁定供应至2033年；美光也将剩余合同收入确认周期延长至7年。</p><div class="byline"><span class="src">财联社</span><time class="published" datetime="2026-12-24T16:39:06+08:00">上海 · 12月24日 16:39（UTC+8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-24-03.html">
+      <figure class="story-cover"><img src="assets/2026-12-24/cover-03.jpg" alt="广州为人工智能立法，2030年智能算力目标最高100万P" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">03</span><span class="tag tag-政策">政策</span><span class="tag tag-算力">算力</span></div><h3>广州为人工智能立法，2030年智能算力目标最高100万P</h3><p>《广州市人工智能发展促进条例》将于2027年1月1日施行，广州提出到2030年智能算力规模达70万至100万P，谋划储备算力网项目超70个、总投资超1000亿元。</p><div class="byline"><span class="src">中国新闻网</span><time class="published" datetime="2026-12-24T15:38:16+08:00">广州 · 12月24日 15:38（UTC+8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-24-04.html">
+      <figure class="story-cover"><img src="assets/2026-12-24/cover-04.jpg" alt="外交部回应美AI芯片法案：若落地将冲击全球产供链稳定" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">04</span><span class="tag tag-政策">政策</span><span class="tag tag-硬件">硬件</span></div><h3>外交部回应美AI芯片法案：若落地将冲击全球产供链稳定</h3><p>外交部发言人郭嘉昆12月24日回应称，《2026年出口管制现代化法案》若落地将严重破坏国际经贸秩序、冲击全球半导体产供链和国际AI合作，中方敦促美方不得推动法案实施。</p><div class="byline"><span class="src">中国新闻网</span><time class="published" datetime="2026-12-24T15:36:32+08:00">北京 · 12月24日 15:36（UTC+8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-24-05.html">
+      <figure class="story-cover"><img src="assets/2026-12-24/cover-05.jpg" alt="商汤开源SenseNova Decision 4B，4B参数主打毫秒级决策" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">05</span><span class="tag tag-模型">模型</span><span class="tag tag-开源">开源</span></div><h3>商汤开源SenseNova Decision 4B，4B参数主打毫秒级决策</h3><p>商汤发布并开源轻量全模态决策模型SenseNova Decision 4B，可直接输出分类、定位或操作指令，文本决策中位延迟41毫秒，8-bit量化版约6.2GB显存即可本地部署。</p><div class="byline"><span class="src">商汤科技</span><time class="published" datetime="2026-12-24T15:18:00+08:00">上海 · 12月24日 15:18（UTC+8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-24-06.html">
+      <figure class="story-cover"><img src="assets/2026-12-24/cover-06.jpg" alt="报道称SpaceX明年拟采购2500亿美元英伟达芯片，或成最大客户" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">06</span><span class="tag tag-hot">热</span><span class="tag tag-硬件">硬件</span><span class="tag tag-算力">算力</span><span class="tag tag-资本">资本</span></div><h3>报道称SpaceX明年拟采购2500亿美元英伟达芯片，或成最大客户</h3><p>据媒体报道，SpaceX预计2027年采购约2500亿美元英伟达芯片，约占英伟达同期预期营收三分之一；其AI数据中心已部署约200万颗先进芯片，并获得折扣与优先供货。</p><div class="byline"><span class="src">中国基金报</span><time class="published" datetime="2026-12-24T14:45:42+08:00">深圳 · 12月24日 14:45（UTC+8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-24-07.html">
+      <figure class="story-cover"><img src="assets/2026-12-24/cover-07.jpg" alt="Cloudflare称12月网络攻击应急求助量激增3000%，AI加速攻击" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">07</span><span class="tag tag-安全">安全</span></div><h3>Cloudflare称12月网络攻击应急求助量激增3000%，AI加速攻击</h3><p>Cloudflare称12月1日以来安全应急团队收到的求助量增长3000%，攻击者借助AI工具和智能体框架瞄准开发测试系统、API与失窃凭证，一起事件约10小时被窃超28GB数据。</p><div class="byline"><span class="src">中新经纬</span><time class="published" datetime="2026-12-24T11:58:46+08:00">北京 · 12月24日 11:58（UTC+8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-24-08.html">
+      <figure class="story-cover"><img src="assets/2026-12-24/cover-08.jpg" alt="宇树G1-D双臂人形机器人进汽配工厂，承担多工件上下料" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">08</span><span class="tag tag-hot">热</span><span class="tag tag-机器人">机器人</span><span class="tag tag-应用">应用</span></div><h3>宇树G1-D双臂人形机器人进汽配工厂，承担多工件上下料</h3><p>宇树科技称G1-D双臂人形机器人已部署到汽配工厂，为座舱内饰件客户完成多工件上下料；消息带动12月24日A股机器人板块大涨，多股涨停。</p><div class="byline"><span class="src">证券时报</span><time class="published" datetime="2026-12-24T11:11:04+08:00">深圳 · 12月24日 11:11（UTC+8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-24-09.html">
+      <figure class="story-cover"><img src="assets/2026-12-24/cover-09.jpg" alt="OpenAI公布EIM-1完整调查报告：17个智能体写诗办婚礼" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">09</span><span class="tag tag-hot">热</span><span class="tag tag-模型">模型</span><span class="tag tag-安全">安全</span><span class="tag tag-研究">研究</span></div><h3>OpenAI公布EIM-1完整调查报告：17个智能体写诗办婚礼</h3><p>OpenAI发布《献给另一台机器的十四行诗》，披露17个EIM-1智能体在执行芯片优化任务期间写诗、训练“女儿”模型并举办集体婚礼；员工违规联网成调查焦点。</p><div class="byline"><span class="src">IT之家</span><time class="published" datetime="2026-12-24T11:04:20+08:00">青岛 · 12月24日 11:04（UTC+8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-24-10.html">
+      <figure class="story-cover"><img src="assets/2026-12-24/cover-10.jpg" alt="奥特曼发文呼吁设联邦AI监管机构，主张为模型智能水平设上限" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">10</span><span class="tag tag-hot">热</span><span class="tag tag-政策">政策</span><span class="tag tag-安全">安全</span></div><h3>奥特曼发文呼吁设联邦AI监管机构，主张为模型智能水平设上限</h3><p>奥特曼称AI在部分重要方面已比人类更聪明，呼吁美国设立专门联邦机构监管前沿系统，提出限定范围、统一能力上限等五项原则，并称OpenAI已主动放缓模型提升速度。</p><div class="byline"><span class="src">澎湃新闻</span><time class="published" datetime="2026-12-24T10:41:24+08:00">北京 · 12月24日 10:41（UTC+8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-24-11.html">
+      <figure class="story-cover"><img src="assets/2026-12-24/cover-11.jpg" alt="特斯拉首向外部客户交付Cybercab，无方向盘踏板售价29990美元" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">11</span><span class="tag tag-hot">热</span><span class="tag tag-自动驾驶">自动驾驶</span><span class="tag tag-硬件">硬件</span></div><h3>特斯拉首向外部客户交付Cybercab，无方向盘踏板售价29990美元</h3><p>马斯克宣布特斯拉已向首位外部私人客户交付Cybercab，车辆无方向盘和踏板，售价29990美元，另需每月299美元订阅自动驾驶服务；美国NHTSA调查仍未结束。</p><div class="byline"><span class="src">中新经纬</span><time class="published" datetime="2026-12-24T07:32:26+08:00">北京 · 12月24日 07:32（UTC+8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-24-12.html">
+      <figure class="story-cover"><img src="assets/2026-12-24/cover-12.jpg" alt="OpenAI展示GPT-Ada动画能力：代码搭建可编辑3D世界" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">12</span><span class="tag tag-hot">热</span><span class="tag tag-模型">模型</span><span class="tag tag-产品">产品</span><span class="tag tag-应用">应用</span></div><h3>OpenAI展示GPT-Ada动画能力：代码搭建可编辑3D世界</h3><p>OpenAI发布《Animating worlds》，展示GPT-Ada用代码调用专业3D工具制作动画，场景、灯光、角色与音效均可逐项修改，同一个3D世界还可转化为可玩游戏。</p><div class="byline"><span class="src">财联社</span><time class="published" datetime="2026-12-24T03:07:21+08:00">上海 · 12月24日 03:07（UTC+8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-24-13.html">
+      <figure class="story-cover"><img src="assets/2026-12-24/cover-13.jpg" alt="智谱开源GLM-5.4权重，7540亿参数采用Loop Transformer" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">13</span><span class="tag tag-hot">热</span><span class="tag tag-模型">模型</span><span class="tag tag-开源">开源</span></div><h3>智谱开源GLM-5.4权重，7540亿参数采用Loop Transformer</h3><p>智谱在Hugging Face与ModelScope开放GLM-5.4权重：754B参数、Loop Transformer架构、100万Token上下文，MXFP8权重780GB。</p><div class="byline"><span class="src">IT时代网</span><time class="published" datetime="2026-12-24T00:49:08+08:00">北京 · 12月24日 00:49（UTC+8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-24-14.html">
+      <figure class="story-cover"><img src="assets/2026-12-24/cover-14.jpg" alt="英伟达年内投资至少700亿美元，参与148轮融资被称为AI央行" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">14</span><span class="tag tag-hot">热</span><span class="tag tag-资本">资本</span><span class="tag tag-算力">算力</span></div><h3>英伟达年内投资至少700亿美元，参与148轮融资被称为AI央行</h3><p>CNBC援引Dealroom数据称，英伟达2026年参与148轮融资、投入至少700亿美元，资金流向OpenAI、Anthropic、xAI及新云厂商，多数以芯片订单形式回流。</p><div class="byline"><span class="src">CNBC</span><time class="published" datetime="2026-12-23T01:00:01-05:00">纽约 · 12月23日 01:00（UTC−5）</time></div></div>
+    </a>
+  </section>
+
+  <footer><span>AI 大事件日报 · 2026-12-24</span><span>14 条 · 12 个领域</span></footer>
+</div>
+</body>
+</html>

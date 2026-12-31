@@ -1,0 +1,1931 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spec-Coding：OpenSpec + Superpowers + gstack AI Coding 实践</title>
+  <script src="./mermaid.min.js"></script>
+  <style>
+    :root {
+      --sidebar-width: 280px;
+      --sidebar-collapsed: 0px;
+      --bg: #0a0e17;
+      --bg-grid: rgba(0, 212, 255, 0.03);
+      --surface: #111827;
+      --surface-elevated: #1a2332;
+      --border: rgba(0, 212, 255, 0.12);
+      --border-glow: rgba(0, 212, 255, 0.35);
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --accent: #00d4ff;
+      --accent-secondary: #7c3aed;
+      --accent-light: rgba(0, 212, 255, 0.08);
+      --accent-dark: #67e8f9;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --code-bg: #060a10;
+      --code-text: #a5f3fc;
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+      --glow: 0 0 20px rgba(0, 212, 255, 0.15);
+      --radius: 8px;
+      --font: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --mono: "Cascadia Code", "Fira Code", Consolas, monospace;
+      --openspec: #10b981;
+      --superpowers: #818cf8;
+      --gstack: #fb923c;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    ::selection {
+      background: rgba(0, 212, 255, 0.25);
+      color: #fff;
+    }
+
+    strong { color: #f1f5f9; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      background-image:
+        linear-gradient(var(--bg-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
+      background-size: 32px 32px;
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    /* ── Layout ── */
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .layout.sidebar-collapsed .main {
+      margin-left: 0;
+    }
+
+    /* 侧栏折叠时，正文区域在视口中居中 */
+    .layout.sidebar-collapsed .hero {
+      padding-left: max(24px, calc((100% - 860px) / 2));
+      padding-right: max(24px, calc((100% - 860px) / 2));
+    }
+
+    .layout.sidebar-collapsed .content {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .layout.sidebar-collapsed .footer {
+      max-width: 860px;
+      width: calc(100% - 96px);
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ── Sidebar ── */
+    .sidebar {
+      position: fixed;
+      top: 0; left: 0;
+      width: var(--sidebar-width);
+      height: 100vh;
+      background: linear-gradient(180deg, #0d1321 0%, #111827 100%);
+      border-right: 1px solid var(--border);
+      box-shadow: 4px 0 32px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      z-index: 100;
+      transform: translateX(0);
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .layout.sidebar-collapsed .sidebar {
+      transform: translateX(-100%);
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      background: rgba(0, 212, 255, 0.03);
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .sidebar-header .logo {
+      width: 32px; height: 32px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: #0a0e17; font-weight: 700; font-size: 14px;
+      flex-shrink: 0;
+      box-shadow: 0 0 12px rgba(0, 212, 255, 0.4);
+    }
+
+    .sidebar-header .title-block {
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .sidebar-header .title-block h2 {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--text);
+    }
+
+    .sidebar-header .title-block p {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .sidebar-toggle {
+      background: rgba(0, 212, 255, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      width: 32px; height: 32px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--accent);
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+
+    .sidebar-toggle:hover {
+      background: rgba(0, 212, 255, 0.15);
+      border-color: var(--border-glow);
+      box-shadow: var(--glow);
+    }
+
+    .sidebar-toggle svg {
+      width: 16px; height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* 折叠后：侧边栏滑出，显示边缘展开按钮 */
+    .sidebar-expand-tab {
+      position: fixed;
+      top: 50%;
+      left: 0;
+      transform: translateY(-50%);
+      z-index: 101;
+      width: 28px;
+      height: 64px;
+      background: linear-gradient(135deg, #0d1321, #1a2332);
+      border: 1px solid var(--border);
+      border-left: none;
+      border-radius: 0 8px 8px 0;
+      color: var(--accent);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      box-shadow: 4px 0 16px rgba(0, 0, 0, 0.4);
+    }
+
+    .sidebar-expand-tab:hover {
+      width: 32px;
+      background: rgba(0, 212, 255, 0.1);
+      border-color: var(--border-glow);
+      box-shadow: var(--glow);
+    }
+
+    .sidebar-expand-tab svg {
+      width: 14px; height: 14px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .layout.sidebar-collapsed .sidebar-expand-tab {
+      display: flex;
+    }
+
+    .toc {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 0;
+    }
+
+    .toc::-webkit-scrollbar { width: 4px; }
+    .toc::-webkit-scrollbar-thumb { background: rgba(0, 212, 255, 0.2); border-radius: 4px; }
+
+    .toc-group { margin-bottom: 2px; }
+
+    .toc-group-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.15s;
+    }
+
+    .toc-group-title:hover { color: var(--accent); }
+
+    .toc-group-title .arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px; height: 16px;
+      transition: transform 0.25s ease;
+      font-size: 10px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .toc-group.collapsed .toc-group-title .arrow { transform: rotate(-90deg); }
+    .toc-group.collapsed .toc-items {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, opacity 0.2s ease;
+    }
+
+    .toc-items {
+      list-style: none;
+      max-height: 600px;
+      opacity: 1;
+      overflow: hidden;
+      transition: max-height 0.3s ease, opacity 0.2s ease;
+    }
+
+    .toc-items a {
+      display: block;
+      padding: 6px 14px 6px 28px;
+      font-size: 13px;
+      color: var(--text-muted);
+      text-decoration: none;
+      border-left: 2px solid transparent;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: all 0.15s;
+    }
+
+    .toc-items a:hover {
+      color: var(--accent);
+      background: var(--accent-light);
+      border-left-color: rgba(0, 212, 255, 0.3);
+    }
+
+    .toc-items a.active {
+      color: var(--accent-dark);
+      border-left-color: var(--accent);
+      background: var(--accent-light);
+      font-weight: 500;
+      text-shadow: 0 0 8px rgba(0, 212, 255, 0.3);
+    }
+
+    /* ── Main Content ── */
+    .main {
+      margin-left: var(--sidebar-width);
+      flex: 1;
+      transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      min-width: 0;
+    }
+
+    .hero {
+      background:
+        linear-gradient(135deg, rgba(0, 212, 255, 0.08) 0%, transparent 50%),
+        linear-gradient(180deg, #0d1321 0%, #111827 60%, var(--bg) 100%);
+      color: #fff;
+      padding: 48px 48px 40px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -50%; right: -20%;
+      width: 60%; height: 200%;
+      background: radial-gradient(ellipse, rgba(0, 212, 255, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero > * { position: relative; z-index: 1; }
+
+    .hero .badge {
+      display: inline-block;
+      background: rgba(0, 212, 255, 0.1);
+      border: 1px solid rgba(0, 212, 255, 0.3);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 12px;
+      margin-bottom: 16px;
+      color: var(--accent);
+      letter-spacing: 0.03em;
+    }
+
+    .hero h1 {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #fff 0%, var(--accent-dark) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: var(--text-muted);
+      max-width: 680px;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 24px;
+      margin-top: 24px;
+      font-size: 13px;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+
+    .content {
+      max-width: 860px;
+      padding: 40px 48px 80px;
+      margin-left: 0;
+      margin-right: auto;
+    }
+
+    section { margin-bottom: 48px; scroll-margin-top: 24px; }
+
+    h2 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+    }
+
+    h2 .num {
+      background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+      color: #0a0e17;
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+      box-shadow: 0 0 12px rgba(0, 212, 255, 0.35);
+    }
+
+    h3 {
+      font-size: 17px;
+      font-weight: 600;
+      margin: 24px 0 10px;
+      color: var(--text);
+    }
+
+    h4 {
+      font-size: 14px;
+      font-weight: 600;
+      margin: 16px 0 8px;
+      color: var(--text-muted);
+    }
+
+    p { margin-bottom: 12px; }
+
+    ul, ol { margin: 0 0 12px 20px; }
+    li { margin-bottom: 6px; }
+
+    /* ── Cards & Tags ── */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin: 16px 0;
+    }
+
+    .card {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      border-color: var(--border-glow);
+      box-shadow: var(--shadow), var(--glow);
+    }
+
+    .card .card-icon {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .card h4 {
+      font-size: 15px;
+      color: var(--text);
+      margin: 0 0 6px;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 500;
+      margin: 2px 4px 2px 0;
+    }
+
+    .tag-blue { background: rgba(0, 212, 255, 0.12); color: #67e8f9; border: 1px solid rgba(0, 212, 255, 0.25); }
+    .tag-green { background: rgba(16, 185, 129, 0.12); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.25); }
+    .tag-purple { background: rgba(124, 58, 237, 0.12); color: #c4b5fd; border: 1px solid rgba(124, 58, 237, 0.25); }
+    .tag-orange { background: rgba(245, 158, 11, 0.12); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.25); }
+
+    /* ── Flow Diagram ── */
+    .flow {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin: 16px 0;
+      overflow-x: auto;
+      box-shadow: inset 0 0 40px rgba(0, 212, 255, 0.03);
+    }
+
+    .flow-steps {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+      min-width: 700px;
+    }
+
+    .flow-step {
+      flex: 1;
+      text-align: center;
+      position: relative;
+    }
+
+    .flow-step .box {
+      background: rgba(0, 212, 255, 0.06);
+      border: 1px solid rgba(0, 212, 255, 0.4);
+      border-radius: var(--radius);
+      padding: 14px 10px;
+      margin: 0 4px;
+      box-shadow: 0 0 12px rgba(0, 212, 255, 0.08);
+    }
+
+    .flow-step .box.purple {
+      background: rgba(124, 58, 237, 0.08);
+      border-color: rgba(124, 58, 237, 0.5);
+      box-shadow: 0 0 12px rgba(124, 58, 237, 0.1);
+    }
+
+    .flow-step .box.green {
+      background: rgba(16, 185, 129, 0.08);
+      border-color: rgba(16, 185, 129, 0.5);
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.1);
+    }
+
+    .flow-step .box.orange {
+      background: rgba(245, 158, 11, 0.08);
+      border-color: rgba(245, 158, 11, 0.5);
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.1);
+    }
+
+    .flow-step .box strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .flow-step .box span {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .flow-arrow {
+      display: flex;
+      align-items: center;
+      font-size: 20px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      padding: 0 2px;
+    }
+
+    /* ── Code Blocks ── */
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.6;
+      margin: 12px 0;
+      box-shadow: inset 0 0 20px rgba(0, 212, 255, 0.03);
+    }
+
+    code {
+      font-family: var(--mono);
+      font-size: 13px;
+    }
+
+    p code, li code, td code {
+      background: rgba(0, 212, 255, 0.08);
+      color: #67e8f9;
+      border: 1px solid rgba(0, 212, 255, 0.15);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 12.5px;
+    }
+
+    /* ── Tables ── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 13.5px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    th, td {
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: rgba(0, 212, 255, 0.06);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--accent-dark);
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(0, 212, 255, 0.03); }
+
+    .section-desc {
+      color: var(--text-muted);
+      margin: -8px 0 20px;
+      font-size: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin: 16px 0;
+    }
+
+    .grid-3, .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin: 16px 0;
+    }
+
+    .card.highlight-openspec { border-top: 3px solid var(--openspec); }
+    .card.highlight-superpowers { border-top: 3px solid var(--superpowers); }
+    .card.highlight-gstack { border-top: 3px solid var(--gstack); }
+    .card ul { font-size: 13px; margin: 8px 0 0 16px; color: var(--text-muted); }
+
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+
+    .hero .badge.openspec { color: var(--openspec); border-color: rgba(16, 185, 129, 0.4); background: rgba(16, 185, 129, 0.08); }
+    .hero .badge.superpowers { color: var(--superpowers); border-color: rgba(129, 140, 248, 0.4); background: rgba(129, 140, 248, 0.08); }
+    .hero .badge.gstack { color: var(--gstack); border-color: rgba(251, 146, 60, 0.4); background: rgba(251, 146, 60, 0.08); }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .stat {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      text-align: center;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .stat:hover { border-color: var(--border-glow); box-shadow: var(--glow); }
+    .stat .value { font-size: 1.75rem; font-weight: 800; color: var(--accent); line-height: 1.2; }
+    .stat .label { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+    .pipeline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      margin: 16px 0;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .pipe-step {
+      flex: 1;
+      min-width: 120px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      padding: 14px 12px;
+    }
+
+    .pipe-step:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+    .pipe-step:last-child { border-radius: 0 var(--radius) var(--radius) 0; }
+
+    .pipe-step .label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .pipe-step .title { font-weight: 600; font-size: 13px; color: var(--text); }
+    .pipe-step .desc { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+    .pipe-step.os .label { color: var(--openspec); }
+    .pipe-step.sp .label { color: var(--superpowers); }
+    .pipe-step.gs .label { color: var(--gstack); }
+    .pipe-step.gov .label { color: var(--accent); }
+
+    .pipe-arrow {
+      display: flex;
+      align-items: center;
+      color: var(--text-muted);
+      font-size: 18px;
+      padding: 0 4px;
+      flex-shrink: 0;
+    }
+
+    .mermaid-wrap {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin: 16px 0;
+      overflow-x: auto;
+      box-shadow: inset 0 0 40px rgba(0, 212, 255, 0.03);
+    }
+
+    .timeline-item.os::before { background: var(--openspec); box-shadow: 0 0 8px rgba(16, 185, 129, 0.5); }
+    .timeline-item.sp::before { background: var(--superpowers); box-shadow: 0 0 8px rgba(129, 140, 248, 0.5); }
+    .timeline-item.gs::before { background: var(--gstack); box-shadow: 0 0 8px rgba(251, 146, 60, 0.5); }
+
+    pre code { background: none; padding: 0; border: none; color: var(--code-text); }
+    .comment { color: #64748b; }
+    .keyword { color: #f472b6; }
+    .string { color: #a5f3fc; }
+    .path { color: #6ee7b7; }
+
+    .callout { background: rgba(0, 212, 255, 0.06); border-color: var(--accent); }
+
+    /* ── Callouts ── */
+    .callout {
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin: 16px 0;
+      font-size: 14px;
+      border-left: 4px solid;
+    }
+
+    .callout-info {
+      background: rgba(0, 212, 255, 0.06);
+      border-color: var(--accent);
+    }
+
+    .callout-warn {
+      background: rgba(245, 158, 11, 0.08);
+      border-color: var(--warning);
+    }
+
+    .callout-success {
+      background: rgba(16, 185, 129, 0.08);
+      border-color: var(--success);
+    }
+
+    .callout strong { display: block; margin-bottom: 4px; }
+
+    /* ── Timeline ── */
+    .timeline { position: relative; padding-left: 28px; margin: 16px 0; }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 8px; top: 4px; bottom: 4px;
+      width: 2px;
+      background: var(--border);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -24px; top: 6px;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--surface);
+      box-shadow: 0 0 8px rgba(0, 212, 255, 0.5);
+    }
+
+    .timeline-item h4 { margin: 0 0 4px; color: var(--text); font-size: 14px; }
+    .timeline-item p { margin: 0; font-size: 13px; color: var(--text-muted); }
+
+    /* ── Command Box ── */
+    .cmd {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--code-bg);
+      color: #94a3b8;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 16px;
+      margin: 8px 0;
+      font-family: var(--mono);
+      font-size: 13px;
+    }
+
+    .cmd .prompt { color: var(--success); user-select: none; text-shadow: 0 0 6px rgba(16, 185, 129, 0.4); }
+    .cmd .command { color: var(--code-text); }
+
+    /* ── Footer ── */
+    .footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--text-muted);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); }
+      .layout:not(.sidebar-collapsed) .sidebar,
+      .sidebar.mobile-open { transform: translateX(0); }
+      .main { margin-left: 0 !important; }
+      .layout.sidebar-collapsed .sidebar-expand-tab { display: flex; }
+      .hero, .content { padding-left: 24px; padding-right: 24px; }
+      .mobile-menu-btn {
+        display: flex;
+        position: fixed;
+        bottom: 20px; right: 20px;
+        z-index: 200;
+        width: 48px; height: 48px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+        color: #0a0e17;
+        border: none;
+        font-size: 20px;
+        cursor: pointer;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 20px rgba(0, 212, 255, 0.4);
+      }
+    }
+
+    @media (min-width: 769px) {
+      .mobile-menu-btn { display: none; }
+    }
+
+    /* ── Print ── */
+    @media print {
+      .sidebar, .sidebar-toggle, .sidebar-expand-tab, .mobile-menu-btn { display: none !important; }
+      .main { margin-left: 0 !important; }
+      body { background: #fff; color: #000; }
+      .hero { background: #0d1321; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="layout" id="layout">
+
+  <!-- 折叠后左侧边缘展开按钮 -->
+  <button class="sidebar-expand-tab" id="expandSidebar" title="展开目录" aria-label="展开目录">
+    <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+  </button>
+
+  <!-- ═══ Sidebar TOC ═══ -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-brand">
+        <div class="logo">AI</div>
+        <div class="title-block">
+          <h2>AI Coding 全流程</h2>
+          <p>spec-coding 内部分享</p>
+        </div>
+      </div>
+      <button class="sidebar-toggle" id="collapseSidebar" title="收起目录" aria-label="收起目录">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+    </div>
+
+    <div class="toc" id="toc">
+      <div class="toc-group">
+        <div class="toc-group-title"><span class="arrow">▼</span><span class="label">开篇</span></div>
+        <ul class="toc-items">
+          <li><a href="#overview">一句话概览</a></li>
+          <li><a href="#problem">为什么需要</a></li>
+        </ul>
+      </div>
+      <div class="toc-group">
+        <div class="toc-group-title"><span class="arrow">▼</span><span class="label">架构与流程</span></div>
+        <ul class="toc-items">
+          <li><a href="#architecture">工具链架构</a></li>
+          <li><a href="#workflow">端到端工作流</a></li>
+        </ul>
+      </div>
+      <div class="toc-group">
+        <div class="toc-group-title"><span class="arrow">▼</span><span class="label">三大工具</span></div>
+        <ul class="toc-items">
+          <li><a href="#openspec">OpenSpec 详解</a></li>
+          <li><a href="#superpowers">Superpowers 详解</a></li>
+          <li><a href="#gstack">gstack 详解</a></li>
+        </ul>
+      </div>
+      <div class="toc-group">
+        <div class="toc-group-title"><span class="arrow">▼</span><span class="label">规范与案例</span></div>
+        <ul class="toc-items">
+          <li><a href="#governance">文档治理</a></li>
+          <li><a href="#demo">Demo 案例</a></li>
+        </ul>
+      </div>
+      <div class="toc-group">
+        <div class="toc-group-title"><span class="arrow">▼</span><span class="label">参考</span></div>
+        <ul class="toc-items">
+          <li><a href="#commands">命令速查</a></li>
+          <li><a href="#best-practices">最佳实践</a></li>
+          <li><a href="#qa">常见问题</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══ Main Content ═══ -->
+  <main class="main">
+    <header class="hero">
+  <div class="badge-row">
+    <span class="badge openspec">OpenSpec</span>
+    <span class="badge superpowers">Superpowers</span>
+    <span class="badge gstack">gstack</span>
+    <span class="badge">Spec-Driven AI Coding</span>
+  </div>
+  <h1>Spec-Coding：<br>规范驱动的 AI 编程实践</h1>
+  <p>以 <strong>spec-coding</strong> 注册登录模块为样例，展示如何用 OpenSpec 定义变更、Superpowers 执行计划、gstack 保障质量，形成可复现、可审计、可交付的 AI Coding 工作流。</p>
+  <div class="hero-meta">
+    <span>项目：<strong>spec-coding</strong></span>
+    <span>样例变更：<strong>auth-registration-login</strong></span>
+    <span>技术栈：<strong>Java 17 · Spring Boot 3.2 · MySQL · Redis</strong></span>
+    <span>日期：<strong>2026-05-24</strong></span>
+  </div>
+</header>
+
+<div class="content">
+
+  <!-- 01 Overview -->
+  <section id="overview">
+    <h2><span class="num">01</span> 一句话概览</h2>
+    <p class="section-desc">三层分工：规格层定边界，执行层落代码，质量层守门发布。</p>
+
+    <div class="grid-3">
+      <div class="card highlight-openspec">
+        <h4>🟢 OpenSpec — 规格与变更管理</h4>
+        <p>把 PRD / 设计文档转化为结构化的 <code>proposal</code>、<code>design</code>、<code>tasks</code> 与 capability specs，作为 AI 的「单一事实来源」。</p>
+      </div>
+      <div class="card highlight-superpowers">
+        <h4>🟣 Superpowers — 计划与执行</h4>
+        <p>通过 <code>writing-plans</code>、<code>executing-plans</code>、TDD、子 Agent 等 Skill，把 OpenSpec 产物转成逐步可执行的 Implementation Plan。</p>
+      </div>
+      <div class="card highlight-gstack">
+        <h4>🟠 gstack — 评审与交付</h4>
+        <p>在编码前做 Eng/CEO 计划评审，编码后做 QA、PR Review、Health Check，最终 <code>/ship</code> 创建 PR 并验证 CI。</p>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="value">10</div><div class="label">REST API</div></div>
+      <div class="stat"><div class="value">4</div><div class="label">MySQL 表</div></div>
+      <div class="stat"><div class="value">6</div><div class="label">能力域 Spec</div></div>
+      <div class="stat"><div class="value">19</div><div class="label">测试用例</div></div>
+      <div class="stat"><div class="value">3</div><div class="label">文档体系同步</div></div>
+    </div>
+
+    <div class="callout callout-info">
+      <strong>核心理念</strong>
+      规范先行 → 计划驱动 → 质量门禁。AI 不是「替你想」，而是「按规格做」。人负责定义边界与验收，AI 负责在约束内高效实现。
+    </div>
+  </section>
+
+  <!-- 02 Problem -->
+  <section id="problem">
+    <h2><span class="num">02</span> 为什么需要这套工作流？</h2>
+    <p class="section-desc">裸聊式 AI 编程常见问题，以及 spec-coding 的应对策略。</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h4>❌ 常见痛点</h4>
+        <ul>
+          <li>需求在对话中漂移，上下文丢失后 AI 重复造轮子</li>
+          <li>架构决策散落在聊天记录，无法追溯</li>
+          <li>代码写了，API / DB / 功能文档不同步</li>
+          <li>缺少验收标准，「看起来能跑」就算完成</li>
+          <li>PR 质量不稳定，Review 成本高</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>✅ Spec-Coding 解法</h4>
+        <ul>
+          <li><strong>文件即上下文</strong>：OpenSpec 变更目录持久化规格</li>
+          <li><strong>分层决策</strong>：design &gt; proposal &gt; tasks 冲突裁决</li>
+          <li><strong>强制文档联动</strong>：Cursor Rules 门禁 func / api / db 同步</li>
+          <li><strong>可测试验收</strong>：Superpowers TDD + gstack QA</li>
+          <li><strong>可交付闭环</strong>：gstack ship → PR → CI → 合并</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 Architecture -->
+  <section id="architecture">
+    <h2><span class="num">03</span> 工具链架构</h2>
+    <p class="section-desc">从原始需求到可合并 PR 的完整链路。</p>
+
+    <div class="mermaid-wrap">
+      <pre class="mermaid">
+flowchart TB
+    subgraph Input["输入层"]
+        PRD["PRD / 设计文档"]
+        Rules["Cursor Rules<br/>func / api / db 同步"]
+    end
+
+    subgraph OpenSpec["OpenSpec 规格层"]
+        Propose["/opsx:propose"]
+        Explore["/opsx:explore"]
+        Artifacts["proposal.md<br/>design.md<br/>tasks.md<br/>specs/*.md"]
+    end
+
+    subgraph Bridge["桥接层"]
+        BridgeSkill["openspec-to-writingplans-design"]
+        DesignDoc["docs/superpowers/specs/*-design.md"]
+    end
+
+    subgraph Superpowers["Superpowers 执行层"]
+        Brainstorm["brainstorming"]
+        WritePlan["writing-plans"]
+        ExecPlan["executing-plans"]
+        TDD["test-driven-development"]
+        Verify["verification-before-completion"]
+    end
+
+    subgraph Code["代码与资产"]
+        Src["src/main/java"]
+        Tests["src/test/java"]
+        FuncDoc["func-docs/func.md"]
+        ApiDoc["api-docs/modules/"]
+        DbDoc["db-docs/table/"]
+    end
+
+    subgraph GStack["gstack 质量层"]
+        EngReview["plan-eng-review"]
+        QA["/qa"]
+        Review["/review"]
+        Ship["/ship → PR"]
+    end
+
+    PRD --> Propose
+    Propose --> Artifacts
+    Explore -.-> Artifacts
+    Artifacts --> BridgeSkill
+    BridgeSkill --> DesignDoc
+    DesignDoc --> WritePlan
+    WritePlan --> ExecPlan
+    Brainstorm -.-> DesignDoc
+    ExecPlan --> TDD
+    TDD --> Src
+    TDD --> Tests
+    Src --> FuncDoc
+    Src --> ApiDoc
+    Src --> DbDoc
+    Rules --> FuncDoc
+    Rules --> ApiDoc
+    Rules --> DbDoc
+    Artifacts --> EngReview
+    WritePlan --> EngReview
+    Verify --> QA
+    QA --> Review
+    Review --> Ship
+      </pre>
+    </div>
+
+    <h3>目录结构（spec-coding 项目）</h3>
+    <pre><code>spec-coding/
+├── product-design-docs/          <span class="comment"># 原始 PRD / 后端设计（人工定稿）</span>
+├── openspec/
+│   ├── config.yaml               <span class="comment"># schema: spec-driven</span>
+│   ├── changes/auth-registration-login/
+│   │   ├── proposal.md           <span class="comment"># Why & What</span>
+│   │   ├── design.md             <span class="comment"># How & Decisions</span>
+│   │   ├── tasks.md              <span class="comment"># 实施清单</span>
+│   │   └── specs/                <span class="comment"># 6 个 capability spec</span>
+│   └── changes/archive/            <span class="comment"># 已归档变更</span>
+├── docs/superpowers/
+│   ├── specs/*-design.md         <span class="comment"># 桥接后的设计规格</span>
+│   └── plans/*-*.md              <span class="comment"># Implementation Plan</span>
+├── func-docs/  api-docs/  db-docs/  <span class="comment"># 三文档体系</span>
+├── .cursor/rules/  skills/  commands/
+├── .gstack/qa-reports/             <span class="comment"># gstack QA 报告</span>
+└── src/main/java/com/speccoding/auth/  <span class="comment"># 最终实现</span></code></pre>
+
+    <div class="callout callout-warn">
+      <strong>关键约定</strong>
+      每个目录都有明确的「权威来源」角色：<code>func-docs/func.md</code> 管功能、<code>api-docs/</code> 管接口、<code>db-docs/</code> 管表结构。代码变更必须同步更新对应文档。
+    </div>
+  </section>
+
+  <!-- 04 Workflow -->
+  <section id="workflow">
+    <h2><span class="num">04</span> 端到端工作流</h2>
+    <p class="section-desc">推荐的标准路径：Explore → Propose → Bridge → Plan → Execute → QA → Ship。</p>
+
+    <div class="pipeline">
+      <div class="pipe-step os">
+        <div class="label">Phase 1</div>
+        <div class="title">Explore</div>
+        <div class="desc">澄清需求，不写代码</div>
+      </div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step os">
+        <div class="label">Phase 2</div>
+        <div class="title">Propose</div>
+        <div class="desc">生成 OpenSpec 三件套</div>
+      </div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step sp">
+        <div class="label">Phase 3</div>
+        <div class="title">Bridge + Plan</div>
+        <div class="desc">转 design + writing-plans</div>
+      </div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step gs">
+        <div class="label">Phase 4</div>
+        <div class="title">Eng Review</div>
+        <div class="desc">gstack 架构评审</div>
+      </div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step sp">
+        <div class="label">Phase 5</div>
+        <div class="title">Execute</div>
+        <div class="desc">TDD 逐步实现</div>
+      </div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step gov">
+        <div class="label">Phase 6</div>
+        <div class="title">Doc Sync</div>
+        <div class="desc">func / api / db</div>
+      </div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step gs">
+        <div class="label">Phase 7</div>
+        <div class="title">QA + Ship</div>
+        <div class="desc">测试、Review、PR</div>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item os">
+        <h4>Step 1 — 需求澄清（OpenSpec Explore）</h4>
+        <p>使用 <code>/opsx:explore</code> 或 <code>openspec-explore</code> Skill。只读探索、讨论 trade-off，可产出 OpenSpec 草稿，<strong>禁止写业务代码</strong>。</p>
+      </div>
+      <div class="timeline-item os">
+        <h4>Step 2 — 创建变更（OpenSpec Propose）</h4>
+        <p>使用 <code>/opsx:propose auth-registration-login</code>，Agent 依次执行 <code>openspec new change</code> → <code>openspec status --json</code> → 按依赖顺序生成 proposal / specs / design / tasks。</p>
+      </div>
+      <div class="timeline-item sp">
+        <h4>Step 3 — 桥接设计（Hybrid Rule 快路径）</h4>
+        <p>按 <code>openspec-superpowers-hybrid.mdc</code>，调用 <code>openspec-to-writingplans-design</code>，输出 <code>docs/superpowers/specs/2026-05-23-auth-registration-login-design.md</code>（11 个标准章节）。</p>
+      </div>
+      <div class="timeline-item sp">
+        <h4>Step 4 — 编写计划（Superpowers writing-plans）</h4>
+        <p>生成带文件路径、代码片段、逐步 checkbox 的 Implementation Plan：<code>docs/superpowers/plans/2026-05-23-auth-registration-login.md</code>。每个 Step 控制在 2–5 分钟。</p>
+      </div>
+      <div class="timeline-item gs">
+        <h4>Step 5 — 计划评审（gstack plan-eng-review）</h4>
+        <p>在写代码前锁定架构、边界、测试策略。复杂变更可叠加 <code>plan-ceo-review</code> 做范围决策。</p>
+      </div>
+      <div class="timeline-item sp">
+        <h4>Step 6 — 执行实现（Superpowers executing-plans + TDD）</h4>
+        <p>按 Task 逐步：先写失败测试 → 实现 → 绿 → 同步文档。可用 <code>/opsx:apply</code> 对照 OpenSpec tasks 进度，或 <code>subagent-driven-development</code> 并行加速。</p>
+      </div>
+      <div class="timeline-item gs">
+        <h4>Step 7 — 质量门禁（gstack qa + review + ship）</h4>
+        <p><code>/qa</code> 跑集成测试 → <code>/review</code> 审 diff → <code>/ship</code> 创建 PR。合并前 <code>verification-before-completion</code> 确认测试通过。</p>
+      </div>
+    </div>
+
+    <h3>Phase 细节补充</h3>
+    <div class="grid-2">
+      <div class="card">
+        <h4>Phase 1 · OpenSpec 规范定义</h4>
+        <ul>
+          <li><code>/opsx:explore</code> — 需求不清晰时结构化讨论</li>
+          <li><code>/opsx:propose &lt;name&gt;</code> — 一键生成三件套 + capability specs</li>
+          <li><code>/opsx:apply</code> — 读取 contextFiles 逐 task 实施</li>
+          <li><code>/opsx:archive</code> — 归档至 changes/archive/，spec 持久化</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Phase 2 · 桥接决策策略</h4>
+        <ul>
+          <li><span class="tag tag-green">快路径</span> 三件套完整 → 直接桥接 → writing-plans</li>
+          <li><span class="tag tag-orange">深化路径</span> 冲突 ≥ 2 / 多子系统 / 高风险 → 先 brainstorm</li>
+          <li>冲突裁决：<code>design.md</code> &gt; <code>proposal.md</code> &gt; <code>tasks.md</code></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Phase 3 · Superpowers 执行</h4>
+        <ul>
+          <li>writing-plans — Files + Steps + checkbox 追踪</li>
+          <li>executing-plans — 标记 in_progress → 验证 → completed</li>
+          <li>finishing-a-development-branch — 合并/PR/清理决策</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Phase 4 · gstack 交付</h4>
+        <ul>
+          <li><code>/qa</code> — Quick / Standard / Exhaustive 三 Tier</li>
+          <li><code>/review</code> — SQL 安全、LLM 信任边界审查</li>
+          <li><code>/ship</code> — 测试 → VERSION + CHANGELOG → PR</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 OpenSpec -->
+  <section id="openspec">
+    <h2><span class="num">05</span> OpenSpec 详解</h2>
+    <p class="section-desc">规格驱动的变更管理 — 让 AI 始终「读文档再动手」。</p>
+
+    <h3>核心产物：三件套 + Capability Specs</h3>
+    <table>
+      <thead>
+        <tr><th>文件</th><th>职责</th><th>auth-registration-login 示例</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>proposal.md</code></td>
+          <td>Why / What — 业务目标、范围、影响面</td>
+          <td>6 大能力域、10 API、4 表、性能目标</td>
+        </tr>
+        <tr>
+          <td><code>design.md</code></td>
+          <td>How — 架构决策、技术选型、Open Questions</td>
+          <td>Token+Redis、bcrypt、SSO 踢人、SmsProvider 抽象</td>
+        </tr>
+        <tr>
+          <td><code>tasks.md</code></td>
+          <td>Do — 分阶段 checkbox 任务清单</td>
+          <td>11 个阶段：脚手架 → 验证码 → 短信 → 会话 → 注册登录 → 测试</td>
+        </tr>
+        <tr>
+          <td><code>specs/*/spec.md</code></td>
+          <td>Capability 级行为规格（Given/When/Then）</td>
+          <td>user-registration、session-management 等 6 个</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Cursor 命令</h3>
+    <table>
+      <thead>
+        <tr><th>命令</th><th>用途</th><th>何时使用</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>/opsx:explore</code></td><td>探索模式，思考不写码</td><td>需求模糊、方案未定时</td></tr>
+        <tr><td><code>/opsx:propose &lt;name&gt;</code></td><td>一键创建变更 + 全部产物</td><td>需求已明确，开始新功能</td></tr>
+        <tr><td><code>/opsx:apply</code></td><td>按 tasks 逐步实施</td><td>规格就绪，进入编码</td></tr>
+        <tr><td><code>/opsx:archive</code></td><td>归档已完成变更</td><td>实现完成并合并后</td></tr>
+      </tbody>
+    </table>
+
+    <div class="cmd">
+      <span class="prompt">$</span>
+      <span class="command">/opsx:propose auth-registration-login</span>
+    </div>
+
+    <h3>冲突裁决规则</h3>
+    <div class="callout callout-success">
+      <strong>优先级</strong>
+      <code>design.md</code> &gt; <code>proposal.md</code> &gt; <code>tasks.md</code>。tasks 只描述实施顺序，不覆盖架构事实。无法裁决的冲突写入 <code>Open Questions</code>。
+    </div>
+
+    <h3>示例：proposal 片段</h3>
+    <pre><code><span class="comment">## Capabilities</span>
+
+<span class="keyword">### New Capabilities</span>
+- `user-registration`: 手机号注册与自定义账号注册
+- `user-login`: 密码登录与短信验证码登录（含自动注册）
+- `session-management`: Token 生命周期、SSO 单点登录踢人
+- `captcha-service` / `sms-verification` / `password-management`
+
+<span class="comment">## Impact</span>
+- 数据库：users, user_sessions, username_changes, sms_logs
+- API：10 个 REST 接口 → 同步 api-docs / func.md
+- 性能：登录 P95 ≤ 500ms，短信 P95 ≤ 3s</code></pre>
+  </section>
+
+  <!-- 06 Superpowers -->
+  <section id="superpowers">
+    <h2><span class="num">06</span> Superpowers 详解</h2>
+    <p class="section-desc">把 OpenSpec 规格转化为可逐步执行、可验证的实现计划。</p>
+
+    <h3>关键 Skill 链</h3>
+    <div class="grid-2">
+      <div class="card highlight-superpowers">
+        <h4>规划阶段</h4>
+        <ul>
+          <li><code>brainstorming</code> — 复杂场景深化（hybrid 规则条件触发）</li>
+          <li><code>openspec-to-writingplans-design</code> — OpenSpec → 标准设计文档</li>
+          <li><code>writing-plans</code> — 生成 Implementation Plan</li>
+        </ul>
+      </div>
+      <div class="card highlight-superpowers">
+        <h4>执行阶段</h4>
+        <ul>
+          <li><code>executing-plans</code> / <code>subagent-driven-development</code></li>
+          <li><code>test-driven-development</code> — 先测后码</li>
+          <li><code>verification-before-completion</code> — 声称完成前必须跑验证</li>
+          <li><code>finishing-a-development-branch</code> — 合并/PR/清理决策</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Hybrid 规则：快路径 vs 深化路径</h3>
+    <table>
+      <thead>
+        <tr><th>条件</th><th>路径</th><th>动作</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>三件套完整、冲突 &lt; 2</td><td>快路径（默认）</td><td>直接 <code>openspec-to-writingplans-design</code> → writing-plans</td></tr>
+        <tr><td>多子系统 / 高风险 / 验收不可测试 &gt; 20%</td><td>深化路径</td><td>先 <code>brainstorm</code> 澄清 → 再 writing-plans</td></tr>
+        <tr><td>输出含 TBD / TODO / 待定</td><td>阻塞</td><td>修正文档，不过门禁不交接</td></tr>
+      </tbody>
+    </table>
+
+    <h3>桥接质量门禁（6 项检查）</h3>
+    <table>
+      <thead><tr><th>检查项</th><th>标准</th></tr></thead>
+      <tbody>
+        <tr><td>覆盖率</td><td>三件套核心信息均有落位</td></tr>
+        <tr><td>占位词</td><td>禁止 TBD / TODO / 待定</td></tr>
+        <tr><td>一致性</td><td>术语、组件名、接口名统一</td></tr>
+        <tr><td>可测试性</td><td>每条验收标准可观测、可断言</td></tr>
+        <tr><td>可追踪性</td><td>目标 → 架构 → 任务 → 测试 闭环</td></tr>
+        <tr><td>假设标注</td><td>推断内容标记为 Assumptions</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Implementation Plan 特点（对比 OpenSpec tasks）</h3>
+    <table>
+      <thead>
+        <tr><th>维度</th><th>OpenSpec tasks.md</th><th>Superpowers Plan</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>粒度</td><td>阶段级 checkbox</td><td>Task → Step → 具体文件 + 代码片段</td></tr>
+        <tr><td>测试</td><td>验收章节描述</td><td>每步含 RED/GREEN 测试命令</td></tr>
+        <tr><td>文件映射</td><td>隐含</td><td>显式 Create/Modify 路径</td></tr>
+        <tr><td>Agent 指引</td><td>无</td><td>标注 REQUIRED SUB-SKILL</td></tr>
+      </tbody>
+    </table>
+
+    <h3>示例：Plan 中的 Task 结构</h3>
+    <pre><code><span class="comment">### Task 5: 会话管理 SessionService</span>
+
+**Files:**
+- Create: <span class="path">src/main/java/.../SessionService.java</span>
+- Test:  <span class="path">src/test/java/.../SessionServiceTest.java</span>
+
+- [ ] **Step 1: 写失败测试** — createSession 应写入 Redis + MySQL
+- [ ] **Step 2: 运行测试确认 FAIL**
+      mvn test -Dtest=SessionServiceTest
+- [ ] **Step 3: 最小实现** — Token 生成、SSO 踢人
+- [ ] **Step 4: 运行测试确认 PASS**
+- [ ] **Step 5: Commit** — feat(session): add SessionService with SSO</code></pre>
+
+    <div class="callout callout-info">
+      <strong>交接语（标准）</strong>
+      「设计文档已完成并通过门禁，可继续执行 <code>superpowers:writing-plans</code>。」
+    </div>
+  </section>
+
+  <!-- 07 gstack -->
+  <section id="gstack">
+    <h2><span class="num">07</span> gstack 详解</h2>
+    <p class="section-desc">质量与交付层 — 让 AI 产出「可合并」而非「能跑就行」。</p>
+
+    <div class="grid-3">
+      <div class="card highlight-gstack">
+        <h4>📋 计划评审</h4>
+        <ul>
+          <li><code>/plan-eng-review</code> — 架构、边界、测试覆盖</li>
+          <li><code>/plan-ceo-review</code> — 范围与产品价值</li>
+          <li><code>/plan-devex-review</code> — API/文档开发者体验</li>
+        </ul>
+      </div>
+      <div class="card highlight-gstack">
+        <h4>🔍 质量验证</h4>
+        <ul>
+          <li><code>/qa</code> — 系统化测试 + 修复循环</li>
+          <li><code>/review</code> — PR 前 diff 安全/结构审查</li>
+          <li><code>/health</code> — 类型检查、Lint、测试综合评分</li>
+          <li><code>/codex review</code> — 独立第二意见</li>
+        </ul>
+      </div>
+      <div class="card highlight-gstack">
+        <h4>🚀 交付发布</h4>
+        <ul>
+          <li><code>/ship</code> — 测试 → Review → CHANGELOG → PR</li>
+          <li><code>/land-and-deploy</code> — 合并 + 部署 + Canary</li>
+          <li><code>/document-release</code> — 发布后文档同步</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>gstack 在 spec-coding 中的推荐插入点</h3>
+    <div class="mermaid-wrap">
+      <pre class="mermaid">
+sequenceDiagram
+    participant Dev as 开发者
+    participant OS as OpenSpec
+    participant SP as Superpowers
+    participant GS as gstack
+    participant GH as GitHub PR
+
+    Dev->>OS: /opsx:propose
+    OS-->>Dev: proposal + design + tasks
+    Dev->>SP: writing-plans
+    SP-->>Dev: Implementation Plan
+    Dev->>GS: /plan-eng-review
+    GS-->>Dev: 架构确认 / 修订建议
+    Dev->>SP: executing-plans + TDD
+    SP-->>Dev: 代码 + 测试
+    Dev->>GS: /qa
+    GS-->>Dev: 测试报告 + 修复
+    Dev->>GS: /review
+    GS-->>Dev: diff 审查通过
+    Dev->>GS: /ship
+    GS->>GH: 创建 PR + CI
+      </pre>
+    </div>
+
+    <h3>/qa 三 Tier 覆盖</h3>
+    <table>
+      <thead><tr><th>Tier</th><th>覆盖</th><th>适用</th></tr></thead>
+      <tbody>
+        <tr><td>Quick</td><td>Critical + High</td><td>快速冒烟</td></tr>
+        <tr><td>Standard</td><td>+ Medium</td><td>常规 PR 前检查</td></tr>
+        <tr><td>Exhaustive</td><td>+ Low / Cosmetic</td><td>重大版本发布</td></tr>
+      </tbody>
+    </table>
+    <p>产出 Health Score（0–100）+ 结构化 QA 报告（<code>.gstack/qa-reports/</code>）。</p>
+
+    <div class="callout callout-warn">
+      <strong>注意</strong>
+      gstack 不替代 OpenSpec / Superpowers，而是在关键节点加「人工可介入的自动门禁」。计划评审在前，QA/Review 在后，避免返工成本指数增长。
+    </div>
+  </section>
+
+  <!-- 08 Governance -->
+  <section id="governance">
+    <h2><span class="num">08</span> 文档治理（三体系联动）</h2>
+    <p class="section-desc">spec-coding 的 Cursor Rules 强制代码与文档同行变更，禁止「只改代码不更文档」。</p>
+
+    <h3>三文档体系</h3>
+    <table>
+      <thead>
+        <tr><th>文档体系</th><th>路径</th><th>触发条件</th><th>auth 示例</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>功能资产</td>
+          <td><code>func-docs/func.md</code></td>
+          <td>新增/修改 Service、方法、枚举</td>
+          <td>AuthService 7 方法、5 Service 类清单</td>
+        </tr>
+        <tr>
+          <td>API 文档</td>
+          <td><code>api-docs/modules/*.md</code></td>
+          <td>接口 URL、入参、出参、错误码变更</td>
+          <td><code>auth.md</code> — 10 个接口完整展开</td>
+        </tr>
+        <tr>
+          <td>DB 文档</td>
+          <td><code>db-docs/table/*.md</code></td>
+          <td>建表、改字段、索引、DML</td>
+          <td>users / user_sessions 等 4 表 + _change.sql</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Cursor Rules 规则文件</h3>
+    <table>
+      <thead><tr><th>规则文件</th><th>权威来源</th><th>触发条件</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><code>11-func-sync-rules</code></td>
+          <td><code>func-docs/func.md</code></td>
+          <td>新增/修改服务类、方法、枚举、工具组件</td>
+        </tr>
+        <tr>
+          <td><code>12-api-doc-sync-rules</code></td>
+          <td><code>api-docs/modules/*.md</code></td>
+          <td>接口 URL、入参、出参、语义变更</td>
+        </tr>
+        <tr>
+          <td><code>13-db-doc-sync-rules</code></td>
+          <td><code>db-docs/table/*.md</code></td>
+          <td>建表、改字段、索引、数据订正</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>AI 编码强制检查流程（11-func-sync-rules）</h3>
+    <ol>
+      <li>生成业务代码前 — 必读 <code>func-docs/func.md</code>，确认是否已有类似功能</li>
+      <li>了解项目目录结构 — 避免与现有模块冲突</li>
+      <li>逐层分析 — 模块 → 方法 → 枚举 → 工具组件</li>
+      <li>复用决策 — 完全匹配复用 &gt; 扩展 &gt; 重构 &gt; 新建</li>
+      <li>变更后同步 — func / api / db 三文档 + 变更记录表格</li>
+    </ol>
+
+    <h3>质量门禁总览</h3>
+    <table>
+      <thead><tr><th>阶段</th><th>门禁</th><th>检查方式</th></tr></thead>
+      <tbody>
+        <tr><td>OpenSpec Propose</td><td>三件套完整、无占位词</td><td>openspec status</td></tr>
+        <tr><td>桥接转换</td><td>6 项质量门禁通过</td><td>openspec-to-writingplans-design 自检</td></tr>
+        <tr><td>Writing Plans</td><td>每 Task 有 Files + Steps + 验证</td><td>Plan 结构审查</td></tr>
+        <tr><td>Executing Plans</td><td>每 Step 测试通过</td><td>mvn test / 单元测试</td></tr>
+        <tr><td>文档同步</td><td>func + api + db 三文档同步</td><td>Cursor Rules 强制</td></tr>
+        <tr><td>gstack QA</td><td>Health Score ≥ 阈值</td><td>/qa 报告</td></tr>
+        <tr><td>Ship</td><td>测试全绿 + CHANGELOG 更新</td><td>/ship 流程</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Karpathy 行为准则（简要）</h3>
+    <div class="card-grid">
+      <div class="card">
+        <h4>1. Think Before Coding</h4>
+        <p>明确假设，有歧义就问，有 simpler approach 就说</p>
+      </div>
+      <div class="card">
+        <h4>2. Simplicity First</h4>
+        <p>最小代码解决问题，不加未被请求的功能</p>
+      </div>
+      <div class="card">
+        <h4>3. Surgical Changes</h4>
+        <p>只改必须改的，匹配现有风格，不「顺手重构」</p>
+      </div>
+      <div class="card">
+        <h4>4. Goal-Driven Execution</h4>
+        <p>定义可验证的成功标准，循环直到验证通过</p>
+      </div>
+    </div>
+
+    <div class="callout callout-success">
+      <strong>门禁原则</strong>
+      文档不同步 = 交付不完整，禁止进入发布流程。变更说明必须包含「func.md 已同步 / API 文档已同步 / 表结构文档已同步」。
+    </div>
+  </section>
+
+  <!-- 09 Demo -->
+  <section id="demo">
+    <h2><span class="num">09</span> Demo 案例：注册登录模块</h2>
+    <p class="section-desc">auth-registration-login 变更的完整落地结果。</p>
+
+    <h3>12.1 输入</h3>
+    <ul>
+      <li>PRD：<code>product-design-docs/注册登录模块PRD_V1.0.md</code></li>
+      <li>后端设计：<code>product-design-docs/注册登录模块后端开发设计文档_V1.0.md</code></li>
+    </ul>
+
+    <h3>12.2 OpenSpec 产出</h3>
+    <div class="cmd">
+      <span class="prompt">$</span>
+      <span class="command">/opsx:propose auth-registration-login</span>
+    </div>
+    <ul>
+      <li>6 个能力 spec（user-registration, user-login, password-management, captcha-service, sms-verification, session-management）</li>
+      <li>proposal.md — 定义 Why / What / Impact</li>
+      <li>design.md — 架构决策（Service 拆分、Redis 会话、SmsProvider 抽象）</li>
+      <li>tasks.md — 7 个主任务 + 子步骤</li>
+    </ul>
+
+    <h3>12.3 桥接 + 计划</h3>
+    <ul>
+      <li>设计规格 → <code>docs/superpowers/specs/2026-05-23-auth-registration-login-design.md</code></li>
+      <li>Brainstorming 确认 7 项关键决策（D-OQ1 ~ D-ARCH）</li>
+      <li>实施计划 → <code>docs/superpowers/plans/2026-05-23-auth-registration-login.md</code>（992 行，含完整文件结构 + 逐步 Task）</li>
+    </ul>
+
+    <h3>能力域 → 代码映射</h3>
+    <table>
+      <thead>
+        <tr><th>OpenSpec Capability</th><th>Service 类</th><th>关键 API</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>captcha-service</td><td>CaptchaService</td><td>GET /api/v1/auth/captcha</td></tr>
+        <tr><td>sms-verification</td><td>SmsService</td><td>POST /api/v1/auth/sms/send</td></tr>
+        <tr><td>session-management</td><td>SessionService</td><td>POST /api/v1/auth/logout</td></tr>
+        <tr><td>user-registration</td><td>AuthService</td><td>POST .../register/phone, .../register/username</td></tr>
+        <tr><td>user-login</td><td>AuthService + PasswordFailService</td><td>POST .../login/password, .../login/sms</td></tr>
+        <tr><td>password-management</td><td>AuthService</td><td>POST .../password/set, .../password/reset</td></tr>
+      </tbody>
+    </table>
+
+    <h3>关键架构决策（来自 design.md）</h3>
+    <div class="grid-2">
+      <div class="card">
+        <h4>D2: Token 方案</h4>
+        <p>32+ 字节随机 Token + Redis 主查 + MySQL 双写审计。非 JWT，支持 SSO 即时踢人与滑动续期。</p>
+      </div>
+      <div class="card">
+        <h4>D3: SSO 实现</h4>
+        <p>Redis <code>active_session:{user_id}</code> 索引，新登录 DEL 旧 session，返回错误码 2017。</p>
+      </div>
+      <div class="card">
+        <h4>D6: 密码锁定</h4>
+        <p><code>pwd_fail:{account}</code> Hash，5 次锁定 30 分钟。验证码登录不受限（自救通道）。</p>
+      </div>
+      <div class="card">
+        <h4>D-SMS: 开发环境</h4>
+        <p>dev profile 固定验证码 <code>123456</code> 可通过；生产走真实 SMS Provider。</p>
+      </div>
+    </div>
+
+    <h3>12.4 实施与交付物</h3>
+    <ul>
+      <li>✅ Spring Boot 模块：<code>com.speccoding.auth</code>（Controller / Service / Mapper / Middleware）</li>
+      <li>✅ 5 个 Service + 2 个 Controller + 10 个 REST API</li>
+      <li>✅ 4 张 MySQL 表 + Flyway 迁移 <code>V1__init_auth_tables.sql</code></li>
+      <li>✅ 19 个测试用例（单元 + MockMvc 集成，Embedded Redis + H2）</li>
+      <li>✅ func.md / auth.md / 4 表 db-docs 全部同步</li>
+      <li>✅ CHANGELOG 0.1.0 记录</li>
+    </ul>
+
+    <h3>交付成果指标</h3>
+    <table>
+      <thead><tr><th>指标</th><th>数值</th></tr></thead>
+      <tbody>
+        <tr><td>版本</td><td>v0.1.0</td></tr>
+        <tr><td>REST API</td><td>10 个</td></tr>
+        <tr><td>数据库表</td><td>4 张（users, user_sessions, username_changes, sms_logs）</td></tr>
+        <tr><td>测试用例</td><td>19 个（全部通过）</td></tr>
+        <tr><td>QA Health Score</td><td>86 / 100</td></tr>
+        <tr><td>Critical / High 缺陷</td><td>0</td></tr>
+        <tr><td>文档同步</td><td>func.md ✓ · api-docs ✓ · db-docs ✓</td></tr>
+      </tbody>
+    </table>
+
+    <h3>QA 报告摘要</h3>
+    <div class="callout callout-success">
+      <strong>16/16 测试通过 · 0 阻塞缺陷</strong>
+      发现 3 项文档/体验类问题（Medium 1 + Low 2），均已 deferred 并记录。登录/短信登录响应字段命名不一致问题已在 v0.1.0 统一为 camelCase。
+    </div>
+  </section>
+
+  <!-- 10 Commands -->
+  <section id="commands">
+    <h2><span class="num">10</span> 命令与 Prompt 速查</h2>
+    <p class="section-desc">内部分享后可照此表快速上手。</p>
+
+    <h3>阶段一：规格定义</h3>
+    <pre><code><span class="comment"># Cursor Chat</span>
+/opsx:explore                          <span class="comment"># 探索澄清，不写代码</span>
+/opsx:propose auth-registration-login  <span class="comment"># 创建变更 + 生成产物</span>
+
+<span class="comment"># CLI（可选）</span>
+openspec new change "auth-registration-login"
+openspec status --change "auth-registration-login" --json</code></pre>
+
+    <h3>阶段二：计划与评审</h3>
+    <pre><code><span class="comment"># Cursor Chat — 桥接 + 计划</span>
+请按 openspec-to-writingplans-design 将 openspec/changes/auth-registration-login 转为 superpowers 设计文档
+请使用 superpowers:writing-plans 基于设计文档生成 Implementation Plan
+
+<span class="comment"># gstack 评审</span>
+/plan-eng-review                        <span class="comment"># 架构与测试策略评审</span>
+/plan-ceo-review                        <span class="comment"># 范围决策（可选）</span></code></pre>
+
+    <h3>阶段三：实现与验证</h3>
+    <pre><code>/opsx:apply                             <span class="comment"># 按 OpenSpec tasks 实施</span>
+
+<span class="comment"># 或使用 Superpowers 执行 Plan</span>
+请使用 superpowers:executing-plans 执行 docs/superpowers/plans/2026-05-23-auth-registration-login.md
+
+<span class="comment"># 验证</span>
+mvn test                                <span class="comment"># 本地测试</span>
+/qa                                     <span class="comment"># gstack 系统化 QA</span>
+/health                                 <span class="comment"># 代码质量评分</span></code></pre>
+
+    <h3>阶段四：交付</h3>
+    <pre><code>/review                                 <span class="comment"># PR 前 diff 审查</span>
+/ship                                    <span class="comment"># 创建 PR + 推送</span>
+/opsx:archive                            <span class="comment"># 归档已完成 OpenSpec 变更</span></code></pre>
+
+    <h3>命令速查表</h3>
+    <table>
+      <thead><tr><th>阶段</th><th>命令 / Skill</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>需求探索</td><td><code>/opsx:explore</code></td><td>结构化讨论，澄清需求</td></tr>
+        <tr><td>创建变更</td><td><code>/opsx:propose &lt;name&gt;</code></td><td>一键生成三件套</td></tr>
+        <tr><td>直接实施</td><td><code>/opsx:apply &lt;name&gt;</code></td><td>按 tasks 逐步编码</td></tr>
+        <tr><td>归档</td><td><code>/opsx:archive &lt;name&gt;</code></td><td>完成变更归档</td></tr>
+        <tr><td>桥接</td><td><code>openspec-to-writingplans-design</code></td><td>三件套 → 标准设计文档</td></tr>
+        <tr><td>写计划</td><td><code>superpowers:writing-plans</code></td><td>设计文档 → 实施计划</td></tr>
+        <tr><td>执行计划</td><td><code>superpowers:executing-plans</code></td><td>逐步 TDD 实施</td></tr>
+        <tr><td>并行执行</td><td><code>superpowers:subagent-driven-development</code></td><td>多 Agent 并行</td></tr>
+        <tr><td>QA 测试</td><td><code>/qa</code></td><td>系统化测试 + 修复</td></tr>
+        <tr><td>代码审查</td><td><code>/review</code></td><td>PR 预合并审查</td></tr>
+        <tr><td>发布</td><td><code>/ship</code></td><td>测试 → 版本 → PR</td></tr>
+        <tr><td>工程审查</td><td><code>/plan-eng-review</code></td><td>编码前架构评审</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 11 Best Practices -->
+  <section id="best-practices">
+    <h2><span class="num">11</span> 最佳实践与反模式</h2>
+    <p class="section-desc">Do / Don't 清单、Karpathy 准则与工作流最佳实践汇总。</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h4>✅ Do</h4>
+        <ul>
+          <li>先 Explore / Propose，规格就绪再 Apply</li>
+          <li>复杂变更走 brainstorm 深化，不要硬上快路径</li>
+          <li>每个 Task 遵循 TDD：红 → 绿 → 重构</li>
+          <li>代码变更与 func / api / db 文档同行提交</li>
+          <li>声称完成前运行 <code>mvn test</code> 或 /qa</li>
+          <li>用 Karpathy Guidelines 控制 AI 过度设计</li>
+          <li>Open Questions 必须闭环后再实现</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>❌ Don't</h4>
+        <ul>
+          <li>跳过 OpenSpec 直接「帮我写个登录」</li>
+          <li>三件套不完整就进入 writing-plans</li>
+          <li>输出含 TBD / 待定的设计文档</li>
+          <li>只改代码不更 func.md（违反门禁）</li>
+          <li>未跑测试就 /ship</li>
+          <li>让 AI 同时改架构 + 写代码 + Review（应分阶段）</li>
+          <li>在 explore 模式写业务代码</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Karpathy Guidelines 要点</h3>
+    <div class="card-grid">
+      <div class="card">
+        <h4>Think Before Coding</h4>
+        <p>假设写清楚，不确定就问，有 simpler approach 就说</p>
+      </div>
+      <div class="card">
+        <h4>Simplicity First</h4>
+        <p>最小代码解决问题，不加 speculative 功能</p>
+      </div>
+      <div class="card">
+        <h4>Surgical Changes</h4>
+        <p>只改必须改的，匹配现有风格，不「顺手重构」</p>
+      </div>
+      <div class="card">
+        <h4>Goal-Driven Execution</h4>
+        <p>定义可验证的成功标准，循环直到验证通过</p>
+      </div>
+    </div>
+
+    <h3>工作流最佳实践清单</h3>
+    <ol>
+      <li><strong>规范先行，不要跳过 OpenSpec</strong> — 即使需求看起来「简单」，也先走 propose 生成三件套，避免 AI 自由发挥</li>
+      <li><strong>用 Brainstorming 澄清 Open Questions</strong> — 设计文档中的未决事项必须在编码前确认，不要带着 Assumptions 开工</li>
+      <li><strong>计划粒度要小</strong> — 每个 Step 控制在 2–5 分钟，便于追踪进度和回滚</li>
+      <li><strong>TDD 不是可选的</strong> — writing-plans 默认要求「先写失败测试」，这是质量门禁的基础</li>
+      <li><strong>文档与代码同行提交</strong> — func.md / api-docs / db-docs 必须与代码变更在同一个 commit/PR 中</li>
+      <li><strong>用 gstack QA 而非「感觉完成了」</strong> — 声称完成前必须运行 verification-before-completion</li>
+      <li><strong>复杂变更走深化路径</strong> — 多子系统 / 高风险改动不要硬走快路径，先 brainstorm 再 plan</li>
+      <li><strong>保持 Surgical Changes</strong> — AI 容易「顺手重构」，用 Karpathy 准则约束改动范围</li>
+    </ol>
+  </section>
+
+  <!-- 12 Q&A -->
+  <section id="qa">
+    <h2><span class="num">12</span> 常见问题 Q&amp;A</h2>
+
+    <h3>Q1: OpenSpec 和 Superpowers Plan 有什么区别？</h3>
+    <p>OpenSpec 面向「变更管理」— 描述做什么、为什么、架构决策与阶段任务。Superpowers Plan 面向「Agent 执行」— 精确到文件、代码片段、测试命令逐步 checkbox。两者通过 <code>openspec-to-writingplans-design</code> 桥接。</p>
+
+    <h3>Q2: 可以直接 /opsx:apply 跳过 Superpowers 吗？</h3>
+    <p>可以。OpenSpec 的 apply 模式适合简单变更。但对于多文件、多步骤的功能，Superpowers 的 bite-sized 计划和 TDD 流程能显著提升质量和可控性。</p>
+
+    <h3>Q3: 什么时候需要 gstack 评审，什么时候可以跳过？</h3>
+    <p>小改动（单文件 bugfix）可跳过 plan-eng-review，但仍建议 /qa + /review。新模块、DB 变更、安全相关、跨模块改动 — 必须走完整 gstack 门禁。</p>
+
+    <h3>Q4: 已有 PRD，还需要 OpenSpec 吗？</h3>
+    <p>需要。PRD 是人工定稿的业务输入；OpenSpec 是 AI 可消费的结构化变更产物，含 capability specs 和 tasks 进度追踪。PRD 用于覆盖校验，不替代 OpenSpec。</p>
+
+    <h3>Q5: gstack 必须用吗？</h3>
+    <p>不是必须，但强烈推荐。gstack 的 QA 和 review 提供了 AI 自检无法替代的系统性保障，特别是 Health Score 和结构化报告对团队 Review 很有帮助。</p>
+
+    <h3>Q6: 团队如何落地？最小起步集是什么？</h3>
+    <ol>
+      <li>复制 <code>.cursor/rules/</code> 三文档同步规则 + hybrid 规则</li>
+      <li>安装 OpenSpec CLI，初始化 <code>openspec/config.yaml</code></li>
+      <li>安装 Superpowers Skills + 桥接 Skill</li>
+      <li>安装 gstack，至少启用 plan-eng-review + qa + ship</li>
+      <li>选一个小功能做端到端 Pilot（如本项目的注册登录）</li>
+    </ol>
+
+    <h3>Q7: AI 生成的代码如何保障质量？</h3>
+    <p>四层防护：① OpenSpec 规格约束 → ② Superpowers TDD → ③ Cursor Rules 文档门禁 → ④ gstack QA + Review + CI。任何一层失败都不进入 merge。</p>
+
+    <div class="callout callout-info">
+      <strong>分享总结</strong>
+      Spec-Coding = 规格先行 + 计划驱动 + 质量门禁。OpenSpec 定边界，Superpowers 做执行，gstack 保交付。三者组合，让 AI Coding 从「聊天写码」升级为「工程化交付」。
+    </div>
+  </section>
+
+</div>
+
+
+    <footer class="footer">
+      spec-coding · OpenSpec + Superpowers + gstack AI Coding 全流程 · 2026-05-24
+    </footer>
+  </main>
+</div>
+
+<button class="mobile-menu-btn" id="mobileMenuBtn" title="打开目录">☰</button>
+
+<script>
+(function () {
+  const layout = document.getElementById('layout');
+  const sidebar = document.getElementById('sidebar');
+  const collapseBtn = document.getElementById('collapseSidebar');
+  const expandBtn = document.getElementById('expandSidebar');
+  const mobileBtn = document.getElementById('mobileMenuBtn');
+  const tocLinks = document.querySelectorAll('.toc-items a');
+  const sections = document.querySelectorAll('section[id]');
+
+  function setSidebarCollapsed(collapsed) {
+    layout.classList.toggle('sidebar-collapsed', collapsed);
+    localStorage.setItem('sidebar-collapsed', collapsed ? 'true' : 'false');
+  }
+
+  function isSidebarCollapsed() {
+    return layout.classList.contains('sidebar-collapsed');
+  }
+
+  // 收起侧栏
+  collapseBtn.addEventListener('click', () => {
+    setSidebarCollapsed(true);
+    sidebar.classList.remove('mobile-open');
+  });
+
+  // 展开侧栏（边缘按钮）
+  expandBtn.addEventListener('click', () => {
+    setSidebarCollapsed(false);
+  });
+
+  // 恢复上次状态
+  if (localStorage.getItem('sidebar-collapsed') === 'true') {
+    setSidebarCollapsed(true);
+  }
+
+  // 移动端菜单
+  mobileBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (isSidebarCollapsed()) {
+      setSidebarCollapsed(false);
+    }
+    sidebar.classList.toggle('mobile-open');
+  });
+
+  // TOC 分组折叠/展开
+  document.querySelectorAll('.toc-group-title').forEach(title => {
+    title.addEventListener('click', () => {
+      title.parentElement.classList.toggle('collapsed');
+    });
+  });
+
+  // 平滑滚动 + 高亮
+  tocLinks.forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        sidebar.classList.remove('mobile-open');
+      }
+    });
+  });
+
+  // 滚动时高亮当前章节
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        tocLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { rootMargin: '-20% 0px -60% 0px', threshold: 0 });
+
+  sections.forEach(section => observer.observe(section));
+
+  // 点击外部关闭移动端菜单
+  document.addEventListener('click', e => {
+    if (sidebar.classList.contains('mobile-open') &&
+        !sidebar.contains(e.target) &&
+        e.target !== mobileBtn &&
+        !mobileBtn.contains(e.target)) {
+      sidebar.classList.remove('mobile-open');
+    }
+  });
+
+  // ESC 键收起侧栏
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !isSidebarCollapsed()) {
+      setSidebarCollapsed(true);
+    }
+  });
+})();
+</script>
+
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'dark',
+    themeVariables: {
+      primaryColor: '#1a2332',
+      primaryTextColor: '#e2e8f0',
+      primaryBorderColor: 'rgba(0,212,255,0.25)',
+      lineColor: '#64748b',
+      secondaryColor: '#111827',
+      tertiaryColor: '#0a0e17'
+    },
+    flowchart: { curve: 'basis' },
+    sequence: { actorMargin: 50 }
+  });
+</script>
+
+</body>
+</html>

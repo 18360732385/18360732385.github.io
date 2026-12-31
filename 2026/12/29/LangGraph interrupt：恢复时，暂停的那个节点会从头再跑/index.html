@@ -1,0 +1,382 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>LangGraph interrupt：恢复时，暂停的那个节点会从头再跑 | 明菜の笔记</title><meta name="author" content="是明菜啊"><meta name="copyright" content="是明菜啊"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="interrupt 会把图停住，等人用 Command(resume&#x3D;...) 交回意见。恢复时这个节点从第一行重新执行，前面已经完成的节点通常不会重跑。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LangGraph interrupt：恢复时，暂停的那个节点会从头再跑">
+<meta property="og:url" content="https://www.zj183.top/2026/12/29/LangGraph%20interrupt%EF%BC%9A%E6%81%A2%E5%A4%8D%E6%97%B6%EF%BC%8C%E6%9A%82%E5%81%9C%E7%9A%84%E9%82%A3%E4%B8%AA%E8%8A%82%E7%82%B9%E4%BC%9A%E4%BB%8E%E5%A4%B4%E5%86%8D%E8%B7%91/index.html">
+<meta property="og:site_name" content="明菜の笔记">
+<meta property="og:description" content="interrupt 会把图停住，等人用 Command(resume&#x3D;...) 交回意见。恢复时这个节点从第一行重新执行，前面已经完成的节点通常不会重跑。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://cdn.zj183.top/images/covers/v2/cover-108-langgraph-interrupt.jpg">
+<meta property="article:published_time" content="2026-12-29T00:42:49.000Z">
+<meta property="article:modified_time" content="2026-12-29T00:42:49.000Z">
+<meta property="article:author" content="是明菜啊">
+<meta property="article:tag" content="AI编程">
+<meta property="article:tag" content="LangGraph">
+<meta property="article:tag" content="工具">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://cdn.zj183.top/images/covers/v2/cover-108-langgraph-interrupt.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "LangGraph interrupt：恢复时，暂停的那个节点会从头再跑",
+  "url": "https://www.zj183.top/2026/12/29/LangGraph%20interrupt%EF%BC%9A%E6%81%A2%E5%A4%8D%E6%97%B6%EF%BC%8C%E6%9A%82%E5%81%9C%E7%9A%84%E9%82%A3%E4%B8%AA%E8%8A%82%E7%82%B9%E4%BC%9A%E4%BB%8E%E5%A4%B4%E5%86%8D%E8%B7%91/",
+  "image": "https://cdn.zj183.top/images/covers/v2/cover-108-langgraph-interrupt.jpg",
+  "datePublished": "2026-12-29T00:42:49.000Z",
+  "dateModified": "2026-12-29T00:42:49.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "是明菜啊",
+      "url": "https://www.zj183.top"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.ico?v=2"><link rel="canonical" href="https://www.zj183.top/2026/12/29/LangGraph%20interrupt%EF%BC%9A%E6%81%A2%E5%A4%8D%E6%97%B6%EF%BC%8C%E6%9A%82%E5%81%9C%E7%9A%84%E9%82%A3%E4%B8%AA%E8%8A%82%E7%82%B9%E4%BC%9A%E4%BB%8E%E5%A4%B4%E5%86%8D%E8%B7%91/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="/lib/fontawesome/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          const mediaQueryDark = window.matchMedia('(prefers-color-scheme: dark)')
+          const mediaQueryLight = window.matchMedia('(prefers-color-scheme: light)')
+
+          if (theme === undefined) {
+            if (mediaQueryLight.matches) activateLightMode()
+            else if (mediaQueryDark.matches) activateDarkMode()
+            else {
+              const hour = new Date().getHours()
+              const start = 6
+              const end = 18
+              const isNight =
+                start < end
+                    ? hour < start || hour >= end
+                    : hour >= start || hour < end
+              isNight ? activateDarkMode() : activateLightMode()
+            }
+            mediaQueryDark.addEventListener('change', e => {
+              if (saveToLocal.get('theme') === undefined) {
+                e.matches ? activateDarkMode() : activateLightMode()
+              }
+            })
+          } else {
+            theme === 'light' ? activateLightMode() : activateDarkMode()
+          }
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":300,"highlightFullpage":false,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: true
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'LangGraph interrupt：恢复时，暂停的那个节点会从头再跑',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="preload" href="/fonts/mingshan-brush.woff2?v=4" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/design-system.css?v=35"><link rel="stylesheet" href="/css/article-structure.css?v=5"><link rel="stylesheet" href="/css/mobile-fix.css?v=10"><link rel="stylesheet" href="/css/brush-title.css?v=4"><link rel="stylesheet" href="/css/wallpapers.css?v=3"><link rel="stylesheet" href="/css/effects.css?v=4"><link rel="stylesheet" href="/css/taxonomy-poetry.css?v=1"><link rel="stylesheet" href="/css/blog-archive.css?v=2"><link rel="stylesheet" href="/css/home-taxonomy-cloud.css?v=6"><link rel="stylesheet" href="/css/ai-daily-pages.css?v=1"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.jpg?v=2" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">108</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">33</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">14</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-blog"></i><span> 博客</span></a></div><div class="menus_item"><a class="site-page" href="/mylist/"><i class="fa-fw fas fa-feather"></i><span> 诗集</span></a></div><div class="menus_item"><a class="site-page" href="/wallpapers/"><i class="fa-fw fas fa-image"></i><span> 壁纸</span></a></div><div class="menus_item"><a class="site-page" href="/ai-daily/"><i class="fa-fw fas fa-newspaper"></i><span> 日报</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(https://cdn.zj183.top/images/covers/v2/cover-108-langgraph-interrupt.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><img class="site-icon" src="/img/avatar.jpg?v=2" alt="Logo" loading='lazy'><span class="site-name">明菜の笔记</span></a><a class="nav-page-title" href="/"><span class="site-name">LangGraph interrupt：恢复时，暂停的那个节点会从头再跑</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-blog"></i><span> 博客</span></a></div><div class="menus_item"><a class="site-page" href="/mylist/"><i class="fa-fw fas fa-feather"></i><span> 诗集</span></a></div><div class="menus_item"><a class="site-page" href="/wallpapers/"><i class="fa-fw fas fa-image"></i><span> 壁纸</span></a></div><div class="menus_item"><a class="site-page" href="/ai-daily/"><i class="fa-fw fas fa-newspaper"></i><span> 日报</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">LangGraph interrupt：恢复时，暂停的那个节点会从头再跑</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="fa-fw post-meta-icon far fa-calendar-alt"></i><span class="post-meta-label">发表于</span><time datetime="2026-12-29T00:42:49.000Z" title="发表于 2026-12-29 08:42:49">2026-12-29</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E5%8C%96/">工具与工程化</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">2323</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>10 分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><figure class="post-cover">
+  <img src="https://cdn.zj183.top/images/covers/v2/cover-108-langgraph-interrupt.jpg" alt="《LangGraph interrupt：恢复时，暂停的那个节点会从头再跑》封面" loading="eager">
+</figure>
+
+<p>退款单生成之后，流程要停下来等客服看一眼。客服同意了，还要再等财务。人可能过一会儿才回复，中间这个进程也可以退出。</p>
+<p>LangGraph 用 <code>interrupt()</code> 做这件事。节点跑到这里就停，把要给人看的内容交回调用方。人回复之后，调用方带着同一个 <code>thread_id</code>，用 <code>Command(resume=...)</code> 把意见送回去。容易看错的是恢复位置：它不是从 <code>interrupt()</code> 的下一行接着跑，而是从这个节点的第一行重新执行。</p>
+<span id="more"></span>
+
+<h2 id="退款单停在客服确认"><a href="#退款单停在客服确认" class="headerlink" title="退款单停在客服确认"></a>退款单停在客服确认</h2><p>下面这个例子不调用模型。三个节点依次是生成退款单、两级确认、根据确认结果决定退款或取消。确认节点里放了两次 <code>interrupt()</code>，并在每次中断的前后打印执行次数，方便看出恢复时到底跑了哪一段。</p>
+<p>先装依赖。当前的 <code>langgraph</code> 需要 Python 3.11 或更新的版本。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">python -m pip install langgraph langgraph-checkpoint-sqlite</span><br></pre></td></tr></table></figure>
+
+<p>把下面的内容存成 <code>refund_flow.py</code>。计数写在旁边的 <code>counts.txt</code>，这样换一个进程再运行，次数还能接着累加。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> sys</span><br><span class="line"><span class="keyword">from</span> pathlib <span class="keyword">import</span> Path</span><br><span class="line"><span class="keyword">from</span> typing <span class="keyword">import</span> TypedDict</span><br><span class="line"></span><br><span class="line"><span class="keyword">from</span> langgraph.graph <span class="keyword">import</span> StateGraph, START, END</span><br><span class="line"><span class="keyword">from</span> langgraph.checkpoint.sqlite <span class="keyword">import</span> SqliteSaver</span><br><span class="line"><span class="keyword">from</span> langgraph.types <span class="keyword">import</span> Command, interrupt</span><br><span class="line"></span><br><span class="line">DB = Path(__file__).with_name(<span class="string">&quot;refund.sqlite&quot;</span>)</span><br><span class="line">COUNT = Path(__file__).with_name(<span class="string">&quot;counts.txt&quot;</span>)</span><br><span class="line">CFG = &#123;<span class="string">&quot;configurable&quot;</span>: &#123;<span class="string">&quot;thread_id&quot;</span>: <span class="string">&quot;refund-1&quot;</span>&#125;&#125;</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">S</span>(TypedDict, total=<span class="literal">False</span>):</span><br><span class="line">    order: <span class="built_in">str</span></span><br><span class="line">    draft: <span class="built_in">str</span></span><br><span class="line">    support: <span class="built_in">str</span></span><br><span class="line">    finance: <span class="built_in">str</span></span><br><span class="line">    result: <span class="built_in">str</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">bump</span>(<span class="params">name: <span class="built_in">str</span></span>) -&gt; <span class="literal">None</span>:</span><br><span class="line">    data = &#123;&#125;</span><br><span class="line">    <span class="keyword">if</span> COUNT.exists():</span><br><span class="line">        <span class="keyword">for</span> line <span class="keyword">in</span> COUNT.read_text().splitlines():</span><br><span class="line">            k, v = line.split()</span><br><span class="line">            data[k] = <span class="built_in">int</span>(v)</span><br><span class="line">    data[name] = data.get(name, <span class="number">0</span>) + <span class="number">1</span></span><br><span class="line">    COUNT.write_text(<span class="string">&quot;\n&quot;</span>.join(<span class="string">f&quot;<span class="subst">&#123;k&#125;</span> <span class="subst">&#123;v&#125;</span>&quot;</span> <span class="keyword">for</span> k, v <span class="keyword">in</span> data.items()) + <span class="string">&quot;\n&quot;</span>)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;执行 <span class="subst">&#123;name&#125;</span>，累计 <span class="subst">&#123;data[name]&#125;</span> 次&quot;</span>)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">draft</span>(<span class="params">state: S</span>):</span><br><span class="line">    bump(<span class="string">&quot;draft&quot;</span>)</span><br><span class="line">    <span class="keyword">return</span> &#123;<span class="string">&quot;draft&quot;</span>: <span class="string">f&quot;订单 <span class="subst">&#123;state[<span class="string">&#x27;order&#x27;</span>]&#125;</span> 申请退款 80 元&quot;</span>&#125;</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">review</span>(<span class="params">state: S</span>):</span><br><span class="line">    bump(<span class="string">&quot;review-before&quot;</span>)</span><br><span class="line">    support = interrupt(&#123;<span class="string">&quot;step&quot;</span>: <span class="string">&quot;客服确认&quot;</span>, <span class="string">&quot;draft&quot;</span>: state[<span class="string">&quot;draft&quot;</span>]&#125;)</span><br><span class="line">    bump(<span class="string">&quot;review-middle&quot;</span>)</span><br><span class="line">    finance = interrupt(&#123;<span class="string">&quot;step&quot;</span>: <span class="string">&quot;财务确认&quot;</span>, <span class="string">&quot;support&quot;</span>: support&#125;)</span><br><span class="line">    bump(<span class="string">&quot;review-after&quot;</span>)</span><br><span class="line">    <span class="keyword">return</span> &#123;<span class="string">&quot;support&quot;</span>: support, <span class="string">&quot;finance&quot;</span>: finance&#125;</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">finish</span>(<span class="params">state: S</span>):</span><br><span class="line">    bump(<span class="string">&quot;finish&quot;</span>)</span><br><span class="line">    ok = state.get(<span class="string">&quot;support&quot;</span>) == <span class="string">&quot;yes&quot;</span> <span class="keyword">and</span> state.get(<span class="string">&quot;finance&quot;</span>) == <span class="string">&quot;yes&quot;</span></span><br><span class="line">    <span class="keyword">return</span> &#123;<span class="string">&quot;result&quot;</span>: <span class="string">&quot;refunded&quot;</span> <span class="keyword">if</span> ok <span class="keyword">else</span> <span class="string">&quot;cancelled&quot;</span>&#125;</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">build</span>(<span class="params">checkpointer</span>):</span><br><span class="line">    g = StateGraph(S)</span><br><span class="line">    g.add_node(<span class="string">&quot;draft&quot;</span>, draft)</span><br><span class="line">    g.add_node(<span class="string">&quot;review&quot;</span>, review)</span><br><span class="line">    g.add_node(<span class="string">&quot;finish&quot;</span>, finish)</span><br><span class="line">    g.add_edge(START, <span class="string">&quot;draft&quot;</span>)</span><br><span class="line">    g.add_edge(<span class="string">&quot;draft&quot;</span>, <span class="string">&quot;review&quot;</span>)</span><br><span class="line">    g.add_edge(<span class="string">&quot;review&quot;</span>, <span class="string">&quot;finish&quot;</span>)</span><br><span class="line">    g.add_edge(<span class="string">&quot;finish&quot;</span>, END)</span><br><span class="line">    <span class="keyword">return</span> g.<span class="built_in">compile</span>(checkpointer=checkpointer)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">show</span>(<span class="params">graph, result</span>):</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;状态:&quot;</span>, result.value)</span><br><span class="line">    <span class="keyword">for</span> item <span class="keyword">in</span> result.interrupts:</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">&quot;暂停，交给人看:&quot;</span>, item.value)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;下一步:&quot;</span>, graph.get_state(CFG).<span class="built_in">next</span> <span class="keyword">or</span> <span class="string">&quot;已结束&quot;</span>)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">main</span>():</span><br><span class="line">    mode = sys.argv[<span class="number">1</span>]</span><br><span class="line">    <span class="keyword">if</span> mode == <span class="string">&quot;start&quot;</span>:</span><br><span class="line">        <span class="keyword">for</span> p <span class="keyword">in</span> (DB, COUNT):</span><br><span class="line">            <span class="keyword">if</span> p.exists():</span><br><span class="line">                p.unlink()</span><br><span class="line">        <span class="keyword">with</span> SqliteSaver.from_conn_string(<span class="built_in">str</span>(DB)) <span class="keyword">as</span> cp:</span><br><span class="line">            graph = build(cp)</span><br><span class="line">            show(graph, graph.invoke(&#123;<span class="string">&quot;order&quot;</span>: <span class="string">&quot;A1&quot;</span>&#125;, CFG, version=<span class="string">&quot;v2&quot;</span>))</span><br><span class="line">        <span class="keyword">return</span></span><br><span class="line">    answer = sys.argv[<span class="number">2</span>]</span><br><span class="line">    <span class="keyword">with</span> SqliteSaver.from_conn_string(<span class="built_in">str</span>(DB)) <span class="keyword">as</span> cp:</span><br><span class="line">        graph = build(cp)</span><br><span class="line">        show(graph, graph.invoke(Command(resume=answer), CFG, version=<span class="string">&quot;v2&quot;</span>))</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> __name__ == <span class="string">&quot;__main__&quot;</span>:</span><br><span class="line">    main()</span><br></pre></td></tr></table></figure>
+
+<p>运行：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">python refund_flow.py start</span><br></pre></td></tr></table></figure>
+
+<p>本地用 langgraph 1.3.6 跑出来是这样：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">执行 draft，累计 1 次</span><br><span class="line">执行 review-before，累计 1 次</span><br><span class="line">状态: &#123;&#x27;order&#x27;: &#x27;A1&#x27;, &#x27;draft&#x27;: &#x27;订单 A1 申请退款 80 元&#x27;&#125;</span><br><span class="line">暂停，交给人看: &#123;&#x27;step&#x27;: &#x27;客服确认&#x27;, &#x27;draft&#x27;: &#x27;订单 A1 申请退款 80 元&#x27;&#125;</span><br><span class="line">下一步: (&#x27;review&#x27;,)</span><br></pre></td></tr></table></figure>
+
+<p><code>review-middle</code> 没有出现。第一次停在客服确认那里，<code>interrupt()</code> 后面的代码还没执行。<code>get_state()</code> 的 <code>next</code> 是 <code>(&#39;review&#39;,)</code>，说明停住的是 review 这个节点。草稿已经在状态里，因为 draft 节点已经跑完并保存了。</p>
+<p><code>interrupt()</code> 的参数是交给人看的内容。它不会替你展示界面，调用方拿到这份内容后，自己决定怎么给人看。</p>
+<h2 id="另开一个进程，把同意交回去"><a href="#另开一个进程，把同意交回去" class="headerlink" title="另开一个进程，把同意交回去"></a>另开一个进程，把同意交回去</h2><p><code>start</code> 跑完后进程已经退出。检查点在同目录的 <code>refund.sqlite</code> 里，所以下一次可以用新进程接着做。恢复时要带上原来的 <code>thread_id</code>，这里是 <code>refund-1</code>。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">python refund_flow.py support <span class="built_in">yes</span></span><br></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">执行 review-before，累计 2 次</span><br><span class="line">执行 review-middle，累计 1 次</span><br><span class="line">状态: &#123;&#x27;order&#x27;: &#x27;A1&#x27;, &#x27;draft&#x27;: &#x27;订单 A1 申请退款 80 元&#x27;&#125;</span><br><span class="line">暂停，交给人看: &#123;&#x27;step&#x27;: &#x27;财务确认&#x27;, &#x27;support&#x27;: &#x27;yes&#x27;&#125;</span><br><span class="line">下一步: (&#x27;review&#x27;,)</span><br></pre></td></tr></table></figure>
+
+<p><code>draft</code> 没有再打印，前一个节点没有重跑。<code>review-before</code> 变成了 2 次。恢复时 review 从第一行重新执行，所以第一个 <code>interrupt()</code> 之前的代码又跑了一遍。</p>
+<p>这次重新执行时，第一个 <code>interrupt()</code> 不再停下来。它直接返回上次交回去的 <code>&quot;yes&quot;</code>，然后走到第二个 <code>interrupt()</code>，停在财务确认。同一节点里的多次中断按调用顺序匹配：已经回答过的，重跑时返回旧答复；轮到还没回答的，再暂停。所以这些 <code>interrupt()</code> 的先后顺序要保持稳定，不要按条件调换。</p>
+<p>状态里这时还看不到 <code>support</code>。review 要等自己返回，才会把 <code>support</code> 和 <code>finance</code> 写进状态。人交回来的意见也不会自动写进状态，节点要自己接收 <code>interrupt()</code> 的返回值，再决定放进哪个字段。掘金上有一篇客服草稿审核的笔记也写到这一点：<code>interrupt()</code> 交出去的是给审核人看的内容，<code>Command(resume=...)</code> 交回来的是意见，意见要由节点校验后再更新状态。</p>
+<h2 id="财务拒绝后，结果是-cancelled"><a href="#财务拒绝后，结果是-cancelled" class="headerlink" title="财务拒绝后，结果是 cancelled"></a>财务拒绝后，结果是 cancelled</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">python refund_flow.py finance no</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">执行 review-before，累计 3 次</span><br><span class="line">执行 review-middle，累计 2 次</span><br><span class="line">执行 review-after，累计 1 次</span><br><span class="line">执行 finish，累计 1 次</span><br><span class="line">状态: &#123;&#x27;order&#x27;: &#x27;A1&#x27;, &#x27;draft&#x27;: &#x27;订单 A1 申请退款 80 元&#x27;, &#x27;support&#x27;: &#x27;yes&#x27;, &#x27;finance&#x27;: &#x27;no&#x27;, &#x27;result&#x27;: &#x27;cancelled&#x27;&#125;</span><br><span class="line">下一步: 已结束</span><br></pre></td></tr></table></figure>
+
+<p>财务给的是 <code>&quot;no&quot;</code>，finish 把结果记成 <code>cancelled</code>。如果两次都是 <code>&quot;yes&quot;</code>，结果才是 <code>refunded</code>。</p>
+<p>把三次运行的次数放在一起看：</p>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>执行次数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>draft 节点</td>
+<td>1</td>
+</tr>
+<tr>
+<td>第一个 interrupt 之前</td>
+<td>3</td>
+</tr>
+<tr>
+<td>两个 interrupt 之间</td>
+<td>2</td>
+</tr>
+<tr>
+<td>最后一个 interrupt 之后</td>
+<td>1</td>
+</tr>
+<tr>
+<td>finish 节点</td>
+<td>1</td>
+</tr>
+</tbody></table>
+<p>第一个中断之前的代码执行了三次：第一次暂停前一次，客服答复后重跑一次，财务答复后又重跑一次。两个中断之间的代码执行两次。最后一个中断之后的代码，要等财务答复之后才执行，所以只有一次。</p>
+<p>如果 <code>review-before</code> 里有写数据库、发通知这类副作用，每一次恢复都会再做一遍。官方文档的建议是让这段操作可以重复执行，或者把副作用放到这个节点最后一个 <code>interrupt()</code> 之后，或者拆到后面单独的节点。最后一个中断之后的写入，在正常批准一次时只执行一次；如果写入已经提交，节点却在保存检查点之前失败，重试仍可能再写一次。所以后面的写入也最好带上业务自己的幂等键。</p>
+<p>掘金上另一篇断点恢复的笔记把「生成报告」和「等待审批」拆成两个节点，理由就是恢复时不会重新生成报告。上面的计数对得上：draft 在两次恢复里都没有再执行。同一篇还提醒，每个任务用自己的 <code>thread_id</code>，不要拿用户 ID 充当所有任务的线程号。恢复时如果对同一个线程传入一份新的普通输入，图会从入口重新开始，而不是回答当前这次暂停。</p>
+<h2 id="没有-checkpointer-时，第一次暂停看不出问题"><a href="#没有-checkpointer-时，第一次暂停看不出问题" class="headerlink" title="没有 checkpointer 时，第一次暂停看不出问题"></a>没有 checkpointer 时，第一次暂停看不出问题</h2><p>暂停靠的是抛出中断，当前节点的 Python 调用栈不会被保存下来。下一次调用只能从检查点里找回状态和下一步，所以要恢复，就必须有 checkpointer，并且用同一个 <code>thread_id</code>。</p>
+<p><code>InMemorySaver</code> 把检查点放在进程内存里，进程退出就没了，适合在一个进程里调试。上面的脚本用 <code>SqliteSaver</code>，检查点落在文件里，换进程还能恢复。</p>
+<p>Python 这边有一个容易误判的地方。编译时不传 checkpointer，第一次调用仍然可能返回暂停内容，看起来像已经停好了。真正恢复时才会失败。把 <code>build</code> 里的 <code>compile(checkpointer=checkpointer)</code> 换成 <code>compile()</code>，再对这个图分别做首次调用和 <code>Command(resume=&quot;yes&quot;)</code>，看到的是：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">首次调用没有报错，暂停内容: &#123;&#x27;step&#x27;: &#x27;客服确认&#x27;, &#x27;draft&#x27;: &#x27;订单 A1 申请退款 80 元&#x27;&#125;</span><br><span class="line">恢复失败: RuntimeError Cannot use Command(resume=...) without checkpointer</span><br></pre></td></tr></table></figure>
+
+<p>所以第一次暂停没有报错，不能说明之后还能恢复。JavaScript 的 <code>@langchain/langgraph</code> 在缺少 checkpointer 时，会在执行 <code>interrupt()</code> 时直接报错，和 Python 这次的表现不一样。</p>
+<p>还有一处会让暂停消失。<code>interrupt()</code> 通过抛出异常离开节点。如果外面套了 <code>except Exception</code>，这个异常可能被吃掉，图就不会停。需要捕获别的错误时，不要把 <code>interrupt()</code> 包进这种宽泛的捕获里。</p>
+<h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><ul>
+<li><code>interrupt()</code> 把要给人看的内容交回调用方，恢复时用同一个 <code>thread_id</code> 传入 <code>Command(resume=...)</code>。</li>
+<li>恢复时，发生暂停的节点从第一行重新执行，不是从 <code>interrupt()</code> 的下一行继续。已经完成的前序节点通常不重跑。</li>
+<li>同一节点里有两次中断时，第一个中断之前的代码会执行三次。副作用不要放在这里，除非它重复执行也没关系。</li>
+<li>人交回的意见是 <code>interrupt()</code> 的返回值，不会自动进入状态。</li>
+<li>没有 checkpointer 时，Python 的第一次暂停仍可能返回中断内容，恢复时才报错。</li>
+</ul>
+<h2 id="参考链接"><a href="#参考链接" class="headerlink" title="参考链接"></a>参考链接</h2><ul>
+<li><a target="_blank" rel="noopener" href="https://docs.langchain.com/oss/python/langgraph/interrupts">LangGraph Interrupts（Python）</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.langchain.com/oss/python/langgraph/checkpointers">LangGraph Checkpointers</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.langchain.com/oss/python/langgraph/persistence">LangGraph Persistence</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.langchain.com/oss/javascript/langgraph/interrupts">LangGraph Interrupts（JavaScript）</a></li>
+<li><a target="_blank" rel="noopener" href="https://juejin.cn/post/7689299210249355315">掘金：LangGraph断点恢复与幂等执行实战</a></li>
+<li><a target="_blank" rel="noopener" href="https://juejin.cn/post/7694122417649319971">掘金：Lang-Agent（8）：检查点、人工审核与流程恢复</a></li>
+</ul>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://www.zj183.top">是明菜啊</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://www.zj183.top/2026/12/29/LangGraph%20interrupt%EF%BC%9A%E6%81%A2%E5%A4%8D%E6%97%B6%EF%BC%8C%E6%9A%82%E5%81%9C%E7%9A%84%E9%82%A3%E4%B8%AA%E8%8A%82%E7%82%B9%E4%BC%9A%E4%BB%8E%E5%A4%B4%E5%86%8D%E8%B7%91/">https://www.zj183.top/2026/12/29/LangGraph interrupt：恢复时，暂停的那个节点会从头再跑/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://www.zj183.top" target="_blank">明菜の笔记</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E5%B7%A5%E5%85%B7/">工具</a><a class="post-meta__tags" href="/tags/AI%E7%BC%96%E7%A8%8B/">AI编程</a><a class="post-meta__tags" href="/tags/LangGraph/">LangGraph</a></div><div class="post-share"><div class="social-share" data-image="https://cdn.zj183.top/images/covers/v2/cover-108-langgraph-interrupt.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2026/12/30/pdf%20skill%EF%BC%9A%E5%A1%AB%20PDF%20%E8%A1%A8%E5%8D%95%EF%BC%8C%E5%85%88%E5%88%86%E6%B8%85%E6%9C%89%E6%B2%A1%E6%9C%89%E5%8F%AF%E5%A1%AB%E5%86%99%E7%9A%84%E5%AD%97%E6%AE%B5/" title="pdf skill：填 PDF 表单，先分清有没有可填写的字段"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-109-skills-pdf.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post" loading='lazy'><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">pdf skill：填 PDF 表单，先分清有没有可填写的字段</div></div><div class="info-2"><div class="info-item-1">      入职时拿到一份 入职表.pdf，要填姓名、部门和手机，再勾上「已阅读员工手册」。掘金上有一篇 pdf skill 的使用笔记，举的就是这种入职表：把姓名、日期和要勾的项告诉 AI，让它填进 PDF，并提醒扫描出来的图片表没有真正的输入框，位置可能对不齐。 这两种表的填法不一样。有的 PDF 里每个格子都是表单字段，写值时按字段名对号入座。有的只是画出来的线和框，看起来像表格，文件里却没有字段，只能按坐标把文字贴上去。Anthropic 的 pdf skill 给这两类各准备了一套脚本，第一步都是先判断手里这份属于哪一类。   先问这份 PDF 有没有字段pdf skill 在...</div></div></div></a><a class="pagination-related" href="/2026/12/28/%E6%8F%90%E7%A4%BA%E8%AF%8D%E7%BC%93%E5%AD%98%EF%BC%9A%E6%96%AD%E7%82%B9%E6%94%BE%E5%9C%A8%E6%AF%8F%E6%AC%A1%E9%83%BD%E4%B8%8D%E5%8F%98%E7%9A%84%E9%82%A3%E4%B8%80%E5%9D%97/" title="提示词缓存：断点放在每次都不变的那一块"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-107-prompt-cache.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post" loading='lazy'><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">提示词缓存：断点放在每次都不变的那一块</div></div><div class="info-2"><div class="info-item-1">      客服助手每接一个问题，都要把同一段很长的规则再发一遍。规则没改，输入 token 却按全价再算一次。提示词缓存省的是这段重复前缀：前缀和上次一字不差，第二次起可以按缓存读取计价。它不缓存回答。同一个问题问两遍，模型仍会重新生成。 Claude 这边要自己标出缓存停在哪一块。这个标记叫 cache_control。标错位置时，请求照样成功，回答也照样能看，只是每次都在写缓存，读不到上次写下的那一段。   同一段说明，每轮都重新发一次请求的前缀按固定顺序排：先是 tools，然后 system，然后 messages。缓存从开头算到你标的那一块，包含这一块。中间有一个字不同，从那...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2026/12/28/%E6%8F%90%E7%A4%BA%E8%AF%8D%E7%BC%93%E5%AD%98%EF%BC%9A%E6%96%AD%E7%82%B9%E6%94%BE%E5%9C%A8%E6%AF%8F%E6%AC%A1%E9%83%BD%E4%B8%8D%E5%8F%98%E7%9A%84%E9%82%A3%E4%B8%80%E5%9D%97/" title="提示词缓存：断点放在每次都不变的那一块"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-107-prompt-cache.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-28</div><div class="info-item-2">提示词缓存：断点放在每次都不变的那一块</div></div><div class="info-2"><div class="info-item-1">      客服助手每接一个问题，都要把同一段很长的规则再发一遍。规则没改，输入 token 却按全价再算一次。提示词缓存省的是这段重复前缀：前缀和上次一字不差，第二次起可以按缓存读取计价。它不缓存回答。同一个问题问两遍，模型仍会重新生成。 Claude 这边要自己标出缓存停在哪一块。这个标记叫 cache_control。标错位置时，请求照样成功，回答也照样能看，只是每次都在写缓存，读不到上次写下的那一段。   同一段说明，每轮都重新发一次请求的前缀按固定顺序排：先是 tools，然后 system，然后 messages。缓存从开头算到你标的那一块，包含这一块。中间有一个字不同，从那...</div></div></div></a><a class="pagination-related" href="/2026/12/26/AGENTS.md%EF%BC%9A%E6%8A%8A%E4%BB%93%E5%BA%93%E7%BA%A6%E5%AE%9A%E5%86%99%E6%88%90%E7%BC%96%E7%A0%81%E4%BB%A3%E7%90%86%E4%BC%9A%E8%AF%BB%E7%9A%84%E8%AF%B4%E6%98%8E/" title="AGENTS.md：把仓库约定写成编码代理会读的说明"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-105-agents-md.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-26</div><div class="info-item-2">AGENTS.md：把仓库约定写成编码代理会读的说明</div></div><div class="info-2"><div class="info-item-1">      换一个新会话，编码代理不记得你上次说过的话。这个仓库用 pnpm 还是 npm，测试跑哪条命令，src/generated/ 里的文件能不能手改，都得重新讲一遍。讲漏一条，它就按自己的猜测来。 AGENTS.md 把这些话写成仓库里的一个 Markdown 文件。官网的说法是「给代理看的 README」：README 写给来看项目的人，AGENTS.md 写给要在这个仓库里改代码的代理。Codex、Cursor 这类工具会在开工前读它，同一份文件可以给多个工具用。   每次都要重新交代的那几句话先看它和另外两种文件的分工。掘金上有一篇文章把 Codex 里的 AGENTS.m...</div></div></div></a><a class="pagination-related" href="/2026/12/27/Claude%20Code%20Hooks%EF%BC%9A%E5%9C%A8%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8%E5%89%8D%E5%90%8E%E6%8F%92%E5%85%A5%E5%BF%85%E9%A1%BB%E6%89%A7%E8%A1%8C%E7%9A%84%E6%A3%80%E6%9F%A5/" title="Claude Code Hooks：在工具调用前后插入必须执行的检查"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-106-hooks.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-27</div><div class="info-item-2">Claude Code Hooks：在工具调用前后插入必须执行的检查</div></div><div class="info-2"><div class="info-item-1">      「不要改 .env」可以写进 CLAUDE.md，也可以写进 AGENTS.md。模型常常会照做，但这句话只是上下文，工具真正执行之前，没有东西替你挡一下。 Hook 挂在 Claude Code 的事件上。事件到了、matcher 对上了，脚本就会跑，不看这一轮记不记得那条约定。要在改文件之前拦住，或者改完之后固定跑一遍格式化，就把检查写成 hook。   说明写在文件里，拦不住这一次调用Claude Code 的 hooks 指南把这件事说成确定性控制：某些动作总会发生，而不是等模型自己决定要不要做。博客园上有一篇把 CLAUDE.md、Hooks、Skills、Suba...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.jpg?v=2" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="author-info-name">是明菜啊</div><div class="author-info-description">一只鱼被闷死在自己的梦里</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">108</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">33</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">14</div></a></div><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/18360732385" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:18360732385@163.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="https://music.163.com/#/user/home?id=54320974" target="_blank" title="网易云音乐"><i class="fas fa-headphones-alt" style="color: #C20C0C;"></i></a><a class="social-icon" href="https://x.com/zhangjian183" target="_blank" title="X"><i class="fab fa-x-twitter" style="color: #000000;"></i></a><a class="social-icon" href="/friends/" target="_blank" title="友链"><i class="fas fa-link" style="color: #1BA5B5;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">明菜の笔记 —— Java、分布式、数据库与微服务技术笔记</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%80%80%E6%AC%BE%E5%8D%95%E5%81%9C%E5%9C%A8%E5%AE%A2%E6%9C%8D%E7%A1%AE%E8%AE%A4"><span class="toc-number">1.</span> <span class="toc-text">退款单停在客服确认</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%A6%E5%BC%80%E4%B8%80%E4%B8%AA%E8%BF%9B%E7%A8%8B%EF%BC%8C%E6%8A%8A%E5%90%8C%E6%84%8F%E4%BA%A4%E5%9B%9E%E5%8E%BB"><span class="toc-number">2.</span> <span class="toc-text">另开一个进程，把同意交回去</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%B4%A2%E5%8A%A1%E6%8B%92%E7%BB%9D%E5%90%8E%EF%BC%8C%E7%BB%93%E6%9E%9C%E6%98%AF-cancelled"><span class="toc-number">3.</span> <span class="toc-text">财务拒绝后，结果是 cancelled</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%B2%A1%E6%9C%89-checkpointer-%E6%97%B6%EF%BC%8C%E7%AC%AC%E4%B8%80%E6%AC%A1%E6%9A%82%E5%81%9C%E7%9C%8B%E4%B8%8D%E5%87%BA%E9%97%AE%E9%A2%98"><span class="toc-number">4.</span> <span class="toc-text">没有 checkpointer 时，第一次暂停看不出问题</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B0%8F%E7%BB%93"><span class="toc-number">5.</span> <span class="toc-text">小结</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%82%E8%80%83%E9%93%BE%E6%8E%A5"><span class="toc-number">6.</span> <span class="toc-text">参考链接</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/uv%20%E5%8D%95%E6%96%87%E4%BB%B6%E8%84%9A%E6%9C%AC%EF%BC%9A%E4%BE%9D%E8%B5%96%E5%86%99%E5%9C%A8%E6%96%87%E4%BB%B6%E5%A4%B4%EF%BC%8C%E8%BF%90%E8%A1%8C%E6%97%B6%E5%86%8D%E5%87%86%E5%A4%87%E7%8E%AF%E5%A2%83/" title="uv 单文件脚本：依赖写在文件头，运行时再准备环境"><img src="https://cdn.zj183.top/images/covers/v2/cover-110-uv-script.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="uv 单文件脚本：依赖写在文件头，运行时再准备环境" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/31/uv%20%E5%8D%95%E6%96%87%E4%BB%B6%E8%84%9A%E6%9C%AC%EF%BC%9A%E4%BE%9D%E8%B5%96%E5%86%99%E5%9C%A8%E6%96%87%E4%BB%B6%E5%A4%B4%EF%BC%8C%E8%BF%90%E8%A1%8C%E6%97%B6%E5%86%8D%E5%87%86%E5%A4%87%E7%8E%AF%E5%A2%83/" title="uv 单文件脚本：依赖写在文件头，运行时再准备环境">uv 单文件脚本：依赖写在文件头，运行时再准备环境</a><time datetime="2026-12-31T00:38:04.000Z" title="发表于 2026-12-31 08:38:04">2026-12-31</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/30/pdf%20skill%EF%BC%9A%E5%A1%AB%20PDF%20%E8%A1%A8%E5%8D%95%EF%BC%8C%E5%85%88%E5%88%86%E6%B8%85%E6%9C%89%E6%B2%A1%E6%9C%89%E5%8F%AF%E5%A1%AB%E5%86%99%E7%9A%84%E5%AD%97%E6%AE%B5/" title="pdf skill：填 PDF 表单，先分清有没有可填写的字段"><img src="https://cdn.zj183.top/images/covers/v2/cover-109-skills-pdf.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="pdf skill：填 PDF 表单，先分清有没有可填写的字段" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/30/pdf%20skill%EF%BC%9A%E5%A1%AB%20PDF%20%E8%A1%A8%E5%8D%95%EF%BC%8C%E5%85%88%E5%88%86%E6%B8%85%E6%9C%89%E6%B2%A1%E6%9C%89%E5%8F%AF%E5%A1%AB%E5%86%99%E7%9A%84%E5%AD%97%E6%AE%B5/" title="pdf skill：填 PDF 表单，先分清有没有可填写的字段">pdf skill：填 PDF 表单，先分清有没有可填写的字段</a><time datetime="2026-12-30T00:43:00.000Z" title="发表于 2026-12-30 08:43:00">2026-12-30</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/29/LangGraph%20interrupt%EF%BC%9A%E6%81%A2%E5%A4%8D%E6%97%B6%EF%BC%8C%E6%9A%82%E5%81%9C%E7%9A%84%E9%82%A3%E4%B8%AA%E8%8A%82%E7%82%B9%E4%BC%9A%E4%BB%8E%E5%A4%B4%E5%86%8D%E8%B7%91/" title="LangGraph interrupt：恢复时，暂停的那个节点会从头再跑"><img src="https://cdn.zj183.top/images/covers/v2/cover-108-langgraph-interrupt.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="LangGraph interrupt：恢复时，暂停的那个节点会从头再跑" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/29/LangGraph%20interrupt%EF%BC%9A%E6%81%A2%E5%A4%8D%E6%97%B6%EF%BC%8C%E6%9A%82%E5%81%9C%E7%9A%84%E9%82%A3%E4%B8%AA%E8%8A%82%E7%82%B9%E4%BC%9A%E4%BB%8E%E5%A4%B4%E5%86%8D%E8%B7%91/" title="LangGraph interrupt：恢复时，暂停的那个节点会从头再跑">LangGraph interrupt：恢复时，暂停的那个节点会从头再跑</a><time datetime="2026-12-29T00:42:49.000Z" title="发表于 2026-12-29 08:42:49">2026-12-29</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/28/%E6%8F%90%E7%A4%BA%E8%AF%8D%E7%BC%93%E5%AD%98%EF%BC%9A%E6%96%AD%E7%82%B9%E6%94%BE%E5%9C%A8%E6%AF%8F%E6%AC%A1%E9%83%BD%E4%B8%8D%E5%8F%98%E7%9A%84%E9%82%A3%E4%B8%80%E5%9D%97/" title="提示词缓存：断点放在每次都不变的那一块"><img src="https://cdn.zj183.top/images/covers/v2/cover-107-prompt-cache.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="提示词缓存：断点放在每次都不变的那一块" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/28/%E6%8F%90%E7%A4%BA%E8%AF%8D%E7%BC%93%E5%AD%98%EF%BC%9A%E6%96%AD%E7%82%B9%E6%94%BE%E5%9C%A8%E6%AF%8F%E6%AC%A1%E9%83%BD%E4%B8%8D%E5%8F%98%E7%9A%84%E9%82%A3%E4%B8%80%E5%9D%97/" title="提示词缓存：断点放在每次都不变的那一块">提示词缓存：断点放在每次都不变的那一块</a><time datetime="2026-12-28T00:36:00.000Z" title="发表于 2026-12-28 08:36:00">2026-12-28</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/27/Claude%20Code%20Hooks%EF%BC%9A%E5%9C%A8%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8%E5%89%8D%E5%90%8E%E6%8F%92%E5%85%A5%E5%BF%85%E9%A1%BB%E6%89%A7%E8%A1%8C%E7%9A%84%E6%A3%80%E6%9F%A5/" title="Claude Code Hooks：在工具调用前后插入必须执行的检查"><img src="https://cdn.zj183.top/images/covers/v2/cover-106-hooks.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Claude Code Hooks：在工具调用前后插入必须执行的检查" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/27/Claude%20Code%20Hooks%EF%BC%9A%E5%9C%A8%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8%E5%89%8D%E5%90%8E%E6%8F%92%E5%85%A5%E5%BF%85%E9%A1%BB%E6%89%A7%E8%A1%8C%E7%9A%84%E6%A3%80%E6%9F%A5/" title="Claude Code Hooks：在工具调用前后插入必须执行的检查">Claude Code Hooks：在工具调用前后插入必须执行的检查</a><time datetime="2026-12-27T00:38:00.000Z" title="发表于 2026-12-27 08:38:00">2026-12-27</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2019 - 2026 By 是明菜啊</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"></div><script src="/js/site.js?v=11" defer></script><script src="/js/wallpapers.js?v=1" defer></script><script src="/js/hero-slides.js?v=10" defer></script><script src="/js/hero-dock.js?v=2" defer></script><script src="/js/effects.js?v=3" defer></script><script src="/js/taxonomy-poetry.js?v=1" defer></script><script src="/js/blog-archive.js?v=1" defer></script><script src="/js/home-taxonomy-cloud.js?v=9" defer></script><script src="/js/ai-daily-pages.js?v=1" defer></script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      true
+        ? pjax.loadUrl('/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>

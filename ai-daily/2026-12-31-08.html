@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英特尔被曝洽谈投资数据中心CPU初创RosaicLabs，拟开放底层技术 · AI 大事件日报</title>
+<meta name="description" content="The Information报道，英特尔此前讨论投资141人的数据中心CPU初创RosaicLabs，并计划开放部分底层技术，CEO陈立武暗示或收购。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="英特尔被曝洽谈投资数据中心CPU初创RosaicLabs，拟开放底层技术 · AI 大事件日报">
+<meta property="og:description" content="The Information报道，英特尔此前讨论投资141人的数据中心CPU初创RosaicLabs，并计划开放部分底层技术，CEO陈立武暗示或收购。">
+<meta property="og:image" content="https://www.zj183.top/ai-daily/assets/2026-12-31/cover-08.jpg">
+<style>
+  :root{
+    --paper:#FAF9F5; --page:#EBE8E0; --ink:#1C2530; --muted:#626A73;
+    --rule:#D9D5CA; --red:#B23A2B; --blue:#2B4B63;
+    --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+    --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--page);color:var(--ink);font-family:var(--sans);line-height:1.75;padding:26px 16px 60px}
+  .sheet{max-width:1080px;margin:0 auto;background:var(--paper);border:1px solid #D4D0C4;box-shadow:9px 9px 0 #DFDBD0;padding:32px 50px 42px}
+  .topbar{max-width:1080px;margin:0 auto 12px;display:flex;justify-content:space-between;font-size:12px;color:#8C8578}
+  .topbar a{color:inherit;text-decoration:none;border-bottom:1px solid #CFC9BC}
+  a{color:var(--red);text-decoration:none;border-bottom:1px solid #D6A69E}
+  a:hover{border-bottom-color:var(--red)}
+  a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+  .crumb{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);padding-bottom:14px;border-bottom:1px solid var(--ink)}
+  .crumb a{color:var(--muted);border:0}
+  .crumb a:hover{color:var(--red)}
+  .crumb .sep{color:var(--rule)}
+
+  /* 标题：铺满整宽，不再限制字数 */
+  .head{padding:22px 0 20px}
+  .meta-top{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.03em;padding:2px 9px;border:1px solid transparent;line-height:1.7}
+  .stats{font-size:11.5px;color:#8A8F96}
+  h1{font-family:var(--serif);font-size:clamp(30px,3.5vw,44px);line-height:1.32;margin:0;font-weight:700;letter-spacing:.005em}
+
+  /* 封面占 2/3；右栏绝对定位锁死为封面高度，绝不撑高行高 */
+  .band{position:relative;padding:0 0 26px;border-bottom:1px solid var(--ink);
+    --aside-w:calc((100% - 34px) / 3.06);padding-right:calc(var(--aside-w) + 34px)}
+  .band-cover{display:block}
+  .band-cover img{width:100%;height:auto;display:block;border:1px solid var(--rule)}
+
+  .band-info{position:absolute;top:0;right:0;bottom:26px;width:var(--aside-w);
+    border-left:1px solid var(--rule);padding-left:30px;overflow:hidden;
+    display:flex;flex-direction:column;justify-content:flex-start;gap:18px;
+    font-size:12.5px;line-height:1.62}
+  .info-block{margin-bottom:0}
+  .info-label{font-size:10px;color:var(--muted);letter-spacing:.12em;margin-bottom:6px}
+  .info-sum{color:#3B444E;line-height:1.7;font-size:12.5px;overflow:hidden;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+  .toc-list{margin:0;padding-left:0;list-style:none;counter-reset:toc;color:#3B444E}
+  .toc-list li{position:relative;padding-left:24px;margin-bottom:5px;line-height:1.5;counter-increment:toc;font-size:12.5px}
+  .toc-list li:last-child{margin-bottom:0}
+  .toc-list li::before{content:counter(toc,decimal-leading-zero);position:absolute;left:0;top:.1em;font-size:10.5px;color:#A9A296;font-variant-numeric:tabular-nums}
+  .info-link{display:inline-block;max-width:100%;font-size:12px;line-height:1.55;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
+  .info-meta{font-size:11.5px;color:#8A8F96;font-variant-numeric:tabular-nums;line-height:1.6;margin-top:2px}
+
+  /* 正文：铺满整宽，左右留小间距，首行缩进 */
+  .article{padding:30px 4px 8px;font-size:16.5px;line-height:1.95;color:#28313B}
+  .article p{margin:0 0 18px;text-indent:2em}
+  .article p.lede{text-indent:2em}
+  .article h2{font-family:var(--serif);font-size:20px;margin:34px 0 14px;padding-left:12px;border-left:3px solid var(--red);line-height:1.5;text-indent:0}
+  .article blockquote{margin:26px 0;padding:18px 22px;border-left:3px solid var(--rule);background:#F4F2EB;font-family:var(--serif);font-size:17px;color:#3B444E;text-indent:0}
+  .article ul.fact-list{margin:0 0 22px;padding-left:20px}
+  .article ul.fact-list li{margin-bottom:8px;text-indent:0}
+  .article p:last-child{margin-bottom:0}
+  .article p.pending{font-size:13.5px;color:var(--muted);padding-top:4px;text-indent:0}
+
+  .source-box{margin-top:28px;padding-top:16px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted)}
+  .source-box a{font-size:13px}
+
+  .pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px;padding-top:24px;border-top:3px double var(--ink)}
+  .nav-card{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border:1px solid var(--rule);text-decoration:none;border-bottom-width:1px;transition:background .2s ease,border-color .2s ease}
+  .nav-card:hover{background:#F4F2EB;border-color:var(--ink)}
+  .nav-card.is-empty{opacity:.45;pointer-events:none}
+  .nav-dir{font-size:11.5px;color:var(--muted);letter-spacing:.04em}
+  .nav-title{font-family:var(--serif);font-size:14.5px;line-height:1.5;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .nav-next{text-align:right;align-items:flex-end}
+
+  footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--rule);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+  @media (max-width:900px){
+    .band{grid-template-columns:1fr;gap:20px}
+    .band-info{border-left:0;border-top:1px solid var(--rule);padding:18px 0 0}
+    .info-block{margin-bottom:14px}
+  }
+  @media (max-width:760px){
+    body{padding:16px 10px 40px}
+    .sheet{padding:24px 20px 30px;box-shadow:5px 5px 0 #DFDBD0}
+    .article{font-size:15.5px;line-height:1.9;padding:24px 0 6px}
+    .pager{grid-template-columns:1fr}
+    .nav-next{text-align:left;align-items:flex-start}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  .tag-模型{background:#DBE6E3;color:#135B61;border-color:#ABC7C6}
+  .tag-应用{background:#DFE8E0;color:#2A6D53;border-color:#B4CEC0}
+  .tag-硬件{background:#EDE6D9;color:#835D21;border-color:#D9C8AB}
+  .tag-资本{background:#DFE4E8;color:#295283;border-color:#B3C3D4}
+  .tag-政策{background:#EFE0DB;color:#8E3B31;border-color:#DEBAB2}
+  .tag-安全{background:#E7E2E9;color:#5B4386;border-color:#C9BDD6}
+  .tag-开源{background:#DCE8E5;color:#176A71;border-color:#ACCDCD}
+  .tag-机器人{background:#ECE6D8;color:#7A5B1A;border-color:#D5C7A9}
+  .tag-自动驾驶{background:#E3E6E5;color:#415B71;border-color:#BEC7CD}
+  .tag-算力{background:#F0E3DB;color:#98492F;border-color:#E2C0B1}
+  .tag-研究{background:#E7E9DC;color:#5C6E38;border-color:#C9CFB5}
+  .tag-伦理{background:#EFE2E3;color:#8E4662;border-color:#DEBEC7}
+  .tag-产品{background:#E9E4E4;color:#6B506B;border-color:#CFC2CA}
+  .tag-能源{background:#E5E8D9;color:#526824;border-color:#C4CCAD}
+  .tag-hot{background:#F3DEDA;color:#932D20;border-color:#E3B4AC}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="/">明菜の笔记</a><a href="/ai-daily/">往期日报</a></div>
+<div class="sheet">
+  <div class="crumb">
+    <a href="/ai-daily/">AI 大事件日报</a><span class="sep">/</span>
+    <a href="2026-12-31.html">2026 年 12 月 31 日</a><span class="sep">/</span>
+    <span>第 08 条</span>
+  </div>
+
+  <header class="head">
+    <div class="meta-top"><span class="tag tag-资本">资本</span><span class="tag tag-硬件">硬件</span><span class="stats">1129 字 · 约 3 分钟</span></div>
+    <h1>英特尔被曝洽谈投资数据中心CPU初创RosaicLabs，拟开放底层技术</h1>
+  </header>
+
+  <section class="band">
+    <div class="band-cover">
+      <img src="assets/2026-12-31/cover-08.jpg" alt="英特尔被曝洽谈投资数据中心CPU初创RosaicLabs，拟开放底层技术" loading="lazy">
+    </div>
+    <aside class="band-info">
+      <div class="info-block">
+        <div class="info-label">导读</div>
+        <div class="info-sum">The Information报道，英特尔此前讨论投资141人的数据中心CPU初创RosaicLabs，并计划开放部分底层技术，…</div>
+      </div>
+      <div class="info-block"><div class="info-label">目录</div><ol class="toc-list"><li>陈立武的收购暗示</li><li>一家拿到x86核心IP的初创公司</li><li>英特尔为什么着急</li><li>投资加技术授权的算盘</li><li>待观察</li></ol></div>
+      <div class="info-block">
+        <div class="info-label">原文·时区</div>
+        <a class="info-link" href="https://www.theinformation.com/articles/intel-ceo-talks-startup-acquisition-help-cpu-slump" target="_blank" rel="noopener">The Information</a>
+        <div class="info-meta">纽约 · 12月30日 09:25（UTC−5）</div>
+      </div>
+    </aside>
+  </section>
+
+  <div class="article">
+<p>12月30日，The Information报道，英特尔此前曾讨论投资数据中心CPU初创公司RosaicLabs，并计划向其开放部分底层技术，以加速其芯片研发。报道同时提到，英特尔CEO陈立武在上月一场活动中谈到一家尚未公开名称、已扩张至141人的半导体初创公司，并暗示英特尔最终可能将其收购。</p>
+<h2>陈立武的收购暗示</h2>
+<p>陈立武是在11月18日奥斯汀TomorrowX峰会上与投资人Gavin Baker对谈时作出上述表述的。他说，有时候收购一家初创公司是件好事，它们发展快得多，之后再将其整合进来。这一描述与RosaicLabs高度吻合。该公司2026年5月在特拉华州注册，至今没有公开官网与领英页面，CEO阿马尔吉特·吉尔是陈立武的长期好友与投资伙伴。知情人士称，英特尔讨论的选项是投资而非直接买下，同时附带技术开放。</p>
+<h2>一家拿到x86核心IP的初创公司</h2>
+<p>RosaicLabs的目标是为数据中心开发高性能CPU。据此前报道，英特尔已向该公司开放Atom处理器技术，包括寄存器传输级代码，这是英特尔数十年来首次向外部公司开放x86核心IP。今年夏天被裁员的Linux内核x86架构联合维护者H. Peter Anvin也加入了这家公司。业界普遍将其解读为英特尔在服务器CPU上的一次体外循环：用外部团队和更短的决策链，绕开大公司内部的流程惯性。</p>
+<h2>英特尔为什么着急</h2>
+<p>压力来自份额与市场两端。Mercury Research数据显示，2026年三季度英特尔在x86服务器CPU的市场份额降至64.5%，低于上年同期的72.2%，AMD升至35.5%。与此同时，陈立武判断在智能体AI带动下，服务器CPU市场有望在五年内从约400亿美元增长到2000亿美元以上。制造端同样吃紧：14A工艺预计要到2028年才能量产，代工业务三季度外部客户收入仅约4.11亿美元，经营亏损18.53亿美元。他给团队的时间表是18个月，并重新引入类似Tick-Tock的内外部架构团队交替推进机制。</p>
+<h2>投资加技术授权的算盘</h2>
+<p>对英特尔而言，投资RosaicLabs是一种低成本期权：若产品成功，可通过增持或收购完成整合，补上服务器CPU路线图的缺口；若失败，损失也限于投资额与部分IP授权。风险同样明显，把寄存器传输级的技术交给一家与CEO有私人渊源的初创公司，会引发股东对关联交易与技术外流的质疑。此前英特尔与RosaicLabs的关系已多次被媒体追问，但双方均未公开细节。</p>
+<h2>待观察</h2>
+<p>需要跟踪的节点包括：英特尔是否正式宣布这笔投资及金额；RosaicLabs首款数据中心CPU的架构与代工方；以及141人团队能否在18个月内拿出可量产的方案。若英特尔选择在2027年启动收购，这将成为陈立武上任以来最具标志性的外部造芯案例。</p>
+  </div>
+
+  <nav class="pager">
+    <a class="nav-card nav-prev" href="2026-12-31-07.html"><span class="nav-dir">上一篇 · 07</span><span class="nav-title">SpaceX被曝秘密用Anthropic模型训练Grok逾一年，访问权限遭切断</span></a>
+    <div class="nav-card nav-next is-empty"><span class="nav-dir">下一篇</span><span class="nav-title">已经是最后一篇</span></div>
+  </nav>
+
+  <footer><span>AI 大事件日报 · 2026-12-31</span><span>第 08 / 08 条</span></footer>
+</div>
+</body>
+</html>

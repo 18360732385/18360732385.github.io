@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 大事件日报 · 2026-12-14</title>
+<meta name="description" content="甲骨文第二财季营收增38%，云基础设施收入同比大增146%">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI 大事件日报 · 2026-12-14">
+<meta property="og:description" content="甲骨文第二财季营收增38%，云基础设施收入同比大增146%">
+<meta property="og:image" content="https://www.zj183.top/ai-daily/assets/2026-12-14/share.jpg">
+<style>
+  :root{
+    --paper:#FAF9F5; --page:#EBE8E0; --ink:#1C2530; --muted:#626A73;
+    --rule:#D9D5CA; --red:#B23A2B; --blue:#2B4B63;
+    --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+    --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--page);color:var(--ink);font-family:var(--sans);line-height:1.7;padding:28px 16px 64px}
+  .sheet{max-width:1240px;margin:0 auto;background:var(--paper);border:1px solid #D4D0C4;box-shadow:9px 9px 0 #DFDBD0;padding:40px 52px 44px}
+  .topbar{max-width:1240px;margin:0 auto 12px;display:flex;justify-content:space-between;font-size:12px;color:#8C8578}
+  .topbar a{color:inherit;text-decoration:none;border-bottom:1px solid #CFC9BC}
+  a{color:var(--red);text-decoration:none;border-bottom:1px solid #D6A69E}
+  a:hover{border-bottom-color:var(--red)}
+  a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+  header{border-bottom:3px double var(--ink);padding-bottom:18px;margin-bottom:8px}
+  .mast-top{display:flex;justify-content:space-between;gap:16px;font-size:12px;color:var(--muted);letter-spacing:.08em;border-bottom:1px solid var(--ink);padding-bottom:9px}
+  .mast-title{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:18px 0 12px}
+  .mast-title h1{font-family:var(--serif);font-size:clamp(34px,5vw,60px);font-weight:700;letter-spacing:.06em;line-height:1.1;margin:0}
+  .mast-title h1::before{content:"";display:inline-block;width:11px;height:11px;background:var(--red);margin-right:14px;vertical-align:.22em}
+  .mast-stamp{font-family:var(--serif);font-size:13px;color:var(--blue);border:1px solid var(--blue);padding:5px 10px;white-space:nowrap;transform:rotate(-2deg)}
+  .mast-sub{font-size:13px;color:var(--muted)}
+
+  .digest{display:flex;align-items:baseline;gap:18px;padding:16px 0;border-bottom:1px solid var(--rule)}
+  .digest-label{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--blue);white-space:nowrap}
+  .digest p{margin:0;font-size:14px;color:#3B444E}
+  .digest-meta{font-size:12px;color:var(--muted);white-space:nowrap;margin-left:auto}
+
+  .feed{padding:0 32px}
+  .story{
+    display:grid; grid-template-columns:minmax(0,2.2fr) minmax(0,3fr);
+    gap:38px; align-items:center;
+    padding:20px 0; border-bottom:1px solid var(--rule);
+    color:inherit; text-decoration:none; border-bottom-width:1px;
+    transition:background .2s ease;
+  }
+  .story:hover{background:#F4F2EB}
+  .story:hover h3{color:var(--red)}
+  .story:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+  .story--flip{grid-template-columns:minmax(0,3fr) minmax(0,2.2fr)}
+  .story--flip .story-cover{order:2}
+  .story--flip .story-copy{order:1}
+
+  .story-cover{margin:0;min-width:0}
+  .story-cover img{
+    width:100%; height:auto; display:block;
+    aspect-ratio:16/9; object-fit:cover;
+    border:1px solid var(--rule);
+    transition:transform .35s ease, box-shadow .35s ease;
+  }
+  .story-cover img:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(28,37,48,.14)}
+
+  .story-copy{min-width:0}
+  .cat{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:12px;color:var(--blue);font-weight:700;letter-spacing:.03em;margin-bottom:12px}
+  .folio{font-family:var(--serif);font-size:24px;color:#B9B2A4;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;margin-right:2px}
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.03em;padding:1px 8px;border:1px solid transparent;line-height:1.7}
+  .story h3{font-family:var(--serif);font-size:clamp(21px,2.1vw,27px);line-height:1.4;margin:0 0 12px;font-weight:700;letter-spacing:.01em;color:var(--ink);transition:color .2s ease}
+  .story p{margin:0 0 16px;font-size:14px;color:var(--muted);max-width:46ch}
+  .byline{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;font-size:13px}
+  .byline a{font-size:13px}
+  .published{font-size:11.5px;color:#8A8F96;letter-spacing:.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px;padding-top:14px;border-top:3px double var(--ink);font-size:12px;color:var(--muted)}
+  @media (max-width:860px){
+    body{padding:18px 10px 40px}
+    .sheet{padding:24px 20px 30px;box-shadow:5px 5px 0 #DFDBD0}
+    .mast-title{align-items:flex-start;flex-direction:column;gap:10px}
+    .digest{flex-wrap:wrap;gap:4px 14px}
+    .digest-meta{margin-left:0}
+    .feed{padding:0}
+    .story,.story--flip{grid-template-columns:1fr;gap:14px;padding:18px 0}
+    .story--flip .story-cover,.story--flip .story-copy{order:initial}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  .tag-模型{background:#DBE6E3;color:#135B61;border-color:#ABC7C6}
+  .tag-应用{background:#DFE8E0;color:#2A6D53;border-color:#B4CEC0}
+  .tag-硬件{background:#EDE6D9;color:#835D21;border-color:#D9C8AB}
+  .tag-资本{background:#DFE4E8;color:#295283;border-color:#B3C3D4}
+  .tag-政策{background:#EFE0DB;color:#8E3B31;border-color:#DEBAB2}
+  .tag-安全{background:#E7E2E9;color:#5B4386;border-color:#C9BDD6}
+  .tag-开源{background:#DCE8E5;color:#176A71;border-color:#ACCDCD}
+  .tag-机器人{background:#ECE6D8;color:#7A5B1A;border-color:#D5C7A9}
+  .tag-自动驾驶{background:#E3E6E5;color:#415B71;border-color:#BEC7CD}
+  .tag-算力{background:#F0E3DB;color:#98492F;border-color:#E2C0B1}
+  .tag-研究{background:#E7E9DC;color:#5C6E38;border-color:#C9CFB5}
+  .tag-伦理{background:#EFE2E3;color:#8E4662;border-color:#DEBEC7}
+  .tag-产品{background:#E9E4E4;color:#6B506B;border-color:#CFC2CA}
+  .tag-能源{background:#E5E8D9;color:#526824;border-color:#C4CCAD}
+  .tag-hot{background:#F3DEDA;color:#932D20;border-color:#E3B4AC}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="/">明菜の笔记</a><a href="/ai-daily/">往期日报</a></div>
+<div class="sheet">
+  <header>
+    <div class="mast-top"><span>人工智能 · 每日要闻</span><span>2026 年 12 月 14 日 · 星期一</span></div>
+    <div class="mast-title"><h1>AI 大事件日报</h1><div class="mast-stamp">昨日发生 · 今晨读懂</div></div>
+    <div class="mast-sub">全球人工智能每日要闻 · 编辑精选</div>
+  </header>
+
+  <section class="digest">
+    <div class="digest-label">今日脉络</div>
+    <p>12月14日AI主线是智能体与算力：DeepSeek披露昇腾联训，OpenAI、谷歌竞推新智能体，芯片与安全政策并进。</p>
+    <div class="digest-meta">12 条 · 13 个领域</div>
+  </section>
+
+  <section class="feed">
+    <a class="story" href="2026-12-14-01.html">
+      <figure class="story-cover"><img src="assets/2026-12-14/cover-01.jpg" alt="甲骨文第二财季营收增38%，云基础设施收入同比大增146%" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">01</span><span class="tag tag-资本">资本</span><span class="tag tag-算力">算力</span></div><h3>甲骨文第二财季营收增38%，云基础设施收入同比大增146%</h3><p>美东时间12月14日，甲骨文公布2027财年第二财季业绩：营收增38%至220.9亿美元，云基础设施收入增146%并突破100亿美元。公司提前完成得州AI数据中心建设。</p><div class="byline"><span class="src">每日经济新闻</span><time class="published" datetime="2026-12-14T16:45:00-05:00">纽约 · 12月14日 16:45（UTC−5）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-14-02.html">
+      <figure class="story-cover"><img src="assets/2026-12-14/cover-02.jpg" alt="Anthropic为Claude企业版推出Auto，自动为每轮对话选择模型" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">02</span><span class="tag tag-模型">模型</span><span class="tag tag-产品">产品</span></div><h3>Anthropic为Claude企业版推出Auto，自动为每轮对话选择模型</h3><p>12月14日，Anthropic为Claude企业版推出测试版功能Auto。它是一款模型路由器，为每轮新对话自动在Haiku、Sonnet与Opus间选择，以平衡质量与成本。</p><div class="byline"><span class="src">AI Atlas</span><time class="published" datetime="2026-12-14T13:00:00-08:00">旧金山 · 12月14日 13:00（UTC−8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-14-03.html">
+      <figure class="story-cover"><img src="assets/2026-12-14/cover-03.jpg" alt="特朗普签行政令，要求联邦机构90天内排查AI驱动的网络安全漏洞" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">03</span><span class="tag tag-政策">政策</span><span class="tag tag-安全">安全</span></div><h3>特朗普签行政令，要求联邦机构90天内排查AI驱动的网络安全漏洞</h3><p>12月14日，美国总统特朗普签署行政令，要求民用联邦机构用AI识别AI驱动的网络安全漏洞，并在90天内完成风险评估、修复可行缺陷。专家在国会警告，未发布的AI模型可能破坏加密。</p><div class="byline"><span class="src">AI Governance Institute</span><time class="published" datetime="2026-12-14T15:00:00-05:00">华盛顿 · 12月14日 15:00（UTC−5）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-14-04.html">
+      <figure class="story-cover"><img src="assets/2026-12-14/cover-04.jpg" alt="OpenAI推出Skydive：语音或文字指令实时操控电脑，速度快逾十倍" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">04</span><span class="tag tag-产品">产品</span><span class="tag tag-应用">应用</span></div><h3>OpenAI推出Skydive：语音或文字指令实时操控电脑，速度快逾十倍</h3><p>当地时间12月14日，OpenAI推出Skydive，用户用语音或文字指令即可让AI实时操控电脑。官方称速度较现有功能快逾十倍，部分任务从11分钟缩至2分钟。</p><div class="byline"><span class="src">每日经济新闻</span><time class="published" datetime="2026-12-14T11:00:00-08:00">旧金山 · 12月14日 11:00（UTC−8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-14-05.html">
+      <figure class="story-cover"><img src="assets/2026-12-14/cover-05.jpg" alt="谷歌在四国免费开放Gemini智能体，可跨应用执行任务并完成支付" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">05</span><span class="tag tag-应用">应用</span><span class="tag tag-产品">产品</span></div><h3>谷歌在四国免费开放Gemini智能体，可跨应用执行任务并完成支付</h3><p>12月14日，谷歌宣布推出Gemini智能体，首批面向美国、加拿大、澳大利亚和韩国用户免费开放。它能主动管理日程、致电询价、监控折扣，甚至代用户购物支付，可在单一连续会话中运行。</p><div class="byline"><span class="src">每日经济新闻</span><time class="published" datetime="2026-12-14T10:00:00-08:00">旧金山 · 12月14日 10:00（UTC−8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-14-06.html">
+      <figure class="story-cover"><img src="assets/2026-12-14/cover-06.jpg" alt="OpenAI公开12篇数学手稿，宣称证明扩展黎曼猜想与abc猜想引热议" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">06</span><span class="tag tag-研究">研究</span><span class="tag tag-安全">安全</span></div><h3>OpenAI公开12篇数学手稿，宣称证明扩展黎曼猜想与abc猜想引热议</h3><p>12月14日，OpenAI在GitHub公开12篇数学手稿及Lean形式化证明代码，称由未公开内部模型完成，含扩展黎曼猜想等。MIT学者用192核服务器核验，扩展黎曼猜想通过检查。</p><div class="byline"><span class="src">SegmentFault 思否</span><time class="published" datetime="2026-12-14T09:00:00-08:00">旧金山 · 12月14日 09:00（UTC−8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-14-07.html">
+      <figure class="story-cover"><img src="assets/2026-12-14/cover-07.jpg" alt="Anthropic首席执行官称没有模型危险到不能发布，引发安全讨论" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">07</span><span class="tag tag-安全">安全</span><span class="tag tag-伦理">伦理</span></div><h3>Anthropic首席执行官称没有模型危险到不能发布，引发安全讨论</h3><p>12月14日，Anthropic首席执行官Amodei称公司没有哪款模型危险到不能发布。该访谈录制于内部Model 7风险评估前一天，与风险报告对同一模型口径不一，引发安全讨论。</p><div class="byline"><span class="src">The Latent Daily</span><time class="published" datetime="2026-12-14T08:00:00-08:00">旧金山 · 12月14日 08:00（UTC−8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-14-08.html">
+      <figure class="story-cover"><img src="assets/2026-12-14/cover-08.jpg" alt="海光信息发布深算四号DCU-4G芯片，配套超节点系统设计方案" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">08</span><span class="tag tag-硬件">硬件</span><span class="tag tag-算力">算力</span></div><h3>海光信息发布深算四号DCU-4G芯片，配套超节点系统设计方案</h3><p>12月14日晚，海光信息发布新一代DCU芯片深算四号及配套超节点系统方案，采用多芯粒架构，面向大模型训练与高通量推理。产品已向重点客户送样，公司提示尚未形成规模化销售收入。</p><div class="byline"><span class="src">中国基金报（新浪财经转载）</span><time class="published" datetime="2026-12-14T21:14:00+08:00">北京 · 12月14日 21:14（UTC+8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-14-09.html">
+      <figure class="story-cover"><img src="assets/2026-12-14/cover-09.jpg" alt="谷歌开源ABFS文件系统，将安卓代码库检出时间从36分钟缩至8秒" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">09</span><span class="tag tag-开源">开源</span><span class="tag tag-研究">研究</span></div><h3>谷歌开源ABFS文件系统，将安卓代码库检出时间从36分钟缩至8秒</h3><p>12月14日，谷歌开源ABFS文件系统，通过虚拟内容寻址与两阶段缓存机制，把安卓代码库的检出时间从36分钟缩短至8秒以内。该项目面向大型Git仓库，可显著降低构建成本。</p><div class="byline"><span class="src">AI中文社区</span><time class="published" datetime="2026-12-14T21:00:00+08:00">北京 · 12月14日 21:00（UTC+8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-14-10.html">
+      <figure class="story-cover"><img src="assets/2026-12-14/cover-10.jpg" alt="DeepSeek发布V4.1-Flash-1214，首次披露英伟达与昇腾联合训练" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">10</span><span class="tag tag-模型">模型</span><span class="tag tag-开源">开源</span><span class="tag tag-算力">算力</span></div><h3>DeepSeek发布V4.1-Flash-1214，首次披露英伟达与昇腾联合训练</h3><p>12月14日，DeepSeek更新Flash系列模型，网页端与API同步切换，价格不变。新版主攻电脑操作和并行工具调用，多项基准大涨，权重以MIT协议开源，由英伟达与昇腾联合训练。</p><div class="byline"><span class="src">腾讯新闻（TechWeb）</span><time class="published" datetime="2026-12-14T20:30:00+08:00">北京 · 12月14日 20:30（UTC+8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-14-11.html">
+      <figure class="story-cover"><img src="assets/2026-12-14/cover-11.jpg" alt="地平线发布舱驾融合整车智能体芯片星空Starry 6P，算力650TOPS" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">11</span><span class="tag tag-自动驾驶">自动驾驶</span><span class="tag tag-硬件">硬件</span></div><h3>地平线发布舱驾融合整车智能体芯片星空Starry 6P，算力650TOPS</h3><p>12月14日，地平线CEO余凯发布舱驾融合整车智能体芯片星空Starry 6P，采用5nm工艺、最高650TOPS算力。另有500TOPS的6H版，两套域控合一显著降低单车成本。</p><div class="byline"><span class="src">阿斯达克财经网</span><time class="published" datetime="2026-12-14T16:00:00+08:00">北京 · 12月14日 16:00（UTC+8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-14-12.html">
+      <figure class="story-cover"><img src="assets/2026-12-14/cover-12.jpg" alt="物理AI公司子午线光年完成亿元级种子轮融资，高瓴创投领投" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">12</span><span class="tag tag-资本">资本</span><span class="tag tag-机器人">机器人</span></div><h3>物理AI公司子午线光年完成亿元级种子轮融资，高瓴创投领投</h3><p>12月14日，通用物理AI公司子午线光年完成亿元级种子轮融资，高瓴创投领投，红杉中国等跟投。资金用于技术迭代与商业化；团队主打从互联网视频学习物理，其Orca1.0模型7月发布。</p><div class="byline"><span class="src">新京报贝壳财经</span><time class="published" datetime="2026-12-14T15:11:03+08:00">北京 · 12月14日 15:11（UTC+8）</time></div></div>
+    </a>
+  </section>
+
+  <footer><span>AI 大事件日报 · 2026-12-14</span><span>12 条 · 13 个领域</span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,413 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Claude Code Hooks：在工具调用前后插入必须执行的检查 | 明菜の笔记</title><meta name="author" content="是明菜啊"><meta name="copyright" content="是明菜啊"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="在 settings.json 里挂上 hook，工具调用前后会执行你的脚本；PreToolUse 以退出码 2 结束时能拦住这次调用">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Claude Code Hooks：在工具调用前后插入必须执行的检查">
+<meta property="og:url" content="https://www.zj183.top/2026/12/27/Claude%20Code%20Hooks%EF%BC%9A%E5%9C%A8%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8%E5%89%8D%E5%90%8E%E6%8F%92%E5%85%A5%E5%BF%85%E9%A1%BB%E6%89%A7%E8%A1%8C%E7%9A%84%E6%A3%80%E6%9F%A5/index.html">
+<meta property="og:site_name" content="明菜の笔记">
+<meta property="og:description" content="在 settings.json 里挂上 hook，工具调用前后会执行你的脚本；PreToolUse 以退出码 2 结束时能拦住这次调用">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://cdn.zj183.top/images/covers/v2/cover-106-hooks.jpg">
+<meta property="article:published_time" content="2026-12-27T00:38:00.000Z">
+<meta property="article:modified_time" content="2026-12-27T00:38:00.000Z">
+<meta property="article:author" content="是明菜啊">
+<meta property="article:tag" content="AI编程">
+<meta property="article:tag" content="工具">
+<meta property="article:tag" content="工程化">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://cdn.zj183.top/images/covers/v2/cover-106-hooks.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Claude Code Hooks：在工具调用前后插入必须执行的检查",
+  "url": "https://www.zj183.top/2026/12/27/Claude%20Code%20Hooks%EF%BC%9A%E5%9C%A8%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8%E5%89%8D%E5%90%8E%E6%8F%92%E5%85%A5%E5%BF%85%E9%A1%BB%E6%89%A7%E8%A1%8C%E7%9A%84%E6%A3%80%E6%9F%A5/",
+  "image": "https://cdn.zj183.top/images/covers/v2/cover-106-hooks.jpg",
+  "datePublished": "2026-12-27T00:38:00.000Z",
+  "dateModified": "2026-12-27T00:38:00.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "是明菜啊",
+      "url": "https://www.zj183.top"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.ico?v=2"><link rel="canonical" href="https://www.zj183.top/2026/12/27/Claude%20Code%20Hooks%EF%BC%9A%E5%9C%A8%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8%E5%89%8D%E5%90%8E%E6%8F%92%E5%85%A5%E5%BF%85%E9%A1%BB%E6%89%A7%E8%A1%8C%E7%9A%84%E6%A3%80%E6%9F%A5/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="/lib/fontawesome/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          const mediaQueryDark = window.matchMedia('(prefers-color-scheme: dark)')
+          const mediaQueryLight = window.matchMedia('(prefers-color-scheme: light)')
+
+          if (theme === undefined) {
+            if (mediaQueryLight.matches) activateLightMode()
+            else if (mediaQueryDark.matches) activateDarkMode()
+            else {
+              const hour = new Date().getHours()
+              const start = 6
+              const end = 18
+              const isNight =
+                start < end
+                    ? hour < start || hour >= end
+                    : hour >= start || hour < end
+              isNight ? activateDarkMode() : activateLightMode()
+            }
+            mediaQueryDark.addEventListener('change', e => {
+              if (saveToLocal.get('theme') === undefined) {
+                e.matches ? activateDarkMode() : activateLightMode()
+              }
+            })
+          } else {
+            theme === 'light' ? activateLightMode() : activateDarkMode()
+          }
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":300,"highlightFullpage":false,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: true
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Claude Code Hooks：在工具调用前后插入必须执行的检查',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="preload" href="/fonts/mingshan-brush.woff2?v=4" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/design-system.css?v=35"><link rel="stylesheet" href="/css/article-structure.css?v=5"><link rel="stylesheet" href="/css/mobile-fix.css?v=10"><link rel="stylesheet" href="/css/brush-title.css?v=4"><link rel="stylesheet" href="/css/wallpapers.css?v=3"><link rel="stylesheet" href="/css/effects.css?v=4"><link rel="stylesheet" href="/css/taxonomy-poetry.css?v=1"><link rel="stylesheet" href="/css/blog-archive.css?v=2"><link rel="stylesheet" href="/css/home-taxonomy-cloud.css?v=6"><link rel="stylesheet" href="/css/ai-daily-pages.css?v=1"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.jpg?v=2" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">108</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">33</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">14</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-blog"></i><span> 博客</span></a></div><div class="menus_item"><a class="site-page" href="/mylist/"><i class="fa-fw fas fa-feather"></i><span> 诗集</span></a></div><div class="menus_item"><a class="site-page" href="/wallpapers/"><i class="fa-fw fas fa-image"></i><span> 壁纸</span></a></div><div class="menus_item"><a class="site-page" href="/ai-daily/"><i class="fa-fw fas fa-newspaper"></i><span> 日报</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(https://cdn.zj183.top/images/covers/v2/cover-106-hooks.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><img class="site-icon" src="/img/avatar.jpg?v=2" alt="Logo" loading='lazy'><span class="site-name">明菜の笔记</span></a><a class="nav-page-title" href="/"><span class="site-name">Claude Code Hooks：在工具调用前后插入必须执行的检查</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-blog"></i><span> 博客</span></a></div><div class="menus_item"><a class="site-page" href="/mylist/"><i class="fa-fw fas fa-feather"></i><span> 诗集</span></a></div><div class="menus_item"><a class="site-page" href="/wallpapers/"><i class="fa-fw fas fa-image"></i><span> 壁纸</span></a></div><div class="menus_item"><a class="site-page" href="/ai-daily/"><i class="fa-fw fas fa-newspaper"></i><span> 日报</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">Claude Code Hooks：在工具调用前后插入必须执行的检查</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="fa-fw post-meta-icon far fa-calendar-alt"></i><span class="post-meta-label">发表于</span><time datetime="2026-12-27T00:38:00.000Z" title="发表于 2026-12-27 08:38:00">2026-12-27</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E5%8C%96/">工具与工程化</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">2175</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>9 分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><figure class="post-cover">
+  <img src="https://cdn.zj183.top/images/covers/v2/cover-106-hooks.jpg" alt="《Claude Code Hooks：在工具调用前后插入必须执行的检查》封面" loading="eager">
+</figure>
+
+<p>「不要改 <code>.env</code>」可以写进 CLAUDE.md，也可以写进 AGENTS.md。模型常常会照做，但这句话只是上下文，工具真正执行之前，没有东西替你挡一下。</p>
+<p>Hook 挂在 Claude Code 的事件上。事件到了、matcher 对上了，脚本就会跑，不看这一轮记不记得那条约定。要在改文件之前拦住，或者改完之后固定跑一遍格式化，就把检查写成 hook。</p>
+<span id="more"></span>
+
+<h2 id="说明写在文件里，拦不住这一次调用"><a href="#说明写在文件里，拦不住这一次调用" class="headerlink" title="说明写在文件里，拦不住这一次调用"></a>说明写在文件里，拦不住这一次调用</h2><p>Claude Code 的 hooks 指南把这件事说成确定性控制：某些动作总会发生，而不是等模型自己决定要不要做。博客园上有一篇把 CLAUDE.md、Hooks、Skills、Subagents 放在一起比，结论也落在约束力上。约定和事实写进说明文件，必须发生的检查写成 hook。</p>
+<p>配置放在 settings 的 <code>hooks</code> 对象里。项目里要跟仓库一起走的，写 <code>.claude/settings.json</code>。只想自己用、不想提交的，写 <code>.claude/settings.local.json</code>。所有项目都生效的个人配置在 <code>~/.claude/settings.json</code>。</p>
+<p>一次 hook 大致是这样走的：</p>
+<ol>
+<li>某个事件发生，比如工具马上要执行。</li>
+<li><code>matcher</code> 看这次的工具名对不对得上。</li>
+<li>对上了，就运行你登记的命令，事件内容以 JSON 从标准输入送进去。</li>
+<li>命令怎么退出，决定这次调用继续还是停下。</li>
+</ol>
+<p>日常最常用的是两个事件。<code>PreToolUse</code> 在工具执行前，可以拦住。<code>PostToolUse</code> 在工具成功之后，文件已经改完了，这时再退出码 2，也撤不回那次修改，stderr 只会作为反馈给到 Claude。</p>
+<h2 id="先把脚本接到一段假的工具输入上"><a href="#先把脚本接到一段假的工具输入上" class="headerlink" title="先把脚本接到一段假的工具输入上"></a>先把脚本接到一段假的工具输入上</h2><p>官方有一份保护文件的脚本。它从标准输入读 JSON，取出 <code>tool_input.file_path</code>，路径里带有 <code>.env</code>、<code>package-lock.json</code> 或 <code>.git/</code> 就以退出码 2 结束，并把原因写到标准错误。</p>
+<p>把下面内容存成 <code>.claude/hooks/protect-files.sh</code>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#!/bin/bash</span></span><br><span class="line"><span class="comment"># protect-files.sh</span></span><br><span class="line"></span><br><span class="line">INPUT=$(<span class="built_in">cat</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># jq 读不了输入时直接拦住，避免脚本在看不清目标时放行</span></span><br><span class="line">FILE_PATH=$(<span class="built_in">echo</span> <span class="string">&quot;<span class="variable">$INPUT</span>&quot;</span> | jq -er <span class="string">&#x27;.tool_input.file_path // &quot;&quot;&#x27;</span>) || &#123; <span class="built_in">echo</span> <span class="string">&quot;Blocked: can&#x27;t read hook input&quot;</span> &gt;&amp;2; <span class="built_in">exit</span> 2; &#125;</span><br><span class="line"></span><br><span class="line"><span class="comment"># Windows 路径里的反斜杠先换成斜杠，后面的模式才能对上</span></span><br><span class="line">FILE_PATH=<span class="string">&quot;<span class="variable">$&#123;FILE_PATH//\\//&#125;</span>&quot;</span></span><br><span class="line"></span><br><span class="line">PROTECTED_PATTERNS=(<span class="string">&quot;.env&quot;</span> <span class="string">&quot;package-lock.json&quot;</span> <span class="string">&quot;.git/&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="keyword">for</span> pattern <span class="keyword">in</span> <span class="string">&quot;<span class="variable">$&#123;PROTECTED_PATTERNS[@]&#125;</span>&quot;</span>; <span class="keyword">do</span></span><br><span class="line">  <span class="keyword">if</span> [[ <span class="string">&quot;<span class="variable">$FILE_PATH</span>&quot;</span> == *<span class="string">&quot;<span class="variable">$pattern</span>&quot;</span>* ]]; <span class="keyword">then</span></span><br><span class="line">    <span class="built_in">echo</span> <span class="string">&quot;Blocked: <span class="variable">$FILE_PATH</span> matches protected pattern &#x27;<span class="variable">$pattern</span>&#x27;&quot;</span> &gt;&amp;2</span><br><span class="line">    <span class="built_in">exit</span> 2</span><br><span class="line">  <span class="keyword">fi</span></span><br><span class="line"><span class="keyword">done</span></span><br><span class="line"></span><br><span class="line"><span class="built_in">exit</span> 0</span><br></pre></td></tr></table></figure>
+
+<p>macOS 和 Linux 上给它执行权限：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">chmod</span> +x .claude/hooks/protect-files.sh</span><br></pre></td></tr></table></figure>
+
+<p>脚本依赖 <code>jq</code>。还没装的话，Debian 和 Ubuntu 用 <code>apt-get install jq</code>，macOS 用 <code>brew install jq</code>。</p>
+<p>不必先打开 Claude Code。在项目根目录把一段工具调用的 JSON 喂给脚本，就能看到它拦不拦：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">printf</span> <span class="string">&#x27;%s&#x27;</span> <span class="string">&#x27;&#123;&quot;hook_event_name&quot;:&quot;PreToolUse&quot;,&quot;tool_name&quot;:&quot;Edit&quot;,&quot;tool_input&quot;:&#123;&quot;file_path&quot;:&quot;/tmp/hooks-demo/.env&quot;&#125;&#125;&#x27;</span> \</span><br><span class="line">  | .claude/hooks/protect-files.sh</span><br><span class="line"><span class="built_in">echo</span> <span class="string">&quot;exit=$?&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p>标准错误里会出现：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Blocked: /tmp/hooks-demo/.env matches protected pattern &#x27;.env&#x27;</span><br></pre></td></tr></table></figure>
+
+<p>随后 <code>echo</code> 打出 <code>exit=2</code>。</p>
+<p>换成普通源文件：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">printf</span> <span class="string">&#x27;%s&#x27;</span> <span class="string">&#x27;&#123;&quot;hook_event_name&quot;:&quot;PreToolUse&quot;,&quot;tool_name&quot;:&quot;Write&quot;,&quot;tool_input&quot;:&#123;&quot;file_path&quot;:&quot;/tmp/hooks-demo/src/app.ts&quot;&#125;&#125;&#x27;</span> \</span><br><span class="line">  | .claude/hooks/protect-files.sh</span><br><span class="line"><span class="built_in">echo</span> <span class="string">&quot;exit=$?&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p>这次没有拦截信息，退出码是 0。</p>
+<p>输入不是合法 JSON 时，脚本同样以 2 退出，标准错误是 <code>Blocked: can&#39;t read hook input</code>。它看不清要改哪个文件，就选择拦住，而不是放行。</p>
+<h2 id="挂到-Edit-和-Write-之前"><a href="#挂到-Edit-和-Write-之前" class="headerlink" title="挂到 Edit 和 Write 之前"></a>挂到 Edit 和 Write 之前</h2><p>脚本自己不会被调用。还要在 <code>.claude/settings.json</code> 里登记：</p>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;hooks&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">    <span class="attr">&quot;PreToolUse&quot;</span><span class="punctuation">:</span> <span class="punctuation">[</span></span><br><span class="line">      <span class="punctuation">&#123;</span></span><br><span class="line">        <span class="attr">&quot;matcher&quot;</span><span class="punctuation">:</span> <span class="string">&quot;Edit|Write&quot;</span><span class="punctuation">,</span></span><br><span class="line">        <span class="attr">&quot;hooks&quot;</span><span class="punctuation">:</span> <span class="punctuation">[</span></span><br><span class="line">          <span class="punctuation">&#123;</span></span><br><span class="line">            <span class="attr">&quot;type&quot;</span><span class="punctuation">:</span> <span class="string">&quot;command&quot;</span><span class="punctuation">,</span></span><br><span class="line">            <span class="attr">&quot;command&quot;</span><span class="punctuation">:</span> <span class="string">&quot;\&quot;$CLAUDE_PROJECT_DIR\&quot;/.claude/hooks/protect-files.sh&quot;</span></span><br><span class="line">          <span class="punctuation">&#125;</span></span><br><span class="line">        <span class="punctuation">]</span></span><br><span class="line">      <span class="punctuation">&#125;</span></span><br><span class="line">    <span class="punctuation">]</span></span><br><span class="line">  <span class="punctuation">&#125;</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
+
+<p><code>matcher</code> 写成 <code>Edit|Write</code> 时，按工具名精确匹配这两个工具。<code>CLAUDE_PROJECT_DIR</code> 是项目根目录，脚本路径不依赖你当时在哪个子目录里启动。</p>
+<p>登记之后，在 Claude Code 里输入 <code>/hooks</code>，列表里应能看到这条 <code>PreToolUse</code>。再让它给 <code>.env</code> 加一行注释。编辑会在执行前被挡住，脚本里那句 <code>matches protected pattern</code> 会作为反馈交给 Claude。</p>
+<p>按 <code>Ctrl+O</code> 打开 transcript，能看到这次 hook 的结果。被拦住时，通常能看到拦截那句话。</p>
+<h2 id="读-env-不会经过-Edit"><a href="#读-env-不会经过-Edit" class="headerlink" title="读 .env 不会经过 Edit"></a>读 .env 不会经过 Edit</h2><p>上面的 matcher 只管 <code>Edit</code> 和 <code>Write</code>。掘金上有一篇专门写阻止 Claude 读 <code>.env</code>：<code>Read</code> 也能把文件内容带进对话，只拦编辑，读这一步仍然会发生。</p>
+<p>脚本本身看的是 <code>file_path</code>。把同一段指向 <code>.env</code> 的 JSON 交给它，工具名写成 <code>Read</code>，退出码仍是 2。缺的是登记：<code>Read</code> 对不上 <code>Edit|Write</code>，这条 hook 根本不会跑。</p>
+<p>要连读取一起拦，把 matcher 改成：</p>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">&quot;matcher&quot;</span><span class="punctuation">:</span> <span class="string">&quot;Read|Edit|Write&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p>权限规则也能挡读取。官方权限文档里的例子是 <code>Read(./.env)</code>，用来匹配当前目录下的 <code>.env</code>。它和 hook 可以一起用。hook 适合按路径做自己的判断，并把原因回给模型；deny 规则适合直接写进权限配置。</p>
+<p>还有一条缝。官方保护文件的例子写明，拦住 <code>Edit</code> 和 <code>Write</code> 之后，Claude 仍可能用 shell 命令改这些文件。在 macOS、Linux 和 WSL 上，默认工具集里没有 <code>Grep</code>，按内容搜索会变成 Bash 里的 <code>grep</code>，这类调用按 Bash 进入 hook。只检查 <code>file_path</code> 的脚本看不到 Bash 的命令字符串。要限制命令能写哪些文件，得再配 sandbox，或者另写一条针对 <code>Bash</code> 的 hook，去看 <code>tool_input.command</code>。</p>
+<table>
+<thead>
+<tr>
+<th>动作</th>
+<th>只挂 Edit|Write 时</th>
+<th>还要补什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>用 Edit 或 Write 改 <code>.env</code></td>
+<td>会拦住</td>
+<td>无</td>
+</tr>
+<tr>
+<td>用 Read 读 <code>.env</code></td>
+<td>不会触发这条 hook</td>
+<td>matcher 加上 <code>Read</code>，或加 <code>Read(./.env)</code> deny</td>
+</tr>
+<tr>
+<td>用 shell 命令改或读 <code>.env</code></td>
+<td>脚本看不到文件路径</td>
+<td>针对 Bash 检查命令，或用 sandbox 限制可写范围</td>
+</tr>
+</tbody></table>
+<h2 id="改完再跑一遍格式化"><a href="#改完再跑一遍格式化" class="headerlink" title="改完再跑一遍格式化"></a>改完再跑一遍格式化</h2><p>拦截是执行前的事。格式化放在执行后。官方示例用 <code>PostToolUse</code>，matcher 仍是 <code>Edit|Write</code>，从 JSON 里取出刚改过的路径，交给 Prettier：</p>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;hooks&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">    <span class="attr">&quot;PostToolUse&quot;</span><span class="punctuation">:</span> <span class="punctuation">[</span></span><br><span class="line">      <span class="punctuation">&#123;</span></span><br><span class="line">        <span class="attr">&quot;matcher&quot;</span><span class="punctuation">:</span> <span class="string">&quot;Edit|Write&quot;</span><span class="punctuation">,</span></span><br><span class="line">        <span class="attr">&quot;hooks&quot;</span><span class="punctuation">:</span> <span class="punctuation">[</span></span><br><span class="line">          <span class="punctuation">&#123;</span></span><br><span class="line">            <span class="attr">&quot;type&quot;</span><span class="punctuation">:</span> <span class="string">&quot;command&quot;</span><span class="punctuation">,</span></span><br><span class="line">            <span class="attr">&quot;command&quot;</span><span class="punctuation">:</span> <span class="string">&quot;f=$(jq -r &#x27;.tool_input.file_path&#x27;) &amp;&amp; npx prettier --write --ignore-unknown \&quot;$f\&quot;&quot;</span></span><br><span class="line">          <span class="punctuation">&#125;</span></span><br><span class="line">        <span class="punctuation">]</span></span><br><span class="line">      <span class="punctuation">&#125;</span></span><br><span class="line">    <span class="punctuation">]</span></span><br><span class="line">  <span class="punctuation">&#125;</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
+
+<p>如果 <code>settings.json</code> 里已经有 <code>hooks</code>，把 <code>PostToolUse</code> 加在已有事件旁边，不要把整个 <code>hooks</code> 对象换掉。</p>
+<p>验证办法是让 Claude 往一个 JavaScript 文件里加一行单引号字符串，然后打开这个文件。Prettier 默认会把单引号改成双引号。hook 成功时，对话里不一定出现提示，所以要看文件本身有没有被改写。</p>
+<p>这条 hook 跟的是 <code>Edit</code> 和 <code>Write</code>。如果文件是某条 Bash 命令改写的，它不会跑。要在文件无论被谁改动后都重新格式化，官方指向的是 <code>FileChanged</code>，不是再给 <code>PostToolUse</code> 加一个更宽的 matcher。</p>
+<h2 id="脚本失败时，调用照样继续"><a href="#脚本失败时，调用照样继续" class="headerlink" title="脚本失败时，调用照样继续"></a>脚本失败时，调用照样继续</h2><p>退出码要分开记。</p>
+<table>
+<thead>
+<tr>
+<th>退出码</th>
+<th>在 PreToolUse 上的结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>放行。如果 stdout 是合法 JSON，里面的决定字段会生效</td>
+</tr>
+<tr>
+<td>2</td>
+<td>拦住这次工具调用，stderr 作为原因交给 Claude</td>
+</tr>
+<tr>
+<td>其他，例如 1</td>
+<td>当作非阻塞错误。调用继续，transcript 里可能出现 <code>PreToolUse:&lt;tool&gt; hook failed</code></td>
+</tr>
+</tbody></table>
+<p>博客园那篇对比文章把「exit 1 不阻断」标成最常见的坑。掘金上另一篇教程的事件表写的是 PreToolUse「exit 1 就拦住了」，和现在的官方说明不一致。要强制执行一条规则，用 <code>exit 2</code>。</p>
+<p>脚本路径写错时，shell 会报 <code>No such file or directory</code>，hook 没有真正运行。策略类 hook 如果启动失败也必须拦住，可以给它设 <code>onFailure: &quot;block&quot;</code>。否则失败默认不挡这次调用。</p>
+<p>退出码和 JSON 输出不要混着用。要用结构化决定，就以 0 退出，并且 stdout 里只放那个 JSON 对象。shell 启动脚本时如果先打印了别的文字，Claude Code 就读不成 JSON。<code>PreToolUse</code> 一旦以 2 退出，即使 JSON 里写了允许，这次调用仍然是拦住的。</p>
+<h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><ul>
+<li>Hook 在固定事件上运行脚本，不依赖模型记不记得说明文件里的约定。</li>
+<li>保护 <code>.env</code> 可以先把样例 JSON 喂给脚本，看到退出码 2 和 <code>matches protected pattern</code>，再把它登记到 <code>PreToolUse</code>。</li>
+<li><code>matcher</code> 为 <code>Edit|Write</code> 时，<code>Read</code> 不会触发这条检查。要阻止读取，把 <code>Read</code> 加进 matcher，或使用 <code>Read(./.env)</code>。</li>
+<li>拦住编辑工具之后，shell 命令仍可能改到受保护文件。只看 <code>file_path</code> 的脚本管不到 Bash 命令。</li>
+<li><code>PreToolUse</code> 上退出码 2 才是拦住；退出码 1 默认不拦。</li>
+</ul>
+<h2 id="参考链接"><a href="#参考链接" class="headerlink" title="参考链接"></a>参考链接</h2><ul>
+<li><a target="_blank" rel="noopener" href="https://code.claude.com/docs/en/hooks-guide">Automate actions with hooks · Claude Code Docs</a></li>
+<li><a target="_blank" rel="noopener" href="https://code.claude.com/docs/en/hooks">Hooks reference · Claude Code Docs</a></li>
+<li><a target="_blank" rel="noopener" href="https://code.claude.com/docs/en/permissions">Configure permissions · Claude Code Docs</a></li>
+<li><a target="_blank" rel="noopener" href="https://code.claude.com/docs/en/tools-reference">Tools reference · Claude Code Docs</a></li>
+<li><a target="_blank" rel="noopener" href="https://juejin.cn/post/7620734328046338057">Claude Code Hooks 实战：用四步拦截任意工具调用，阻止 AI 读你的 .env 文件 · 掘金</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.cnblogs.com/vibecodinghuanzhe/p/21064794">Claude Code 四大定制机制完全指南：CLAUDE.md、Hooks、Skills、Subagents 怎么选怎么用 · 博客园</a></li>
+<li><a target="_blank" rel="noopener" href="https://juejin.cn/post/7632518581080408104">Claude Code Hooks 超详细教程，附源码 · 掘金</a></li>
+</ul>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://www.zj183.top">是明菜啊</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://www.zj183.top/2026/12/27/Claude%20Code%20Hooks%EF%BC%9A%E5%9C%A8%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8%E5%89%8D%E5%90%8E%E6%8F%92%E5%85%A5%E5%BF%85%E9%A1%BB%E6%89%A7%E8%A1%8C%E7%9A%84%E6%A3%80%E6%9F%A5/">https://www.zj183.top/2026/12/27/Claude Code Hooks：在工具调用前后插入必须执行的检查/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://www.zj183.top" target="_blank">明菜の笔记</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E5%B7%A5%E5%85%B7/">工具</a><a class="post-meta__tags" href="/tags/%E5%B7%A5%E7%A8%8B%E5%8C%96/">工程化</a><a class="post-meta__tags" href="/tags/AI%E7%BC%96%E7%A8%8B/">AI编程</a></div><div class="post-share"><div class="social-share" data-image="https://cdn.zj183.top/images/covers/v2/cover-106-hooks.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2026/12/28/%E6%8F%90%E7%A4%BA%E8%AF%8D%E7%BC%93%E5%AD%98%EF%BC%9A%E6%96%AD%E7%82%B9%E6%94%BE%E5%9C%A8%E6%AF%8F%E6%AC%A1%E9%83%BD%E4%B8%8D%E5%8F%98%E7%9A%84%E9%82%A3%E4%B8%80%E5%9D%97/" title="提示词缓存：断点放在每次都不变的那一块"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-107-prompt-cache.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post" loading='lazy'><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">提示词缓存：断点放在每次都不变的那一块</div></div><div class="info-2"><div class="info-item-1">      客服助手每接一个问题，都要把同一段很长的规则再发一遍。规则没改，输入 token 却按全价再算一次。提示词缓存省的是这段重复前缀：前缀和上次一字不差，第二次起可以按缓存读取计价。它不缓存回答。同一个问题问两遍，模型仍会重新生成。 Claude 这边要自己标出缓存停在哪一块。这个标记叫 cache_control。标错位置时，请求照样成功，回答也照样能看，只是每次都在写缓存，读不到上次写下的那一段。   同一段说明，每轮都重新发一次请求的前缀按固定顺序排：先是 tools，然后 system，然后 messages。缓存从开头算到你标的那一块，包含这一块。中间有一个字不同，从那...</div></div></div></a><a class="pagination-related" href="/2026/12/26/AGENTS.md%EF%BC%9A%E6%8A%8A%E4%BB%93%E5%BA%93%E7%BA%A6%E5%AE%9A%E5%86%99%E6%88%90%E7%BC%96%E7%A0%81%E4%BB%A3%E7%90%86%E4%BC%9A%E8%AF%BB%E7%9A%84%E8%AF%B4%E6%98%8E/" title="AGENTS.md：把仓库约定写成编码代理会读的说明"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-105-agents-md.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post" loading='lazy'><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">AGENTS.md：把仓库约定写成编码代理会读的说明</div></div><div class="info-2"><div class="info-item-1">      换一个新会话，编码代理不记得你上次说过的话。这个仓库用 pnpm 还是 npm，测试跑哪条命令，src/generated/ 里的文件能不能手改，都得重新讲一遍。讲漏一条，它就按自己的猜测来。 AGENTS.md 把这些话写成仓库里的一个 Markdown 文件。官网的说法是「给代理看的 README」：README 写给来看项目的人，AGENTS.md 写给要在这个仓库里改代码的代理。Codex、Cursor 这类工具会在开工前读它，同一份文件可以给多个工具用。   每次都要重新交代的那几句话先看它和另外两种文件的分工。掘金上有一篇文章把 Codex 里的 AGENTS.m...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2026/12/26/AGENTS.md%EF%BC%9A%E6%8A%8A%E4%BB%93%E5%BA%93%E7%BA%A6%E5%AE%9A%E5%86%99%E6%88%90%E7%BC%96%E7%A0%81%E4%BB%A3%E7%90%86%E4%BC%9A%E8%AF%BB%E7%9A%84%E8%AF%B4%E6%98%8E/" title="AGENTS.md：把仓库约定写成编码代理会读的说明"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-105-agents-md.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-26</div><div class="info-item-2">AGENTS.md：把仓库约定写成编码代理会读的说明</div></div><div class="info-2"><div class="info-item-1">      换一个新会话，编码代理不记得你上次说过的话。这个仓库用 pnpm 还是 npm，测试跑哪条命令，src/generated/ 里的文件能不能手改，都得重新讲一遍。讲漏一条，它就按自己的猜测来。 AGENTS.md 把这些话写成仓库里的一个 Markdown 文件。官网的说法是「给代理看的 README」：README 写给来看项目的人，AGENTS.md 写给要在这个仓库里改代码的代理。Codex、Cursor 这类工具会在开工前读它，同一份文件可以给多个工具用。   每次都要重新交代的那几句话先看它和另外两种文件的分工。掘金上有一篇文章把 Codex 里的 AGENTS.m...</div></div></div></a><a class="pagination-related" href="/2026/12/28/%E6%8F%90%E7%A4%BA%E8%AF%8D%E7%BC%93%E5%AD%98%EF%BC%9A%E6%96%AD%E7%82%B9%E6%94%BE%E5%9C%A8%E6%AF%8F%E6%AC%A1%E9%83%BD%E4%B8%8D%E5%8F%98%E7%9A%84%E9%82%A3%E4%B8%80%E5%9D%97/" title="提示词缓存：断点放在每次都不变的那一块"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-107-prompt-cache.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-28</div><div class="info-item-2">提示词缓存：断点放在每次都不变的那一块</div></div><div class="info-2"><div class="info-item-1">      客服助手每接一个问题，都要把同一段很长的规则再发一遍。规则没改，输入 token 却按全价再算一次。提示词缓存省的是这段重复前缀：前缀和上次一字不差，第二次起可以按缓存读取计价。它不缓存回答。同一个问题问两遍，模型仍会重新生成。 Claude 这边要自己标出缓存停在哪一块。这个标记叫 cache_control。标错位置时，请求照样成功，回答也照样能看，只是每次都在写缓存，读不到上次写下的那一段。   同一段说明，每轮都重新发一次请求的前缀按固定顺序排：先是 tools，然后 system，然后 messages。缓存从开头算到你标的那一块，包含这一块。中间有一个字不同，从那...</div></div></div></a><a class="pagination-related" href="/2026/12/29/LangGraph%20interrupt%EF%BC%9A%E6%81%A2%E5%A4%8D%E6%97%B6%EF%BC%8C%E6%9A%82%E5%81%9C%E7%9A%84%E9%82%A3%E4%B8%AA%E8%8A%82%E7%82%B9%E4%BC%9A%E4%BB%8E%E5%A4%B4%E5%86%8D%E8%B7%91/" title="LangGraph interrupt：恢复时，暂停的那个节点会从头再跑"><img class="cover" src="https://cdn.zj183.top/images/covers/v2/cover-108-langgraph-interrupt.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-29</div><div class="info-item-2">LangGraph interrupt：恢复时，暂停的那个节点会从头再跑</div></div><div class="info-2"><div class="info-item-1">      退款单生成之后，流程要停下来等客服看一眼。客服同意了，还要再等财务。人可能过一会儿才回复，中间这个进程也可以退出。 LangGraph 用 interrupt() 做这件事。节点跑到这里就停，把要给人看的内容交回调用方。人回复之后，调用方带着同一个 thread_id，用 Command(resume=...) 把意见送回去。容易看错的是恢复位置：它不是从 interrupt() 的下一行接着跑，而是从这个节点的第一行重新执行。   退款单停在客服确认下面这个例子不调用模型。三个节点依次是生成退款单、两级确认、根据确认结果决定退款或取消。确认节点里放了两次 interrupt...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.jpg?v=2" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="author-info-name">是明菜啊</div><div class="author-info-description">一只鱼被闷死在自己的梦里</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">108</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">33</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">14</div></a></div><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/18360732385" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:18360732385@163.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="https://music.163.com/#/user/home?id=54320974" target="_blank" title="网易云音乐"><i class="fas fa-headphones-alt" style="color: #C20C0C;"></i></a><a class="social-icon" href="https://x.com/zhangjian183" target="_blank" title="X"><i class="fab fa-x-twitter" style="color: #000000;"></i></a><a class="social-icon" href="/friends/" target="_blank" title="友链"><i class="fas fa-link" style="color: #1BA5B5;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">明菜の笔记 —— Java、分布式、数据库与微服务技术笔记</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%AF%B4%E6%98%8E%E5%86%99%E5%9C%A8%E6%96%87%E4%BB%B6%E9%87%8C%EF%BC%8C%E6%8B%A6%E4%B8%8D%E4%BD%8F%E8%BF%99%E4%B8%80%E6%AC%A1%E8%B0%83%E7%94%A8"><span class="toc-number">1.</span> <span class="toc-text">说明写在文件里，拦不住这一次调用</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%88%E6%8A%8A%E8%84%9A%E6%9C%AC%E6%8E%A5%E5%88%B0%E4%B8%80%E6%AE%B5%E5%81%87%E7%9A%84%E5%B7%A5%E5%85%B7%E8%BE%93%E5%85%A5%E4%B8%8A"><span class="toc-number">2.</span> <span class="toc-text">先把脚本接到一段假的工具输入上</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8C%82%E5%88%B0-Edit-%E5%92%8C-Write-%E4%B9%8B%E5%89%8D"><span class="toc-number">3.</span> <span class="toc-text">挂到 Edit 和 Write 之前</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%AF%BB-env-%E4%B8%8D%E4%BC%9A%E7%BB%8F%E8%BF%87-Edit"><span class="toc-number">4.</span> <span class="toc-text">读 .env 不会经过 Edit</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%94%B9%E5%AE%8C%E5%86%8D%E8%B7%91%E4%B8%80%E9%81%8D%E6%A0%BC%E5%BC%8F%E5%8C%96"><span class="toc-number">5.</span> <span class="toc-text">改完再跑一遍格式化</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%84%9A%E6%9C%AC%E5%A4%B1%E8%B4%A5%E6%97%B6%EF%BC%8C%E8%B0%83%E7%94%A8%E7%85%A7%E6%A0%B7%E7%BB%A7%E7%BB%AD"><span class="toc-number">6.</span> <span class="toc-text">脚本失败时，调用照样继续</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B0%8F%E7%BB%93"><span class="toc-number">7.</span> <span class="toc-text">小结</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%82%E8%80%83%E9%93%BE%E6%8E%A5"><span class="toc-number">8.</span> <span class="toc-text">参考链接</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/uv%20%E5%8D%95%E6%96%87%E4%BB%B6%E8%84%9A%E6%9C%AC%EF%BC%9A%E4%BE%9D%E8%B5%96%E5%86%99%E5%9C%A8%E6%96%87%E4%BB%B6%E5%A4%B4%EF%BC%8C%E8%BF%90%E8%A1%8C%E6%97%B6%E5%86%8D%E5%87%86%E5%A4%87%E7%8E%AF%E5%A2%83/" title="uv 单文件脚本：依赖写在文件头，运行时再准备环境"><img src="https://cdn.zj183.top/images/covers/v2/cover-110-uv-script.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="uv 单文件脚本：依赖写在文件头，运行时再准备环境" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/31/uv%20%E5%8D%95%E6%96%87%E4%BB%B6%E8%84%9A%E6%9C%AC%EF%BC%9A%E4%BE%9D%E8%B5%96%E5%86%99%E5%9C%A8%E6%96%87%E4%BB%B6%E5%A4%B4%EF%BC%8C%E8%BF%90%E8%A1%8C%E6%97%B6%E5%86%8D%E5%87%86%E5%A4%87%E7%8E%AF%E5%A2%83/" title="uv 单文件脚本：依赖写在文件头，运行时再准备环境">uv 单文件脚本：依赖写在文件头，运行时再准备环境</a><time datetime="2026-12-31T00:38:04.000Z" title="发表于 2026-12-31 08:38:04">2026-12-31</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/30/pdf%20skill%EF%BC%9A%E5%A1%AB%20PDF%20%E8%A1%A8%E5%8D%95%EF%BC%8C%E5%85%88%E5%88%86%E6%B8%85%E6%9C%89%E6%B2%A1%E6%9C%89%E5%8F%AF%E5%A1%AB%E5%86%99%E7%9A%84%E5%AD%97%E6%AE%B5/" title="pdf skill：填 PDF 表单，先分清有没有可填写的字段"><img src="https://cdn.zj183.top/images/covers/v2/cover-109-skills-pdf.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="pdf skill：填 PDF 表单，先分清有没有可填写的字段" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/30/pdf%20skill%EF%BC%9A%E5%A1%AB%20PDF%20%E8%A1%A8%E5%8D%95%EF%BC%8C%E5%85%88%E5%88%86%E6%B8%85%E6%9C%89%E6%B2%A1%E6%9C%89%E5%8F%AF%E5%A1%AB%E5%86%99%E7%9A%84%E5%AD%97%E6%AE%B5/" title="pdf skill：填 PDF 表单，先分清有没有可填写的字段">pdf skill：填 PDF 表单，先分清有没有可填写的字段</a><time datetime="2026-12-30T00:43:00.000Z" title="发表于 2026-12-30 08:43:00">2026-12-30</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/29/LangGraph%20interrupt%EF%BC%9A%E6%81%A2%E5%A4%8D%E6%97%B6%EF%BC%8C%E6%9A%82%E5%81%9C%E7%9A%84%E9%82%A3%E4%B8%AA%E8%8A%82%E7%82%B9%E4%BC%9A%E4%BB%8E%E5%A4%B4%E5%86%8D%E8%B7%91/" title="LangGraph interrupt：恢复时，暂停的那个节点会从头再跑"><img src="https://cdn.zj183.top/images/covers/v2/cover-108-langgraph-interrupt.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="LangGraph interrupt：恢复时，暂停的那个节点会从头再跑" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/29/LangGraph%20interrupt%EF%BC%9A%E6%81%A2%E5%A4%8D%E6%97%B6%EF%BC%8C%E6%9A%82%E5%81%9C%E7%9A%84%E9%82%A3%E4%B8%AA%E8%8A%82%E7%82%B9%E4%BC%9A%E4%BB%8E%E5%A4%B4%E5%86%8D%E8%B7%91/" title="LangGraph interrupt：恢复时，暂停的那个节点会从头再跑">LangGraph interrupt：恢复时，暂停的那个节点会从头再跑</a><time datetime="2026-12-29T00:42:49.000Z" title="发表于 2026-12-29 08:42:49">2026-12-29</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/28/%E6%8F%90%E7%A4%BA%E8%AF%8D%E7%BC%93%E5%AD%98%EF%BC%9A%E6%96%AD%E7%82%B9%E6%94%BE%E5%9C%A8%E6%AF%8F%E6%AC%A1%E9%83%BD%E4%B8%8D%E5%8F%98%E7%9A%84%E9%82%A3%E4%B8%80%E5%9D%97/" title="提示词缓存：断点放在每次都不变的那一块"><img src="https://cdn.zj183.top/images/covers/v2/cover-107-prompt-cache.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="提示词缓存：断点放在每次都不变的那一块" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/28/%E6%8F%90%E7%A4%BA%E8%AF%8D%E7%BC%93%E5%AD%98%EF%BC%9A%E6%96%AD%E7%82%B9%E6%94%BE%E5%9C%A8%E6%AF%8F%E6%AC%A1%E9%83%BD%E4%B8%8D%E5%8F%98%E7%9A%84%E9%82%A3%E4%B8%80%E5%9D%97/" title="提示词缓存：断点放在每次都不变的那一块">提示词缓存：断点放在每次都不变的那一块</a><time datetime="2026-12-28T00:36:00.000Z" title="发表于 2026-12-28 08:36:00">2026-12-28</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/27/Claude%20Code%20Hooks%EF%BC%9A%E5%9C%A8%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8%E5%89%8D%E5%90%8E%E6%8F%92%E5%85%A5%E5%BF%85%E9%A1%BB%E6%89%A7%E8%A1%8C%E7%9A%84%E6%A3%80%E6%9F%A5/" title="Claude Code Hooks：在工具调用前后插入必须执行的检查"><img src="https://cdn.zj183.top/images/covers/v2/cover-106-hooks.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Claude Code Hooks：在工具调用前后插入必须执行的检查" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/27/Claude%20Code%20Hooks%EF%BC%9A%E5%9C%A8%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8%E5%89%8D%E5%90%8E%E6%8F%92%E5%85%A5%E5%BF%85%E9%A1%BB%E6%89%A7%E8%A1%8C%E7%9A%84%E6%A3%80%E6%9F%A5/" title="Claude Code Hooks：在工具调用前后插入必须执行的检查">Claude Code Hooks：在工具调用前后插入必须执行的检查</a><time datetime="2026-12-27T00:38:00.000Z" title="发表于 2026-12-27 08:38:00">2026-12-27</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2019 - 2026 By 是明菜啊</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"></div><script src="/js/site.js?v=11" defer></script><script src="/js/wallpapers.js?v=1" defer></script><script src="/js/hero-slides.js?v=10" defer></script><script src="/js/hero-dock.js?v=2" defer></script><script src="/js/effects.js?v=3" defer></script><script src="/js/taxonomy-poetry.js?v=1" defer></script><script src="/js/blog-archive.js?v=1" defer></script><script src="/js/home-taxonomy-cloud.js?v=9" defer></script><script src="/js/ai-daily-pages.js?v=1" defer></script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      true
+        ? pjax.loadUrl('/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>

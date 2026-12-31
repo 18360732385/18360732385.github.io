@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 大事件日报 · 2026-12-29</title>
+<meta name="description" content="谷歌云测试环境遭入侵，两款Gemini 4模型代码副本被窃">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI 大事件日报 · 2026-12-29">
+<meta property="og:description" content="谷歌云测试环境遭入侵，两款Gemini 4模型代码副本被窃">
+<meta property="og:image" content="https://www.zj183.top/ai-daily/assets/2026-12-29/share.jpg">
+<style>
+  :root{
+    --paper:#FAF9F5; --page:#EBE8E0; --ink:#1C2530; --muted:#626A73;
+    --rule:#D9D5CA; --red:#B23A2B; --blue:#2B4B63;
+    --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+    --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--page);color:var(--ink);font-family:var(--sans);line-height:1.7;padding:28px 16px 64px}
+  .sheet{max-width:1240px;margin:0 auto;background:var(--paper);border:1px solid #D4D0C4;box-shadow:9px 9px 0 #DFDBD0;padding:40px 52px 44px}
+  .topbar{max-width:1240px;margin:0 auto 12px;display:flex;justify-content:space-between;font-size:12px;color:#8C8578}
+  .topbar a{color:inherit;text-decoration:none;border-bottom:1px solid #CFC9BC}
+  a{color:var(--red);text-decoration:none;border-bottom:1px solid #D6A69E}
+  a:hover{border-bottom-color:var(--red)}
+  a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+  header{border-bottom:3px double var(--ink);padding-bottom:18px;margin-bottom:8px}
+  .mast-top{display:flex;justify-content:space-between;gap:16px;font-size:12px;color:var(--muted);letter-spacing:.08em;border-bottom:1px solid var(--ink);padding-bottom:9px}
+  .mast-title{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:18px 0 12px}
+  .mast-title h1{font-family:var(--serif);font-size:clamp(34px,5vw,60px);font-weight:700;letter-spacing:.06em;line-height:1.1;margin:0}
+  .mast-title h1::before{content:"";display:inline-block;width:11px;height:11px;background:var(--red);margin-right:14px;vertical-align:.22em}
+  .mast-stamp{font-family:var(--serif);font-size:13px;color:var(--blue);border:1px solid var(--blue);padding:5px 10px;white-space:nowrap;transform:rotate(-2deg)}
+  .mast-sub{font-size:13px;color:var(--muted)}
+
+  .digest{display:flex;align-items:baseline;gap:18px;padding:16px 0;border-bottom:1px solid var(--rule)}
+  .digest-label{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--blue);white-space:nowrap}
+  .digest p{margin:0;font-size:14px;color:#3B444E}
+  .digest-meta{font-size:12px;color:var(--muted);white-space:nowrap;margin-left:auto}
+
+  .feed{padding:0 32px}
+  .story{
+    display:grid; grid-template-columns:minmax(0,2.2fr) minmax(0,3fr);
+    gap:38px; align-items:center;
+    padding:20px 0; border-bottom:1px solid var(--rule);
+    color:inherit; text-decoration:none; border-bottom-width:1px;
+    transition:background .2s ease;
+  }
+  .story:hover{background:#F4F2EB}
+  .story:hover h3{color:var(--red)}
+  .story:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+  .story--flip{grid-template-columns:minmax(0,3fr) minmax(0,2.2fr)}
+  .story--flip .story-cover{order:2}
+  .story--flip .story-copy{order:1}
+
+  .story-cover{margin:0;min-width:0}
+  .story-cover img{
+    width:100%; height:auto; display:block;
+    aspect-ratio:16/9; object-fit:cover;
+    border:1px solid var(--rule);
+    transition:transform .35s ease, box-shadow .35s ease;
+  }
+  .story-cover img:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(28,37,48,.14)}
+
+  .story-copy{min-width:0}
+  .cat{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:12px;color:var(--blue);font-weight:700;letter-spacing:.03em;margin-bottom:12px}
+  .folio{font-family:var(--serif);font-size:24px;color:#B9B2A4;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;margin-right:2px}
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.03em;padding:1px 8px;border:1px solid transparent;line-height:1.7}
+  .story h3{font-family:var(--serif);font-size:clamp(21px,2.1vw,27px);line-height:1.4;margin:0 0 12px;font-weight:700;letter-spacing:.01em;color:var(--ink);transition:color .2s ease}
+  .story p{margin:0 0 16px;font-size:14px;color:var(--muted);max-width:46ch}
+  .byline{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;font-size:13px}
+  .byline a{font-size:13px}
+  .published{font-size:11.5px;color:#8A8F96;letter-spacing:.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px;padding-top:14px;border-top:3px double var(--ink);font-size:12px;color:var(--muted)}
+  @media (max-width:860px){
+    body{padding:18px 10px 40px}
+    .sheet{padding:24px 20px 30px;box-shadow:5px 5px 0 #DFDBD0}
+    .mast-title{align-items:flex-start;flex-direction:column;gap:10px}
+    .digest{flex-wrap:wrap;gap:4px 14px}
+    .digest-meta{margin-left:0}
+    .feed{padding:0}
+    .story,.story--flip{grid-template-columns:1fr;gap:14px;padding:18px 0}
+    .story--flip .story-cover,.story--flip .story-copy{order:initial}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  .tag-模型{background:#DBE6E3;color:#135B61;border-color:#ABC7C6}
+  .tag-应用{background:#DFE8E0;color:#2A6D53;border-color:#B4CEC0}
+  .tag-硬件{background:#EDE6D9;color:#835D21;border-color:#D9C8AB}
+  .tag-资本{background:#DFE4E8;color:#295283;border-color:#B3C3D4}
+  .tag-政策{background:#EFE0DB;color:#8E3B31;border-color:#DEBAB2}
+  .tag-安全{background:#E7E2E9;color:#5B4386;border-color:#C9BDD6}
+  .tag-开源{background:#DCE8E5;color:#176A71;border-color:#ACCDCD}
+  .tag-机器人{background:#ECE6D8;color:#7A5B1A;border-color:#D5C7A9}
+  .tag-自动驾驶{background:#E3E6E5;color:#415B71;border-color:#BEC7CD}
+  .tag-算力{background:#F0E3DB;color:#98492F;border-color:#E2C0B1}
+  .tag-研究{background:#E7E9DC;color:#5C6E38;border-color:#C9CFB5}
+  .tag-伦理{background:#EFE2E3;color:#8E4662;border-color:#DEBEC7}
+  .tag-产品{background:#E9E4E4;color:#6B506B;border-color:#CFC2CA}
+  .tag-能源{background:#E5E8D9;color:#526824;border-color:#C4CCAD}
+  .tag-hot{background:#F3DEDA;color:#932D20;border-color:#E3B4AC}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="/">明菜の笔记</a><a href="/ai-daily/">往期日报</a></div>
+<div class="sheet">
+  <header>
+    <div class="mast-top"><span>人工智能 · 每日要闻</span><span>2026 年 12 月 29 日 · 星期二</span></div>
+    <div class="mast-title"><h1>AI 大事件日报</h1><div class="mast-stamp">昨日发生 · 今晨读懂</div></div>
+    <div class="mast-sub">全球人工智能每日要闻 · 编辑精选</div>
+  </header>
+
+  <section class="digest">
+    <div class="digest-label">今日脉络</div>
+    <p>谷歌Gemini模型代码遭窃，Claude指纹检测致歉，摩尔线程发旗舰GPU，蚂蚁灵波60亿元融资，中国AI法草案初审。</p>
+    <div class="digest-meta">15 条 · 13 个领域</div>
+  </section>
+
+  <section class="feed">
+    <a class="story" href="2026-12-29-01.html">
+      <figure class="story-cover"><img src="assets/2026-12-29/cover-01.jpg" alt="谷歌云测试环境遭入侵，两款Gemini 4模型代码副本被窃" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">01</span><span class="tag tag-hot">热</span><span class="tag tag-安全">安全</span><span class="tag tag-模型">模型</span></div><h3>谷歌云测试环境遭入侵，两款Gemini 4模型代码副本被窃</h3><p>谷歌12月29日披露，圣诞节期间攻击者利用员工凭证漏洞进入托管Gemini的云测试环境，窃取Gemini 4 Hydrogen与Carbon代码副本。</p><div class="byline"><span class="src">腾讯新闻（转路透社与谷歌官方博客）</span><time class="published" datetime="2026-12-29T16:00:00-08:00">旧金山 · 12月29日 16:00（UTC−8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-29-02.html">
+      <figure class="story-cover"><img src="assets/2026-12-29/cover-02.jpg" alt="Anthropic工程师就Claude“系统指纹检测”范围过宽致歉" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">02</span><span class="tag tag-hot">热</span><span class="tag tag-安全">安全</span><span class="tag tag-伦理">伦理</span></div><h3>Anthropic工程师就Claude“系统指纹检测”范围过宽致歉</h3><p>Anthropic工程师Addy Osmani在12月29日就Claude客户端内置的“Umber Finch”设备检测公开致歉，承认代码范围超出测试需要。</p><div class="byline"><span class="src">IT之家</span><time class="published" datetime="2026-12-29T17:30:00+08:00">上海 · 12月29日 17:30（UTC+8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-29-03.html">
+      <figure class="story-cover"><img src="assets/2026-12-29/cover-03.jpg" alt="摩尔线程发布旗舰GPU MTT S6000与十万卡级智算集群方案" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">03</span><span class="tag tag-hot">热</span><span class="tag tag-硬件">硬件</span><span class="tag tag-算力">算力</span></div><h3>摩尔线程发布旗舰GPU MTT S6000与十万卡级智算集群方案</h3><p>摩尔线程12月29日在MDC 2026发布旗舰GPU MTT S6000与夸娥十万卡级集群方案，称AI算力较上一代S5000提升3倍。</p><div class="byline"><span class="src">澎湃新闻</span><time class="published" datetime="2026-12-29T14:00:00+08:00">北京 · 12月29日 14:00（UTC+8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-29-04.html">
+      <figure class="story-cover"><img src="assets/2026-12-29/cover-04.jpg" alt="Sand AI开源MAGI-2视频模型，4820亿参数支持原生音画同步" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">04</span><span class="tag tag-模型">模型</span><span class="tag tag-开源">开源</span></div><h3>Sand AI开源MAGI-2视频模型，4820亿参数支持原生音画同步</h3><p>Sand AI于12月29日开源MAGI-2，总参数4820亿、每Token激活约270亿，可直接输出540p或720p有声视频。</p><div class="byline"><span class="src">量子位</span><time class="published" datetime="2026-12-29T14:00:00+08:00">北京 · 12月29日 14:00（UTC+8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-29-05.html">
+      <figure class="story-cover"><img src="assets/2026-12-29/cover-05.jpg" alt="Mistral披露Vibe沙盒遭未授权访问，要求用户更换密码与API密钥" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">05</span><span class="tag tag-安全">安全</span><span class="tag tag-伦理">伦理</span></div><h3>Mistral披露Vibe沙盒遭未授权访问，要求用户更换密码与API密钥</h3><p>Mistral确认有第三方未经授权访问旗下Vibe云沙盒，可能涉及源码、上传文件与会话记录，已通知受影响客户并敦促更换密钥。</p><div class="byline"><span class="src">IT之家</span><time class="published" datetime="2026-12-29T11:00:00+08:00">北京 · 12月29日 11:00（UTC+8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-29-06.html">
+      <figure class="story-cover"><img src="assets/2026-12-29/cover-06.jpg" alt="蚂蚁灵波完成60亿元A轮融资，20余家产业与财务机构参投" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">06</span><span class="tag tag-hot">热</span><span class="tag tag-资本">资本</span><span class="tag tag-机器人">机器人</span></div><h3>蚂蚁灵波完成60亿元A轮融资，20余家产业与财务机构参投</h3><p>蚂蚁灵波科技12月29日宣布完成60亿元A轮融资，20余家产业与财务投资机构参投，资金用于具身原生基础模型研发与商业化落地。</p><div class="byline"><span class="src">经济参考报</span><time class="published" datetime="2026-12-29T10:30:00+08:00">上海 · 12月29日 10:30（UTC+8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-29-07.html">
+      <figure class="story-cover"><img src="assets/2026-12-29/cover-07.jpg" alt="上海发布“模塑申城”2.0方案，2028年AI产业目标超8500亿元" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">07</span><span class="tag tag-政策">政策</span><span class="tag tag-机器人">机器人</span></div><h3>上海发布“模塑申城”2.0方案，2028年AI产业目标超8500亿元</h3><p>上海12月29日发布“模塑申城”2.0实施方案，提出到2028年带动人工智能产业规模超8500亿元，推动2万台具身智能机器人实景应用。</p><div class="byline"><span class="src">上海市人民政府官网</span><time class="published" datetime="2026-12-29T10:00:00+08:00">上海 · 12月29日 10:00（UTC+8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-29-08.html">
+      <figure class="story-cover"><img src="assets/2026-12-29/cover-08.jpg" alt="英伟达被曝研发2万亿参数Nemotron旗舰模型，预计2027年发布" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">08</span><span class="tag tag-模型">模型</span><span class="tag tag-硬件">硬件</span></div><h3>英伟达被曝研发2万亿参数Nemotron旗舰模型，预计2027年发布</h3><p>英伟达研究员格里戈列夫12月28日透露，公司正研发总参数约2万亿、激活参数约1000亿的旗舰级Nemotron，预计明年晚些时候推出。</p><div class="byline"><span class="src">新浪财经（转财闻）</span><time class="published" datetime="2026-12-29T09:30:00+08:00">北京 · 12月29日 09:30（UTC+8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-29-09.html">
+      <figure class="story-cover"><img src="assets/2026-12-29/cover-09.jpg" alt="美国国防部公告将长鑫存储移出“中国军事企业”名单，保留重列可能" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">09</span><span class="tag tag-政策">政策</span><span class="tag tag-硬件">硬件</span></div><h3>美国国防部公告将长鑫存储移出“中国军事企业”名单，保留重列可能</h3><p>美国国防部12月28日在联邦公报公告，将长鑫存储移出“中国军事企业”名单，称依据禾赛科技案裁决，但保留日后重新列入的权利。</p><div class="byline"><span class="src">环球时报</span><time class="published" datetime="2026-12-29T09:00:00+08:00">北京 · 12月29日 09:00（UTC+8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-29-10.html">
+      <figure class="story-cover"><img src="assets/2026-12-29/cover-10.jpg" alt="遭苹果下架的中国AI陪伴应用Tipsy Chat估值突破10亿美元" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">10</span><span class="tag tag-资本">资本</span><span class="tag tag-应用">应用</span></div><h3>遭苹果下架的中国AI陪伴应用Tipsy Chat估值突破10亿美元</h3><p>彭博社12月29日报道，AI陪伴应用Tipsy Chat完成约3000万美元融资，五源资本领投，估值翻倍至10亿美元以上，此前10月被苹果下架。</p><div class="byline"><span class="src">彭博社</span><time class="published" datetime="2026-12-29T08:00:00+08:00">香港 · 12月29日 08:00（UTC+8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-29-11.html">
+      <figure class="story-cover"><img src="assets/2026-12-29/cover-11.jpg" alt="OpenAI为Codex Cloud上线iPhone与iPad应用实时预览功能" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">11</span><span class="tag tag-产品">产品</span><span class="tag tag-应用">应用</span></div><h3>OpenAI为Codex Cloud上线iPhone与iPad应用实时预览功能</h3><p>OpenAI开发者团队12月28日宣布，Codex Cloud支持在iPhone与iPad上实时预览AI生成的应用，无需本地配置Xcode即可试玩修改。</p><div class="byline"><span class="src">经济观察报（转凤凰网科技）</span><time class="published" datetime="2026-12-28T15:00:00-08:00">旧金山 · 12月28日 15:00（UTC−8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-29-12.html">
+      <figure class="story-cover"><img src="assets/2026-12-29/cover-12.jpg" alt="宾夕法尼亚州首次批准Waymo开展无安全员自动驾驶运营" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">12</span><span class="tag tag-自动驾驶">自动驾驶</span><span class="tag tag-政策">政策</span></div><h3>宾夕法尼亚州首次批准Waymo开展无安全员自动驾驶运营</h3><p>宾州交通部12月28日认证Waymo可在费城等四县部分市镇无安全员运营，登记75辆车，高速暂不开放，商业载客仍需另行许可。</p><div class="byline"><span class="src">Yahoo Finance（转Benzinga）</span><time class="published" datetime="2026-12-28T15:00:00-05:00">纽约 · 12月28日 15:00（UTC−5）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-29-13.html">
+      <figure class="story-cover"><img src="assets/2026-12-29/cover-13.jpg" alt="腾讯混元发布物理世界智能体Hypa，让编程智能体操控机器人" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">13</span><span class="tag tag-研究">研究</span><span class="tag tag-机器人">机器人</span></div><h3>腾讯混元发布物理世界智能体Hypa，让编程智能体操控机器人</h3><p>腾讯混元12月28日公布Hypa方案，复用Claude Code、Codex框架并通过五个接口操控机器人，双臂操作成功率提升至64.7%。</p><div class="byline"><span class="src">腾讯新闻</span><time class="published" datetime="2026-12-28T20:00:00+08:00">深圳 · 12月28日 20:00（UTC+8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-29-14.html">
+      <figure class="story-cover"><img src="assets/2026-12-29/cover-14.jpg" alt="人工智能法草案首次提请全国人大常委会审议，共6章81条" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">14</span><span class="tag tag-政策">政策</span><span class="tag tag-伦理">伦理</span></div><h3>人工智能法草案首次提请全国人大常委会审议，共6章81条</h3><p>12月28日，人工智能法草案提请全国人大常委会初次审议，草案共6章81条，拟建立分级分类治理机制并对关键人工智能作特别规定。</p><div class="byline"><span class="src">全国人大官网（新华社）</span><time class="published" datetime="2026-12-28T19:00:00+08:00">北京 · 12月28日 19:00（UTC+8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-29-15.html">
+      <figure class="story-cover"><img src="assets/2026-12-29/cover-15.jpg" alt="原力灵机开源50亿参数机器人模型DM1-Flash，真机成功率62.92%" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">15</span><span class="tag tag-机器人">机器人</span><span class="tag tag-开源">开源</span></div><h3>原力灵机开源50亿参数机器人模型DM1-Flash，真机成功率62.92%</h3><p>原力灵机12月28日发布并开源通用机器人基础模型DM1-Flash，零样本真机评测成功率62.92%，较上一代提升38.76个百分点。</p><div class="byline"><span class="src">澎湃新闻</span><time class="published" datetime="2026-12-28T18:00:00+08:00">上海 · 12月28日 18:00（UTC+8）</time></div></div>
+    </a>
+  </section>
+
+  <footer><span>AI 大事件日报 · 2026-12-29</span><span>15 条 · 13 个领域</span></footer>
+</div>
+</body>
+</html>

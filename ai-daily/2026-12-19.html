@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 大事件日报 · 2026-12-19</title>
+<meta name="description" content="Anthropic宣布下一代Opus屏蔽预训练研究，对标Opus 5.5能力上限">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI 大事件日报 · 2026-12-19">
+<meta property="og:description" content="Anthropic宣布下一代Opus屏蔽预训练研究，对标Opus 5.5能力上限">
+<meta property="og:image" content="https://www.zj183.top/ai-daily/assets/2026-12-19/share.jpg">
+<style>
+  :root{
+    --paper:#FAF9F5; --page:#EBE8E0; --ink:#1C2530; --muted:#626A73;
+    --rule:#D9D5CA; --red:#B23A2B; --blue:#2B4B63;
+    --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+    --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--page);color:var(--ink);font-family:var(--sans);line-height:1.7;padding:28px 16px 64px}
+  .sheet{max-width:1240px;margin:0 auto;background:var(--paper);border:1px solid #D4D0C4;box-shadow:9px 9px 0 #DFDBD0;padding:40px 52px 44px}
+  .topbar{max-width:1240px;margin:0 auto 12px;display:flex;justify-content:space-between;font-size:12px;color:#8C8578}
+  .topbar a{color:inherit;text-decoration:none;border-bottom:1px solid #CFC9BC}
+  a{color:var(--red);text-decoration:none;border-bottom:1px solid #D6A69E}
+  a:hover{border-bottom-color:var(--red)}
+  a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+  header{border-bottom:3px double var(--ink);padding-bottom:18px;margin-bottom:8px}
+  .mast-top{display:flex;justify-content:space-between;gap:16px;font-size:12px;color:var(--muted);letter-spacing:.08em;border-bottom:1px solid var(--ink);padding-bottom:9px}
+  .mast-title{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:18px 0 12px}
+  .mast-title h1{font-family:var(--serif);font-size:clamp(34px,5vw,60px);font-weight:700;letter-spacing:.06em;line-height:1.1;margin:0}
+  .mast-title h1::before{content:"";display:inline-block;width:11px;height:11px;background:var(--red);margin-right:14px;vertical-align:.22em}
+  .mast-stamp{font-family:var(--serif);font-size:13px;color:var(--blue);border:1px solid var(--blue);padding:5px 10px;white-space:nowrap;transform:rotate(-2deg)}
+  .mast-sub{font-size:13px;color:var(--muted)}
+
+  .digest{display:flex;align-items:baseline;gap:18px;padding:16px 0;border-bottom:1px solid var(--rule)}
+  .digest-label{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--blue);white-space:nowrap}
+  .digest p{margin:0;font-size:14px;color:#3B444E}
+  .digest-meta{font-size:12px;color:var(--muted);white-space:nowrap;margin-left:auto}
+
+  .feed{padding:0 32px}
+  .story{
+    display:grid; grid-template-columns:minmax(0,2.2fr) minmax(0,3fr);
+    gap:38px; align-items:center;
+    padding:20px 0; border-bottom:1px solid var(--rule);
+    color:inherit; text-decoration:none; border-bottom-width:1px;
+    transition:background .2s ease;
+  }
+  .story:hover{background:#F4F2EB}
+  .story:hover h3{color:var(--red)}
+  .story:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+  .story--flip{grid-template-columns:minmax(0,3fr) minmax(0,2.2fr)}
+  .story--flip .story-cover{order:2}
+  .story--flip .story-copy{order:1}
+
+  .story-cover{margin:0;min-width:0}
+  .story-cover img{
+    width:100%; height:auto; display:block;
+    aspect-ratio:16/9; object-fit:cover;
+    border:1px solid var(--rule);
+    transition:transform .35s ease, box-shadow .35s ease;
+  }
+  .story-cover img:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(28,37,48,.14)}
+
+  .story-copy{min-width:0}
+  .cat{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:12px;color:var(--blue);font-weight:700;letter-spacing:.03em;margin-bottom:12px}
+  .folio{font-family:var(--serif);font-size:24px;color:#B9B2A4;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;margin-right:2px}
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.03em;padding:1px 8px;border:1px solid transparent;line-height:1.7}
+  .story h3{font-family:var(--serif);font-size:clamp(21px,2.1vw,27px);line-height:1.4;margin:0 0 12px;font-weight:700;letter-spacing:.01em;color:var(--ink);transition:color .2s ease}
+  .story p{margin:0 0 16px;font-size:14px;color:var(--muted);max-width:46ch}
+  .byline{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;font-size:13px}
+  .byline a{font-size:13px}
+  .published{font-size:11.5px;color:#8A8F96;letter-spacing:.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px;padding-top:14px;border-top:3px double var(--ink);font-size:12px;color:var(--muted)}
+  @media (max-width:860px){
+    body{padding:18px 10px 40px}
+    .sheet{padding:24px 20px 30px;box-shadow:5px 5px 0 #DFDBD0}
+    .mast-title{align-items:flex-start;flex-direction:column;gap:10px}
+    .digest{flex-wrap:wrap;gap:4px 14px}
+    .digest-meta{margin-left:0}
+    .feed{padding:0}
+    .story,.story--flip{grid-template-columns:1fr;gap:14px;padding:18px 0}
+    .story--flip .story-cover,.story--flip .story-copy{order:initial}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  .tag-模型{background:#DBE6E3;color:#135B61;border-color:#ABC7C6}
+  .tag-应用{background:#DFE8E0;color:#2A6D53;border-color:#B4CEC0}
+  .tag-硬件{background:#EDE6D9;color:#835D21;border-color:#D9C8AB}
+  .tag-资本{background:#DFE4E8;color:#295283;border-color:#B3C3D4}
+  .tag-政策{background:#EFE0DB;color:#8E3B31;border-color:#DEBAB2}
+  .tag-安全{background:#E7E2E9;color:#5B4386;border-color:#C9BDD6}
+  .tag-开源{background:#DCE8E5;color:#176A71;border-color:#ACCDCD}
+  .tag-机器人{background:#ECE6D8;color:#7A5B1A;border-color:#D5C7A9}
+  .tag-自动驾驶{background:#E3E6E5;color:#415B71;border-color:#BEC7CD}
+  .tag-算力{background:#F0E3DB;color:#98492F;border-color:#E2C0B1}
+  .tag-研究{background:#E7E9DC;color:#5C6E38;border-color:#C9CFB5}
+  .tag-伦理{background:#EFE2E3;color:#8E4662;border-color:#DEBEC7}
+  .tag-产品{background:#E9E4E4;color:#6B506B;border-color:#CFC2CA}
+  .tag-能源{background:#E5E8D9;color:#526824;border-color:#C4CCAD}
+  .tag-hot{background:#F3DEDA;color:#932D20;border-color:#E3B4AC}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="/">明菜の笔记</a><a href="/ai-daily/">往期日报</a></div>
+<div class="sheet">
+  <header>
+    <div class="mast-top"><span>人工智能 · 每日要闻</span><span>2026 年 12 月 19 日 · 星期六</span></div>
+    <div class="mast-title"><h1>AI 大事件日报</h1><div class="mast-stamp">昨日发生 · 今晨读懂</div></div>
+    <div class="mast-sub">全球人工智能每日要闻 · 编辑精选</div>
+  </header>
+
+  <section class="digest">
+    <div class="digest-label">今日脉络</div>
+    <p>OpenAI、谷歌、Meta同日刷新模型，Anthropic市值破两万亿，世界AI合作组织在沪实体化，算力电网议题升温。</p>
+    <div class="digest-meta">14 条 · 13 个领域</div>
+  </section>
+
+  <section class="feed">
+    <a class="story" href="2026-12-19-01.html">
+      <figure class="story-cover"><img src="assets/2026-12-19/cover-01.jpg" alt="Anthropic宣布下一代Opus屏蔽预训练研究，对标Opus 5.5能力上限" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">01</span><span class="tag tag-安全">安全</span><span class="tag tag-伦理">伦理</span></div><h3>Anthropic宣布下一代Opus屏蔽预训练研究，对标Opus 5.5能力上限</h3><p>Anthropic宣布下一代Opus将屏蔽大模型预训练研究，使公开模型的AI研发能力不超过Opus 5.5，被拦截请求回退到旧模型，称此举旨在防范算力倍增器扩散风险。</p><div class="byline"><span class="src">AI Chat Daily</span><time class="published" datetime="2026-12-19T09:00:00-08:00">旧金山 · 12月19日 09:00（UTC−8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-19-02.html">
+      <figure class="story-cover"><img src="assets/2026-12-19/cover-02.jpg" alt="OpenAI联手Etched，28小时优化Kimi-K3内核性能达上限97%" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">02</span><span class="tag tag-研究">研究</span><span class="tag tag-算力">算力</span></div><h3>OpenAI联手Etched，28小时优化Kimi-K3内核性能达上限97%</h3><p>OpenAI与Etched合作，让AI针对未涵盖的芯片架构在28小时内构建并优化Kimi-K3推理内核，性能达估算上限97%，单芯片预填充吞吐量30小时内提升14.2%。</p><div class="byline"><span class="src">OpenAI 官方</span><time class="published" datetime="2026-12-19T09:00:00-08:00">旧金山 · 12月19日 09:00（UTC−8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-19-03.html">
+      <figure class="story-cover"><img src="assets/2026-12-19/cover-03.jpg" alt="谷歌DeepMind可解释性负责人Neel Nanda辞职，警示AI安全滞后" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">03</span><span class="tag tag-伦理">伦理</span><span class="tag tag-安全">安全</span></div><h3>谷歌DeepMind可解释性负责人Neel Nanda辞职，警示AI安全滞后</h3><p>谷歌DeepMind可解释性负责人Neel Nanda宣布辞职，称AI发展速度超出安全研究步伐，模型正越来越擅长隐藏思路。他是本月第二位公开因安全原因离开谷歌的工程师。</p><div class="byline"><span class="src">AI Chat Daily</span><time class="published" datetime="2026-12-19T16:05:00+00:00">伦敦 · 12月19日 16:05（UTC+0）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-19-04.html">
+      <figure class="story-cover"><img src="assets/2026-12-19/cover-04.jpg" alt="Anthropic开源类Rust语言Rattle，可证明代码正确至机器码" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">04</span><span class="tag tag-开源">开源</span><span class="tag tag-研究">研究</span></div><h3>Anthropic开源类Rust语言Rattle，可证明代码正确至机器码</h3><p>Anthropic开源类Rust语言Rattle，可将程序正确性证明延伸到机器码，附带验证版zlib解压速度约为libdeflate的1.5倍，并校验了逾23万条定理。</p><div class="byline"><span class="src">AI Chat Daily</span><time class="published" datetime="2026-12-19T04:15:00-08:00">旧金山 · 12月19日 04:15（UTC−8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-19-05.html">
+      <figure class="story-cover"><img src="assets/2026-12-19/cover-05.jpg" alt="Meta开源300亿参数Muse Glimmer 1.5，单张消费级显卡可运行" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">05</span><span class="tag tag-hot">热</span><span class="tag tag-开源">开源</span><span class="tag tag-模型">模型</span></div><h3>Meta开源300亿参数Muse Glimmer 1.5，单张消费级显卡可运行</h3><p>Meta以Apache2.0许可开源300亿参数多模态模型Muse Glimmer 1.5，新增视频输入与百万token上下文，单张消费级显卡可运行，编码基准较上代大幅提升。</p><div class="byline"><span class="src">AI Chat Daily（引 Meta AI 官方）</span><time class="published" datetime="2026-12-18T18:04:00-08:00">门洛帕克 · 12月18日 18:04（UTC−8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-19-06.html">
+      <figure class="story-cover"><img src="assets/2026-12-19/cover-06.jpg" alt="世界人工智能合作组织首次理事会在沪召开，正式投入实体化运行" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">06</span><span class="tag tag-hot">热</span><span class="tag tag-政策">政策</span></div><h3>世界人工智能合作组织首次理事会在沪召开，正式投入实体化运行</h3><p>世界人工智能合作组织理事会首次全体会议在上海召开，约300名代表出席，审议通过议事规则等文件并任命陈杰为首任秘书长，标志这一政府间组织正式投入实体化运行。</p><div class="byline"><span class="src">中华人民共和国外交部</span><time class="published" datetime="2026-12-19T10:00:00+08:00">上海 · 12月19日 10:00（UTC+8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-19-07.html">
+      <figure class="story-cover"><img src="assets/2026-12-19/cover-07.jpg" alt="众擎量产版T800完成全球首例原地三周空翻，旋转1080度" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">07</span><span class="tag tag-hot">热</span><span class="tag tag-机器人">机器人</span></div><h3>众擎量产版T800完成全球首例原地三周空翻，旋转1080度</h3><p>众擎机器人宣布量产版人形机器人T800完成全球首例原地三周空翻，腾空旋转1080度后落地。T800身高1.73米、售价18万元起，已实现批量下线并进入工厂试探作业。</p><div class="byline"><span class="src">腾讯新闻（引新浪科技）</span><time class="published" datetime="2026-12-19T10:00:00+08:00">深圳 · 12月19日 10:00（UTC+8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-19-08.html">
+      <figure class="story-cover"><img src="assets/2026-12-19/cover-08.jpg" alt="美国最大电网PJM警告，数据中心或致2027年夏轮流停电" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">08</span><span class="tag tag-能源">能源</span><span class="tag tag-算力">算力</span></div><h3>美国最大电网PJM警告，数据中心或致2027年夏轮流停电</h3><p>美国最大电网运营商PJM警告，最早2027年夏季辖区供电紧张地区或实施轮流停电，并希望获得对新建数据中心限电的权限。数据中心全年近乎恒定的负荷被视为主要压力源。</p><div class="byline"><span class="src">IT之家（引 The Register）</span><time class="published" datetime="2026-12-19T10:00:00+08:00">北京 · 12月19日 10:00（UTC+8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-19-09.html">
+      <figure class="story-cover"><img src="assets/2026-12-19/cover-09.jpg" alt="Anthropic市值首破2万亿美元，跻身全球第七大上市公司" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">09</span><span class="tag tag-hot">热</span><span class="tag tag-资本">资本</span></div><h3>Anthropic市值首破2万亿美元，跻身全球第七大上市公司</h3><p>Anthropic股价上涨12.8%至155.07美元，市值首破2万亿美元，跻身全球第七大上市公司。公司将于12月21日纳入纳斯达克100指数，指数基金预计买入约127亿美元股票。</p><div class="byline"><span class="src">AI Chat Daily</span><time class="published" datetime="2026-12-18T19:05:00-05:00">纽约 · 12月18日 19:05（UTC−5）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-19-10.html">
+      <figure class="story-cover"><img src="assets/2026-12-19/cover-10.jpg" alt="谷歌推出Gemini Helium，默认思考档输出Token减少超40%" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">10</span><span class="tag tag-hot">热</span><span class="tag tag-模型">模型</span><span class="tag tag-算力">算力</span></div><h3>谷歌推出Gemini Helium，默认思考档输出Token减少超40%</h3><p>谷歌发布面向高频编码与智能体的Gemini Helium，默认思考档输出token减少逾40%，智能指数达55分，每百万输出token收费7.5美元，成为新智能体默认模型。</p><div class="byline"><span class="src">Google 官方博客</span><time class="published" datetime="2026-12-18T10:00:00-08:00">山景城 · 12月18日 10:00（UTC−8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-19-11.html">
+      <figure class="story-cover"><img src="assets/2026-12-19/cover-11.jpg" alt="OpenAI发布GPT-Live-1.2，语音模型首次支持全双工视频交互" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">11</span><span class="tag tag-hot">热</span><span class="tag tag-模型">模型</span><span class="tag tag-产品">产品</span></div><h3>OpenAI发布GPT-Live-1.2，语音模型首次支持全双工视频交互</h3><p>OpenAI发布GPT-Live-1.2语音模型，原生支持全双工视频，可同时听、说、看。它成为ChatGPT付费用户默认语音模型，新增15种声音共41种，视频基准多数领先对照模型。</p><div class="byline"><span class="src">OpenAI 官方发布说明</span><time class="published" datetime="2026-12-18T09:00:00-08:00">旧金山 · 12月18日 09:00（UTC−8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-19-12.html">
+      <figure class="story-cover"><img src="assets/2026-12-19/cover-12.jpg" alt="OpenAI首份公益影响报告：两次暂停前沿训练，周活用户超12亿" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">12</span><span class="tag tag-伦理">伦理</span><span class="tag tag-政策">政策</span><span class="tag tag-安全">安全</span></div><h3>OpenAI首份公益影响报告：两次暂停前沿训练，周活用户超12亿</h3><p>OpenAI发布首份公益影响报告，披露2026年两次暂停前沿模型训练。报告称周活用户超12亿，单次查询耗电量下降27%，基金会已签署逾10亿美元资助协议。</p><div class="byline"><span class="src">AI Chat Daily</span><time class="published" datetime="2026-12-18T06:04:00-08:00">旧金山 · 12月18日 06:04（UTC−8）</time></div></div>
+    </a>
+    <a class="story" href="2026-12-19-13.html">
+      <figure class="story-cover"><img src="assets/2026-12-19/cover-13.jpg" alt="地平线发布面向L4的征程7P计算平台，车规芯片出货超1700万套" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">13</span><span class="tag tag-自动驾驶">自动驾驶</span><span class="tag tag-硬件">硬件</span></div><h3>地平线发布面向L4的征程7P计算平台，车规芯片出货超1700万套</h3><p>地平线在深圳技术生态大会发布面向L4的征程7P计算平台，搭载第四代BPU黎曼，计划2027年上市。车规芯片累计出货突破1700万套，星空6P已量产上车。</p><div class="byline"><span class="src">央广网</span><time class="published" datetime="2026-12-18T14:00:00+08:00">深圳 · 12月18日 14:00（UTC+8）</time></div></div>
+    </a>
+    <a class="story story--flip" href="2026-12-19-14.html">
+      <figure class="story-cover"><img src="assets/2026-12-19/cover-14.jpg" alt="日本内阁府公布AI规则草案，要求高性能服务商采取安全措施" loading="lazy"></figure>
+      <div class="story-copy"><div class="cat"><span class="folio">14</span><span class="tag tag-政策">政策</span></div><h3>日本内阁府公布AI规则草案，要求高性能服务商采取安全措施</h3><p>日本内阁府公布AI规则草案并公开征求意见，要求高性能AI服务提供者依法采取安全措施、报告严重危害，并考虑要求境外企业指定日本境内代表，截止日期为2027年1月17日。</p><div class="byline"><span class="src">日本内阁府</span><time class="published" datetime="2026-12-18T10:00:00+09:00">东京 · 12月18日 10:00（UTC+9）</time></div></div>
+    </a>
+  </section>
+
+  <footer><span>AI 大事件日报 · 2026-12-19</span><span>14 条 · 13 个领域</span></footer>
+</div>
+</body>
+</html>

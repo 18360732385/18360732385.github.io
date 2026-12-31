@@ -1,0 +1,213 @@
+/* ============================================================
+   Homepage sidebar: merged 分类 + 标签 word cloud (A · 字重)
+   ------------------------------------------------------------
+   The theme still renders the two cards (their markup gives us the
+   aside position). home-taxonomy-cloud.js hides them and inserts
+   the merged card built from the injected sidebar payload.
+   ============================================================ */
+
+.htc-card {
+  --htc-serif: Georgia, 'Songti SC', 'STSong', 'SimSun', serif;
+  --htc-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --htc-mono: 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace;
+}
+
+.htc-card .item-headline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.htc-card .item-headline > span:not(.htc-count) {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.htc-count {
+  margin-left: auto;
+  font-family: var(--htc-mono);
+  font-size: 10.5px;
+  font-weight: 400;
+  color: var(--card-meta);
+}
+
+.htc-card .card-more-btn {
+  position: static;
+  margin-left: 2px;
+  flex: none;
+}
+
+.htc-cloud {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.5;
+  margin: 8px auto 0;
+  overflow: hidden;
+}
+
+.htc-w {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: var(--htc-size, 14px);
+  line-height: 1.1;
+  white-space: nowrap;
+  color: var(--htc-fam, #111B33);
+  visibility: hidden;
+  z-index: 3;
+}
+
+.htc-w.htc-center {
+  left: 50%;
+  top: 50%;
+  z-index: 4;
+  visibility: visible;
+}
+
+.htc-w.htc-top {
+  font-family: var(--htc-serif);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.htc-w.htc-child {
+  font-family: var(--htc-serif);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.htc-w.htc-tag {
+  font-family: var(--htc-sans);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.htc-w .htc-mark {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 3px;
+  border-radius: 1px;
+  background: var(--htc-fam);
+  vertical-align: middle;
+}
+
+.htc-w .htc-hollow {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 3px;
+  border: 1px solid var(--htc-fam);
+  border-radius: 1px;
+  vertical-align: middle;
+}
+
+.htc-w .htc-smear {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 14%;
+  bottom: 14%;
+  z-index: -1;
+  background: color-mix(in srgb, var(--htc-fam) 22%, transparent);
+  transform: rotate(-1deg);
+  border-radius: 4px 8px 5px 9px;
+}
+
+.htc-w > span,
+.htc-w > sup {
+  position: relative;
+  z-index: 1;
+}
+
+.htc-w sup {
+  font-family: var(--htc-mono);
+  font-size: 0.6em;
+  font-weight: 400;
+  opacity: 0.6;
+  margin-left: 1px;
+}
+
+.htc-w:hover {
+  color: var(--font-color);
+}
+
+.htc-w:focus-visible {
+  outline: 2px solid var(--btn-bg, #1BA5B5);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.htc-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 10px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--hr-border);
+  font-family: var(--htc-sans);
+  font-size: 10px;
+  line-height: 1.6;
+  color: var(--card-meta);
+}
+
+.htc-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.htc-sq {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: currentColor;
+  flex: none;
+}
+
+.htc-sq.htc-hollow {
+  background: transparent;
+  border: 1px solid currentColor;
+}
+
+.htc-smudge {
+  display: inline-block;
+  width: 9px;
+  height: 6px;
+  border-radius: 2px 3px 2px 3px;
+  background: color-mix(in srgb, currentColor 30%, transparent);
+  transform: rotate(-3deg);
+  flex: none;
+}
+
+.htc-hint {
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+[data-theme='dark'] .htc-w {
+  color: color-mix(in srgb, var(--htc-fam) 55%, #E9F0FB);
+}
+
+[data-theme='dark'] .htc-w .htc-smear {
+  background: color-mix(in srgb, var(--htc-fam) 44%, transparent);
+}
+
+[data-theme='dark'] .htc-w .htc-mark {
+  background: color-mix(in srgb, var(--htc-fam) 55%, #E9F0FB);
+}
+
+[data-theme='dark'] .htc-w .htc-hollow {
+  border-color: color-mix(in srgb, var(--htc-fam) 55%, #E9F0FB);
+}
+
+@media screen and (max-width: 768px) {
+  .htc-cloud {
+    max-width: 340px;
+    margin: 0 auto;
+  }
+}
