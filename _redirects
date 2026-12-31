@@ -1,0 +1,18 @@
+# 旧地址静态跳转（CF Pages _redirects，301）
+# from 精确或前缀通配；check-permalinks.mjs 把 from 视为已满足
+/page/*              /blog/   301
+/archives/*          /blog/   301
+/tags                /blog/   301
+/tags/               /blog/   301
+/categories          /blog/   301
+/categories/         /blog/   301
+# 分类与标签独立页已下线：旧链接（含 /page/N/ 分页）统一 301 到博客列表并带筛选参数
+# 前端 blog-filter.js 会清洗 :splat 末尾的斜杠与 /page/N 段
+/tags/*              /blog/?tag=:splat    301
+/categories/*        /blog/?cat=:splat    301
+
+# 日报旧目录形地址 301 到规范 .html 永久链接（动态占位符规则放在静态规则之后；:day 仅匹配单段、不含斜杠与点号后缀冲突）
+/ai-daily/d/item/:item/   /ai-daily/:item.html   301
+/ai-daily/d/item/:item    /ai-daily/:item.html   301
+/ai-daily/d/:day/         /ai-daily/:day.html    301
+/ai-daily/d/:day          /ai-daily/:day.html    301
