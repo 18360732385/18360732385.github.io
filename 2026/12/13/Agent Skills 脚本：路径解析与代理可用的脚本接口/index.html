@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN" data-theme="dark" data-astro-cid-5hce7sga> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Agent Skills 脚本：路径解析与代理可用的脚本接口 — 明菜の笔记</title><meta name="description" content="脚本按技能根目录写路径，命令不一定在该目录执行，输出要给代理接着用"><link rel="canonical" href="https://www.zj183.top/2026/12/13/Agent%20Skills%20%E8%84%9A%E6%9C%AC%EF%BC%9A%E8%B7%AF%E5%BE%84%E8%A7%A3%E6%9E%90%E4%B8%8E%E4%BB%A3%E7%90%86%E5%8F%AF%E7%94%A8%E7%9A%84%E8%84%9A%E6%9C%AC%E6%8E%A5%E5%8F%A3/"><link rel="icon" href="/img/favicon.ico" sizes="any"><script>
       (function(){var d=document.documentElement,s;try{s=localStorage.getItem('oryzo-theme')}catch(e){}var q=new URLSearchParams(location.search).get('theme');if(q==='dark'||q==='light')s=q;var l=matchMedia('(prefers-color-scheme: light)').matches;d.dataset.theme=s||(l?'light':'dark');d.className='js'})();
     </script><link rel="stylesheet" href="/_astro/lightbox-viewer.rgcCh1kQ.css">
-<link rel="stylesheet" href="/_astro/_page_.xPk4lKKM.css">
+<link rel="stylesheet" href="/_astro/_page_.BRYLmJoP.css">
 <link rel="stylesheet" href="/_astro/_title_.CmCdm2rQ.css">
 <style>.row-cover[data-astro-cid-qavocr6k]{aspect-ratio:16 / 9;background:radial-gradient(circle at 78% 42%,rgba(27,165,181,.9) 0 3px,transparent 4px),radial-gradient(circle at 88% 60%,rgba(27,165,181,.55) 0 2px,transparent 3px),radial-gradient(circle at 70% 66%,rgba(27,165,181,.4) 0 2px,transparent 3px),linear-gradient(160deg,#17233f,#111b33);position:relative;display:flex;align-items:flex-end;padding:18px}.row-cover[data-astro-cid-qavocr6k]:before{content:"";position:absolute;left:18px;top:18px;bottom:18px;width:2px;background:#1ba5b5d9}.label[data-astro-cid-qavocr6k]{color:#bfe9ef;margin-left:12px}
 </style><script type="module" src="/_astro/page.D1uwR3nK.js"></script></head> <body data-astro-cid-5hce7sga> <a class="skip-link" href="#main" data-astro-cid-5hce7sga>跳到正文</a> <!-- 全站固定轮播背景：置于 body 首层、内容之下（z-index:-1 高于 html 底色），
@@ -63,8 +63,8 @@
 <p>相对路径跟着执行命令时的目录走。脚本文件放在技能目录里，改变不了 shell 的当前目录。</p>
 <p>所以 <code>SKILL.md</code> 里把命令写成从项目出发。当前目录已经是项目根时，参数写 <code>.</code>。技能装在用户目录，就换成那个目录下的 <code>scripts/check_changelog.py</code>，不要假设客户端会先进入技能目录。</p>
 <figure class="codeblk"><div class="codeblk__bar"><span class="codeblk__lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="codeblk__lang">Markdown</span><span class="codeblk__tools"><button class="icon-btn" type="button" data-copy="" aria-label="复制代码" title="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg></button></span></div><div class="codeblk__body"><div class="codeblk__gutter" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span></div><pre class="astro-code pale-night" style="background-color:#292d3e;color:#a6accd; overflow-x: auto;" tabindex="0" data-language="markdown"><code><span class="line"><span style="color:#A6ACCD">---</span></span>
-<span class="line"><span style="color:#A6ACCD">name: changelog-check</span></span>
-<span class="line"><span style="color:#A6ACCD">description: 核对 CHANGELOG.md 是否写了 VERSION 中当前版本的条目。用户准备发版、要求检查变更日志或 changelog 时使用。</span></span>
+<span class="line"><span style="color:#C3E88D">name</span><span style="color:#A6ACCD">: </span><span style="color:#C3E88D">changelog-check</span></span>
+<span class="line"><span style="color:#C3E88D">description</span><span style="color:#A6ACCD">: </span><span style="color:#C3E88D">核对 CHANGELOG.md 是否写了 VERSION 中当前版本的条目。用户准备发版、要求检查变更日志或 changelog 时使用。</span></span>
 <span class="line"><span style="color:#A6ACCD">---</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#A6ACCD"># 变更日志核对</span></span>
@@ -77,9 +77,9 @@
 <span class="line"><span style="color:#A6ACCD">4. 变更日志的标题格式不确定时，再读 </span><span style="color:#A6ACCD">`references/format.md`</span><span style="color:#A6ACCD">。</span></span></code></pre></div></figure>
 <p>Claude Code 可以用 <code>${CLAUDE_SKILL_DIR}</code> 指到技能目录。正文和 <code>allowed-tools</code> 的 Bash 规则里都会替换。两处写同一个变量，文档说明这样跑自带脚本时不用再确认权限：</p>
 <figure class="codeblk"><div class="codeblk__bar"><span class="codeblk__lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="codeblk__lang">Markdown</span><span class="codeblk__tools"><button class="icon-btn" type="button" data-copy="" aria-label="复制代码" title="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg></button></span></div><div class="codeblk__body"><div class="codeblk__gutter" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div><pre class="astro-code pale-night" style="background-color:#292d3e;color:#a6accd; overflow-x: auto;" tabindex="0" data-language="markdown"><code><span class="line"><span style="color:#A6ACCD">---</span></span>
-<span class="line"><span style="color:#A6ACCD">name: changelog-check</span></span>
-<span class="line"><span style="color:#A6ACCD">description: 核对 CHANGELOG.md 是否写了 VERSION 中当前版本的条目。</span></span>
-<span class="line"><span style="color:#A6ACCD">allowed-tools: Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/check_changelog.py" *)</span></span>
+<span class="line"><span style="color:#C3E88D">name</span><span style="color:#A6ACCD">: </span><span style="color:#C3E88D">changelog-check</span></span>
+<span class="line"><span style="color:#C3E88D">description</span><span style="color:#A6ACCD">: </span><span style="color:#C3E88D">核对 CHANGELOG.md 是否写了 VERSION 中当前版本的条目。</span></span>
+<span class="line"><span style="color:#C3E88D">allowed-tools</span><span style="color:#A6ACCD">: </span><span style="color:#C3E88D">Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/check_changelog.py" *)</span></span>
 <span class="line"><span style="color:#A6ACCD">---</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#A6ACCD">在项目根目录运行 </span><span style="color:#A6ACCD">`python3 "${CLAUDE_SKILL_DIR}/scripts/check_changelog.py" .`</span><span style="color:#A6ACCD">。</span></span></code></pre></div></figure>
